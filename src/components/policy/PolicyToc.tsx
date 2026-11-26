@@ -68,7 +68,7 @@ export function SidebarToc({
           <PanelHeading accent={accent} strong={framed}>
             On this page
           </PanelHeading>
-          <PolicyNav items={items} accent={accent} numbered={numbered} />
+          <PolicyNav items={items} accent={accent} numbered={numbered} animated={framed} />
         </nav>
       </div>
     </aside>

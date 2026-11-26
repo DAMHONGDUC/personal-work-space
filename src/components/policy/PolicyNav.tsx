@@ -27,10 +27,13 @@ export function PolicyNav({
   items,
   accent,
   numbered = true,
+  animated = false,
 }: {
   items: NavItem[];
   accent: string;
   numbered?: boolean;
+  /** The entries slide in one after another when the list mounts (a guide's page opening). */
+  animated?: boolean;
 }) {
   const reached = useActiveSection(items.map((item) => item.id));
   const [clicked, setClicked] = useState<string | null>(null);
@@ -43,7 +46,11 @@ export function PolicyNav({
         const isActive = item.id === active;
 
         return (
-          <li key={item.id}>
+          <li
+            key={item.id}
+            className={animated ? "toc-item-in" : undefined}
+            style={animated ? ({ "--toc-index": index } as React.CSSProperties) : undefined}
+          >
             <a
               href={`#${item.id}`}
               onClick={(event) => {

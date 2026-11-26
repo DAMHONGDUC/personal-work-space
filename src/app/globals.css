@@ -205,6 +205,19 @@ html {
     20%, 40% { rotate: -8deg; }
   }
 
+  /* A guide's "On this page" entries slide in one after another when the
+     page opens: each sets --toc-index; sideways, so the list's measured
+     heights (the sliding marker's) never move. */
+  @keyframes toc-item-in {
+    from { opacity: 0; translate: -0.5rem 0; }
+    to { opacity: 1; translate: 0 0; }
+  }
+
+  .toc-item-in {
+    animation: toc-item-in 0.35s var(--pf-ease) both;
+    animation-delay: calc(min(var(--toc-index, 0), 14) * 25ms);
+  }
+
   @keyframes pf-grow {
     from { scale: 0 1; }
     to { scale: 1 1; }
