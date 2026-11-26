@@ -92,7 +92,11 @@ export function DocArticle({
       {/* The chrome around the guide is English whatever the body is, so the
           body carries its own lang for screen readers and hyphenation. */}
       {doc.hub && series ? (
-        <main lang={lang} className={`${AppSpacings.CONTAINER} ${AppSpacings.AFTER_HERO} ${AppSpacings.PAGE_BOTTOM} flex flex-col gap-10`}>
+        <main
+          key={doc.slug}
+          lang={lang}
+          className={`${AppSpacings.CONTAINER} ${AppSpacings.AFTER_HERO} ${AppSpacings.PAGE_BOTTOM} doc-content-in flex flex-col gap-10`}
+        >
           <Prose paragraphs={doc.intro} />
           <SeriesHub cards={doc.hub} sections={doc.sections} pages={series} lang={lang} />
         </main>
@@ -109,7 +113,8 @@ export function DocArticle({
               )}
             </SidebarToc>
 
-            <div ref={body} className="flex min-w-0 flex-col gap-14">
+            {/* Keyed by page, so opening another guide plays its body in afresh. */}
+            <div key={`body-${doc.slug}`} ref={body} className="doc-content-in flex min-w-0 flex-col gap-14">
               {series && <SeriesContents pages={series} current={doc.slug} lang={lang} />}
 
               <Prose paragraphs={doc.intro} />
