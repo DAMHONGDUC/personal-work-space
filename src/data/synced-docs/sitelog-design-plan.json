@@ -25,19 +25,19 @@
   ],
   "sections": [
     {
-      "id": "1-design-principles",
-      "title": "1. Design principles",
+      "id": "a-design-principles",
+      "title": "A. Design principles",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li>One-handed, thumb-reach: primary actions (camera, save) in the lower half — <a href=\"../sitelog-specs-01-field-work/#01-projects-sessions-locations\">01</a>.</li>\n<li>Readable outdoors and with gloves: min 44pt targets, 17pt body, high-contrast dark and light.</li>\n<li>Offline is normal: no blocking spinners; \"waiting\" is never red — <a href=\"../sitelog-specs-05-platform/#091-upload-status-screen\">09</a>.</li>\n<li>Camera is the home: sheets return to the camera, not to lists — <a href=\"../sitelog-specs-01-field-work/#031-flows\">03</a>.</li>\n<li>Severity colour is the only strong colour: Critical red, Major amber, Minor blue.</li>\n</ul>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li>One-handed, thumb-reach: primary actions (camera, save) in the lower half — <a href=\"../sitelog-specs-01-field-work/#b-projects-sessions-locations\">01</a>.</li>\n<li>Readable outdoors and with gloves: min 44pt targets, 17pt body, high-contrast dark and light.</li>\n<li>Offline is normal: no blocking spinners; \"waiting\" is never red — <a href=\"../sitelog-specs-05-platform/#i-upload-status-screen\">09</a>.</li>\n<li>Camera is the home: sheets return to the camera, not to lists — <a href=\"../sitelog-specs-01-field-work/#i-flows\">03</a>.</li>\n<li>Severity colour is the only strong colour: Critical red, Major amber, Minor blue.</li>\n</ul>\n</dd></dl>",
           "text": "One-handed, thumb-reach: primary actions (camera, save) in the lower half — 01. Readable outdoors and with gloves: min 44pt targets, 17pt body, high-contrast dark and light. Offline is normal: no blocking spinners; \"waiting\" is never red — 09. Camera is the home: sheets return to the camera, not to lists — 03. Severity colour is the only strong colour: Critical red, Major amber, Minor blue."
         }
       ]
     },
     {
-      "id": "1a-market-scan-and-visual-direction",
-      "title": "1a. Market scan and visual direction",
+      "id": "b-1a-market-scan-and-visual-direction",
+      "title": "B. 1a. Market scan and visual direction",
       "blocks": [
         {
           "type": "html",
@@ -47,8 +47,8 @@
       ]
     },
     {
-      "id": "2-figma-file-structure",
-      "title": "2. Figma file structure",
+      "id": "c-figma-file-structure",
+      "title": "C. Figma file structure",
       "blocks": [
         {
           "type": "html",
@@ -58,8 +58,8 @@
       ]
     },
     {
-      "id": "3-screen-inventory",
-      "title": "3. Screen inventory",
+      "id": "d-screen-inventory",
+      "title": "D. Screen inventory",
       "blocks": [
         {
           "type": "html",
@@ -69,8 +69,8 @@
       ]
     },
     {
-      "id": "4-status-2026-11-17",
-      "title": "4. Status (2026-11-17)",
+      "id": "e-status-2026-11-17",
+      "title": "E. Status (2026-11-17)",
       "blocks": [
         {
           "type": "html",
@@ -80,8 +80,8 @@
       ]
     },
     {
-      "id": "5-order-of-work",
-      "title": "5. Order of work",
+      "id": "f-order-of-work",
+      "title": "F. Order of work",
       "blocks": [
         {
           "type": "html",

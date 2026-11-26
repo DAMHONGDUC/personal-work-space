@@ -24,8 +24,8 @@
   ],
   "sections": [
     {
-      "id": "view",
-      "title": "View",
+      "id": "a-view",
+      "title": "A. View",
       "blocks": [
         {
           "type": "html",
@@ -35,8 +35,8 @@
       ]
     },
     {
-      "id": "state",
-      "title": "State",
+      "id": "b-state",
+      "title": "B. State",
       "blocks": [
         {
           "type": "html",
@@ -46,8 +46,8 @@
       ]
     },
     {
-      "id": "architecture",
-      "title": "Architecture",
+      "id": "c-architecture",
+      "title": "C. Architecture",
       "blocks": [
         {
           "type": "html",
@@ -57,8 +57,8 @@
       ]
     },
     {
-      "id": "style-and-design-system",
-      "title": "Style and Design System",
+      "id": "d-style-and-design-system",
+      "title": "D. Style and Design System",
       "blocks": [
         {
           "type": "html",
@@ -68,8 +68,8 @@
       ]
     },
     {
-      "id": "localization",
-      "title": "Localization",
+      "id": "e-localization",
+      "title": "E. Localization",
       "blocks": [
         {
           "type": "html",
@@ -79,8 +79,8 @@
       ]
     },
     {
-      "id": "concurrency",
-      "title": "Concurrency",
+      "id": "f-concurrency",
+      "title": "F. Concurrency",
       "blocks": [
         {
           "type": "html",
@@ -90,8 +90,8 @@
       ]
     },
     {
-      "id": "quality",
-      "title": "Quality",
+      "id": "g-quality",
+      "title": "G. Quality",
       "blocks": [
         {
           "type": "html",
@@ -101,8 +101,8 @@
       ]
     },
     {
-      "id": "example-localized-devaction",
-      "title": "Example: localized DevAction",
+      "id": "h-example-localized-devaction",
+      "title": "H. Example: localized DevAction",
       "blocks": [
         {
           "type": "html",
@@ -112,8 +112,8 @@
       ]
     },
     {
-      "id": "pr-checklist",
-      "title": "PR Checklist",
+      "id": "i-pr-checklist",
+      "title": "I. PR Checklist",
       "blocks": [
         {
           "type": "html",

@@ -27,8 +27,8 @@
   ],
   "sections": [
     {
-      "id": "overview",
-      "title": "Overview",
+      "id": "a-overview",
+      "title": "A. Overview",
       "blocks": [
         {
           "type": "html",
@@ -38,8 +38,8 @@
       ]
     },
     {
-      "id": "1-migration-and-registry",
-      "title": "1. Migration and registry",
+      "id": "b-migration-and-registry",
+      "title": "B. Migration and registry",
       "blocks": [
         {
           "type": "html",
@@ -49,8 +49,8 @@
       ]
     },
     {
-      "id": "tests",
-      "title": "Tests",
+      "id": "c-tests",
+      "title": "C. Tests",
       "blocks": [
         {
           "type": "html",
@@ -60,8 +60,8 @@
       ]
     },
     {
-      "id": "feature-done",
-      "title": "Feature done",
+      "id": "d-feature-done",
+      "title": "D. Feature done",
       "blocks": [
         {
           "type": "html",

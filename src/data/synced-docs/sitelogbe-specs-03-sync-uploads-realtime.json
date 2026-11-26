@@ -26,19 +26,19 @@
   ],
   "sections": [
     {
-      "id": "1-sync",
-      "title": "1. Sync",
+      "id": "a-sync",
+      "title": "A. Sync",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<h3 id=\"11-revisions\">1.1 Revisions</h3>\n<dl><dd>\n<ul>\n<li>The company has one counter, <code>sync_counter.last_rev</code> (<a href=\"../sitelogbe-specs-05-team-and-roles/#6-sync-with-shared-projects\">05 §6</a>). Every row a push writes gets the next number in <code>rev</code>.</li>\n<li>A push first locks the <code>sync_counter</code> row (<code>select … for update</code>). A second push waits, so revs are committed in order.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Why not a timestamp or a sequence</th><th>What goes wrong</th></tr></thead><tbody><tr><td><code>updated_at > since</code></td><td>Two devices' clocks differ; a row written \"in the past\" is never pulled</td></tr><tr><td><code>nextval()</code> sequence</td><td>Rev 8 can commit before rev 7; a device that pulled up to 8 never sees 7</td></tr></tbody></table></div>\n</dd></dl>\n<h3 id=\"12-pull\">1.2 Pull</h3>\n<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-d40304c209d6-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-d40304c209d6-light.svg\" alt=\"Diagram: since, limit → since < purged_through_rev? → resyncRequired → each table:, rev > since, limit + 1 → merge, sort by rev,, keep first limit → changes, nextRev, hasMore\" width=\"1079\" height=\"244\" loading=\"lazy\"></picture></figure>\n<ul>\n<li>Each table is read with <code>project_id in reachable(me)</code> (personal <code>phrases</code>: <code>uid = me</code>).</li>\n<li>Revs are unique in the company, so <code>limit + 1</code> rows from each table are enough to find the first <code>limit</code> overall.</li>\n<li>A member whose access changed (<code>members.resync_required</code>) gets <code>resyncRequired</code> and pulls again from <code>0</code>.</li>\n</ul>\n</dd></dl>\n<h3 id=\"13-push\">1.3 Push</h3>\n<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-2a1e7fce05e3-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-2a1e7fce05e3-light.svg\" alt=\"Diagram\" width=\"848\" height=\"580\" loading=\"lazy\"></picture></figure>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Case</th><th>Result</th></tr></thead><tbody><tr><td>New row</td><td><code>applied</code></td></tr><tr><td>Existing row, mutation newer</td><td><code>applied</code> (frozen columns keep their value; <code>sessions.state</code> takes the higher state)</td></tr><tr><td>Existing row, mutation older</td><td><code>superseded</code> + stored row (unless <code>sessions.state</code> moved forward: then <code>applied</code>)</td></tr><tr><td>Row deleted on the server</td><td><code>superseded</code> + tombstone</td></tr><tr><td>Same natural key as a live row</td><td><code>superseded</code> + that row</td></tr><tr><td>Id owned by another user</td><td><code>rejected: forbidden</code></td></tr><tr><td>Bad value or broken rule</td><td><code>rejected: invalid_row:&#x3C;code></code>; the rest of the batch still applies</td></tr><tr><td>Parent missing at commit</td><td>Batch retried one mutation per transaction; only that one <code>rejected: missing_parent</code></td></tr></tbody></table></div>\n<ul>\n<li>Last write wins is decided in SQL: <code>where t.client_updated_at &#x3C; excluded.client_updated_at</code>.</li>\n<li>A delete wins a tie with an edit made at the same millisecond.</li>\n</ul>\n</dd></dl>\n</dd></dl>",
-          "text": "1.1 Revisions The company has one counter, sync_counter.last_rev (05 §6). Every row a push writes gets the next number in rev. A push first locks the sync_counter row (select … for update). A second push waits, so revs are committed in order. Why not a timestamp or a sequence What goes wrongupdated_at > since Two devices' clocks differ; a row written \"in the past\" is never pulled nextval() sequence Rev 8 can commit before rev 7; a device that pulled up to 8 never sees 7 1.2 Pull Each table is read with project_id in reachable(me) (personal phrases: uid = me). Revs are unique in the company, so limit + 1 rows from each table are enough to find the first limit overall. A member whose access changed (members.resync_required) gets resyncRequired and pulls again from 0. 1.3 Push Case ResultNew row applied Existing row, mutation newer applied (frozen columns keep their value; sessions.state takes the higher state) Existing row, mutation older superseded + stored row (unless sessions.state moved forward: then applied) Row deleted on the server superseded + tombstone Same natural key as a live row superseded + that row Id owned by another user rejected: forbidden Bad value or broken rule rejected: invalid_row:<code>; the rest of the batch still applies Parent missing at commit Batch retried one mutation per transaction; only that one rejected: missing_parent Last write wins is decided in SQL: where t.client_updated_at < excluded.client_updated_at. A delete wins a tie with an edit made at the same millisecond. Diagram: since, limit → since < purged_through_rev? → resyncRequired → each table:, rev > since, limit + 1 → merge, sort by rev,, keep first limit → changes, nextRev, hasMore Diagram"
+          "html": "<dl><dd>\n<h3 id=\"i-revisions\">I. Revisions</h3>\n<dl><dd>\n<ul>\n<li>The company has one counter, <code>sync_counter.last_rev</code> (<a href=\"../sitelogbe-specs-05-team-and-roles/#f-sync-with-shared-projects\">05 §6</a>). Every row a push writes gets the next number in <code>rev</code>.</li>\n<li>A push first locks the <code>sync_counter</code> row (<code>select … for update</code>). A second push waits, so revs are committed in order.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Why not a timestamp or a sequence</th><th>What goes wrong</th></tr></thead><tbody><tr><td><code>updated_at > since</code></td><td>Two devices' clocks differ; a row written \"in the past\" is never pulled</td></tr><tr><td><code>nextval()</code> sequence</td><td>Rev 8 can commit before rev 7; a device that pulled up to 8 never sees 7</td></tr></tbody></table></div>\n</dd></dl>\n<h3 id=\"ii-pull\">II. Pull</h3>\n<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-d40304c209d6-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-d40304c209d6-light.svg\" alt=\"Diagram: since, limit → since < purged_through_rev? → resyncRequired → each table:, rev > since, limit + 1 → merge, sort by rev,, keep first limit → changes, nextRev, hasMore\" width=\"1079\" height=\"244\" loading=\"lazy\"></picture></figure>\n<ul>\n<li>Each table is read with <code>project_id in reachable(me)</code> (personal <code>phrases</code>: <code>uid = me</code>).</li>\n<li>Revs are unique in the company, so <code>limit + 1</code> rows from each table are enough to find the first <code>limit</code> overall.</li>\n<li>A member whose access changed (<code>members.resync_required</code>) gets <code>resyncRequired</code> and pulls again from <code>0</code>.</li>\n</ul>\n</dd></dl>\n<h3 id=\"iii-push\">III. Push</h3>\n<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-2a1e7fce05e3-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-2a1e7fce05e3-light.svg\" alt=\"Diagram\" width=\"848\" height=\"580\" loading=\"lazy\"></picture></figure>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Case</th><th>Result</th></tr></thead><tbody><tr><td>New row</td><td><code>applied</code></td></tr><tr><td>Existing row, mutation newer</td><td><code>applied</code> (frozen columns keep their value; <code>sessions.state</code> takes the higher state)</td></tr><tr><td>Existing row, mutation older</td><td><code>superseded</code> + stored row (unless <code>sessions.state</code> moved forward: then <code>applied</code>)</td></tr><tr><td>Row deleted on the server</td><td><code>superseded</code> + tombstone</td></tr><tr><td>Same natural key as a live row</td><td><code>superseded</code> + that row</td></tr><tr><td>Id owned by another user</td><td><code>rejected: forbidden</code></td></tr><tr><td>Bad value or broken rule</td><td><code>rejected: invalid_row:&#x3C;code></code>; the rest of the batch still applies</td></tr><tr><td>Parent missing at commit</td><td>Batch retried one mutation per transaction; only that one <code>rejected: missing_parent</code></td></tr></tbody></table></div>\n<ul>\n<li>Last write wins is decided in SQL: <code>where t.client_updated_at &#x3C; excluded.client_updated_at</code>.</li>\n<li>A delete wins a tie with an edit made at the same millisecond.</li>\n</ul>\n</dd></dl>\n</dd></dl>",
+          "text": "I. Revisions The company has one counter, sync_counter.last_rev (05 §6). Every row a push writes gets the next number in rev. A push first locks the sync_counter row (select … for update). A second push waits, so revs are committed in order. Why not a timestamp or a sequence What goes wrongupdated_at > since Two devices' clocks differ; a row written \"in the past\" is never pulled nextval() sequence Rev 8 can commit before rev 7; a device that pulled up to 8 never sees 7 II. Pull Each table is read with project_id in reachable(me) (personal phrases: uid = me). Revs are unique in the company, so limit + 1 rows from each table are enough to find the first limit overall. A member whose access changed (members.resync_required) gets resyncRequired and pulls again from 0. III. Push Case ResultNew row applied Existing row, mutation newer applied (frozen columns keep their value; sessions.state takes the higher state) Existing row, mutation older superseded + stored row (unless sessions.state moved forward: then applied) Row deleted on the server superseded + tombstone Same natural key as a live row superseded + that row Id owned by another user rejected: forbidden Bad value or broken rule rejected: invalid_row:<code>; the rest of the batch still applies Parent missing at commit Batch retried one mutation per transaction; only that one rejected: missing_parent Last write wins is decided in SQL: where t.client_updated_at < excluded.client_updated_at. A delete wins a tie with an edit made at the same millisecond. Diagram: since, limit → since < purged_through_rev? → resyncRequired → each table:, rev > since, limit + 1 → merge, sort by rev,, keep first limit → changes, nextRev, hasMore Diagram"
         }
       ]
     },
     {
-      "id": "2-uploads",
-      "title": "2. Uploads",
+      "id": "b-uploads",
+      "title": "B. Uploads",
       "blocks": [
         {
           "type": "html",
@@ -48,8 +48,8 @@
       ]
     },
     {
-      "id": "3-integrity",
-      "title": "3. Integrity",
+      "id": "c-integrity",
+      "title": "C. Integrity",
       "blocks": [
         {
           "type": "html",
@@ -59,8 +59,8 @@
       ]
     },
     {
-      "id": "4-realtime",
-      "title": "4. Realtime",
+      "id": "d-realtime",
+      "title": "D. Realtime",
       "blocks": [
         {
           "type": "html",
@@ -70,8 +70,8 @@
       ]
     },
     {
-      "id": "5-background-jobs",
-      "title": "5. Background jobs",
+      "id": "e-background-jobs",
+      "title": "E. Background jobs",
       "blocks": [
         {
           "type": "html",
@@ -81,8 +81,8 @@
       ]
     },
     {
-      "id": "6-security-rules",
-      "title": "6. Security rules",
+      "id": "f-security-rules",
+      "title": "F. Security rules",
       "blocks": [
         {
           "type": "html",

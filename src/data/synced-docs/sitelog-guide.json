@@ -26,8 +26,8 @@
   ],
   "sections": [
     {
-      "id": "sprint-board",
-      "title": "Sprint board",
+      "id": "a-sprint-board",
+      "title": "A. Sprint board",
       "blocks": [
         {
           "type": "html",
@@ -37,8 +37,8 @@
       ]
     },
     {
-      "id": "how-every-feature-runs",
-      "title": "How every feature runs",
+      "id": "b-how-every-feature-runs",
+      "title": "B. How every feature runs",
       "blocks": [
         {
           "type": "html",
@@ -48,8 +48,8 @@
       ]
     },
     {
-      "id": "overview-first",
-      "title": "Overview first",
+      "id": "c-overview-first",
+      "title": "C. Overview first",
       "blocks": [
         {
           "type": "html",
@@ -59,8 +59,8 @@
       ]
     },
     {
-      "id": "rules",
-      "title": "Rules",
+      "id": "d-rules",
+      "title": "D. Rules",
       "blocks": [
         {
           "type": "html",
@@ -70,8 +70,8 @@
       ]
     },
     {
-      "id": "feature-numbers",
-      "title": "Feature numbers",
+      "id": "e-feature-numbers",
+      "title": "E. Feature numbers",
       "blocks": [
         {
           "type": "html",

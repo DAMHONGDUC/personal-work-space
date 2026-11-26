@@ -27,8 +27,8 @@
   ],
   "sections": [
     {
-      "id": "overview",
-      "title": "Overview",
+      "id": "a-overview",
+      "title": "A. Overview",
       "blocks": [
         {
           "type": "html",
@@ -38,19 +38,19 @@
       ]
     },
     {
-      "id": "tasks",
-      "title": "Tasks",
+      "id": "b-tasks",
+      "title": "B. Tasks",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>What</th><th>Guide</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>F15.1</td><td>Hub</td><td><a href=\"../sitelogbe-guide-f15-realtime/#1-hub\">F15 §1</a></td><td>2</td><td>not start</td></tr><tr><td>F15.2</td><td><code>/ws</code> route, app, main</td><td><a href=\"../sitelogbe-guide-f15-realtime/#2-websocket-route\">F15 §2</a></td><td>2</td><td>not start</td></tr><tr><td>F15.3</td><td>Worker: verify, abandoned (split: claim · hash · loop)</td><td><a href=\"../sitelogbe-guide-f15-realtime/#3-worker\">F15 §3</a></td><td>2.5</td><td>not start</td></tr><tr><td>F15.4</td><td>Worker container, tests</td><td><a href=\"../sitelogbe-guide-f15-realtime/#4-run-the-worker-on-the-server\">F15 §4</a></td><td>1.5</td><td>not start</td></tr><tr><td>F16.1</td><td>Firebase setup, devices</td><td><a href=\"../sitelogbe-guide-f16-push/#1-firebase-setup\">F16 §1–2</a></td><td>1.5</td><td>not start</td></tr><tr><td>F16.2</td><td>Sending, tests</td><td><a href=\"../sitelogbe-guide-f16-push/#3-sending\">F16 §3</a></td><td>1.5</td><td>not start</td></tr></tbody></table></div>\n</dd></dl>",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>What</th><th>Guide</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>F15.1</td><td>Hub</td><td><a href=\"../sitelogbe-guide-f15-realtime/#b-hub\">F15 §1</a></td><td>2</td><td>not start</td></tr><tr><td>F15.2</td><td><code>/ws</code> route, app, main</td><td><a href=\"../sitelogbe-guide-f15-realtime/#c-websocket-route\">F15 §2</a></td><td>2</td><td>not start</td></tr><tr><td>F15.3</td><td>Worker: verify, abandoned (split: claim · hash · loop)</td><td><a href=\"../sitelogbe-guide-f15-realtime/#d-worker\">F15 §3</a></td><td>2.5</td><td>not start</td></tr><tr><td>F15.4</td><td>Worker container, tests</td><td><a href=\"../sitelogbe-guide-f15-realtime/#e-run-the-worker-on-the-server\">F15 §4</a></td><td>1.5</td><td>not start</td></tr><tr><td>F16.1</td><td>Firebase setup, devices</td><td><a href=\"../sitelogbe-guide-f16-push/#b-firebase-setup\">F16 §1–2</a></td><td>1.5</td><td>not start</td></tr><tr><td>F16.2</td><td>Sending, tests</td><td><a href=\"../sitelogbe-guide-f16-push/#d-sending\">F16 §3</a></td><td>1.5</td><td>not start</td></tr></tbody></table></div>\n</dd></dl>",
           "text": "Task What Guide Hours StatusF15.1 Hub F15 §1 2 not start F15.2 /ws route, app, main F15 §2 2 not start F15.3 Worker: verify, abandoned (split: claim · hash · loop) F15 §3 2.5 not start F15.4 Worker container, tests F15 §4 1.5 not start F16.1 Firebase setup, devices F16 §1–2 1.5 not start F16.2 Sending, tests F16 §3 1.5 not start"
         }
       ]
     },
     {
-      "id": "done",
-      "title": "Done",
+      "id": "c-done",
+      "title": "C. Done",
       "blocks": [
         {
           "type": "html",
@@ -60,8 +60,8 @@
       ]
     },
     {
-      "id": "self-check",
-      "title": "Self-check",
+      "id": "d-self-check",
+      "title": "D. Self-check",
       "blocks": [
         {
           "type": "html",

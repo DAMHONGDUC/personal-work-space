@@ -26,19 +26,19 @@
   ],
   "sections": [
     {
-      "id": "how-work-is-split",
-      "title": "How work is split",
+      "id": "a-how-work-is-split",
+      "title": "A. How work is split",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-097c119aa132-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-097c119aa132-light.svg\" alt=\"Diagram: Contract → Domain, sync-ready → Fake data, data source in memory → View models, offline works → Local, real storage → Backend → Sync, signed in works → Tests\" width=\"1512\" height=\"112\" loading=\"lazy\"></picture></figure>\n<ul>\n<li>Every feature runs these steps; a step that does not apply is skipped (<a href=\"../sitelog-guide/#how-every-feature-runs\">how every feature runs</a>).</li>\n<li><strong>No fake repository.</strong> Fake data lives only in data source <code>Impl</code>s; the repository is real from the fake-data step. The local and sync steps replace data source insides, never a type or its registration in <code>App/DI/</code>.</li>\n<li><strong>Offline first inside every feature:</strong> Continue offline works before the backend and sync steps start.</li>\n<li>The UI skeleton (~30% of Figma, every screen) is done; a feature's view models replace its <code>FakeData</code> use in <code>App/Fakes/FakeData.swift</code>. The other ~70% of the UI is <code>F18</code>, last.</li>\n<li>Step format: <code>FXX.n - [layer] - [est hours] - description</code>.</li>\n<li>Estimates: dev-hours for one developer new to Swift and SwiftUI, learning included; backend hours are estimates.</li>\n</ul>\n</dd></dl>",
+          "html": "<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-097c119aa132-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-097c119aa132-light.svg\" alt=\"Diagram: Contract → Domain, sync-ready → Fake data, data source in memory → View models, offline works → Local, real storage → Backend → Sync, signed in works → Tests\" width=\"1512\" height=\"112\" loading=\"lazy\"></picture></figure>\n<ul>\n<li>Every feature runs these steps; a step that does not apply is skipped (<a href=\"../sitelog-guide/#b-how-every-feature-runs\">how every feature runs</a>).</li>\n<li><strong>No fake repository.</strong> Fake data lives only in data source <code>Impl</code>s; the repository is real from the fake-data step. The local and sync steps replace data source insides, never a type or its registration in <code>App/DI/</code>.</li>\n<li><strong>Offline first inside every feature:</strong> Continue offline works before the backend and sync steps start.</li>\n<li>The UI skeleton (~30% of Figma, every screen) is done; a feature's view models replace its <code>FakeData</code> use in <code>App/Fakes/FakeData.swift</code>. The other ~70% of the UI is <code>F18</code>, last.</li>\n<li>Step format: <code>FXX.n - [layer] - [est hours] - description</code>.</li>\n<li>Estimates: dev-hours for one developer new to Swift and SwiftUI, learning included; backend hours are estimates.</li>\n</ul>\n</dd></dl>",
           "text": "Every feature runs these steps; a step that does not apply is skipped (how every feature runs). No fake repository. Fake data lives only in data source Impls; the repository is real from the fake-data step. The local and sync steps replace data source insides, never a type or its registration in App/DI/. Offline first inside every feature: Continue offline works before the backend and sync steps start. The UI skeleton (~30% of Figma, every screen) is done; a feature's view models replace its FakeData use in App/Fakes/FakeData.swift. The other ~70% of the UI is F18, last. Step format: FXX.n - [layer] - [est hours] - description. Estimates: dev-hours for one developer new to Swift and SwiftUI, learning included; backend hours are estimates. Diagram: Contract → Domain, sync-ready → Fake data, data source in memory → View models, offline works → Local, real storage → Backend → Sync, signed in works → Tests"
         }
       ]
     },
     {
-      "id": "summary",
-      "title": "Summary",
+      "id": "b-summary",
+      "title": "B. Summary",
       "blocks": [
         {
           "type": "html",
@@ -48,8 +48,8 @@
       ]
     },
     {
-      "id": "s0--foundation-and-access--54h",
-      "title": "S0 — Foundation and access · 54h",
+      "id": "c-s0--foundation-and-access--54h",
+      "title": "C. S0 — Foundation and access · 54h",
       "blocks": [
         {
           "type": "html",
@@ -59,8 +59,8 @@
       ]
     },
     {
-      "id": "s1--auth-and-projects--56h",
-      "title": "S1 — Auth and projects · 56h",
+      "id": "d-s1--auth-and-projects--56h",
+      "title": "D. S1 — Auth and projects · 56h",
       "blocks": [
         {
           "type": "html",
@@ -70,8 +70,8 @@
       ]
     },
     {
-      "id": "s2--sync-engine--45h",
-      "title": "S2 — Sync engine · 45h",
+      "id": "e-s2--sync-engine--45h",
+      "title": "E. S2 — Sync engine · 45h",
       "blocks": [
         {
           "type": "html",
@@ -81,8 +81,8 @@
       ]
     },
     {
-      "id": "s3--capture-and-upload--60h",
-      "title": "S3 — Capture and upload · 60h",
+      "id": "f-s3--capture-and-upload--60h",
+      "title": "F. S3 — Capture and upload · 60h",
       "blocks": [
         {
           "type": "html",
@@ -92,8 +92,8 @@
       ]
     },
     {
-      "id": "s4--resumable-upload--testflight-1--47h",
-      "title": "S4 — Resumable upload · TestFlight #1 · 47h",
+      "id": "g-s4--resumable-upload--testflight-1--47h",
+      "title": "G. S4 — Resumable upload · TestFlight #1 · 47h",
       "blocks": [
         {
           "type": "html",
@@ -103,8 +103,8 @@
       ]
     },
     {
-      "id": "s5--issues-and-markup--48h",
-      "title": "S5 — Issues and markup · 48h",
+      "id": "h-s5--issues-and-markup--48h",
+      "title": "H. S5 — Issues and markup · 48h",
       "blocks": [
         {
           "type": "html",
@@ -114,8 +114,8 @@
       ]
     },
     {
-      "id": "s6--reports-and-floor-plans--58h",
-      "title": "S6 — Reports and floor plans · 58h",
+      "id": "i-s6--reports-and-floor-plans--58h",
+      "title": "I. S6 — Reports and floor plans · 58h",
       "blocks": [
         {
           "type": "html",
@@ -125,8 +125,8 @@
       ]
     },
     {
-      "id": "s7--checklists-devicelink-diagnostics--testflight-2--49h",
-      "title": "S7 — Checklists, DeviceLink, diagnostics · TestFlight #2 · 49h",
+      "id": "j-s7--checklists-devicelink-diagnostics--testflight-2--49h",
+      "title": "J. S7 — Checklists, DeviceLink, diagnostics · TestFlight #2 · 49h",
       "blocks": [
         {
           "type": "html",
@@ -136,8 +136,8 @@
       ]
     },
     {
-      "id": "s8--realtime-push-accessibility--49h",
-      "title": "S8 — Realtime, push, accessibility · 49h",
+      "id": "k-s8--realtime-push-accessibility--49h",
+      "title": "K. S8 — Realtime, push, accessibility · 49h",
       "blocks": [
         {
           "type": "html",
@@ -147,8 +147,8 @@
       ]
     },
     {
-      "id": "s9--ui-finish-and-app-store--54h",
-      "title": "S9 — UI finish and App Store · 54h",
+      "id": "l-s9--ui-finish-and-app-store--54h",
+      "title": "L. S9 — UI finish and App Store · 54h",
       "blocks": [
         {
           "type": "html",
@@ -158,8 +158,8 @@
       ]
     },
     {
-      "id": "s10--team-and-roles--30h",
-      "title": "S10 — Team and roles · 30h",
+      "id": "m-s10--team-and-roles--30h",
+      "title": "M. S10 — Team and roles · 30h",
       "blocks": [
         {
           "type": "html",
@@ -169,8 +169,8 @@
       ]
     },
     {
-      "id": "rules",
-      "title": "Rules",
+      "id": "n-rules",
+      "title": "N. Rules",
       "blocks": [
         {
           "type": "html",

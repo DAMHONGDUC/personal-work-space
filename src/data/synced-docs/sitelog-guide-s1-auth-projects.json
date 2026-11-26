@@ -26,8 +26,8 @@
   ],
   "sections": [
     {
-      "id": "overview",
-      "title": "Overview",
+      "id": "a-overview",
+      "title": "A. Overview",
       "blocks": [
         {
           "type": "html",
@@ -37,8 +37,8 @@
       ]
     },
     {
-      "id": "tasks",
-      "title": "Tasks",
+      "id": "b-tasks",
+      "title": "B. Tasks",
       "blocks": [
         {
           "type": "html",
@@ -48,8 +48,8 @@
       ]
     },
     {
-      "id": "done",
-      "title": "Done",
+      "id": "c-done",
+      "title": "C. Done",
       "blocks": [
         {
           "type": "html",
@@ -59,8 +59,8 @@
       ]
     },
     {
-      "id": "self-check",
-      "title": "Self-check",
+      "id": "d-self-check",
+      "title": "D. Self-check",
       "blocks": [
         {
           "type": "html",

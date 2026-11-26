@@ -27,8 +27,8 @@
   ],
   "sections": [
     {
-      "id": "1-model",
-      "title": "1. Model",
+      "id": "a-model",
+      "title": "A. Model",
       "blocks": [
         {
           "type": "html",
@@ -38,8 +38,8 @@
       ]
     },
     {
-      "id": "2-roles",
-      "title": "2. Roles",
+      "id": "b-roles",
+      "title": "B. Roles",
       "blocks": [
         {
           "type": "html",
@@ -49,8 +49,8 @@
       ]
     },
     {
-      "id": "3-permissions",
-      "title": "3. Permissions",
+      "id": "c-permissions",
+      "title": "C. Permissions",
       "blocks": [
         {
           "type": "html",
@@ -60,8 +60,8 @@
       ]
     },
     {
-      "id": "4-project-access",
-      "title": "4. Project access",
+      "id": "d-project-access",
+      "title": "D. Project access",
       "blocks": [
         {
           "type": "html",
@@ -71,8 +71,8 @@
       ]
     },
     {
-      "id": "5-invitations-and-sign-in",
-      "title": "5. Invitations and sign-in",
+      "id": "e-invitations-and-sign-in",
+      "title": "E. Invitations and sign-in",
       "blocks": [
         {
           "type": "html",
@@ -82,8 +82,8 @@
       ]
     },
     {
-      "id": "6-sync-with-shared-projects",
-      "title": "6. Sync with shared projects",
+      "id": "f-sync-with-shared-projects",
+      "title": "F. Sync with shared projects",
       "blocks": [
         {
           "type": "html",
@@ -93,8 +93,8 @@
       ]
     },
     {
-      "id": "7-files",
-      "title": "7. Files",
+      "id": "g-files",
+      "title": "G. Files",
       "blocks": [
         {
           "type": "html",
@@ -104,8 +104,8 @@
       ]
     },
     {
-      "id": "8-removing-a-member-deleting-an-account",
-      "title": "8. Removing a member, deleting an account",
+      "id": "h-removing-a-member-deleting-an-account",
+      "title": "H. Removing a member, deleting an account",
       "blocks": [
         {
           "type": "html",
@@ -115,8 +115,8 @@
       ]
     },
     {
-      "id": "9-audit",
-      "title": "9. Audit",
+      "id": "i-audit",
+      "title": "I. Audit",
       "blocks": [
         {
           "type": "html",

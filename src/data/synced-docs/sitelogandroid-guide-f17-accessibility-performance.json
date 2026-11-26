@@ -26,19 +26,19 @@
   ],
   "sections": [
     {
-      "id": "overview",
-      "title": "Overview",
+      "id": "a-overview",
+      "title": "A. Overview",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> every screen works with TalkBack, font scale 200% and high-contrast text; every profiling budget is met with a saved trace; internal-testing feedback is closed. Submission is F18.</li>\n<li><strong>Demo — offline:</strong> TalkBack walk unlock → projects → capture → report.</li>\n<li><strong>Demo — signed in:</strong> the same walk with sync running; profiling scenarios on a release build.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-05-platform/#19-performance-profiling\">19</a>, <a href=\"../sitelogandroid-compose-rules/#7-quality\">compose rules §7</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#1-polish--accessibility-pass\">1</a></td><td>Polish</td><td>8h</td><td>not start</td><td>Labels, semantics, focus order, 48 dp targets</td></tr><tr><td><a href=\"#2-release--budgets-baseline-profile-data-safety-feedback\">2</a></td><td>Release</td><td>6h</td><td>not start</td><td>Traces, Baseline Profile, Data safety draft, feedback</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-ecd60d1a2c7b-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-ecd60d1a2c7b-light.svg\" alt=\"Diagram: every screen → TalkBack → font scale 2.0 → high-contrast text → release build → Profiler · Perfetto · Macrobenchmark → saved traces\" width=\"554\" height=\"400\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> every screen works with TalkBack, font scale 200% and high-contrast text; every profiling budget is met with a saved trace; internal-testing feedback is closed. Submission is F18.</li>\n<li><strong>Demo — offline:</strong> TalkBack walk unlock → projects → capture → report.</li>\n<li><strong>Demo — signed in:</strong> the same walk with sync running; profiling scenarios on a release build.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-05-platform/#g-performance-profiling\">19</a>, <a href=\"../sitelogandroid-compose-rules/#g-quality\">compose rules §7</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#b-polish--accessibility-pass\">1</a></td><td>Polish</td><td>8h</td><td>not start</td><td>Labels, semantics, focus order, 48 dp targets</td></tr><tr><td><a href=\"#c-release--budgets-baseline-profile-data-safety-feedback\">2</a></td><td>Release</td><td>6h</td><td>not start</td><td>Traces, Baseline Profile, Data safety draft, feedback</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-ecd60d1a2c7b-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-ecd60d1a2c7b-light.svg\" alt=\"Diagram: every screen → TalkBack → font scale 2.0 → high-contrast text → release build → Profiler · Perfetto · Macrobenchmark → saved traces\" width=\"554\" height=\"400\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: every screen works with TalkBack, font scale 200% and high-contrast text; every profiling budget is met with a saved trace; internal-testing feedback is closed. Submission is F18. Demo — offline: TalkBack walk unlock → projects → capture → report. Demo — signed in: the same walk with sync running; profiling scenarios on a release build. Spec: 19, compose rules §7. Step Layer Hours Status What1 Polish 8h not start Labels, semantics, focus order, 48 dp targets 2 Release 6h not start Traces, Baseline Profile, Data safety draft, feedback Diagram: every screen → TalkBack → font scale 2.0 → high-contrast text → release build → Profiler · Perfetto · Macrobenchmark → saved traces"
         }
       ]
     },
     {
-      "id": "1-polish--accessibility-pass",
-      "title": "1. Polish — accessibility pass",
+      "id": "b-polish--accessibility-pass",
+      "title": "B. Polish — accessibility pass",
       "blocks": [
         {
           "type": "html",
@@ -48,19 +48,19 @@
       ]
     },
     {
-      "id": "2-release--budgets-baseline-profile-data-safety-feedback",
-      "title": "2. Release — budgets, Baseline Profile, Data safety, feedback",
+      "id": "c-release--budgets-baseline-profile-data-safety-feedback",
+      "title": "C. Release — budgets, Baseline Profile, Data safety, feedback",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>Holds</th></tr></thead><tbody><tr><td>Budgets</td><td>Scenarios 1–6 of <a href=\"../sitelogandroid-specs-05-platform/#19-performance-profiling\">19</a> on a mid-range phone; traces saved under <code>docs/perf/</code> with device and API level</td></tr><tr><td>Baseline Profile</td><td><code>:benchmark</code> module with Macrobenchmark; <code>BaselineProfileRule</code> for cold start and the survey list; profile shipped in the AAB</td></tr><tr><td>Data safety</td><td>Draft in Play Console: location (optional, on device and synced), photos/videos (user content, synced), crash logs, device IDs; encryption in transit; deletion request link</td></tr><tr><td>Feedback</td><td>Close or ticket every internal-testing report</td></tr></tbody></table></div>\n</dd></dl>",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>Holds</th></tr></thead><tbody><tr><td>Budgets</td><td>Scenarios 1–6 of <a href=\"../sitelogandroid-specs-05-platform/#g-performance-profiling\">19</a> on a mid-range phone; traces saved under <code>docs/perf/</code> with device and API level</td></tr><tr><td>Baseline Profile</td><td><code>:benchmark</code> module with Macrobenchmark; <code>BaselineProfileRule</code> for cold start and the survey list; profile shipped in the AAB</td></tr><tr><td>Data safety</td><td>Draft in Play Console: location (optional, on device and synced), photos/videos (user content, synced), crash logs, device IDs; encryption in transit; deletion request link</td></tr><tr><td>Feedback</td><td>Close or ticket every internal-testing report</td></tr></tbody></table></div>\n</dd></dl>",
           "text": "Task HoldsBudgets Scenarios 1–6 of 19 on a mid-range phone; traces saved under docs/perf/ with device and API level Baseline Profile :benchmark module with Macrobenchmark; BaselineProfileRule for cold start and the survey list; profile shipped in the AAB Data safety Draft in Play Console: location (optional, on device and synced), photos/videos (user content, synced), crash logs, device IDs; encryption in transit; deletion request link Feedback Close or ticket every internal-testing report"
         }
       ]
     },
     {
-      "id": "feature-done",
-      "title": "Feature done",
+      "id": "d-feature-done",
+      "title": "D. Feature done",
       "blocks": [
         {
           "type": "html",

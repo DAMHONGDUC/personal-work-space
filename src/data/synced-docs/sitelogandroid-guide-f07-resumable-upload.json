@@ -26,19 +26,19 @@
   ],
   "sections": [
     {
-      "id": "overview",
-      "title": "Overview",
+      "id": "a-overview",
+      "title": "A. Overview",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> files over 5 MiB upload in 8 MiB parts and resume part by part after process death, reboot, an expired URL or airplane mode; the first Play internal testing build ships.</li>\n<li><strong>Demo — offline:</strong> 200 files queued in airplane mode, retry budget untouched; Wi-Fi only on mobile data sends zero bytes.</li>\n<li><strong>Demo — signed in:</strong> 200 files / 2 GB finish with a kill and a reboot in the middle; internal testing installs from the Play Store.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-02-upload-sync/#042-protocol\">04.2</a>, <a href=\"../sitelogandroid-specs-02-upload-sync/#043-android-background-constraints\">04.3</a>, <a href=\"../sitelogandroid-specs-02-upload-sync/#045-policy\">04.5</a>, <a href=\"../sitelogandroid-specs-05-platform/#17-cicd-and-play-internal-testing\">17</a>.</li>\n<li><strong>Starts from:</strong> F06 (store, worker, state machine, Sync tab).</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#1-contract--multipart-refresh-abort\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td>Multipart begin answer, refresh, abort</td></tr><tr><td><a href=\"#2-backend--shared\">2</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared multipart endpoints</td></tr><tr><td><a href=\"#3-sync--multipart-and-resume\">3</a></td><td>Sync</td><td>14h</td><td>not start</td><td><code>ChunkPlanner</code>, ranged PUT, complete with every ETag</td></tr><tr><td><a href=\"#4-sync--launch-reconciliation\">4</a></td><td>Sync</td><td>8h</td><td>not start</td><td>WorkManager ↔ store at startup</td></tr><tr><td><a href=\"#5-sync--wi-fi-only-dedupe-url-refresh\">5</a></td><td>Sync</td><td>5h</td><td>not start</td><td>Policy, proactive refresh</td></tr><tr><td><a href=\"#6-sync--200-file-demo\">6</a></td><td>Sync</td><td>3h</td><td>not start</td><td>Real coordinator behind the screens</td></tr><tr><td><a href=\"#7-release--signing-and-internal-testing-1\">7</a></td><td>Release</td><td>8h</td><td>not start</td><td>Upload key, Play App Signing, Fastlane lane</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-48123657beb3-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-48123657beb3-light.svg\" alt=\"Diagram: ChunkPlanner, byte ranges → UploadCoordinator → PUT range → S3 → refresh · complete · abort → Backend → StartupSequence → UploadReconcileStep\" width=\"1021\" height=\"192\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> files over 5 MiB upload in 8 MiB parts and resume part by part after process death, reboot, an expired URL or airplane mode; the first Play internal testing build ships.</li>\n<li><strong>Demo — offline:</strong> 200 files queued in airplane mode, retry budget untouched; Wi-Fi only on mobile data sends zero bytes.</li>\n<li><strong>Demo — signed in:</strong> 200 files / 2 GB finish with a kill and a reboot in the middle; internal testing installs from the Play Store.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-02-upload-sync/#ii-protocol\">04.2</a>, <a href=\"../sitelogandroid-specs-02-upload-sync/#iii-android-background-constraints\">04.3</a>, <a href=\"../sitelogandroid-specs-02-upload-sync/#v-policy\">04.5</a>, <a href=\"../sitelogandroid-specs-05-platform/#e-cicd-and-play-internal-testing\">17</a>.</li>\n<li><strong>Starts from:</strong> F06 (store, worker, state machine, Sync tab).</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#c-contract--multipart-refresh-abort\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td>Multipart begin answer, refresh, abort</td></tr><tr><td><a href=\"#d-backend--shared\">2</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared multipart endpoints</td></tr><tr><td><a href=\"#e-sync--multipart-and-resume\">3</a></td><td>Sync</td><td>14h</td><td>not start</td><td><code>ChunkPlanner</code>, ranged PUT, complete with every ETag</td></tr><tr><td><a href=\"#f-sync--launch-reconciliation\">4</a></td><td>Sync</td><td>8h</td><td>not start</td><td>WorkManager ↔ store at startup</td></tr><tr><td><a href=\"#g-sync--wi-fi-only-dedupe-url-refresh\">5</a></td><td>Sync</td><td>5h</td><td>not start</td><td>Policy, proactive refresh</td></tr><tr><td><a href=\"#h-sync--200-file-demo\">6</a></td><td>Sync</td><td>3h</td><td>not start</td><td>Real coordinator behind the screens</td></tr><tr><td><a href=\"#i-release--signing-and-internal-testing-1\">7</a></td><td>Release</td><td>8h</td><td>not start</td><td>Upload key, Play App Signing, Fastlane lane</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-48123657beb3-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-48123657beb3-light.svg\" alt=\"Diagram: ChunkPlanner, byte ranges → UploadCoordinator → PUT range → S3 → refresh · complete · abort → Backend → StartupSequence → UploadReconcileStep\" width=\"1021\" height=\"192\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: files over 5 MiB upload in 8 MiB parts and resume part by part after process death, reboot, an expired URL or airplane mode; the first Play internal testing build ships. Demo — offline: 200 files queued in airplane mode, retry budget untouched; Wi-Fi only on mobile data sends zero bytes. Demo — signed in: 200 files / 2 GB finish with a kill and a reboot in the middle; internal testing installs from the Play Store. Spec: 04.2, 04.3, 04.5, 17. Starts from: F06 (store, worker, state machine, Sync tab). Step Layer Hours Status What1 Contract 1h not start Multipart begin answer, refresh, abort 2 Backend 0h not start Shared multipart endpoints 3 Sync 14h not start ChunkPlanner, ranged PUT, complete with every ETag 4 Sync 8h not start WorkManager ↔ store at startup 5 Sync 5h not start Policy, proactive refresh 6 Sync 3h not start Real coordinator behind the screens 7 Release 8h not start Upload key, Play App Signing, Fastlane lane Diagram: ChunkPlanner, byte ranges → UploadCoordinator → PUT range → S3 → refresh · complete · abort → Backend → StartupSequence → UploadReconcileStep"
         }
       ]
     },
     {
-      "id": "target-structure",
-      "title": "Target structure",
+      "id": "b-target-structure",
+      "title": "B. Target structure",
       "blocks": [
         {
           "type": "html",
@@ -48,8 +48,8 @@
       ]
     },
     {
-      "id": "1-contract--multipart-refresh-abort",
-      "title": "1. Contract — multipart, refresh, abort",
+      "id": "c-contract--multipart-refresh-abort",
+      "title": "C. Contract — multipart, refresh, abort",
       "blocks": [
         {
           "type": "html",
@@ -59,8 +59,8 @@
       ]
     },
     {
-      "id": "2-backend--shared",
-      "title": "2. Backend — shared",
+      "id": "d-backend--shared",
+      "title": "D. Backend — shared",
       "blocks": [
         {
           "type": "html",
@@ -70,19 +70,19 @@
       ]
     },
     {
-      "id": "3-sync--multipart-and-resume",
-      "title": "3. Sync — multipart and resume",
+      "id": "e-sync--multipart-and-resume",
+      "title": "E. Sync — multipart and resume",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<h4 id=\"overview-1\">Overview</h4>\n<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Piece</th><th>Holds</th></tr></thead><tbody><tr><td><code>ChunkPlanner</code></td><td><code>partSizeBytes</code> + file size → <code>[(number, offset, length)]</code>; last part shorter</td></tr><tr><td><code>FileRangeRequestBody</code></td><td>OkHttp <code>RequestBody</code>: <code>contentLength() = length</code>, <code>writeTo</code> seeks with <code>FileChannel.position(offset)</code> and copies <code>length</code> bytes</td></tr><tr><td>Coordinator</td><td>Up to <code>maxConnectionsPerHost</code> parts in flight per job; each 200 stores the part's ETag immediately</td></tr><tr><td>Complete</td><td>Only when every part has an ETag; a failed last part never calls <code>complete</code></td></tr></tbody></table></div>\n<ul>\n<li>No temp part files: the range is streamed from the original file.</li>\n<li><strong>Check:</strong> kill during part 7 of 30 → after restart, parts 1–6 are not re-sent (server logs, <code>MockWebServer</code> counts).</li>\n</ul>\n</dd></dl>\n</dd></dl>",
-          "text": "Overview Piece HoldsChunkPlanner partSizeBytes + file size → [(number, offset, length)]; last part shorter FileRangeRequestBody OkHttp RequestBody: contentLength() = length, writeTo seeks with FileChannel.position(offset) and copies length bytes Coordinator Up to maxConnectionsPerHost parts in flight per job; each 200 stores the part's ETag immediately Complete Only when every part has an ETag; a failed last part never calls complete No temp part files: the range is streamed from the original file. Check: kill during part 7 of 30 → after restart, parts 1–6 are not re-sent (server logs, MockWebServer counts)."
+          "html": "<dl><dd>\n<h4 id=\"1-overview\">1. Overview</h4>\n<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Piece</th><th>Holds</th></tr></thead><tbody><tr><td><code>ChunkPlanner</code></td><td><code>partSizeBytes</code> + file size → <code>[(number, offset, length)]</code>; last part shorter</td></tr><tr><td><code>FileRangeRequestBody</code></td><td>OkHttp <code>RequestBody</code>: <code>contentLength() = length</code>, <code>writeTo</code> seeks with <code>FileChannel.position(offset)</code> and copies <code>length</code> bytes</td></tr><tr><td>Coordinator</td><td>Up to <code>maxConnectionsPerHost</code> parts in flight per job; each 200 stores the part's ETag immediately</td></tr><tr><td>Complete</td><td>Only when every part has an ETag; a failed last part never calls <code>complete</code></td></tr></tbody></table></div>\n<ul>\n<li>No temp part files: the range is streamed from the original file.</li>\n<li><strong>Check:</strong> kill during part 7 of 30 → after restart, parts 1–6 are not re-sent (server logs, <code>MockWebServer</code> counts).</li>\n</ul>\n</dd></dl>\n</dd></dl>",
+          "text": "1. Overview Piece HoldsChunkPlanner partSizeBytes + file size → [(number, offset, length)]; last part shorter FileRangeRequestBody OkHttp RequestBody: contentLength() = length, writeTo seeks with FileChannel.position(offset) and copies length bytes Coordinator Up to maxConnectionsPerHost parts in flight per job; each 200 stores the part's ETag immediately Complete Only when every part has an ETag; a failed last part never calls complete No temp part files: the range is streamed from the original file. Check: kill during part 7 of 30 → after restart, parts 1–6 are not re-sent (server logs, MockWebServer counts)."
         }
       ]
     },
     {
-      "id": "4-sync--launch-reconciliation",
-      "title": "4. Sync — launch reconciliation",
+      "id": "f-sync--launch-reconciliation",
+      "title": "F. Sync — launch reconciliation",
       "blocks": [
         {
           "type": "html",
@@ -92,8 +92,8 @@
       ]
     },
     {
-      "id": "5-sync--wi-fi-only-dedupe-url-refresh",
-      "title": "5. Sync — Wi-Fi only, dedupe, URL refresh",
+      "id": "g-sync--wi-fi-only-dedupe-url-refresh",
+      "title": "G. Sync — Wi-Fi only, dedupe, URL refresh",
       "blocks": [
         {
           "type": "html",
@@ -103,8 +103,8 @@
       ]
     },
     {
-      "id": "6-sync--200-file-demo",
-      "title": "6. Sync — 200-file demo",
+      "id": "h-sync--200-file-demo",
+      "title": "H. Sync — 200-file demo",
       "blocks": [
         {
           "type": "html",
@@ -114,8 +114,8 @@
       ]
     },
     {
-      "id": "7-release--signing-and-internal-testing-1",
-      "title": "7. Release — signing and internal testing #1",
+      "id": "i-release--signing-and-internal-testing-1",
+      "title": "I. Release — signing and internal testing #1",
       "blocks": [
         {
           "type": "html",
@@ -125,8 +125,8 @@
       ]
     },
     {
-      "id": "tests-after-the-feature-works",
-      "title": "Tests (after the feature works)",
+      "id": "j-tests-after-the-feature-works",
+      "title": "J. Tests (after the feature works)",
       "blocks": [
         {
           "type": "html",
@@ -136,8 +136,8 @@
       ]
     },
     {
-      "id": "feature-done",
-      "title": "Feature done",
+      "id": "k-feature-done",
+      "title": "K. Feature done",
       "blocks": [
         {
           "type": "html",

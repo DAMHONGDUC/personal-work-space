@@ -26,8 +26,8 @@
   ],
   "sections": [
     {
-      "id": "1-shape",
-      "title": "1. Shape",
+      "id": "a-shape",
+      "title": "A. Shape",
       "blocks": [
         {
           "type": "html",
@@ -37,8 +37,8 @@
       ]
     },
     {
-      "id": "2-root-states",
-      "title": "2. Root states",
+      "id": "b-root-states",
+      "title": "B. Root states",
       "blocks": [
         {
           "type": "html",
@@ -48,8 +48,8 @@
       ]
     },
     {
-      "id": "3-tabs",
-      "title": "3. Tabs",
+      "id": "c-tabs",
+      "title": "C. Tabs",
       "blocks": [
         {
           "type": "html",
@@ -59,8 +59,8 @@
       ]
     },
     {
-      "id": "4-routes",
-      "title": "4. Routes",
+      "id": "d-routes",
+      "title": "D. Routes",
       "blocks": [
         {
           "type": "html",
@@ -70,8 +70,8 @@
       ]
     },
     {
-      "id": "5-sheets-covers-dialogs",
-      "title": "5. Sheets, covers, dialogs",
+      "id": "e-sheets-covers-dialogs",
+      "title": "E. Sheets, covers, dialogs",
       "blocks": [
         {
           "type": "html",
@@ -81,19 +81,19 @@
       ]
     },
     {
-      "id": "6-deep-links",
-      "title": "6. Deep links",
+      "id": "f-deep-links",
+      "title": "F. Deep links",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li>One parser, one router (<a href=\"../sitelogandroid-specs-05-platform/#18-push-notifications-and-deep-links\">18</a>); the router holds the link until the root state is <code>Main</code> (after unlock and sign-in), then switches the current project if needed, selects the tab and pushes.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Link</th><th>Tab</th><th>Pushes</th></tr></thead><tbody><tr><td><code>sitelog://session/&#x3C;id></code></td><td>Home</td><td>P5 if the walkthrough is live, R1 if it has ended</td></tr><tr><td><code>sitelog://issue/&#x3C;id></code></td><td>Issues</td><td>C6</td></tr><tr><td><code>sitelog://project/&#x3C;id></code></td><td>Home (push kind <code>dueSoon</code>: Issues with Due = tomorrow)</td><td>Nothing: the project's root</td></tr><tr><td><code>https://app.&#x3C;domain>/invite/&#x3C;token></code></td><td>—</td><td>Root state <code>Joining(token)</code>: T5</td></tr></tbody></table></div>\n<ul>\n<li>An unknown id lands on the tab's root with a sentence (\"This issue was deleted\"); a project the member no longer reaches lands on Home of the current project.</li>\n</ul>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li>One parser, one router (<a href=\"../sitelogandroid-specs-05-platform/#f-push-notifications-and-deep-links\">18</a>); the router holds the link until the root state is <code>Main</code> (after unlock and sign-in), then switches the current project if needed, selects the tab and pushes.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Link</th><th>Tab</th><th>Pushes</th></tr></thead><tbody><tr><td><code>sitelog://session/&#x3C;id></code></td><td>Home</td><td>P5 if the walkthrough is live, R1 if it has ended</td></tr><tr><td><code>sitelog://issue/&#x3C;id></code></td><td>Issues</td><td>C6</td></tr><tr><td><code>sitelog://project/&#x3C;id></code></td><td>Home (push kind <code>dueSoon</code>: Issues with Due = tomorrow)</td><td>Nothing: the project's root</td></tr><tr><td><code>https://app.&#x3C;domain>/invite/&#x3C;token></code></td><td>—</td><td>Root state <code>Joining(token)</code>: T5</td></tr></tbody></table></div>\n<ul>\n<li>An unknown id lands on the tab's root with a sentence (\"This issue was deleted\"); a project the member no longer reaches lands on Home of the current project.</li>\n</ul>\n</dd></dl>",
           "text": "One parser, one router (18); the router holds the link until the root state is Main (after unlock and sign-in), then switches the current project if needed, selects the tab and pushes. Link Tab Pushessitelog://session/<id> Home P5 if the walkthrough is live, R1 if it has ended sitelog://issue/<id> Issues C6 sitelog://project/<id> Home (push kind dueSoon: Issues with Due = tomorrow) Nothing: the project's root https://app.<domain>/invite/<token> — Root state Joining(token): T5 An unknown id lands on the tab's root with a sentence (\"This issue was deleted\"); a project the member no longer reaches lands on Home of the current project."
         }
       ]
     },
     {
-      "id": "7-rules",
-      "title": "7. Rules",
+      "id": "g-rules",
+      "title": "G. Rules",
       "blocks": [
         {
           "type": "html",

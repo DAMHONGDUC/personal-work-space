@@ -24,8 +24,8 @@
   ],
   "sections": [
     {
-      "id": "1-composables",
-      "title": "1. Composables",
+      "id": "a-composables",
+      "title": "A. Composables",
       "blocks": [
         {
           "type": "html",
@@ -35,8 +35,8 @@
       ]
     },
     {
-      "id": "2-state",
-      "title": "2. State",
+      "id": "b-state",
+      "title": "B. State",
       "blocks": [
         {
           "type": "html",
@@ -46,8 +46,8 @@
       ]
     },
     {
-      "id": "3-architecture",
-      "title": "3. Architecture",
+      "id": "c-architecture",
+      "title": "C. Architecture",
       "blocks": [
         {
           "type": "html",
@@ -57,8 +57,8 @@
       ]
     },
     {
-      "id": "4-strings",
-      "title": "4. Strings",
+      "id": "d-strings",
+      "title": "D. Strings",
       "blocks": [
         {
           "type": "html",
@@ -68,8 +68,8 @@
       ]
     },
     {
-      "id": "5-design-system",
-      "title": "5. Design system",
+      "id": "e-design-system",
+      "title": "E. Design system",
       "blocks": [
         {
           "type": "html",
@@ -79,8 +79,8 @@
       ]
     },
     {
-      "id": "6-coroutines",
-      "title": "6. Coroutines",
+      "id": "f-coroutines",
+      "title": "F. Coroutines",
       "blocks": [
         {
           "type": "html",
@@ -90,8 +90,8 @@
       ]
     },
     {
-      "id": "7-quality",
-      "title": "7. Quality",
+      "id": "g-quality",
+      "title": "G. Quality",
       "blocks": [
         {
           "type": "html",
@@ -101,8 +101,8 @@
       ]
     },
     {
-      "id": "8-pr-checklist",
-      "title": "8. PR checklist",
+      "id": "h-pr-checklist",
+      "title": "H. PR checklist",
       "blocks": [
         {
           "type": "html",

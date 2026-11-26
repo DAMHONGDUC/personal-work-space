@@ -26,19 +26,19 @@
   ],
   "sections": [
     {
-      "id": "overview",
-      "title": "Overview",
+      "id": "a-overview",
+      "title": "A. Overview",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> scan → connect → read a laser or moisture meter → attach the reading to a capture; never block the camera.</li>\n<li><strong>Demo — offline:</strong> phone B runs the debug mock meter; phone A pairs in Settings › Devices; B sends 3.42 m → A's camera shows it → the next photo carries it.</li>\n<li><strong>Demo — signed in:</strong> the reading travels with the capture row; nothing else syncs.</li>\n<li><strong>Test hardware:</strong> two Android phones with BLE peripheral support (<code>BluetoothAdapter.isMultipleAdvertisementSupported</code>). An iPhone running the iOS mock works as phone B too: the profile is the same.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-01-field-work/#06-devicelink-ble-measuring-tools\">06</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#1-contract--mock-meter-profile\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td>Service, characteristic, byte layout (same as iOS)</td></tr><tr><td><a href=\"#2-domain--devicelink-types\">2</a></td><td>Domain</td><td>1h</td><td>not start</td><td><code>DeviceReading</code>, <code>DeviceLinkRepository</code></td></tr><tr><td><a href=\"#3-fake-data--scripted-readings\">3</a></td><td>Fake data</td><td>1h</td><td>not start</td><td>Real repository over a scripted data source</td></tr><tr><td><a href=\"#4-view-models--pairing-and-overlay\">4</a></td><td>View models</td><td>3h</td><td>not start</td><td>Settings › Devices, camera overlay</td></tr><tr><td><a href=\"#5-local--ble-central-inside-the-data-source\">5</a></td><td>Local</td><td>8h</td><td>not start</td><td><code>DeviceLinkManager</code>, profiles, data source</td></tr><tr><td><a href=\"#6-mock--the-second-phone-as-a-meter\">6</a></td><td>Mock</td><td>3h</td><td>not start</td><td>Debug-only GATT server screen</td></tr><tr><td><a href=\"#7-release--feature-flag\">7</a></td><td>Release</td><td>1h</td><td>not start</td><td>Off for users until a real meter passes</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-82b2cd6ac48e-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-82b2cd6ac48e-light.svg\" alt=\"Diagram: phone B, MockMeterScreen · BluetoothGattServer + advertiser → BLE notify → phone A, DeviceLinkManager → DeviceLinkLocalDataSourceImpl, scripted → BLE → DeviceLinkRepositoryImpl → camera overlay → FeatureFlags.deviceLink → off in release\" width=\"1272\" height=\"200\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> scan → connect → read a laser or moisture meter → attach the reading to a capture; never block the camera.</li>\n<li><strong>Demo — offline:</strong> phone B runs the debug mock meter; phone A pairs in Settings › Devices; B sends 3.42 m → A's camera shows it → the next photo carries it.</li>\n<li><strong>Demo — signed in:</strong> the reading travels with the capture row; nothing else syncs.</li>\n<li><strong>Test hardware:</strong> two Android phones with BLE peripheral support (<code>BluetoothAdapter.isMultipleAdvertisementSupported</code>). An iPhone running the iOS mock works as phone B too: the profile is the same.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-01-field-work/#e-devicelink-ble-measuring-tools\">06</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#c-contract--mock-meter-profile\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td>Service, characteristic, byte layout (same as iOS)</td></tr><tr><td><a href=\"#d-domain--devicelink-types\">2</a></td><td>Domain</td><td>1h</td><td>not start</td><td><code>DeviceReading</code>, <code>DeviceLinkRepository</code></td></tr><tr><td><a href=\"#e-fake-data--scripted-readings\">3</a></td><td>Fake data</td><td>1h</td><td>not start</td><td>Real repository over a scripted data source</td></tr><tr><td><a href=\"#f-view-models--pairing-and-overlay\">4</a></td><td>View models</td><td>3h</td><td>not start</td><td>Settings › Devices, camera overlay</td></tr><tr><td><a href=\"#g-local--ble-central-inside-the-data-source\">5</a></td><td>Local</td><td>8h</td><td>not start</td><td><code>DeviceLinkManager</code>, profiles, data source</td></tr><tr><td><a href=\"#h-mock--the-second-phone-as-a-meter\">6</a></td><td>Mock</td><td>3h</td><td>not start</td><td>Debug-only GATT server screen</td></tr><tr><td><a href=\"#i-release--feature-flag\">7</a></td><td>Release</td><td>1h</td><td>not start</td><td>Off for users until a real meter passes</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-82b2cd6ac48e-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-82b2cd6ac48e-light.svg\" alt=\"Diagram: phone B, MockMeterScreen · BluetoothGattServer + advertiser → BLE notify → phone A, DeviceLinkManager → DeviceLinkLocalDataSourceImpl, scripted → BLE → DeviceLinkRepositoryImpl → camera overlay → FeatureFlags.deviceLink → off in release\" width=\"1272\" height=\"200\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: scan → connect → read a laser or moisture meter → attach the reading to a capture; never block the camera. Demo — offline: phone B runs the debug mock meter; phone A pairs in Settings › Devices; B sends 3.42 m → A's camera shows it → the next photo carries it. Demo — signed in: the reading travels with the capture row; nothing else syncs. Test hardware: two Android phones with BLE peripheral support (BluetoothAdapter.isMultipleAdvertisementSupported). An iPhone running the iOS mock works as phone B too: the profile is the same. Spec: 06. Step Layer Hours Status What1 Contract 1h not start Service, characteristic, byte layout (same as iOS) 2 Domain 1h not start DeviceReading, DeviceLinkRepository 3 Fake data 1h not start Real repository over a scripted data source 4 View models 3h not start Settings › Devices, camera overlay 5 Local 8h not start DeviceLinkManager, profiles, data source 6 Mock 3h not start Debug-only GATT server screen 7 Release 1h not start Off for users until a real meter passes Diagram: phone B, MockMeterScreen · BluetoothGattServer + advertiser → BLE notify → phone A, DeviceLinkManager → DeviceLinkLocalDataSourceImpl, scripted → BLE → DeviceLinkRepositoryImpl → camera overlay → FeatureFlags.deviceLink → off in release"
         }
       ]
     },
     {
-      "id": "target-structure",
-      "title": "Target structure",
+      "id": "b-target-structure",
+      "title": "B. Target structure",
       "blocks": [
         {
           "type": "html",
@@ -48,8 +48,8 @@
       ]
     },
     {
-      "id": "1-contract--mock-meter-profile",
-      "title": "1. Contract — mock meter profile",
+      "id": "c-contract--mock-meter-profile",
+      "title": "C. Contract — mock meter profile",
       "blocks": [
         {
           "type": "html",
@@ -59,8 +59,8 @@
       ]
     },
     {
-      "id": "2-domain--devicelink-types",
-      "title": "2. Domain — DeviceLink types",
+      "id": "d-domain--devicelink-types",
+      "title": "D. Domain — DeviceLink types",
       "blocks": [
         {
           "type": "html",
@@ -70,8 +70,8 @@
       ]
     },
     {
-      "id": "3-fake-data--scripted-readings",
-      "title": "3. Fake data — scripted readings",
+      "id": "e-fake-data--scripted-readings",
+      "title": "E. Fake data — scripted readings",
       "blocks": [
         {
           "type": "html",
@@ -81,8 +81,8 @@
       ]
     },
     {
-      "id": "4-view-models--pairing-and-overlay",
-      "title": "4. View models — pairing and overlay",
+      "id": "f-view-models--pairing-and-overlay",
+      "title": "F. View models — pairing and overlay",
       "blocks": [
         {
           "type": "html",
@@ -92,8 +92,8 @@
       ]
     },
     {
-      "id": "5-local--ble-central-inside-the-data-source",
-      "title": "5. Local — BLE central inside the data source",
+      "id": "g-local--ble-central-inside-the-data-source",
+      "title": "G. Local — BLE central inside the data source",
       "blocks": [
         {
           "type": "html",
@@ -103,8 +103,8 @@
       ]
     },
     {
-      "id": "6-mock--the-second-phone-as-a-meter",
-      "title": "6. Mock — the second phone as a meter",
+      "id": "h-mock--the-second-phone-as-a-meter",
+      "title": "H. Mock — the second phone as a meter",
       "blocks": [
         {
           "type": "html",
@@ -114,8 +114,8 @@
       ]
     },
     {
-      "id": "7-release--feature-flag",
-      "title": "7. Release — feature flag",
+      "id": "i-release--feature-flag",
+      "title": "I. Release — feature flag",
       "blocks": [
         {
           "type": "html",
@@ -125,8 +125,8 @@
       ]
     },
     {
-      "id": "tests-after-the-feature-works",
-      "title": "Tests (after the feature works)",
+      "id": "j-tests-after-the-feature-works",
+      "title": "J. Tests (after the feature works)",
       "blocks": [
         {
           "type": "html",
@@ -136,8 +136,8 @@
       ]
     },
     {
-      "id": "feature-done",
-      "title": "Feature done",
+      "id": "k-feature-done",
+      "title": "K. Feature done",
       "blocks": [
         {
           "type": "html",

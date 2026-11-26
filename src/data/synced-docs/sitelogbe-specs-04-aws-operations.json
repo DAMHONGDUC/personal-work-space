@@ -27,8 +27,8 @@
   ],
   "sections": [
     {
-      "id": "1-stacks",
-      "title": "1. Stacks",
+      "id": "a-stacks",
+      "title": "A. Stacks",
       "blocks": [
         {
           "type": "html",
@@ -38,8 +38,8 @@
       ]
     },
     {
-      "id": "2-network",
-      "title": "2. Network",
+      "id": "b-network",
+      "title": "B. Network",
       "blocks": [
         {
           "type": "html",
@@ -49,19 +49,19 @@
       ]
     },
     {
-      "id": "3-configuration",
-      "title": "3. Configuration",
+      "id": "c-configuration",
+      "title": "C. Configuration",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Variable</th><th>Default</th><th>Where it comes from on AWS</th><th>Meaning</th></tr></thead><tbody><tr><td><code>DATABASE_URL</code></td><td>—</td><td>Built by <code>deploy.sh</code> from the RDS secret</td><td>Postgres connection</td></tr><tr><td><code>DATABASE_SSL_CA_PATH</code></td><td>—</td><td><code>compose.yml</code></td><td>RDS certificate bundle in the image; turns on verified TLS</td></tr><tr><td><code>PG_POOL_MAX</code></td><td><code>10</code></td><td>—</td><td>Connections per process (RDS micro allows ~80)</td></tr><tr><td><code>AWS_REGION</code></td><td>—</td><td><code>instance.env</code></td><td>Region for S3</td></tr><tr><td><code>S3_BUCKET</code></td><td>—</td><td><code>instance.env</code></td><td>The environment's bucket</td></tr><tr><td><code>FIREBASE_SERVICE_ACCOUNT_BASE64</code></td><td>—</td><td>SSM</td><td>Firebase service-account JSON, base64</td></tr><tr><td><code>PORT</code> · <code>LOG_LEVEL</code></td><td><code>3000</code> · <code>info</code></td><td><code>compose.yml</code></td><td></td></tr><tr><td><code>PRESIGN_TTL_SECONDS</code></td><td><code>3600</code></td><td>—</td><td>Presigned URL lifetime</td></tr><tr><td><code>SINGLE_PUT_THRESHOLD_BYTES</code></td><td><code>5242880</code></td><td>—</td><td>Must match the app</td></tr><tr><td><code>PART_SIZE_BYTES</code></td><td><code>8388608</code></td><td>—</td><td>Must match the app</td></tr><tr><td><code>MAX_UPLOAD_BYTES</code></td><td>20 GiB</td><td>—</td><td>Largest file</td></tr><tr><td><code>MAX_REQUEST_BYTES</code></td><td>1 MiB</td><td>—</td><td>Largest JSON body</td></tr><tr><td><code>PULL_PAGE_SIZE_MAX</code> · <code>PUSH_BATCH_MAX</code></td><td><code>500</code> · <code>200</code></td><td>—</td><td>Sync limits</td></tr><tr><td><code>TOMBSTONE_RETENTION_DAYS</code></td><td><code>90</code></td><td>—</td><td>Purge window</td></tr><tr><td><code>VERIFY_MIN_DELAY_MS</code> · <code>VERIFY_RATE_LIMIT_PER_MINUTE</code></td><td><code>300</code> · <code>30</code></td><td>—</td><td><code>/verify</code> timing and limit</td></tr><tr><td><code>UPLOAD_RATE_LIMIT_PER_MINUTE</code></td><td><code>600</code></td><td>—</td><td>Begins per user</td></tr><tr><td><code>MAX_SOCKETS_PER_USER</code></td><td><code>5</code></td><td>—</td><td>WebSocket cap</td></tr><tr><td><code>INVITE_FROM_EMAIL</code> · <code>INVITE_BASE_URL</code></td><td>—</td><td><code>instance.env</code></td><td>Sender (an Amazon SES verified identity) and link base for member invitations (<a href=\"../sitelogbe-specs-05-team-and-roles/#5-invitations-and-sign-in\">05 §5</a>)</td></tr><tr><td><code>INVITE_TTL_DAYS</code></td><td><code>7</code></td><td>—</td><td>Invitation lifetime</td></tr><tr><td><code>ENV_NAME</code>, <code>API_DOMAIN</code>, <code>ECR_REPOSITORY</code>, <code>DB_SECRET_ARN</code></td><td>—</td><td><code>instance.env</code></td><td>Used by <code>deploy.sh</code> and Caddy</td></tr></tbody></table></div>\n<ul>\n<li><code>src/core/config.ts</code> reads every variable once at start and fails fast on a missing one.</li>\n</ul>\n</dd></dl>",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Variable</th><th>Default</th><th>Where it comes from on AWS</th><th>Meaning</th></tr></thead><tbody><tr><td><code>DATABASE_URL</code></td><td>—</td><td>Built by <code>deploy.sh</code> from the RDS secret</td><td>Postgres connection</td></tr><tr><td><code>DATABASE_SSL_CA_PATH</code></td><td>—</td><td><code>compose.yml</code></td><td>RDS certificate bundle in the image; turns on verified TLS</td></tr><tr><td><code>PG_POOL_MAX</code></td><td><code>10</code></td><td>—</td><td>Connections per process (RDS micro allows ~80)</td></tr><tr><td><code>AWS_REGION</code></td><td>—</td><td><code>instance.env</code></td><td>Region for S3</td></tr><tr><td><code>S3_BUCKET</code></td><td>—</td><td><code>instance.env</code></td><td>The environment's bucket</td></tr><tr><td><code>FIREBASE_SERVICE_ACCOUNT_BASE64</code></td><td>—</td><td>SSM</td><td>Firebase service-account JSON, base64</td></tr><tr><td><code>PORT</code> · <code>LOG_LEVEL</code></td><td><code>3000</code> · <code>info</code></td><td><code>compose.yml</code></td><td></td></tr><tr><td><code>PRESIGN_TTL_SECONDS</code></td><td><code>3600</code></td><td>—</td><td>Presigned URL lifetime</td></tr><tr><td><code>SINGLE_PUT_THRESHOLD_BYTES</code></td><td><code>5242880</code></td><td>—</td><td>Must match the app</td></tr><tr><td><code>PART_SIZE_BYTES</code></td><td><code>8388608</code></td><td>—</td><td>Must match the app</td></tr><tr><td><code>MAX_UPLOAD_BYTES</code></td><td>20 GiB</td><td>—</td><td>Largest file</td></tr><tr><td><code>MAX_REQUEST_BYTES</code></td><td>1 MiB</td><td>—</td><td>Largest JSON body</td></tr><tr><td><code>PULL_PAGE_SIZE_MAX</code> · <code>PUSH_BATCH_MAX</code></td><td><code>500</code> · <code>200</code></td><td>—</td><td>Sync limits</td></tr><tr><td><code>TOMBSTONE_RETENTION_DAYS</code></td><td><code>90</code></td><td>—</td><td>Purge window</td></tr><tr><td><code>VERIFY_MIN_DELAY_MS</code> · <code>VERIFY_RATE_LIMIT_PER_MINUTE</code></td><td><code>300</code> · <code>30</code></td><td>—</td><td><code>/verify</code> timing and limit</td></tr><tr><td><code>UPLOAD_RATE_LIMIT_PER_MINUTE</code></td><td><code>600</code></td><td>—</td><td>Begins per user</td></tr><tr><td><code>MAX_SOCKETS_PER_USER</code></td><td><code>5</code></td><td>—</td><td>WebSocket cap</td></tr><tr><td><code>INVITE_FROM_EMAIL</code> · <code>INVITE_BASE_URL</code></td><td>—</td><td><code>instance.env</code></td><td>Sender (an Amazon SES verified identity) and link base for member invitations (<a href=\"../sitelogbe-specs-05-team-and-roles/#e-invitations-and-sign-in\">05 §5</a>)</td></tr><tr><td><code>INVITE_TTL_DAYS</code></td><td><code>7</code></td><td>—</td><td>Invitation lifetime</td></tr><tr><td><code>ENV_NAME</code>, <code>API_DOMAIN</code>, <code>ECR_REPOSITORY</code>, <code>DB_SECRET_ARN</code></td><td>—</td><td><code>instance.env</code></td><td>Used by <code>deploy.sh</code> and Caddy</td></tr></tbody></table></div>\n<ul>\n<li><code>src/core/config.ts</code> reads every variable once at start and fails fast on a missing one.</li>\n</ul>\n</dd></dl>",
           "text": "Variable Default Where it comes from on AWS MeaningDATABASE_URL — Built by deploy.sh from the RDS secret Postgres connection DATABASE_SSL_CA_PATH — compose.yml RDS certificate bundle in the image; turns on verified TLS PG_POOL_MAX 10 — Connections per process (RDS micro allows ~80) AWS_REGION — instance.env Region for S3 S3_BUCKET — instance.env The environment's bucket FIREBASE_SERVICE_ACCOUNT_BASE64 — SSM Firebase service-account JSON, base64 PORT · LOG_LEVEL 3000 · info compose.yml PRESIGN_TTL_SECONDS 3600 — Presigned URL lifetime SINGLE_PUT_THRESHOLD_BYTES 5242880 — Must match the app PART_SIZE_BYTES 8388608 — Must match the app MAX_UPLOAD_BYTES 20 GiB — Largest file MAX_REQUEST_BYTES 1 MiB — Largest JSON body PULL_PAGE_SIZE_MAX · PUSH_BATCH_MAX 500 · 200 — Sync limits TOMBSTONE_RETENTION_DAYS 90 — Purge window VERIFY_MIN_DELAY_MS · VERIFY_RATE_LIMIT_PER_MINUTE 300 · 30 — /verify timing and limit UPLOAD_RATE_LIMIT_PER_MINUTE 600 — Begins per user MAX_SOCKETS_PER_USER 5 — WebSocket cap INVITE_FROM_EMAIL · INVITE_BASE_URL — instance.env Sender (an Amazon SES verified identity) and link base for member invitations (05 §5) INVITE_TTL_DAYS 7 — Invitation lifetime ENV_NAME, API_DOMAIN, ECR_REPOSITORY, DB_SECRET_ARN — instance.env Used by deploy.sh and Caddy src/core/config.ts reads every variable once at start and fails fast on a missing one."
         }
       ]
     },
     {
-      "id": "4-secrets",
-      "title": "4. Secrets",
+      "id": "d-secrets",
+      "title": "D. Secrets",
       "blocks": [
         {
           "type": "html",
@@ -71,8 +71,8 @@
       ]
     },
     {
-      "id": "5-deploy",
-      "title": "5. Deploy",
+      "id": "e-deploy",
+      "title": "E. Deploy",
       "blocks": [
         {
           "type": "html",
@@ -82,8 +82,8 @@
       ]
     },
     {
-      "id": "6-logs-and-alarms",
-      "title": "6. Logs and alarms",
+      "id": "f-logs-and-alarms",
+      "title": "F. Logs and alarms",
       "blocks": [
         {
           "type": "html",
@@ -93,8 +93,8 @@
       ]
     },
     {
-      "id": "7-backups",
-      "title": "7. Backups",
+      "id": "g-backups",
+      "title": "G. Backups",
       "blocks": [
         {
           "type": "html",
@@ -104,8 +104,8 @@
       ]
     },
     {
-      "id": "8-runbook",
-      "title": "8. Runbook",
+      "id": "h-runbook",
+      "title": "H. Runbook",
       "blocks": [
         {
           "type": "html",
