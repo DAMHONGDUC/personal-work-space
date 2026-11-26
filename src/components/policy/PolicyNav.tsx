@@ -22,20 +22,15 @@ export type NavItem = { id: string; title: string };
  * so the list does not flicker through every section passed on the way. The
  * selected item reads at a glance: tinted, in the accent, with a thick bar —
  * one marker behind the list that slides to each section as it is reached.
- *
- * `nested` indents the entries 16px further, for sections listed under the
- * page that holds them (a guide's series list above).
  */
 export function PolicyNav({
   items,
   accent,
   numbered = true,
-  nested = false,
 }: {
   items: NavItem[];
   accent: string;
   numbered?: boolean;
-  nested?: boolean;
 }) {
   const reached = useActiveSection(items.map((item) => item.id));
   const [clicked, setClicked] = useState<string | null>(null);
@@ -61,7 +56,7 @@ export function PolicyNav({
                 }
               }}
               aria-current={isActive ? "location" : undefined}
-              className={`relative -ml-px flex gap-1 rounded-r-md border-l-2 border-transparent py-1 pr-2 ${nested ? "pl-8" : "pl-4"} text-sm leading-6 transition-colors ${
+              className={`relative -ml-px flex gap-1 rounded-r-md border-l-2 border-transparent py-1 pr-2 pl-4 text-sm leading-6 transition-colors ${
                 isActive ? "font-semibold" : "text-muted hover:border-foreground/25 hover:text-foreground"
               }`}
               style={isActive ? { color: accent } : undefined}

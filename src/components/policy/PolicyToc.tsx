@@ -49,13 +49,16 @@ export function SidebarToc({
           take the rest, so no block grows or shrinks with what it lists. */}
       <div data-toc-column className="sticky top-24 flex h-[calc(100vh-7rem)] flex-col gap-8 pb-6">
         {children}
+        {/* Under a series list, the whole block sits 16px in: the page's
+            sections read as that page's children. */}
         <nav
           aria-label="On this page"
-          className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto border-l border-border-soft [scrollbar-width:thin]"
+          className={`flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto border-l border-border-soft [scrollbar-width:thin] ${
+            children ? "ml-4" : ""
+          }`}
         >
           <PanelHeading accent={accent}>On this page</PanelHeading>
-          {/* Under a series list, the page's sections read as its children. */}
-          <PolicyNav items={items} accent={accent} numbered={numbered} nested={Boolean(children)} />
+          <PolicyNav items={items} accent={accent} numbered={numbered} />
         </nav>
       </div>
     </aside>
