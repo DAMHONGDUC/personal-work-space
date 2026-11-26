@@ -103,7 +103,7 @@ export function DocArticle({
           <div className="grid gap-12 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12">
             {/* Keyed by page, so moving through a series starts the panel at
                 the top, on the new page's first contents entry. */}
-            <SidebarToc key={doc.slug} items={toc} accent={AppColors.DOCS} numbered={numbered} framed title={series && doc.title}>
+            <SidebarToc key={doc.slug} items={toc} accent={AppColors.DOCS} numbered={numbered} framed>
               {series && (
                 <SeriesContents pages={series} current={doc.slug} lang={lang} variant="sidebar" />
               )}

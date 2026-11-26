@@ -1,5 +1,4 @@
 import { PolicyNav, type NavItem } from "@/components/policy/PolicyNav";
-import { AppTextStyles } from "@/lib/design/app-text-styles";
 import { PanelHeading } from "@/components/shared/PanelHeading";
 
 /** Collapsed table of contents, shown instead of the sidebar on small screens. */
@@ -37,7 +36,6 @@ export function SidebarToc({
   accent,
   numbered,
   framed = false,
-  title,
   children,
 }: {
   items: NavItem[];
@@ -45,12 +43,6 @@ export function SidebarToc({
   numbered?: boolean;
   /** Draws the column as one rounded rectangle, as a guide's panel. */
   framed?: boolean;
-  /**
-   * The page's title, heading the contents in place of "On this page", with
-   * the section count under it: under a series list, it names whose
-   * sections these are.
-   */
-  title?: string;
   children?: React.ReactNode;
 }) {
   return (
@@ -74,13 +66,8 @@ export function SidebarToc({
           } ${children ? "ml-4" : ""}`}
         >
           <PanelHeading accent={accent} strong={framed}>
-            {title ?? "On this page"}
+            On this page
           </PanelHeading>
-          {title && (
-            <p className={`${AppTextStyles.EYEBROW} -mt-1 pl-4`}>
-              Sections · {items.length}
-            </p>
-          )}
           <PolicyNav items={items} accent={accent} numbered={numbered} />
         </nav>
       </div>
