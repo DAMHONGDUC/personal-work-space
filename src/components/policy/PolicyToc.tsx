@@ -65,7 +65,9 @@ export function SidebarToc({
             framed ? "rounded-xl border pb-2" : "border-l"
           } ${children ? "ml-4" : ""}`}
         >
-          <PanelHeading accent={accent}>On this page</PanelHeading>
+          <PanelHeading accent={accent} strong={framed}>
+            On this page
+          </PanelHeading>
           <PolicyNav items={items} accent={accent} numbered={numbered} />
         </nav>
       </div>

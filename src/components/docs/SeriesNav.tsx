@@ -150,7 +150,7 @@ export function SeriesContents({
     if (!group.head) {
       return (
         <Fragment key={group.name}>
-          <li role="presentation" className={`${AppTextStyles.EYEBROW} ${sidebar ? "pt-2 pb-0.5 pl-4" : "px-3 pt-3 pb-1"}`}>
+          <li role="presentation" className={`${AppTextStyles.EYEBROW_STRONG} ${sidebar ? "pt-2 pb-0.5 pl-4" : "px-3 pt-3 pb-1"}`}>
             {group.name}
           </li>
           {group.pages.map((page) => (
