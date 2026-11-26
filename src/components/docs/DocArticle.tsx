@@ -8,7 +8,7 @@ import { DocHero } from "@/components/docs/DocHero";
 import { LanguageSwitch } from "@/components/docs/LanguageSwitch";
 import { ResumeReading } from "@/components/docs/ResumeReading";
 import { SeriesHub } from "@/components/docs/SeriesHub";
-import { SidePanelHandle, SidePanelRail } from "@/components/docs/SidePanelToggle";
+import { SidePanelToggle } from "@/components/docs/SidePanelToggle";
 import { SeriesContents, SeriesPager, SeriesShortcuts } from "@/components/docs/SeriesNav";
 import { MobileToc, SidebarToc } from "@/components/policy/PolicyToc";
 import { Prose } from "@/components/policy/Prose";
@@ -88,6 +88,8 @@ export function DocArticle({
           }))
         }
         actions={series && !doc.hub && <SeriesShortcuts pages={series} current={doc.slug} />}
+        // The hub has no side panel to fold.
+        leading={!doc.hub && <SidePanelToggle collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />}
       >
         {!only && <LanguageSwitch lang={lang} onChange={setLang} accent={AppColors.DOCS} />}
       </DocHero>
@@ -107,16 +109,9 @@ export function DocArticle({
         <main lang={lang} className={`${AppSpacings.CONTAINER} ${AppSpacings.AFTER_HERO} ${AppSpacings.PAGE_BOTTOM}`}>
           <MobileToc items={toc} accent={AppColors.DOCS} numbered={numbered} />
 
-          {/* Folded, the panel's column narrows to a rail and the body takes the room;
-              the column width slides between the two. */}
-          <div
-            className={`grid gap-12 transition-[grid-template-columns] duration-300 ease-(--pf-ease) motion-reduce:transition-none lg:gap-12 ${
-              collapsed ? "lg:grid-cols-[2.5rem_minmax(0,1fr)]" : "lg:grid-cols-[18rem_minmax(0,1fr)]"
-            }`}
-          >
-            {collapsed ? (
-              <SidePanelRail onExpand={() => setCollapsed(false)} />
-            ) : (
+          {/* Folded from the header's button, the panel's column goes and the body takes the room. */}
+          <div className={`grid gap-12 lg:gap-12 ${collapsed ? "" : "lg:grid-cols-[18rem_minmax(0,1fr)]"}`}>
+            {collapsed ? null : (
               // Keyed by page, so moving through a series starts the panel at
               // the top, on the new page's first contents entry.
               <SidebarToc
@@ -125,7 +120,6 @@ export function DocArticle({
                 accent={AppColors.DOCS}
                 numbered={numbered}
                 framed
-                toolbar={<SidePanelHandle onCollapse={() => setCollapsed(true)} />}
               >
                 {series && (
                   <SeriesContents pages={series} current={doc.slug} lang={lang} variant="sidebar" />

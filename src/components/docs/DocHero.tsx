@@ -22,6 +22,7 @@ export function DocHero({
   lang,
   crumbs = [{ label: doc.title, href: routes.doc(doc.slug) }],
   actions,
+  leading,
   children,
 }: {
   doc: Doc;
@@ -31,6 +32,8 @@ export function DocHero({
    * lists where it sits (SiteLog / iOS sprint guides / S1 / F02). Every step links.
    */
   crumbs?: { label: string; href: string }[];
+  /** A control before the breadcrumb, e.g. the button that folds the side panel. */
+  leading?: React.ReactNode;
   /** Buttons under the tagline, e.g. into the series' next panel. */
   actions?: React.ReactNode;
   /** The language switch, placed alongside the guide's metadata. */
@@ -59,6 +62,7 @@ export function DocHero({
 
       <div className={`relative ${AppSpacings.CONTAINER} ${AppSpacings.HERO_BOTTOM} ${AppSpacings.PAGE_TOP}`}>
         <nav aria-label="Breadcrumb" className={`${AppTextStyles.SMALL} flex flex-wrap items-baseline gap-y-1 pb-9`}>
+          {leading}
           <Link href={routes.docs} className="transition-colors hover:text-foreground">
             All guides
           </Link>

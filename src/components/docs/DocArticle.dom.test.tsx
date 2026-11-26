@@ -240,7 +240,7 @@ describe("DocArticle", () => {
 
   it("folds the side panel away to a toggle, remembers it, and brings it back", () => {
     const page = render();
-    const toggle = () => page.querySelector<HTMLButtonElement>("aside button[aria-expanded]")!;
+    const toggle = () => page.querySelector<HTMLButtonElement>("header button[aria-expanded]")!;
 
     expect(page.querySelector('aside nav[aria-label="On this page"]')).not.toBeNull();
     act(() => toggle().click());
