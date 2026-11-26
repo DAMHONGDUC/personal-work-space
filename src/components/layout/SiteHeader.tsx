@@ -28,7 +28,8 @@ export function SiteHeader({ publisher }: { publisher: string }) {
           <HeaderBrand publisher={publisher} />
         </div>
 
-        <div className="flex shrink-0 items-center gap-4">
+        {/* One gap between every control on the right, the page's and Home alike. */}
+        <div className="flex shrink-0 items-center gap-2">
           <div id={HEADER_SLOTS.end} className="flex items-center gap-2 empty:hidden" />
           <HeaderNav />
         </div>
