@@ -44,7 +44,7 @@ export function SidebarToc({
   numbered?: boolean;
   /** Draws the column as one rounded rectangle, as a guide's panel. */
   framed?: boolean;
-  /** A row above the blocks, inside the frame: a guide's collapse button. */
+  /** Drawn first inside the column: a guide's collapse handle, placed on the frame's edge. */
   toolbar?: React.ReactNode;
   children?: React.ReactNode;
 }) {
@@ -56,7 +56,7 @@ export function SidebarToc({
       <div
         data-toc-column
         className={`sticky top-24 flex h-[calc(100vh-7rem)] flex-col ${
-          framed ? "gap-3 rounded-2xl border border-border-soft bg-surface p-4" : "gap-8 pb-6"
+          framed ? "relative gap-3 rounded-2xl border border-border-soft bg-surface p-4" : "gap-8 pb-6"
         }`}
       >
         {toolbar}
