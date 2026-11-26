@@ -1,0 +1,75 @@
+{
+  "title": "S2 — Sync engine",
+  "tagline": "one sync engine that every later feature plugs into; projects, sessions and locations are the first synced tables.",
+  "icon": "🛠️",
+  "topic": "ios",
+  "tags": [
+    "Jetpack Compose",
+    "Android",
+    "Step by step"
+  ],
+  "readingTime": "1 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 72,
+    "name": "SiteLog: an iOS app, an Android app and their API, built",
+    "panel": "Android sprint guides",
+    "group": "S2-sync-engine",
+    "opensGroup": true
+  },
+  "intro": [
+    "Sprint 2 · 2 weeks · 37h · all sprints"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> one sync engine that every later feature plugs into; projects, sessions and locations are the first synced tables.</li>\n<li><strong>Demo — offline:</strong> edits made offline queue up in the outbox; the Sync tab says how many are waiting; process death keeps them.</li>\n<li><strong>Demo — signed in:</strong> an Android phone and an iPhone on one account converge; a delete on one stays deleted on the other.</li>\n<li>Lighter sprint on purpose: sync is the riskiest piece.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F04</td><td>Sync engine</td><td><a href=\"../sitelogandroid-guide-f04-sync-engine/\">F04-sync-engine.md</a></td><td>37</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-6d680945e90a-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-6d680945e90a-light.svg\" alt=\"Diagram\" width=\"820\" height=\"467\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: one sync engine that every later feature plugs into; projects, sessions and locations are the first synced tables. Demo — offline: edits made offline queue up in the outbox; the Sync tab says how many are waiting; process death keeps them. Demo — signed in: an Android phone and an iPhone on one account converge; a delete on one stays deleted on the other. Lighter sprint on purpose: sync is the riskiest piece. F Feature Guide HoursF04 Sync engine F04-sync-engine.md 37 Diagram"
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "title": "Tasks",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>F04.1</td><td>Pull and push DTOs</td><td>Contract</td><td>2</td><td>not start</td></tr><tr><td>F04.2</td><td>Sync status types and use cases</td><td>Domain</td><td>1</td><td>not start</td></tr><tr><td>F04.3</td><td>Engine over an in-memory outbox and server (split: queue · push · pull · conflicts · deletes)</td><td>Fake data</td><td>18</td><td>not start</td></tr><tr><td>F04.4</td><td>Sync tab status, account view models</td><td>View models</td><td>3</td><td>not start</td></tr><tr><td>F04.5</td><td>Outbox and cursor in Room; F03 data sources write outbox rows</td><td>Local</td><td>6</td><td>not start</td></tr><tr><td>F04.6</td><td>Shared backend: <code>/sync/*</code> on staging</td><td>Backend</td><td>0</td><td>not start</td></tr><tr><td>F04.7</td><td>Remote data source on <code>HttpClient</code>, triggers, periodic work, convergence</td><td>Sync</td><td>7</td><td>not start</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Task Step Layer Hours StatusF04.1 Pull and push DTOs Contract 2 not start F04.2 Sync status types and use cases Domain 1 not start F04.3 Engine over an in-memory outbox and server (split: queue · push · pull · conflicts · deletes) Fake data 18 not start F04.4 Sync tab status, account view models View models 3 not start F04.5 Outbox and cursor in Room; F03 data sources write outbox rows Local 6 not start F04.6 Shared backend: /sync/* on staging Backend 0 not start F04.7 Remote data source on HttpClient, triggers, periodic work, convergence Sync 7 not start"
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "title": "Done",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Offline: outbox survives process death and reboot</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Signed in: Android ↔ iOS converge; deletes propagate; a session never moves back a state</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> F04 tests written and green</li>\n</ul>\n</dd></dl>",
+          "text": "Offline: outbox survives process death and reboot Signed in: Android ↔ iOS converge; deletes propagate; a session never moves back a state F04 tests written and green"
+        }
+      ]
+    },
+    {
+      "id": "self-check",
+      "title": "Self-check",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Why is the outbox row written in the same Room transaction as the change?</li>\n<li>WorkManager's shortest periodic interval is 15 minutes. How does the app still sync every 5 minutes in the foreground?</li>\n<li>After S2, what is the smallest change a new feature needs to become synced?</li>\n</ul>\n</dd></dl>",
+          "text": "Why is the outbox row written in the same Room transaction as the change? WorkManager's shortest periodic interval is 15 minutes. How does the app still sync every 5 minutes in the foreground? After S2, what is the smallest change a new feature needs to become synced?"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}

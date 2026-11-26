@@ -1,0 +1,141 @@
+{
+  "title": "F15 — Realtime progress and verification",
+  "tagline": "an observation-only channel tells the app what the server has confirmed; uploads turn verified or mismatch live.",
+  "icon": "🛠️",
+  "topic": "ios",
+  "tags": [
+    "Jetpack Compose",
+    "Android",
+    "Step by step"
+  ],
+  "readingTime": "2 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 90,
+    "name": "SiteLog: an iOS app, an Android app and their API, built",
+    "panel": "Android sprint guides",
+    "group": "S8-realtime-push-quality"
+  },
+  "intro": [
+    "Sprint S8 · 13h · skeleton guide — full code is added when this feature starts.",
+    "iOS twin: iOS F15."
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> an observation-only channel tells the app what the server has confirmed; uploads turn <code>verified</code> or <code>mismatch</code> live.</li>\n<li><strong>Demo — offline:</strong> no channel: the Sync tab is only slower, never red.</li>\n<li><strong>Demo — signed in:</strong> uploads turn “verified” as events arrive; a tampered object shows as a mismatch.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-02-upload-sync/#10-realtime-progress-channel\">10</a>, <a href=\"../sitelogandroid-specs-03-backend/#9-realtime-channel\">03-backend §9</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#1-contract--websocket-messages\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td>Sealed <code>RealtimeMessage</code></td></tr><tr><td><a href=\"#2-domain--upload-events\">2</a></td><td>Domain</td><td>1h</td><td>not start</td><td><code>UploadEvent</code>, <code>RealtimeRepository</code></td></tr><tr><td><a href=\"#3-fake-data--events-on-a-timer\">3</a></td><td>Fake data</td><td>1h</td><td>not start</td><td>Timer data source</td></tr><tr><td><a href=\"#4-view-models--live-state-on-the-sync-tab\">4</a></td><td>View models</td><td>2h</td><td>not start</td><td>Live state on U1</td></tr><tr><td><a href=\"#5-backend--shared\">5</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared <code>/ws</code>, verify worker</td></tr><tr><td><a href=\"#6-sync--okhttp-websocket\">6</a></td><td>Sync</td><td>8h</td><td>not start</td><td>Client and reconnect</td></tr><tr><td>—</td><td>Local</td><td>—</td><td>—</td><td>Events update the F06 upload store</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-4a033dc47b2c-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-4a033dc47b2c-light.svg\" alt=\"Diagram: verify worker → /ws → RealtimeRemoteDataSourceImpl, timer → OkHttp WebSocket → RealtimeRepositoryImpl, forward-only, hash check → UploadStoreImpl (F06) → U1 Sync tab\" width=\"1291\" height=\"112\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: an observation-only channel tells the app what the server has confirmed; uploads turn verified or mismatch live. Demo — offline: no channel: the Sync tab is only slower, never red. Demo — signed in: uploads turn “verified” as events arrive; a tampered object shows as a mismatch. Spec: 10, 03-backend §9. Step Layer Hours Status What1 Contract 1h not start Sealed RealtimeMessage 2 Domain 1h not start UploadEvent, RealtimeRepository 3 Fake data 1h not start Timer data source 4 View models 2h not start Live state on U1 5 Backend 0h not start Shared /ws, verify worker 6 Sync 8h not start Client and reconnect — Local — — Events update the F06 upload store Diagram: verify worker → /ws → RealtimeRemoteDataSourceImpl, timer → OkHttp WebSocket → RealtimeRepositoryImpl, forward-only, hash check → UploadStoreImpl (F06) → U1 Sync tab"
+        }
+      ]
+    },
+    {
+      "id": "target-structure",
+      "title": "Target structure",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<div class=\"md-code\"><div class=\"md-code-bar\"><span class=\"md-code-lang\"></span><button type=\"button\" class=\"md-copy\" aria-label=\"Copy code\"><svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg><span class=\"md-copy-label\">Copy</span></button></div><pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" tabindex=\"0\"><code class=\"language-text\"><span class=\"line\"><span>platformkit/…/realtime/RealtimeChannel.kt, RealtimeMessage.kt, RealtimeBackoff.kt</span></span>\n<span class=\"line\"><span>data/…/datasources/remote/realtime/RealtimeRemoteDataSource.kt + Impl</span></span>\n<span class=\"line\"><span>data/…/repositories/RealtimeRepositoryImpl.kt</span></span>\n<span class=\"line\"><span>app/…/sync/RealtimeConnectionPolicy.kt     # foreground + unsynced jobs + network allowed</span></span></code></pre></div>\n</dd></dl>",
+          "text": "platformkit/…/realtime/RealtimeChannel.kt, RealtimeMessage.kt, RealtimeBackoff.kt data/…/datasources/remote/realtime/RealtimeRemoteDataSource.kt + Impl data/…/repositories/RealtimeRepositoryImpl.kt app/…/sync/RealtimeConnectionPolicy.kt # foreground + unsynced jobs + network allowed"
+        }
+      ]
+    },
+    {
+      "id": "1-contract--websocket-messages",
+      "title": "1. Contract — WebSocket messages",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><code>@Serializable sealed interface RealtimeMessage</code> with <code>classDiscriminator = \"type\"</code>: <code>Snapshot</code>, <code>JobCompleted</code>, <code>JobFailed</code>, <code>Pong</code>; outgoing <code>Auth</code>, <code>Subscribe</code>, <code>Ping</code>.</li>\n</ul>\n</dd></dl>",
+          "text": "@Serializable sealed interface RealtimeMessage with classDiscriminator = \"type\": Snapshot, JobCompleted, JobFailed, Pong; outgoing Auth, Subscribe, Ping."
+        }
+      ]
+    },
+    {
+      "id": "2-domain--upload-events",
+      "title": "2. Domain — upload events",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><code>UploadEvent</code> (<code>Completed(jobId, remoteKey, sha256, verified)</code>, <code>Failed(jobId, reason)</code>); <code>RealtimeRepository.events(): Flow&#x3C;UploadEvent></code>.</li>\n</ul>\n</dd></dl>",
+          "text": "UploadEvent (Completed(jobId, remoteKey, sha256, verified), Failed(jobId, reason)); RealtimeRepository.events(): Flow<UploadEvent>."
+        }
+      ]
+    },
+    {
+      "id": "3-fake-data--events-on-a-timer",
+      "title": "3. Fake data — events on a timer",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Emits <code>Completed</code> for pending jobs every 2 s.</li>\n</ul>\n</dd></dl>",
+          "text": "Emits Completed for pending jobs every 2 s."
+        }
+      ]
+    },
+    {
+      "id": "4-view-models--live-state-on-the-sync-tab",
+      "title": "4. View models — live state on the Sync tab",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>U1 shows “verified” chips as events land; a closed channel shows nothing extra (only slower).</li>\n</ul>\n</dd></dl>",
+          "text": "U1 shows “verified” chips as events land; a closed channel shows nothing extra (only slower)."
+        }
+      ]
+    },
+    {
+      "id": "5-backend--shared",
+      "title": "5. Backend — shared",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S8-realtime-push/F15-realtime.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F15</a>.</li>\n</ul>\n</dd></dl>",
+          "text": "site-log-be F15."
+        }
+      ]
+    },
+    {
+      "id": "6-sync--okhttp-websocket",
+      "title": "6. Sync — OkHttp WebSocket",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Piece</th><th>Holds</th></tr></thead><tbody><tr><td><code>RealtimeChannel</code></td><td><code>OkHttpClient.newWebSocket(request, listener)</code>; listener callbacks pushed into a <code>Channel</code> and consumed under a <code>Mutex</code>; first message <code>auth</code>, 5 s timeout</td></tr><tr><td>Ping</td><td>App-level JSON <code>ping</code> every 30 s; missing <code>pong</code> in 10 s → close and reconnect</td></tr><tr><td>Reconnect</td><td>Backoff 1 s → 60 s with jitter, unlimited; <code>4001</code> → refresh token first</td></tr><tr><td>Size guard</td><td>Text over 64 KiB → close without parsing</td></tr><tr><td>Policy</td><td>Connect on <code>ProcessLifecycleOwner</code> <code>ON_START</code> when jobs are unsynced and the network is allowed; disconnect on <code>ON_STOP</code></td></tr></tbody></table></div>\n<ul>\n<li><code>jobCompleted</code> with a <code>sha256</code> different from the local hash → <code>INTEGRITY</code> failure, flag shown.</li>\n</ul>\n</dd></dl>",
+          "text": "Piece HoldsRealtimeChannel OkHttpClient.newWebSocket(request, listener); listener callbacks pushed into a Channel and consumed under a Mutex; first message auth, 5 s timeout Ping App-level JSON ping every 30 s; missing pong in 10 s → close and reconnect Reconnect Backoff 1 s → 60 s with jitter, unlimited; 4001 → refresh token first Size guard Text over 64 KiB → close without parsing Policy Connect on ProcessLifecycleOwner ON_START when jobs are unsynced and the network is allowed; disconnect on ON_STOP jobCompleted with a sha256 different from the local hash → INTEGRITY failure, flag shown."
+        }
+      ]
+    },
+    {
+      "id": "tests-after-the-feature-works",
+      "title": "Tests (after the feature works)",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Decode all types + malformed + oversized</li>\n<li>Missing <code>pong</code> → backoff; cap and jitter</li>\n<li>Hash mismatch; one event 10× = once; snapshot forward only; unknown <code>jobID</code></li>\n<li><code>MockWebServer</code> WebSocket flow</li>\n</ul>\n</dd></dl>",
+          "text": "Decode all types + malformed + oversized Missing pong → backoff; cap and jitter Hash mismatch; one event 10× = once; snapshot forward only; unknown jobID MockWebServer WebSocket flow"
+        }
+      ]
+    },
+    {
+      "id": "feature-done",
+      "title": "Feature done",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Check</th><th>How</th></tr></thead><tbody><tr><td>Demo</td><td>Live “verified”; mismatch flagged; channel off = slower only</td></tr><tr><td>Roadmap</td><td>F15 steps ticked</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Check HowDemo Live “verified”; mismatch flagged; channel off = slower only Roadmap F15 steps ticked"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}

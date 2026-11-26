@@ -1,0 +1,152 @@
+{
+  "title": "F08 — Issues and before/after",
+  "tagline": "log an issue from the camera, surface it next session, close it by a verification photo as a before/after pair.",
+  "icon": "🛠️",
+  "topic": "ios",
+  "tags": [
+    "Jetpack Compose",
+    "Android",
+    "Step by step"
+  ],
+  "readingTime": "2 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 80,
+    "name": "SiteLog: an iOS app, an Android app and their API, built",
+    "panel": "Android sprint guides",
+    "group": "S5-issues-markup"
+  },
+  "intro": [
+    "Sprint S5 · 24h · skeleton guide — full code is added when this feature starts.",
+    "iOS twin: iOS F08."
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> log an issue from the camera, surface it next session, close it by a verification photo as a before/after pair.</li>\n<li><strong>Demo — offline:</strong> issue logged by voice → re-checked next session → closed; the pair shows on the issue.</li>\n<li><strong>Demo — signed in:</strong> the issue and its pair appear on the second device.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-01-field-work/#03-issues-and-before-after-pairing\">03</a>, <a href=\"../sitelogandroid-specs-01-field-work/#123-dictation-and-voice-notes\">12.3</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#1-contract--issue-dtos\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td><code>IssueDTO</code>, <code>IssueCaptureDTO</code>, <code>PhraseDTO</code></td></tr><tr><td><a href=\"#2-domain--issues-pairing-carry-over\">2</a></td><td>Domain</td><td>3h</td><td>not start</td><td>Entities, pure pairing, close, carry-over</td></tr><tr><td><a href=\"#3-fake-data--data-sources-in-memory\">3</a></td><td>Fake data</td><td>3h</td><td>not start</td><td>Real repositories over in-memory data sources</td></tr><tr><td><a href=\"#4-view-models--wire-the-issues-screens\">4</a></td><td>View models</td><td>7h</td><td>not start</td><td>Sheet, list, detail, verification camera, outcome</td></tr><tr><td><a href=\"#5-local--room-and-dictation\">5</a></td><td>Local</td><td>8h</td><td>not start</td><td>Room, on-device <code>SpeechRecognizer</code></td></tr><tr><td><a href=\"#6-backend--shared\">6</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared issues tables</td></tr><tr><td><a href=\"#7-sync--issues-join-the-engine\">7</a></td><td>Sync</td><td>2h</td><td>not start</td><td>Three tables syncable</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-ac3b8ce60d3e-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-ac3b8ce60d3e-light.svg\" alt=\"Diagram: C2–C6 → Issue use cases → IssueRepositoryImpl · PhraseRepositoryImpl → IssueLocalDataSourceImpl, PhraseLocalDataSourceImpl → DictationLocalDataSourceImpl, scripted → SpeechRecognizer → outbox → F04\" width=\"1064\" height=\"200\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: log an issue from the camera, surface it next session, close it by a verification photo as a before/after pair. Demo — offline: issue logged by voice → re-checked next session → closed; the pair shows on the issue. Demo — signed in: the issue and its pair appear on the second device. Spec: 03, 12.3. Step Layer Hours Status What1 Contract 1h not start IssueDTO, IssueCaptureDTO, PhraseDTO 2 Domain 3h not start Entities, pure pairing, close, carry-over 3 Fake data 3h not start Real repositories over in-memory data sources 4 View models 7h not start Sheet, list, detail, verification camera, outcome 5 Local 8h not start Room, on-device SpeechRecognizer 6 Backend 0h not start Shared issues tables 7 Sync 2h not start Three tables syncable Diagram: C2–C6 → Issue use cases → IssueRepositoryImpl · PhraseRepositoryImpl → IssueLocalDataSourceImpl, PhraseLocalDataSourceImpl → DictationLocalDataSourceImpl, scripted → SpeechRecognizer → outbox → F04"
+        }
+      ]
+    },
+    {
+      "id": "target-structure",
+      "title": "Target structure",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<div class=\"md-code\"><div class=\"md-code-bar\"><span class=\"md-code-lang\"></span><button type=\"button\" class=\"md-copy\" aria-label=\"Copy code\"><svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg><span class=\"md-copy-label\">Copy</span></button></div><pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" tabindex=\"0\"><code class=\"language-text\"><span class=\"line\"><span>domain/…/entities/issues/  repositories/IssueRepository.kt, PhraseRepository.kt, DictationRepository.kt</span></span>\n<span class=\"line\"><span>domain/…/usecases/issues/  LogIssueUseCase, PairIssuesUseCase, CloseIssueByVerificationUseCase, CarryOverIssuesUseCase, …</span></span>\n<span class=\"line\"><span>data/…/models/remote/IssueDTO.kt, IssueCaptureDTO.kt, PhraseDTO.kt</span></span>\n<span class=\"line\"><span>data/…/datasources/local/persistence/IssueLocalDataSource.kt + Impl, PhraseLocalDataSource.kt + Impl</span></span>\n<span class=\"line\"><span>data/…/datasources/local/speech/DictationLocalDataSource.kt + Impl</span></span>\n<span class=\"line\"><span>platformkit/…/speech/SpeechRecognizing.kt + OnDeviceSpeechRecognizer.kt</span></span>\n<span class=\"line\"><span>app/…/presentation/issues/ issuesheet/ issuelist/ issuedetail/ verificationcamera/ outcome/</span></span></code></pre></div>\n</dd></dl>",
+          "text": "domain/…/entities/issues/ repositories/IssueRepository.kt, PhraseRepository.kt, DictationRepository.kt domain/…/usecases/issues/ LogIssueUseCase, PairIssuesUseCase, CloseIssueByVerificationUseCase, CarryOverIssuesUseCase, … data/…/models/remote/IssueDTO.kt, IssueCaptureDTO.kt, PhraseDTO.kt data/…/datasources/local/persistence/IssueLocalDataSource.kt + Impl, PhraseLocalDataSource.kt + Impl data/…/datasources/local/speech/DictationLocalDataSource.kt + Impl platformkit/…/speech/SpeechRecognizing.kt + OnDeviceSpeechRecognizer.kt app/…/presentation/issues/ issuesheet/ issuelist/ issuedetail/ verificationcamera/ outcome/"
+        }
+      ]
+    },
+    {
+      "id": "1-contract--issue-dtos",
+      "title": "1. Contract — issue DTOs",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><code>issues</code> (with pin columns <code>planSheetId</code>, <code>pinX</code>, <code>pinY</code>), <code>issue_captures</code> (insert-only), <code>phrases</code> (same text merges) per <a href=\"../sitelogandroid-specs-03-backend/#63-synced-tables\">03-backend §6.3</a>.</li>\n</ul>\n</dd></dl>",
+          "text": "issues (with pin columns planSheetId, pinX, pinY), issue_captures (insert-only), phrases (same text merges) per 03-backend §6.3."
+        }
+      ]
+    },
+    {
+      "id": "2-domain--issues-pairing-carry-over",
+      "title": "2. Domain — issues, pairing, carry-over",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><code>entities/issues/Issue.kt</code>, <code>IssueSeverity.kt</code>, <code>IssueStatus.kt</code>, <code>IssuePairing.kt</code>, <code>PairingOutcome.kt</code></td><td>Data classes and enums</td></tr><tr><td><code>usecases/issues/PairIssuesUseCase.kt</code></td><td>Pure: previous issues at a location + new verification → pairs</td></tr><tr><td><code>usecases/issues/CloseIssueByVerificationUseCase.kt</code></td><td>New issue <code>VERIFIED</code>; old <code>RESOLVED</code> with <code>resolvedByIssueId</code>; captures untouched</td></tr><tr><td><code>usecases/issues/CarryOverIssuesUseCase.kt</code></td><td>Open issues at a location from earlier sessions</td></tr><tr><td><code>usecases/issues/UploadPriorityUseCase.kt</code></td><td>critical 100 · major 50 · minor 10 · none 5 · video −20</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "File Holdsentities/issues/Issue.kt, IssueSeverity.kt, IssueStatus.kt, IssuePairing.kt, PairingOutcome.kt Data classes and enums usecases/issues/PairIssuesUseCase.kt Pure: previous issues at a location + new verification → pairs usecases/issues/CloseIssueByVerificationUseCase.kt New issue VERIFIED; old RESOLVED with resolvedByIssueId; captures untouched usecases/issues/CarryOverIssuesUseCase.kt Open issues at a location from earlier sessions usecases/issues/UploadPriorityUseCase.kt critical 100 · major 50 · minor 10 · none 5 · video −20"
+        }
+      ]
+    },
+    {
+      "id": "3-fake-data--data-sources-in-memory",
+      "title": "3. Fake data — data sources in memory",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>In-memory issues and ~30 seeded phrases; <code>DictationLocalDataSourceImpl</code> returns a scripted sentence after 1 s.</li>\n</ul>\n</dd></dl>",
+          "text": "In-memory issues and ~30 seeded phrases; DictationLocalDataSourceImpl returns a scripted sentence after 1 s."
+        }
+      ]
+    },
+    {
+      "id": "4-view-models--wire-the-issues-screens",
+      "title": "4. View models — wire the issues screens",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Screen</th><th>Job</th></tr></thead><tbody><tr><td>Issue sheet (<code>ModalBottomSheet</code> over the camera)</td><td>Title, severity default <code>MAJOR</code>, assignee autocomplete, due date (+7 days), 🎤 dictate, 🔊 voice note, 📍 pin later (F11); Save returns to the camera</td></tr><tr><td>Issue list</td><td>By location or assignee; stale issues highlighted</td></tr><tr><td>Issue detail</td><td>Captures, pair, history</td></tr><tr><td>Verification camera</td><td>Prior photo at 30% alpha over the preview; outcome Resolved / Still open / Worse</td></tr></tbody></table></div>\n<ul>\n<li>Camera stays bound while the sheet is open (no rebind).</li>\n</ul>\n</dd></dl>",
+          "text": "Screen JobIssue sheet (ModalBottomSheet over the camera) Title, severity default MAJOR, assignee autocomplete, due date (+7 days), 🎤 dictate, 🔊 voice note, 📍 pin later (F11); Save returns to the camera Issue list By location or assignee; stale issues highlighted Issue detail Captures, pair, history Verification camera Prior photo at 30% alpha over the preview; outcome Resolved / Still open / Worse Camera stays bound while the sheet is open (no rebind)."
+        }
+      ]
+    },
+    {
+      "id": "5-local--room-and-dictation",
+      "title": "5. Local — Room and dictation",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-new\">New</b></td><td><code>IssueModel</code>, <code>IssueCaptureModel</code>, <code>PhraseModel</code> + DAOs</td><td>Version bump + migration</td></tr><tr><td><b class=\"tag-replace\">Replace</b></td><td><code>IssueLocalDataSourceImpl</code>, <code>PhraseLocalDataSourceImpl</code></td><td>Room</td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>platformkit/speech/OnDeviceSpeechRecognizer.kt</code></td><td>API 31+: <code>SpeechRecognizer.createOnDeviceSpeechRecognizer</code>; <code>EXTRA_LANGUAGE</code> <code>vi-VN</code>/<code>en-US</code>; partial results as a <code>Flow</code></td></tr><tr><td><b class=\"tag-replace\">Replace</b></td><td><code>DictationLocalDataSourceImpl</code></td><td>Uses the recognizer when <code>isOnDeviceRecognitionAvailable</code>, else throws <code>Unavailable</code> → the sheet shows the phrase library</td></tr></tbody></table></div>\n<ul>\n<li><code>RECORD_AUDIO</code> permission requested on the first 🎤 tap.</li>\n</ul>\n</dd></dl>",
+          "text": "Action File HoldsNew IssueModel, IssueCaptureModel, PhraseModel + DAOs Version bump + migration Replace IssueLocalDataSourceImpl, PhraseLocalDataSourceImpl Room New platformkit/speech/OnDeviceSpeechRecognizer.kt API 31+: SpeechRecognizer.createOnDeviceSpeechRecognizer; EXTRA_LANGUAGE vi-VN/en-US; partial results as a Flow Replace DictationLocalDataSourceImpl Uses the recognizer when isOnDeviceRecognitionAvailable, else throws Unavailable → the sheet shows the phrase library RECORD_AUDIO permission requested on the first 🎤 tap."
+        }
+      ]
+    },
+    {
+      "id": "6-backend--shared",
+      "title": "6. Backend — shared",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S5-issues-markup/F08-issues.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F08</a>.</li>\n</ul>\n</dd></dl>",
+          "text": "site-log-be F08."
+        }
+      ]
+    },
+    {
+      "id": "7-sync--issues-join-the-engine",
+      "title": "7. Sync — issues join the engine",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Three data sources implement <code>SyncableLocalDataSource</code>; added to <code>SyncTablesModule</code> in dependency order.</li>\n</ul>\n</dd></dl>",
+          "text": "Three data sources implement SyncableLocalDataSource; added to SyncTablesModule in dependency order."
+        }
+      ]
+    },
+    {
+      "id": "tests-after-the-feature-works",
+      "title": "Tests (after the feature works)",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Pairing with 0/1/n open issues; skips <code>VERIFIED</code></li>\n<li>Closing never mutates prior captures</li>\n<li>Priority across severity × kind</li>\n<li>Delete-with-open-issues rejected; phrase ordering tie-break</li>\n<li>Dictation unavailable → phrase library state</li>\n</ul>\n</dd></dl>",
+          "text": "Pairing with 0/1/n open issues; skips VERIFIED Closing never mutates prior captures Priority across severity × kind Delete-with-open-issues rejected; phrase ordering tie-break Dictation unavailable → phrase library state"
+        }
+      ]
+    },
+    {
+      "id": "feature-done",
+      "title": "Feature done",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Check</th><th>How</th></tr></thead><tbody><tr><td>Demo</td><td>Issue in under 20 s; carry-over offline; pair closes</td></tr><tr><td>Roadmap</td><td>F08 steps ticked</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Check HowDemo Issue in under 20 s; carry-over offline; pair closes Roadmap F08 steps ticked"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}
