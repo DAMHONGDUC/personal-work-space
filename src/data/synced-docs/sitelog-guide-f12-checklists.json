@@ -15,8 +15,8 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 39,
-    "name": "SiteLog: an iOS app and its API, built",
+    "part": 55,
+    "name": "SiteLog: an iOS app, an Android app and their API, built",
     "panel": "iOS sprint guides",
     "group": "S7-checklists-devices-diagnostics"
   },
@@ -53,8 +53,8 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<h4 id=\"overview-1\">Overview</h4>\n<dl><dd>\n<ul>\n<li><strong>Goal:</strong> four rows; templates are shared, runs belong to a session.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Row</th><th>Fields</th></tr></thead><tbody><tr><td>Template / template item</td><td><code>name</code>, <code>appliesTo</code>, <code>isBuiltIn</code>, <code>usageCount</code> / <code>ordinal</code>, <code>text</code>, <code>defaultSeverity</code>, <code>requiresPhotoOnFail</code></td></tr><tr><td>Run / result</td><td>template, session, location, times / <code>runId</code>, <code>templateItemId</code>, <code>outcome</code>, <code>note</code>, <code>issueId</code>, <code>answeredAt</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-95ea152b23fa-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-95ea152b23fa-light.svg\" alt=\"Diagram\" width=\"432\" height=\"661\" loading=\"lazy\"></picture></figure>\n<ul>\n<li><strong>Check:</strong> one result per <code>(runId, templateItemId)</code> on both sides.</li>\n</ul>\n</dd></dl>\n</dd></dl>",
-          "text": "Overview Goal: four rows; templates are shared, runs belong to a session. Row FieldsTemplate / template item name, appliesTo, isBuiltIn, usageCount / ordinal, text, defaultSeverity, requiresPhotoOnFail Run / result template, session, location, times / runId, templateItemId, outcome, note, issueId, answeredAt Check: one result per (runId, templateItemId) on both sides. Diagram"
+          "html": "<dl><dd>\n<h4 id=\"overview-1\">Overview</h4>\n<dl><dd>\n<ul>\n<li><strong>Goal:</strong> four rows; templates are shared, runs belong to a session.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Row</th><th>Fields</th></tr></thead><tbody><tr><td>Template / template item</td><td><code>projectId</code>, <code>name</code>, <code>appliesTo</code>, <code>isBuiltIn</code>, <code>usageCount</code> / <code>ordinal</code>, <code>text</code>, <code>defaultSeverity</code>, <code>requiresPhotoOnFail</code></td></tr><tr><td>Run / result</td><td>template, session, location, times / <code>runId</code>, <code>templateItemId</code>, <code>outcome</code>, <code>note</code>, <code>issueId</code>, <code>answeredAt</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-95ea152b23fa-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-95ea152b23fa-light.svg\" alt=\"Diagram\" width=\"432\" height=\"661\" loading=\"lazy\"></picture></figure>\n<ul>\n<li><strong>Check:</strong> one result per <code>(runId, templateItemId)</code> on both sides.</li>\n</ul>\n</dd></dl>\n</dd></dl>",
+          "text": "Overview Goal: four rows; templates are shared, runs belong to a session. Row FieldsTemplate / template item projectId, name, appliesTo, isBuiltIn, usageCount / ordinal, text, defaultSeverity, requiresPhotoOnFail Run / result template, session, location, times / runId, templateItemId, outcome, note, issueId, answeredAt Check: one result per (runId, templateItemId) on both sides. Diagram"
         }
       ]
     },
@@ -148,5 +148,5 @@
     }
   ],
   "effectiveDate": "2026-11-02",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-11-26"
 }

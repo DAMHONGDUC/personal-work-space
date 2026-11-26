@@ -15,8 +15,8 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 26,
-    "name": "SiteLog: an iOS app and its API, built",
+    "part": 42,
+    "name": "SiteLog: an iOS app, an Android app and their API, built",
     "panel": "iOS sprint guides",
     "group": "S2-sync-engine"
   },
@@ -53,8 +53,8 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<h4 id=\"overview-1\">Overview</h4>\n<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the two calls every synced table shares.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Call</th><th>Request</th><th>Response</th></tr></thead><tbody><tr><td><code>POST /sync/pull</code></td><td><code>{ since: rev, limit }</code></td><td><code>{ changes: {table: [rows]}, nextRev, hasMore }</code> or <code>{ resyncRequired: true }</code></td></tr><tr><td><code>POST /sync/push</code></td><td><code>{ mutations: [{ table, id, op, clientUpdatedAt, fields }] }</code></td><td><code>{ results: [{ id, status: applied | superseded, serverRow? }], serverRev }</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-9b438d09e8b6-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-9b438d09e8b6-light.svg\" alt=\"Diagram\" width=\"533\" height=\"393\" loading=\"lazy\"></picture></figure>\n<ul>\n<li><strong>Check:</strong> <code>SyncRowDTO</code> carries <code>id</code>, <code>rev</code>, <code>clientUpdatedAt</code>, <code>deletedAt</code> and a <code>fields</code> dictionary per table.</li>\n</ul>\n</dd></dl>\n</dd></dl>",
-          "text": "Overview Goal: the two calls every synced table shares. Call Request ResponsePOST /sync/pull { since: rev, limit } { changes: {table: [rows]}, nextRev, hasMore } or { resyncRequired: true } POST /sync/push { mutations: [{ table, id, op, clientUpdatedAt, fields }] } { results: [{ id, status: applied | superseded, serverRow? }], serverRev } Check: SyncRowDTO carries id, rev, clientUpdatedAt, deletedAt and a fields dictionary per table. Diagram"
+          "html": "<dl><dd>\n<h4 id=\"overview-1\">Overview</h4>\n<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the two calls every synced table shares.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Call</th><th>Request</th><th>Response</th></tr></thead><tbody><tr><td><code>POST /sync/pull</code></td><td><code>{ since: rev, limit }</code></td><td><code>{ changes: {table: [rows]}, nextRev, hasMore }</code> or <code>{ resyncRequired: true }</code></td></tr><tr><td><code>POST /sync/push</code></td><td><code>{ mutations: [{ table, id, op, clientUpdatedAt, fields }] }</code></td><td><code>{ results: [{ id, status: applied | superseded | rejected, serverRow?, reason? }], serverRev }</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-9b438d09e8b6-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-9b438d09e8b6-light.svg\" alt=\"Diagram\" width=\"533\" height=\"393\" loading=\"lazy\"></picture></figure>\n<ul>\n<li><strong>Check:</strong> <code>SyncRowDTO</code> carries <code>id</code>, <code>rev</code>, <code>clientUpdatedAt</code>, <code>deletedAt</code> and a <code>fields</code> dictionary per table.</li>\n</ul>\n</dd></dl>\n</dd></dl>",
+          "text": "Overview Goal: the two calls every synced table shares. Call Request ResponsePOST /sync/pull { since: rev, limit } { changes: {table: [rows]}, nextRev, hasMore } or { resyncRequired: true } POST /sync/push { mutations: [{ table, id, op, clientUpdatedAt, fields }] } { results: [{ id, status: applied | superseded | rejected, serverRow?, reason? }], serverRev } Check: SyncRowDTO carries id, rev, clientUpdatedAt, deletedAt and a fields dictionary per table. Diagram"
         }
       ]
     },
@@ -148,5 +148,5 @@
     }
   ],
   "effectiveDate": "2026-11-02",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-11-26"
 }

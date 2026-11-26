@@ -15,8 +15,8 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 21,
-    "name": "SiteLog: an iOS app and its API, built",
+    "part": 35,
+    "name": "SiteLog: an iOS app, an Android app and their API, built",
     "panel": "iOS sprint guides",
     "group": "S0-foundation-access"
   },
@@ -115,5 +115,5 @@
     }
   ],
   "effectiveDate": "2026-10-08",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-11-26"
 }

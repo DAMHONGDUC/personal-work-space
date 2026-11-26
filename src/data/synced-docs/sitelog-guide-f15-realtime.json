@@ -15,8 +15,8 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 43,
-    "name": "SiteLog: an iOS app and its API, built",
+    "part": 59,
+    "name": "SiteLog: an iOS app, an Android app and their API, built",
     "panel": "iOS sprint guides",
     "group": "S8-realtime-push-quality"
   },
@@ -53,8 +53,8 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<h4 id=\"overview-1\">Overview</h4>\n<dl><dd>\n<ul>\n<li><strong>Goal:</strong> one message shape per event, both directions.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Direction</th><th>Messages</th></tr></thead><tbody><tr><td>App → server</td><td><code>auth</code> (token, first message), <code>subscribe</code>, <code>ping</code></td></tr><tr><td>Server → app</td><td><code>snapshot</code>, <code>jobCompleted</code> (<code>jobID</code>, <code>sha256</code>, <code>verifyState</code>), <code>jobFailed</code> (<code>reason</code>), <code>pong</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-147feb2cf9de-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-147feb2cf9de-light.svg\" alt=\"Diagram\" width=\"485\" height=\"481\" loading=\"lazy\"></picture></figure>\n<ul>\n<li><strong>Check:</strong> the token is never in the URL.</li>\n</ul>\n</dd></dl>\n</dd></dl>",
-          "text": "Overview Goal: one message shape per event, both directions. Direction MessagesApp → server auth (token, first message), subscribe, ping Server → app snapshot, jobCompleted (jobID, sha256, verifyState), jobFailed (reason), pong Check: the token is never in the URL. Diagram"
+          "html": "<dl><dd>\n<h4 id=\"overview-1\">Overview</h4>\n<dl><dd>\n<ul>\n<li><strong>Goal:</strong> one message shape per event, both directions.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Direction</th><th>Messages</th></tr></thead><tbody><tr><td>App → server</td><td><code>auth</code> (token, first message), <code>subscribe</code>, <code>ping</code></td></tr><tr><td>Server → app</td><td><code>snapshot</code>, <code>jobCompleted</code> (<code>jobID</code>, <code>remoteKey</code>, <code>sha256</code>, <code>verified</code>), <code>jobFailed</code> (<code>reason</code>), <code>pong</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-147feb2cf9de-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-147feb2cf9de-light.svg\" alt=\"Diagram\" width=\"485\" height=\"481\" loading=\"lazy\"></picture></figure>\n<ul>\n<li><strong>Check:</strong> the token is never in the URL.</li>\n</ul>\n</dd></dl>\n</dd></dl>",
+          "text": "Overview Goal: one message shape per event, both directions. Direction MessagesApp → server auth (token, first message), subscribe, ping Server → app snapshot, jobCompleted (jobID, remoteKey, sha256, verified), jobFailed (reason), pong Check: the token is never in the URL. Diagram"
         }
       ]
     },
@@ -64,8 +64,8 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<h4 id=\"overview-2\">Overview</h4>\n<dl><dd>\n<ul>\n<li><strong>Goal:</strong> events as plain Domain values the repository can trust or reject.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-new\">New</b></td><td><code>Entities/Uploads/UploadEvent.swift</code></td><td><code>completed(jobID, sha256, verifyState)</code>, <code>failed(jobID, reason)</code></td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>Repositories/RealtimeRepository.swift</code></td><td>Start, stop, connection status</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-9590a3e1f77e-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-9590a3e1f77e-light.svg\" alt=\"Diagram: UploadEvent → sha256 = local hash? → yes → move job forward → no → integrity failure\" width=\"665\" height=\"214\" loading=\"lazy\"></picture></figure>\n<ul>\n<li><strong>Check:</strong> ⌘B.</li>\n</ul>\n</dd></dl>\n</dd></dl>",
-          "text": "Overview Goal: events as plain Domain values the repository can trust or reject. Action File HoldsNew Entities/Uploads/UploadEvent.swift completed(jobID, sha256, verifyState), failed(jobID, reason) New Repositories/RealtimeRepository.swift Start, stop, connection status Check: ⌘B. Diagram: UploadEvent → sha256 = local hash? → yes → move job forward → no → integrity failure"
+          "html": "<dl><dd>\n<h4 id=\"overview-2\">Overview</h4>\n<dl><dd>\n<ul>\n<li><strong>Goal:</strong> events as plain Domain values the repository can trust or reject.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-new\">New</b></td><td><code>Entities/Uploads/UploadEvent.swift</code></td><td><code>completed(jobID, remoteKey, sha256, verified)</code>, <code>failed(jobID, reason)</code></td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>Repositories/RealtimeRepository.swift</code></td><td>Start, stop, connection status</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-9590a3e1f77e-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-9590a3e1f77e-light.svg\" alt=\"Diagram: UploadEvent → sha256 = local hash? → yes → move job forward → no → integrity failure\" width=\"665\" height=\"214\" loading=\"lazy\"></picture></figure>\n<ul>\n<li><strong>Check:</strong> ⌘B.</li>\n</ul>\n</dd></dl>\n</dd></dl>",
+          "text": "Overview Goal: events as plain Domain values the repository can trust or reject. Action File HoldsNew Entities/Uploads/UploadEvent.swift completed(jobID, remoteKey, sha256, verified), failed(jobID, reason) New Repositories/RealtimeRepository.swift Start, stop, connection status Check: ⌘B. Diagram: UploadEvent → sha256 = local hash? → yes → move job forward → no → integrity failure"
         }
       ]
     },
@@ -137,5 +137,5 @@
     }
   ],
   "effectiveDate": "2026-11-02",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-11-26"
 }

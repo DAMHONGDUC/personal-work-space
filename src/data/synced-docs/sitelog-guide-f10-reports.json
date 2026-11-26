@@ -15,8 +15,8 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 36,
-    "name": "SiteLog: an iOS app and its API, built",
+    "part": 52,
+    "name": "SiteLog: an iOS app, an Android app and their API, built",
     "panel": "iOS sprint guides",
     "group": "S6-reports-plans"
   },
@@ -53,8 +53,8 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<h4 id=\"overview-1\">Overview</h4>\n<dl><dd>\n<ul>\n<li><strong>Goal:</strong> what a third party sees when they check a report, and the branding row.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Shape</th><th>Fields</th></tr></thead><tbody><tr><td><code>VerifyDTO</code> (<code>GET /verify/:code</code>)</td><td><code>sha256</code>, <code>byteSize</code>, <code>receivedAt</code>, <code>verified</code>, <code>verifiedAt</code>, <code>projectRef</code> — never media, URL, uid or coordinates</td></tr><tr><td><code>ReportBrandingDTO</code></td><td>Company, logo key, accent, client block, footer; one row per <code>uid</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-61af7cd7a725-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-61af7cd7a725-light.svg\" alt=\"Diagram: printed code → GET /verify/:code → hash · size · times · project ref\" width=\"552\" height=\"112\" loading=\"lazy\"></picture></figure>\n<ul>\n<li><strong>Check:</strong> the verify shape has no field that could identify the user.</li>\n</ul>\n</dd></dl>\n</dd></dl>",
-          "text": "Overview Goal: what a third party sees when they check a report, and the branding row. Shape FieldsVerifyDTO (GET /verify/:code) sha256, byteSize, receivedAt, verified, verifiedAt, projectRef — never media, URL, uid or coordinates ReportBrandingDTO Company, logo key, accent, client block, footer; one row per uid Check: the verify shape has no field that could identify the user. Diagram: printed code → GET /verify/:code → hash · size · times · project ref"
+          "html": "<dl><dd>\n<h4 id=\"overview-1\">Overview</h4>\n<dl><dd>\n<ul>\n<li><strong>Goal:</strong> what a third party sees when they check a report, and the branding row.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Shape</th><th>Fields</th></tr></thead><tbody><tr><td><code>VerifyDTO</code> (<code>GET /verify/:code</code>)</td><td><code>code</code>, <code>sha256</code>, <code>byteSize</code>, <code>receivedAt</code>, <code>verifyState</code>, <code>verified</code>, <code>verifiedAt</code>, <code>projectRef</code> — never media, URL, uid or coordinates</td></tr><tr><td><code>ReportBrandingDTO</code></td><td>Company, logo key, accent, client block, footer; one row per <code>uid</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-61af7cd7a725-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-61af7cd7a725-light.svg\" alt=\"Diagram: printed code → GET /verify/:code → hash · size · times · project ref\" width=\"552\" height=\"112\" loading=\"lazy\"></picture></figure>\n<ul>\n<li><strong>Check:</strong> the verify shape has no field that could identify the user.</li>\n</ul>\n</dd></dl>\n</dd></dl>",
+          "text": "Overview Goal: what a third party sees when they check a report, and the branding row. Shape FieldsVerifyDTO (GET /verify/:code) code, sha256, byteSize, receivedAt, verifyState, verified, verifiedAt, projectRef — never media, URL, uid or coordinates ReportBrandingDTO Company, logo key, accent, client block, footer; one row per uid Check: the verify shape has no field that could identify the user. Diagram: printed code → GET /verify/:code → hash · size · times · project ref"
         }
       ]
     },
@@ -148,5 +148,5 @@
     }
   ],
   "effectiveDate": "2026-11-02",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-11-26"
 }

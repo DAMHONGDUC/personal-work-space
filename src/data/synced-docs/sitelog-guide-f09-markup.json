@@ -15,8 +15,8 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 34,
-    "name": "SiteLog: an iOS app and its API, built",
+    "part": 50,
+    "name": "SiteLog: an iOS app, an Android app and their API, built",
     "panel": "iOS sprint guides",
     "group": "S5-issues-markup"
   },
@@ -53,8 +53,8 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<h4 id=\"overview-1\">Overview</h4>\n<dl><dd>\n<ul>\n<li><strong>Goal:</strong> one annotation row per capture.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Field</th><th>Shape</th></tr></thead><tbody><tr><td><code>captureId</code></td><td>Primary key, 1:1 with the capture</td></tr><tr><td><code>shapes</code></td><td>JSON array of <code>AnnotationShape</code> (points 0…1)</td></tr><tr><td>Sync</td><td><code>rev</code>, <code>clientUpdatedAt</code>, <code>deletedAt</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-6a6c3ed9a3b0-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-6a6c3ed9a3b0-light.svg\" alt=\"Diagram\" width=\"140\" height=\"287\" loading=\"lazy\"></picture></figure>\n<ul>\n<li><strong>Check:</strong> <code>AnnotationShape</code> encodes to the same JSON the backend stores as <code>jsonb</code>.</li>\n</ul>\n</dd></dl>\n</dd></dl>",
-          "text": "Overview Goal: one annotation row per capture. Field ShapecaptureId Primary key, 1:1 with the capture shapes JSON array of AnnotationShape (points 0…1) Sync rev, clientUpdatedAt, deletedAt Check: AnnotationShape encodes to the same JSON the backend stores as jsonb. Diagram"
+          "html": "<dl><dd>\n<h4 id=\"overview-1\">Overview</h4>\n<dl><dd>\n<ul>\n<li><strong>Goal:</strong> one annotation row per capture.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Field</th><th>Shape</th></tr></thead><tbody><tr><td><code>id</code></td><td>The capture id: primary key, 1:1 with the capture</td></tr><tr><td><code>shapes</code></td><td>JSON array of <code>AnnotationShape</code> (points 0…1)</td></tr><tr><td>Sync</td><td><code>rev</code>, <code>clientUpdatedAt</code>, <code>deletedAt</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-6a6c3ed9a3b0-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-6a6c3ed9a3b0-light.svg\" alt=\"Diagram\" width=\"140\" height=\"287\" loading=\"lazy\"></picture></figure>\n<ul>\n<li><strong>Check:</strong> <code>AnnotationShape</code> encodes to the same JSON the backend stores as <code>jsonb</code>.</li>\n</ul>\n</dd></dl>\n</dd></dl>",
+          "text": "Overview Goal: one annotation row per capture. Field Shapeid The capture id: primary key, 1:1 with the capture shapes JSON array of AnnotationShape (points 0…1) Sync rev, clientUpdatedAt, deletedAt Check: AnnotationShape encodes to the same JSON the backend stores as jsonb. Diagram"
         }
       ]
     },
@@ -148,5 +148,5 @@
     }
   ],
   "effectiveDate": "2026-11-02",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-11-26"
 }

@@ -15,8 +15,8 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 28,
-    "name": "SiteLog: an iOS app and its API, built",
+    "part": 44,
+    "name": "SiteLog: an iOS app, an Android app and their API, built",
     "panel": "iOS sprint guides",
     "group": "S3-capture-upload"
   },
@@ -53,8 +53,8 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<h4 id=\"overview-1\">Overview</h4>\n<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the capture metadata row both sides agree on; the bytes travel separately (F06).</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Field group</th><th>Fields</th></tr></thead><tbody><tr><td>Links</td><td><code>projectId</code>, <code>sessionId</code>, <code>locationId</code></td></tr><tr><td>Evidence</td><td><code>kind</code>, <code>sha256</code>, <code>byteSize</code>, <code>capturedAt</code>, <code>timeConfidence</code></td></tr><tr><td>Place and device</td><td><code>latitude</code>, <code>longitude</code>, <code>accuracy</code> (all or none), <code>deviceModel</code>, <code>durationSeconds</code></td></tr><tr><td>Storage</td><td><code>remoteKey</code> (set by F06), <code>excludedFromReport</code></td></tr><tr><td>Sync</td><td><code>id</code>, <code>rev</code>, <code>clientUpdatedAt</code>, <code>deletedAt</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-0f27f03aeb70-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-0f27f03aeb70-light.svg\" alt=\"Diagram: Contract → CaptureDTO.swift → 0004_captures.sql\" width=\"370\" height=\"152\" loading=\"lazy\"></picture></figure>\n<ul>\n<li><strong>Check:</strong> DTO fields match the <a href=\"../sitelog-specs-03-backend/#63-synced-tables\">captures columns</a>.</li>\n</ul>\n</dd></dl>\n</dd></dl>",
-          "text": "Overview Goal: the capture metadata row both sides agree on; the bytes travel separately (F06). Field group FieldsLinks projectId, sessionId, locationId Evidence kind, sha256, byteSize, capturedAt, timeConfidence Place and device latitude, longitude, accuracy (all or none), deviceModel, durationSeconds Storage remoteKey (set by F06), excludedFromReport Sync id, rev, clientUpdatedAt, deletedAt Check: DTO fields match the captures columns. Diagram: Contract → CaptureDTO.swift → 0004_captures.sql"
+          "html": "<dl><dd>\n<h4 id=\"overview-1\">Overview</h4>\n<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the capture metadata row both sides agree on; the bytes travel separately (F06).</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Field group</th><th>Fields</th></tr></thead><tbody><tr><td>Links</td><td><code>projectId</code>, <code>sessionId</code>, <code>locationId</code></td></tr><tr><td>Evidence</td><td><code>kind</code>, <code>sha256</code>, <code>byteSize</code>, <code>capturedAt</code>, <code>timeConfidence</code></td></tr><tr><td>Place and device</td><td><code>latitude</code>, <code>longitude</code> (both or none), <code>horizontalAccuracy</code>, <code>deviceModel</code>, <code>durationSeconds</code>, <code>deviceReading</code></td></tr><tr><td>Storage</td><td><code>remoteKey</code>, <code>verificationCode</code> (set by F06), <code>excludedFromReport</code></td></tr><tr><td>Sync</td><td><code>id</code>, <code>rev</code>, <code>clientUpdatedAt</code>, <code>deletedAt</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-0f27f03aeb70-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-0f27f03aeb70-light.svg\" alt=\"Diagram: Contract → CaptureDTO.swift → 0004_captures.sql\" width=\"370\" height=\"152\" loading=\"lazy\"></picture></figure>\n<ul>\n<li><strong>Check:</strong> DTO fields match the <a href=\"../sitelog-specs-03-backend/#63-synced-tables\">captures columns</a>.</li>\n</ul>\n</dd></dl>\n</dd></dl>",
+          "text": "Overview Goal: the capture metadata row both sides agree on; the bytes travel separately (F06). Field group FieldsLinks projectId, sessionId, locationId Evidence kind, sha256, byteSize, capturedAt, timeConfidence Place and device latitude, longitude (both or none), horizontalAccuracy, deviceModel, durationSeconds, deviceReading Storage remoteKey, verificationCode (set by F06), excludedFromReport Sync id, rev, clientUpdatedAt, deletedAt Check: DTO fields match the captures columns. Diagram: Contract → CaptureDTO.swift → 0004_captures.sql"
         }
       ]
     },
@@ -148,5 +148,5 @@
     }
   ],
   "effectiveDate": "2026-11-02",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-11-26"
 }
