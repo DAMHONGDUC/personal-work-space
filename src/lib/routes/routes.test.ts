@@ -5,6 +5,7 @@ import {
   DOCS_QUERY,
   EFFECTS_QUERY,
   RESERVED_SLUGS,
+  isDocPage,
   routes,
   withBasePath,
 } from "./routes";
@@ -100,6 +101,16 @@ describe("query names", () => {
         expect(encodeURIComponent(name)).toBe(name);
       }
     }
+  });
+});
+
+describe("isDocPage", () => {
+  it("is true for one guide's page only, with or without the trailing slash", () => {
+    expect(isDocPage(routes.doc("sitelog"))).toBe(true);
+    expect(isDocPage(`${routes.doc("sitelog")}/`)).toBe(true);
+    expect(isDocPage(routes.docs)).toBe(false);
+    expect(isDocPage(`${routes.docs}/`)).toBe(false);
+    expect(isDocPage(routes.home)).toBe(false);
   });
 });
 

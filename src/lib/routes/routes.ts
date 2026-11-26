@@ -33,6 +33,15 @@ export const routes = {
 } as const;
 
 /**
+ * Whether a path is one guide's page (`/docs/<slug>`), not the guide index:
+ * those pages get the detail header, without the publisher's name.
+ */
+export function isDocPage(path: string): boolean {
+  const prefix = `${routes.docs}/`;
+  return path.startsWith(prefix) && path.slice(prefix.length).replace(/\/$/, "") !== "";
+}
+
+/**
  * The query parameters the guide index keeps its filters in, so a reload or a
  * shared link opens on the same view: `/docs/?topic=ios&q=auth&lang=vi`.
  */

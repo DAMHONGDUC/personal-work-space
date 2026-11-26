@@ -4,9 +4,11 @@ import { HEADER_SLOT_ID } from "@/components/layout/HeaderSlot";
 import { AppSpacings } from "@/lib/design/app-spacings";
 
 /**
- * Sticky top bar: `HeaderBrand` on the left, `HeaderNav` on the right. Before
- * the brand is a slot a page may fill through `HeaderSlot` (a guide's side
- * panel toggle); empty, it takes no room. On an
+ * Sticky top bar, in two kinds. The base header, on every page but a guide's:
+ * `HeaderBrand` on the left, `HeaderNav` on the right. The detail header, on a
+ * guide's own page: no name; the left holds the page's controls, put in the
+ * slot through `HeaderSlot` (the side panel toggle, continue reading). An empty
+ * slot takes no room. On an
  * ordinary page the two lead home. On a standalone page — the portfolio — the
  * header belongs to the page: its sections are pinned on the right, and the
  * name returns to its top.
@@ -22,7 +24,7 @@ export function SiteHeader({ publisher }: { publisher: string }) {
     <header className="site-header sticky top-0 z-20 border-b">
       <div className={`${AppSpacings.CONTAINER} flex h-16 items-center justify-between gap-6`}>
         <div className="flex items-center gap-4">
-          <div id={HEADER_SLOT_ID} className="contents" />
+          <div id={HEADER_SLOT_ID} className="flex items-center gap-2 empty:hidden" />
           <HeaderBrand publisher={publisher} />
         </div>
 
