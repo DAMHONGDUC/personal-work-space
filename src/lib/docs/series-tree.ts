@@ -1,4 +1,4 @@
-import type { SeriesPage } from "@/lib/docs/doc-model";
+import type { HubCard, Lang, SeriesPage } from "@/lib/docs/doc-model";
 
 /** Pages under one heading. `head` is the group's own overview, when it has one. */
 export type SeriesGroup = { name: string; head?: SeriesPage; pages: SeriesPage[] };
@@ -79,4 +79,35 @@ export function seriesTrail(pages: SeriesPage[], current: string): SeriesCrumb[]
   if (group?.head && group.head.slug !== current) trail.push({ page: group.head });
 
   return [...trail, { page }];
+}
+
+/** One entry a hub card lists: a loose page, or a group (named by its own page) opening at its first page. */
+export type HubEntry = { label: string; page: SeriesPage };
+/** A hub card with what it opens: its panel's first page, page count and entries. */
+export type HubPanel = { card: HubCard; start: SeriesPage; pages: number; entries: HubEntry[] };
+
+/**
+ * The cards of a hub page, each matched to its panel. The hub page itself is
+ * left out of the panel it sits in, so that card opens on real content. A card
+ * whose panel has no other page is dropped.
+ */
+export function hubPanels(cards: HubCard[], pages: SeriesPage[], hub: string, lang: Lang): HubPanel[] {
+  const panels = seriesPanels(pages.filter((page) => page.slug !== hub));
+
+  return cards.flatMap((card) => {
+    const panel = panels.find((entry) => entry.name === card.panel);
+    if (!panel) return [];
+
+    const entries = panel.items.map((item): HubEntry =>
+      "page" in item
+        ? { label: item.page.title[lang], page: item.page }
+        : { label: item.group.head?.title[lang] ?? item.group.name, page: item.group.head ?? item.group.pages[0] },
+    );
+    const count = panel.items.reduce(
+      (sum, item) => sum + ("page" in item ? 1 : item.group.pages.length + (item.group.head ? 1 : 0)),
+      0,
+    );
+
+    return [{ card, start: panelStart(panel), pages: count, entries }];
+  });
 }
