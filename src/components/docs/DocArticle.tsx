@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import type { NavItem } from "@/components/policy/PolicyNav";
 import { ReadingProgress } from "@/components/shared/ReadingProgress";
 import { DocBlocks } from "@/components/docs/DocBlocks";
 import { DocHero } from "@/components/docs/DocHero";
 import { LanguageSwitch } from "@/components/docs/LanguageSwitch";
 import { SeriesHub } from "@/components/docs/SeriesHub";
+import { SectionDivider } from "@/components/docs/SectionDivider";
 import { SidePanelToggle } from "@/components/docs/SidePanelToggle";
 import { ContinueReading } from "@/components/docs/ContinueReading";
 import { HeaderSlot } from "@/components/layout/HeaderSlot";
@@ -132,30 +133,37 @@ export function DocArticle({
             }`}
           >
             {/* Keyed by page, so opening another guide plays its body in afresh. */}
-            <div key={`body-${doc.slug}`} ref={body} className="doc-content-in flex min-w-0 flex-col gap-14">
+            {/* Framed like the side panel, so the page reads as two matching boxes. */}
+            <div
+              key={`body-${doc.slug}`}
+              ref={body}
+              className="doc-content-in flex min-w-0 flex-col gap-14 rounded-2xl border border-border-soft bg-surface p-5 sm:p-8 lg:p-10"
+            >
               {series && <SeriesContents pages={series} current={doc.slug} lang={lang} />}
 
               <Prose paragraphs={doc.intro} />
 
               {doc.sections.map((section, index) => (
-                <Section
-                  key={section.id}
-                  id={section.id}
-                  number={numbered ? index + 1 : undefined}
-                  title={section.title}
-                  accent={AppColors.DOCS}
-                >
-                  {section.summary && (
-                    <p className={`${AppTextStyles.BODY} -mt-1 max-w-[80ch]`}>
-                      {section.summary}
-                    </p>
-                  )}
-                  <DocBlocks
-                    blocks={section.blocks}
+                <Fragment key={section.id}>
+                  {index > 0 && <SectionDivider accent={AppColors.DOCS} />}
+                  <Section
+                    id={section.id}
+                    number={numbered ? index + 1 : undefined}
+                    title={section.title}
                     accent={AppColors.DOCS}
-                    lang={lang}
-                  />
-                </Section>
+                  >
+                    {section.summary && (
+                      <p className={`${AppTextStyles.BODY} -mt-1 max-w-[80ch]`}>
+                        {section.summary}
+                      </p>
+                    )}
+                    <DocBlocks
+                      blocks={section.blocks}
+                      accent={AppColors.DOCS}
+                      lang={lang}
+                    />
+                  </Section>
+                </Fragment>
               ))}
 
               {series && <SeriesPager pages={series} current={doc.slug} lang={lang} />}
