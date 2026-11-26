@@ -112,7 +112,6 @@
             "Step by step"
           ],
           "panel": "Backend",
-          "group": "Base docs",
           "file": "docs/feature-guide/README.md",
           "slug": "sitelogbe-guide"
         },
@@ -125,8 +124,7 @@
             "Architecture",
             "Specs"
           ],
-          "panel": "Backend",
-          "group": "Base docs"
+          "panel": "Backend"
         },
         {
           "file": "docs/feature-guide/local-development.md",
@@ -136,8 +134,7 @@
           "tags": [
             "Local testing"
           ],
-          "panel": "Backend",
-          "group": "Base docs"
+          "panel": "Backend"
         },
         {
           "file": "docs/feature-guide/local-testing-with-ios.md",
@@ -147,8 +144,7 @@
           "tags": [
             "Local testing"
           ],
-          "panel": "Backend",
-          "group": "Base docs"
+          "panel": "Backend"
         },
         {
           "dir": "docs/feature-guide",
@@ -169,8 +165,7 @@
           "tags": [
             "Roadmap"
           ],
-          "panel": "Android",
-          "group": "Base docs"
+          "panel": "Android"
         },
         {
           "repo": "sitelogandroid",
@@ -179,7 +174,6 @@
             "Step by step"
           ],
           "panel": "Android",
-          "group": "Base docs",
           "file": "docs/feature-guide/README.md",
           "slug": "sitelogandroid-guide"
         },
@@ -192,8 +186,7 @@
             "Architecture",
             "Specs"
           ],
-          "panel": "Android",
-          "group": "Base docs"
+          "panel": "Android"
         },
         {
           "repo": "sitelogandroid",
@@ -203,8 +196,7 @@
           "tags": [
             "Rules"
           ],
-          "panel": "Android",
-          "group": "Base docs"
+          "panel": "Android"
         },
         {
           "dir": "docs/feature-guide",
@@ -225,8 +217,7 @@
           "tags": [
             "Roadmap"
           ],
-          "panel": "iOS",
-          "group": "Base docs"
+          "panel": "iOS"
         },
         {
           "repo": "sitelog",
@@ -235,7 +226,6 @@
             "Step by step"
           ],
           "panel": "iOS",
-          "group": "Base docs",
           "file": "docs/feature-guide/README.md",
           "slug": "sitelog-guide"
         },
@@ -248,8 +238,7 @@
             "Architecture",
             "Specs"
           ],
-          "panel": "iOS",
-          "group": "Base docs"
+          "panel": "iOS"
         },
         {
           "file": "docs/design/00-design-plan.md",
@@ -259,8 +248,7 @@
           "tags": [
             "Design"
           ],
-          "panel": "iOS",
-          "group": "Base docs"
+          "panel": "iOS"
         },
         {
           "file": "docs/swiftui-rules.md",
@@ -270,8 +258,7 @@
           "tags": [
             "Rules"
           ],
-          "panel": "iOS",
-          "group": "Base docs"
+          "panel": "iOS"
         },
         {
           "dir": "docs/feature-guide",
