@@ -54,7 +54,7 @@ export function HeaderNav() {
           href={routes.home}
           className={
             detail
-              ? "flex h-8 items-center gap-2 rounded-lg border border-border-soft px-2.5 text-sm transition-colors duration-200 hover:bg-foreground/10 hover:text-foreground"
+              ? "flex h-8 items-center gap-2 rounded-lg border border-foreground/20 bg-foreground/5 px-2.5 text-sm text-foreground/80 transition-colors duration-200 hover:bg-foreground/10 hover:text-foreground"
               : "transition-colors hover:text-foreground"
           }
         >
