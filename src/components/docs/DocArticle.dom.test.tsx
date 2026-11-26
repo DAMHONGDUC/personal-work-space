@@ -110,16 +110,18 @@ describe("DocArticle", () => {
       expect(bar()?.textContent).toContain("English release");
     });
 
-    it("goes back there when asked, and puts the offer away", () => {
-      const scrollIntoView = vi.fn();
-      Element.prototype.scrollIntoView = scrollIntoView as unknown as Element["scrollIntoView"];
+    it("jumps straight back there when asked, and puts the offer away", () => {
+      const scrollBy = vi.fn();
+      window.scrollBy = scrollBy as unknown as typeof window.scrollBy;
       store({ section: "release", offset: 120, done: false });
-      const page = render(longer);
+      render(longer);
 
       const resume = [...bar()!.querySelectorAll("button")].find((button) => button.textContent === "Continue");
       act(() => resume!.click());
 
-      expect(scrollIntoView.mock.contexts[0]).toBe(page.querySelector("#release"));
+      // One instant jump, no smooth scroll through the page in between.
+      expect(scrollBy).toHaveBeenCalledTimes(1);
+      expect(scrollBy.mock.calls[0][0]).toMatchObject({ behavior: "instant" });
       expect(bar()).toBeNull();
     });
 
@@ -247,14 +249,17 @@ describe("DocArticle", () => {
     const page = render();
     const toggle = () => slot.querySelector<HTMLButtonElement>("button[aria-expanded]")!;
 
-    expect(page.querySelector('aside nav[aria-label="On this page"]')).not.toBeNull();
+    const aside = () => page.querySelector("aside")!;
+    expect(aside().hasAttribute("data-folded")).toBe(false);
     act(() => toggle().click());
-    expect(page.querySelector('aside nav[aria-label="On this page"]')).toBeNull();
+    // Folded, the panel stays in the page, faded and out of reach, so it can slide back.
+    expect(aside().hasAttribute("data-folded")).toBe(true);
+    expect(aside().hasAttribute("inert")).toBe(true);
     expect(toggle().getAttribute("aria-label")).toBe("Show menu");
     expect(window.localStorage.getItem("docs-side-panel")).toBe("collapsed");
 
     act(() => toggle().click());
-    expect(page.querySelector('aside nav[aria-label="On this page"]')).not.toBeNull();
+    expect(aside().hasAttribute("data-folded")).toBe(false);
     expect(window.localStorage.getItem("docs-side-panel")).toBeNull();
     slot.remove();
   });

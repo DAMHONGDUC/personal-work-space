@@ -7,7 +7,6 @@ import {
   writePosition,
   type ReadingPosition,
 } from "@/lib/docs/reading-position";
-import { scrollToSection } from "@/lib/scroll/scroll-to-section";
 
 /** Line under the sticky header where a heading counts as reached, as in useActiveSection. */
 const HEADER_LINE = 120;
@@ -97,16 +96,19 @@ export function useReadingPosition(slug: string, sectionIds: string[]) {
   const index = saved ? sectionIds.indexOf(saved.section) : -1;
   const offer = saved && !saved.done && index > 0 && !closed && reached < index ? saved : null;
 
-  const resume = useCallback(() => {
-    if (!saved) return;
+  /**
+   * Jumps straight back to the saved place — no scroll through the page in
+   * between — and returns the section it landed in, for the page to animate.
+   */
+  const resume = useCallback((): HTMLElement | null => {
+    if (!saved) return null;
     setClosed(true);
-    scrollToSection(saved.section, () => {
-      // Put the section's top back where it was: `offset` above the line.
-      const section = document.getElementById(saved.section);
-      if (!section) return;
-      const top = section.getBoundingClientRect().top;
-      window.scrollBy({ top: top - (HEADER_LINE - saved.offset), behavior: "instant" });
-    });
+    const section = document.getElementById(saved.section);
+    if (!section) return null;
+    // Put the section's top back where it was: `offset` above the line.
+    const top = section.getBoundingClientRect().top;
+    window.scrollBy({ top: top - (HEADER_LINE - saved.offset), behavior: "instant" });
+    return section;
   }, [saved]);
 
   const dismiss = useCallback(() => setClosed(true), []);

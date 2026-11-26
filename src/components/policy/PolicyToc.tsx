@@ -36,6 +36,7 @@ export function SidebarToc({
   accent,
   numbered,
   framed = false,
+  folded = false,
   children,
 }: {
   items: NavItem[];
@@ -43,17 +44,29 @@ export function SidebarToc({
   numbered?: boolean;
   /** Draws the column as one rounded rectangle, as a guide's panel. */
   framed?: boolean;
+  /**
+   * Folded away: faded out and out of reach (`inert`) while its column
+   * narrows to nothing; clipped sideways only, so the column stays sticky.
+   */
+  folded?: boolean;
   children?: React.ReactNode;
 }) {
   return (
-    <aside className="hidden lg:block">
+    <aside
+      inert={folded}
+      data-folded={folded || undefined}
+      className={`hidden overflow-x-clip transition-[opacity,translate] duration-300 ease-(--pf-ease) motion-reduce:transition-none lg:block ${
+        folded ? "pointer-events-none translate-x-4 opacity-0" : "translate-x-0 opacity-100"
+      }`}
+    >
       {/* One fixed height for the column: each block above the contents has its
           own and scrolls on its own (`data-scroll-panel`), and the contents
           take the rest, so no block grows or shrinks with what it lists. */}
       <div
         data-toc-column
         className={`sticky top-24 flex h-[calc(100vh-7rem)] flex-col ${
-          framed ? "gap-3 rounded-2xl border border-border-soft bg-surface p-4" : "gap-8 pb-6"
+          // A fixed width when framed, so the panel never reflows while its column slides.
+          framed ? "w-72 gap-3 rounded-2xl border border-border-soft bg-surface p-4" : "gap-8 pb-6"
         }`}
       >
         {children}

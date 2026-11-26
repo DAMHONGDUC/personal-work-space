@@ -27,6 +27,7 @@ import {
 } from "@/lib/docs/doc-model";
 import { routes } from "@/lib/routes/routes";
 import { seriesTrail } from "@/lib/docs/series-tree";
+import { playArrival } from "@/lib/docs/arrival-animation";
 import { AppSpacings } from "@/lib/design/app-spacings";
 import { AppColors } from "@/lib/design/app-colors";
 import { AppTextStyles } from "@/lib/design/app-text-styles";
@@ -76,6 +77,9 @@ export function DocArticle({
   const reading = useReadingPosition(doc.slug, toc.map((item) => item.id));
   const resumeAt = reading.offer && doc.sections.find((section) => section.id === reading.offer!.section);
   const lastAt = reading.last && doc.sections.find((section) => section.id === reading.last!.section);
+  // Back to where the reader stopped: an instant jump, then the body fades up
+  // and the section glows, instead of scrolling through everything between.
+  const continueReading = () => playArrival(body.current, reading.resume(), AppColors.tint(AppColors.DOCS, 12));
 
   return (
     <>
@@ -88,7 +92,7 @@ export function DocArticle({
       </HeaderSlot>
       <HeaderSlot side="end">
         {!doc.hub && <SidePanelToggle collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />}
-        {lastAt && <ContinueReading section={lastAt.title} lang={lang} onResume={reading.resume} />}
+        {lastAt && <ContinueReading section={lastAt.title} lang={lang} onResume={continueReading} />}
       </HeaderSlot>
 
       <DocHero
@@ -121,8 +125,13 @@ export function DocArticle({
         <main lang={lang} className={`${AppSpacings.CONTAINER} ${AppSpacings.AFTER_HERO} ${AppSpacings.PAGE_BOTTOM}`}>
           <MobileToc items={toc} accent={AppColors.DOCS} numbered={numbered} />
 
-          {/* Folded from the header's button, the panel's column goes and the body takes the room. */}
-          <div className={`grid gap-12 lg:gap-12 ${collapsed ? "" : "lg:grid-cols-[minmax(0,1fr)_18rem]"}`}>
+          {/* Folded from the header's button, the panel's column slides to nothing and the
+              body widens into it; unfolded, the reverse. */}
+          <div
+            className={`grid gap-12 transition-[grid-template-columns,column-gap] duration-300 ease-(--pf-ease) motion-reduce:transition-none ${
+              collapsed ? "lg:grid-cols-[minmax(0,1fr)_0rem] lg:gap-x-0" : "lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-x-12"
+            }`}
+          >
             {/* Keyed by page, so opening another guide plays its body in afresh. */}
             <div key={`body-${doc.slug}`} ref={body} className="doc-content-in flex min-w-0 flex-col gap-14">
               {series && <SeriesContents pages={series} current={doc.slug} lang={lang} />}
@@ -154,21 +163,20 @@ export function DocArticle({
             </div>
 
             {/* On the right of the body, where the eye ends a line. */}
-            {collapsed ? null : (
-              // Keyed by page, so moving through a series starts the panel at
-              // the top, on the new page's first contents entry.
-              <SidebarToc
-                key={doc.slug}
-                items={toc}
-                accent={AppColors.DOCS}
-                numbered={numbered}
-                framed
-              >
-                {series && (
-                  <SeriesContents pages={series} current={doc.slug} lang={lang} variant="sidebar" />
-                )}
-              </SidebarToc>
-            )}
+            {/* Keyed by page, so moving through a series starts the panel at
+                the top, on the new page's first contents entry. */}
+            <SidebarToc
+              key={doc.slug}
+              items={toc}
+              accent={AppColors.DOCS}
+              numbered={numbered}
+              framed
+              folded={collapsed}
+            >
+              {series && (
+                <SeriesContents pages={series} current={doc.slug} lang={lang} variant="sidebar" />
+              )}
+            </SidebarToc>
           </div>
         </main>
       )}
@@ -177,7 +185,7 @@ export function DocArticle({
         <ResumeReading
           section={resumeAt.title}
           lang={lang}
-          onResume={reading.resume}
+          onResume={continueReading}
           onDismiss={reading.dismiss}
         />
       )}
