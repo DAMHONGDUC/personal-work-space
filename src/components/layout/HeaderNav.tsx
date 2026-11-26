@@ -1,12 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { House } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useStandalonePage, type HeaderSection } from "@/hooks/layout/useStandalonePage";
 import { useActiveSection } from "@/hooks/scroll/useActiveSection";
-import { isDocPage, routes } from "@/lib/routes/routes";
+import { routes } from "@/lib/routes/routes";
 import { AppTextStyles } from "@/lib/design/app-text-styles";
 
 const NONE: readonly HeaderSection[] = [];
@@ -20,8 +19,6 @@ const NONE: readonly HeaderSection[] = [];
  */
 export function HeaderNav() {
   const sections = useStandalonePage()?.sections ?? NONE;
-  // The detail header's Home is a button like the page's controls beside it.
-  const detail = isDocPage(usePathname());
   const active = useActiveSection(sections.map((section) => section.id));
   const listRef = useRef<HTMLUListElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
@@ -52,14 +49,11 @@ export function HeaderNav() {
       <nav className={AppTextStyles.SMALL}>
         <Link
           href={routes.home}
-          className={
-            detail
-              ? "flex h-8 items-center gap-2 rounded-lg border border-foreground/20 bg-foreground/5 px-2.5 text-sm text-foreground/80 transition-colors duration-200 hover:bg-foreground/10 hover:text-foreground"
-              : "transition-colors hover:text-foreground"
-          }
+          // A rounded button with a house, in every header, like the guide's controls.
+          className="flex h-8 items-center gap-2 rounded-lg border border-foreground/20 bg-foreground/5 px-2.5 text-sm text-foreground/80 transition-colors duration-200 hover:bg-foreground/10 hover:text-foreground"
         >
-          {detail && <House aria-hidden className="size-4" />}
-          <span className={detail ? "max-sm:sr-only" : undefined}>Home</span>
+          <House aria-hidden className="size-4" />
+          <span className="max-sm:sr-only">Home</span>
         </Link>
       </nav>
     );
