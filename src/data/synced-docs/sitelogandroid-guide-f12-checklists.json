@@ -53,8 +53,8 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li>Four tables per <a href=\"../sitelogandroid-specs-03-backend/#iii-synced-tables\">03-backend §6.3</a>; one live result per <code>(runId, templateItemId)</code>.</li>\n</ul>\n</dd></dl>",
-          "text": "Four tables per 03-backend §6.3; one live result per (runId, templateItemId)."
+          "html": "<dl><dd>\n<ul>\n<li>Four tables per <a href=\"../sitelogandroid-specs-03-backend/#iii-synced-tables\">03-backend §F.III</a>; one live result per <code>(runId, templateItemId)</code>.</li>\n</ul>\n</dd></dl>",
+          "text": "Four tables per 03-backend §F.III; one live result per (runId, templateItemId)."
         }
       ]
     },

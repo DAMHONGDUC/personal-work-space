@@ -23,7 +23,7 @@
   },
   "intro": [
     "Sprint S6 · 4h · report branding syncs (one row per user); anyone holding a PDF can check a printed code at GET /verify/:code.",
-    "iOS side: F10 Reports. Contract: 01-api §9."
+    "iOS side: F10 Reports. Contract: 01-api §I."
   ],
   "sections": [
     {

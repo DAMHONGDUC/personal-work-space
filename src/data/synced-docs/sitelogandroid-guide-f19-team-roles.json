@@ -22,7 +22,7 @@
   },
   "intro": [
     "Sprint S10 · 30h · skeleton guide — parts, files, order, tests. Code is added when the feature starts.",
-    "Rules: site-log-be · 05-team-and-roles · calls: site-log-be · 01-api §13 · client rules: 03-backend §13 · backend: site-log-be F19 · twin: iOS F19.",
+    "Rules: site-log-be · 05-team-and-roles · calls: site-log-be · 01-api §M · client rules: 03-backend §M · backend: site-log-be F19 · twin: iOS F19.",
     "Design: Team and roles screens T1–T8 on page 02 / 03 of the design pages."
   ],
   "sections": [
@@ -43,8 +43,8 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><code>:data</code> <code>models/remote/MemberDTO.kt</code>, <code>InvitationDTO.kt</code>, <code>InvitePreviewDTO.kt</code>, <code>MemberEventDTO.kt</code>, <code>MeDTO.kt</code>; <code>createdBy</code> on synced DTOs.</li>\n<li><code>role</code> is <code>admin</code> · <code>manager</code> · <code>inspector</code> · <code>viewer</code>; <code>projectIds</code> is a list or <code>\"all\"</code>.</li>\n<li><strong>Check:</strong> the DTOs decode the JSON samples of <a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#m-team\" target=\"_blank\" rel=\"noreferrer\">01-api §13</a> byte for byte.</li>\n</ul>\n</dd></dl>",
-          "text": ":data models/remote/MemberDTO.kt, InvitationDTO.kt, InvitePreviewDTO.kt, MemberEventDTO.kt, MeDTO.kt; createdBy on synced DTOs. role is admin · manager · inspector · viewer; projectIds is a list or \"all\". Check: the DTOs decode the JSON samples of 01-api §13 byte for byte."
+          "html": "<dl><dd>\n<ul>\n<li><code>:data</code> <code>models/remote/MemberDTO.kt</code>, <code>InvitationDTO.kt</code>, <code>InvitePreviewDTO.kt</code>, <code>MemberEventDTO.kt</code>, <code>MeDTO.kt</code>; <code>createdBy</code> on synced DTOs.</li>\n<li><code>role</code> is <code>admin</code> · <code>manager</code> · <code>inspector</code> · <code>viewer</code>; <code>projectIds</code> is a list or <code>\"all\"</code>.</li>\n<li><strong>Check:</strong> the DTOs decode the JSON samples of <a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/01-api.md#m-team\" target=\"_blank\" rel=\"noreferrer\">01-api §M</a> byte for byte.</li>\n</ul>\n</dd></dl>",
+          "text": ":data models/remote/MemberDTO.kt, InvitationDTO.kt, InvitePreviewDTO.kt, MemberEventDTO.kt, MeDTO.kt; createdBy on synced DTOs. role is admin · manager · inspector · viewer; projectIds is a list or \"all\". Check: the DTOs decode the JSON samples of 01-api §M byte for byte."
         }
       ]
     },
@@ -54,8 +54,8 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><code>:domain</code> <code>entities/team/</code> (<code>Role</code>, <code>Member</code>, <code>Invitation</code>, <code>InvitePreview</code>, <code>MemberEvent</code>, <code>Action</code>), <code>usecases/team/</code>.</li>\n<li><code>Permissions.can(role, action, row)</code> is the table of <a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/05-team-and-roles.md#c-permissions\" target=\"_blank\" rel=\"noreferrer\">05 §3</a> as data, including \"own, same day\" (needs <code>createdBy</code> and the creation time).</li>\n<li>Use cases: <code>LoadMe</code>, <code>ListMembers</code>, <code>InviteMember</code>, <code>CancelInvitation</code>, <code>ChangeRole</code>, <code>RemoveMember</code>, <code>SetProjectMembers</code>, <code>AcceptInvitation</code>.</li>\n<li><strong>Check:</strong> a unit test walks the whole permission table for the four roles.</li>\n</ul>\n</dd></dl>",
-          "text": ":domain entities/team/ (Role, Member, Invitation, InvitePreview, MemberEvent, Action), usecases/team/. Permissions.can(role, action, row) is the table of 05 §3 as data, including \"own, same day\" (needs createdBy and the creation time). Use cases: LoadMe, ListMembers, InviteMember, CancelInvitation, ChangeRole, RemoveMember, SetProjectMembers, AcceptInvitation. Check: a unit test walks the whole permission table for the four roles."
+          "html": "<dl><dd>\n<ul>\n<li><code>:domain</code> <code>entities/team/</code> (<code>Role</code>, <code>Member</code>, <code>Invitation</code>, <code>InvitePreview</code>, <code>MemberEvent</code>, <code>Action</code>), <code>usecases/team/</code>.</li>\n<li><code>Permissions.can(role, action, row)</code> is the table of <a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-docs/05-team-and-roles.md#c-permissions\" target=\"_blank\" rel=\"noreferrer\">05 §C</a> as data, including \"own, same day\" (needs <code>createdBy</code> and the creation time).</li>\n<li>Use cases: <code>LoadMe</code>, <code>ListMembers</code>, <code>InviteMember</code>, <code>CancelInvitation</code>, <code>ChangeRole</code>, <code>RemoveMember</code>, <code>SetProjectMembers</code>, <code>AcceptInvitation</code>.</li>\n<li><strong>Check:</strong> a unit test walks the whole permission table for the four roles.</li>\n</ul>\n</dd></dl>",
+          "text": ":domain entities/team/ (Role, Member, Invitation, InvitePreview, MemberEvent, Action), usecases/team/. Permissions.can(role, action, row) is the table of 05 §C as data, including \"own, same day\" (needs createdBy and the creation time). Use cases: LoadMe, ListMembers, InviteMember, CancelInvitation, ChangeRole, RemoveMember, SetProjectMembers, AcceptInvitation. Check: a unit test walks the whole permission table for the four roles."
         }
       ]
     },

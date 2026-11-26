@@ -23,7 +23,7 @@
   },
   "intro": [
     "Sprint S3 · 8h · the app uploads a file straight to S3 with a presigned URL; complete confirms it and issues a verification code — any number of times, same answer.",
-    "iOS side: F06 Upload. Contract: 01-api §7–8. Inside: 03 §2."
+    "iOS side: F06 Upload. Contract: 01-api §G–H. Inside: 03 §B."
   ],
   "sections": [
     {

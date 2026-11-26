@@ -23,7 +23,7 @@
   },
   "intro": [
     "Sprint S4 · 6h · files from 5 MiB upload in 8 MiB parts; expired part URLs are refreshed; an abort frees every part.",
-    "iOS side: F07 Resumable upload. Contract: 01-api §7.2–7.5. Flow: 03 §2."
+    "iOS side: F07 Resumable upload. Contract: 01-api §G.II–G.V. Flow: 03 §B."
   ],
   "sections": [
     {

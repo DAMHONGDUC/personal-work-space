@@ -23,7 +23,7 @@
   },
   "intro": [
     "Sprint S8 · 3h · each app registers its Firebase Cloud Messaging (FCM) token; when the last upload of a session is verified, the user's phones get one push that opens that session.",
-    "App side: iOS F16 · Android F16. Contract: 01-api §10. Why FCM: B09."
+    "App side: iOS F16 · Android F16. Contract: 01-api §J. Why FCM: B09."
   ],
   "sections": [
     {
