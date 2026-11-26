@@ -125,11 +125,12 @@ export function SeriesContents({
           sidebar
             ? `relative -ml-px block rounded-r-md border-l-2 border-transparent py-1 pr-2 text-[0.9375rem] leading-6 transition-colors duration-200 ${
                 nested ? "pl-7" : "pl-4"
-              } ${here ? "font-semibold" : "text-muted hover:border-foreground/25 hover:text-foreground"}`
+              } ${here ? "" : "text-muted hover:border-foreground/25 hover:text-foreground"}`
             : `relative block rounded-lg px-3 py-1.5 text-sm transition-colors ${
-                here ? "font-medium" : "text-muted hover:bg-muted-surface hover:text-foreground"
+                here ? "" : "text-muted hover:bg-muted-surface hover:text-foreground"
               }`
         }
+        // Selected by colour only, never weight, so the text keeps its width.
         // The tint and bar are the list's SlidingMarker, which slides here from the last page's link.
         style={here ? { color: AppColors.DOCS } : undefined}
       >
@@ -178,7 +179,7 @@ export function SeriesContents({
               : "rounded-lg px-3 py-1.5 text-sm"
           } ${
             holds
-              ? "font-semibold text-white"
+              ? "text-white"
               : `text-muted hover:text-foreground ${sidebar ? "border-transparent hover:border-foreground/25" : "hover:bg-muted-surface"}`
           }`}
           // The sprint the reader is in is filled with the accent, so it reads

@@ -57,7 +57,8 @@ export function PolicyNav({
               }}
               aria-current={isActive ? "location" : undefined}
               className={`relative -ml-px flex gap-1 rounded-r-md border-l-2 border-transparent py-1 pr-2 pl-4 text-sm leading-6 transition-colors ${
-                isActive ? "font-semibold" : "text-muted hover:border-foreground/25 hover:text-foreground"
+                // Selected by colour only, never weight, so the text keeps its width.
+                isActive ? "" : "text-muted hover:border-foreground/25 hover:text-foreground"
               }`}
               style={isActive ? { color: accent } : undefined}
             >
