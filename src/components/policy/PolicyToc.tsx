@@ -61,9 +61,9 @@ export function SidebarToc({
             sections read as that page's children. */}
         <nav
           aria-label="On this page"
-          className={`flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto border-l border-border-soft [scrollbar-width:thin] ${
-            children ? "ml-4" : ""
-          }`}
+          className={`flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto border-border-soft [scrollbar-width:thin] ${
+            framed ? "rounded-xl border pb-2" : "border-l"
+          } ${children ? "ml-4" : ""}`}
         >
           <PanelHeading accent={accent}>On this page</PanelHeading>
           <PolicyNav items={items} accent={accent} numbered={numbered} />

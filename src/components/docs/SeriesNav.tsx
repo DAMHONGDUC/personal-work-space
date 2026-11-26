@@ -251,7 +251,7 @@ export function SeriesContents({
               data-panel={panel.name}
               data-scroll-panel
               // A named panel keeps one height whatever is folded; a lone list is capped instead.
-              className={`flex shrink-0 flex-col gap-3 overflow-y-auto border-l border-border-soft [scrollbar-width:thin] ${
+              className={`flex shrink-0 flex-col gap-3 overflow-y-auto rounded-xl border border-border-soft pb-2 [scrollbar-width:thin] ${
                 panel.name ? "h-[45vh]" : "max-h-[40vh]"
               }`}
             >
