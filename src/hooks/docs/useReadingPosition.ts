@@ -48,7 +48,8 @@ function measure(sectionIds: string[]): ReadingPosition | null {
  * Saves on scroll and when the page is left. Returns the position found on
  * arrival — `null` once the reader has moved on to it, dismissed it, or when
  * there is nothing worth offering (the first section, or a guide read to the
- * end) — and the two things the offer can do.
+ * end) — and the two things the offer can do. `last` stays set for the
+ * whole visit, so a control can go back to it at any time.
  */
 export function useReadingPosition(slug: string, sectionIds: string[]) {
   const raw = useSyncExternalStore(
@@ -110,5 +111,7 @@ export function useReadingPosition(slug: string, sectionIds: string[]) {
 
   const dismiss = useCallback(() => setClosed(true), []);
 
-  return { offer, resume, dismiss };
+  const last = saved && index > 0 ? saved : null;
+
+  return { offer, last, resume, dismiss };
 }

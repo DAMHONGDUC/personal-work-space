@@ -9,6 +9,7 @@ import { LanguageSwitch } from "@/components/docs/LanguageSwitch";
 import { ResumeReading } from "@/components/docs/ResumeReading";
 import { SeriesHub } from "@/components/docs/SeriesHub";
 import { SidePanelToggle } from "@/components/docs/SidePanelToggle";
+import { ContinueReading } from "@/components/docs/ContinueReading";
 import { HeaderSlot } from "@/components/layout/HeaderSlot";
 import { SeriesContents, SeriesPager, SeriesShortcuts } from "@/components/docs/SeriesNav";
 import { MobileToc, SidebarToc } from "@/components/policy/PolicyToc";
@@ -73,17 +74,17 @@ export function DocArticle({
   // Where the reader left this guide last time, offered back on arrival.
   const reading = useReadingPosition(doc.slug, toc.map((item) => item.id));
   const resumeAt = reading.offer && doc.sections.find((section) => section.id === reading.offer!.section);
+  const lastAt = reading.last && doc.sections.find((section) => section.id === reading.last!.section);
 
   return (
     <>
       <ReadingProgress accent={AppColors.DOCS} />
 
-      {/* The hub has no side panel to fold. */}
-      {!doc.hub && (
-        <HeaderSlot>
-          <SidePanelToggle collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
-        </HeaderSlot>
-      )}
+      {/* The detail header's controls; the hub has no side panel to fold. */}
+      <HeaderSlot>
+        {!doc.hub && <SidePanelToggle collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />}
+        {lastAt && <ContinueReading section={lastAt.title} lang={lang} onResume={reading.resume} />}
+      </HeaderSlot>
 
       <DocHero
         doc={doc}
