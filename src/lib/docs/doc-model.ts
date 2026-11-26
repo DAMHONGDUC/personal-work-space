@@ -33,6 +33,7 @@ export const LANGUAGE_LABELS: Record<Lang, string> = {
  * search narrows further by any name a guide mentions.
  */
 export const DOC_TOPICS = [
+  "sitelog",
   "react-native",
   "flutter",
   "ios",
@@ -46,6 +47,7 @@ export const DOC_TOPICS = [
 export type DocTopic = (typeof DOC_TOPICS)[number];
 
 export const TOPIC_LABELS: Record<DocTopic, Record<Lang, string>> = {
+  sitelog: { en: "SiteLog", vi: "SiteLog" },
   "react-native": { en: "React Native", vi: "React Native" },
   flutter: { en: "Flutter", vi: "Flutter" },
   ios: { en: "iOS", vi: "iOS" },
@@ -172,6 +174,12 @@ export type DocData = {
    */
   series?: DocSeriesRef;
   /**
+   * Set on a series' hub page: one card per panel, drawn in place of the
+   * sections. Each card's section holds its description for the index and the
+   * search.
+   */
+  hub?: HubCard[];
+  /**
    * The languages the guide is written in, when it is not every language. A
    * synced guide is English only: the switch is hidden and every language's
    * slot holds the same document.
@@ -203,6 +211,14 @@ export type DocSeriesRef = {
   group?: string;
   /** This page is its group's overview: the navigation shows it as the group's heading. */
   opensGroup?: boolean;
+};
+
+/** One card of a series' hub page: a panel, and what it holds. */
+export type HubCard = {
+  /** The panel's name, as the series' pages carry it. */
+  panel: string;
+  icon: string;
+  description: string;
 };
 
 /** One page of a series as its navigation needs it: every language's title. */
