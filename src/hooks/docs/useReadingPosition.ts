@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
 import {
   parsePosition,
   readStoredPosition,
@@ -42,13 +42,11 @@ function measure(sectionIds: string[]): ReadingPosition | null {
 }
 
 /**
- * Remembers where the reader is in a guide, and offers it back next time.
+ * Remembers where the reader is in a guide, to the pixel within its section.
  *
- * Saves on scroll and when the page is left. Returns the position found on
- * arrival — `null` once the reader has moved on to it, dismissed it, or when
- * there is nothing worth offering (the first section, or a guide read to the
- * end) — and the two things the offer can do. `last` stays set for the
- * whole visit, so a control can go back to it at any time.
+ * Saves on scroll and when the page is left. Returns `last`, the place found
+ * on arrival — set for the whole visit, `null` at the very top — and
+ * `resume`, which jumps straight back to it.
  */
 export function useReadingPosition(slug: string, sectionIds: string[]) {
   const raw = useSyncExternalStore(
@@ -60,8 +58,6 @@ export function useReadingPosition(slug: string, sectionIds: string[]) {
     () => null,
   );
   const saved = useMemo(() => parsePosition(raw), [raw]);
-  const [closed, setClosed] = useState(false);
-  const [reached, setReached] = useState(-1);
 
   // Depend on the joined key so a new array with the same ids does not re-run.
   const key = sectionIds.join("|");
@@ -74,7 +70,6 @@ export function useReadingPosition(slug: string, sectionIds: string[]) {
       const now = measure(ids);
       if (!now) return;
       writePosition(slug, now);
-      setReached(ids.indexOf(now.section));
     };
     const onScroll = () => {
       window.clearTimeout(timer);
@@ -93,27 +88,23 @@ export function useReadingPosition(slug: string, sectionIds: string[]) {
     };
   }, [slug, key]);
 
+  // Anywhere past the very top of the guide is a place worth going back to.
   const index = saved ? sectionIds.indexOf(saved.section) : -1;
-  const offer = saved && !saved.done && index > 0 && !closed && reached < index ? saved : null;
+  const last = saved && index >= 0 && (index > 0 || saved.offset > 0) ? saved : null;
 
   /**
-   * Jumps straight back to the saved place — no scroll through the page in
-   * between — and returns the section it landed in, for the page to animate.
+   * Jumps straight back to the saved place, to the pixel — no scroll through
+   * the page in between.
    */
-  const resume = useCallback((): HTMLElement | null => {
-    if (!saved) return null;
-    setClosed(true);
+  const resume = useCallback((): boolean => {
+    if (!saved) return false;
     const section = document.getElementById(saved.section);
-    if (!section) return null;
+    if (!section) return false;
     // Put the section's top back where it was: `offset` above the line.
     const top = section.getBoundingClientRect().top;
     window.scrollBy({ top: top - (HEADER_LINE - saved.offset), behavior: "instant" });
-    return section;
+    return true;
   }, [saved]);
 
-  const dismiss = useCallback(() => setClosed(true), []);
-
-  const last = saved && index > 0 ? saved : null;
-
-  return { offer, last, resume, dismiss };
+  return { last, resume };
 }

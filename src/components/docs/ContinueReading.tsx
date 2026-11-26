@@ -7,17 +7,17 @@ const LABELS = {
 } satisfies Record<string, Record<Lang, string>>;
 
 /**
- * In the detail header: back to where the reader stopped in this guide last
- * time, at any point of the visit. Drawn only when there is such a place.
+ * In the detail header: back to the exact place the reader stopped in this
+ * guide last time, at any point of the visit. Drawn only when there is one.
  */
-export function ContinueReading({ section, lang, onResume }: { section: string; lang: Lang; onResume: () => void }) {
+export function ContinueReading({ lang, onResume }: { lang: Lang; onResume: () => void }) {
   const label = LABELS.resume[lang];
 
   return (
     <button
       type="button"
       onClick={onResume}
-      title={`${label}: ${section}`}
+      title={label}
       className="flex h-8 shrink-0 items-center gap-2 rounded-lg border px-2.5 text-sm transition-colors duration-200 hover:bg-[var(--resume-tint)]"
       style={
         {

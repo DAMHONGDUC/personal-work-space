@@ -6,7 +6,6 @@ import { ReadingProgress } from "@/components/shared/ReadingProgress";
 import { DocBlocks } from "@/components/docs/DocBlocks";
 import { DocHero } from "@/components/docs/DocHero";
 import { LanguageSwitch } from "@/components/docs/LanguageSwitch";
-import { ResumeReading } from "@/components/docs/ResumeReading";
 import { SeriesHub } from "@/components/docs/SeriesHub";
 import { SidePanelToggle } from "@/components/docs/SidePanelToggle";
 import { ContinueReading } from "@/components/docs/ContinueReading";
@@ -43,8 +42,8 @@ import { AppTextStyles } from "@/lib/design/app-text-styles";
  * (when the guide is one page of a series) above the page's own sections. On
  * smaller screens, which have no panel, the series is a card above the intro
  * and the sections a collapsed list. The previous and next page are linked
- * below the last section. The page remembers where the reader stopped and,
- * next time, offers to go back there.
+ * below the last section. The page remembers where the reader stopped, and
+ * the header's "Continue reading" goes back there.
  *
  * A series' hub page is the parent of its panels: its cards, one per panel,
  * take the whole width, with no contents column, panel tabs or pager.
@@ -73,13 +72,13 @@ export function DocArticle({
     title: section.title,
   }));
 
-  // Where the reader left this guide last time, offered back on arrival.
+  // Where the reader left this guide last time, for the header's Continue reading.
   const reading = useReadingPosition(doc.slug, toc.map((item) => item.id));
-  const resumeAt = reading.offer && doc.sections.find((section) => section.id === reading.offer!.section);
-  const lastAt = reading.last && doc.sections.find((section) => section.id === reading.last!.section);
-  // Back to where the reader stopped: an instant jump, then the body fades up
-  // and the section glows, instead of scrolling through everything between.
-  const continueReading = () => playArrival(body.current, reading.resume(), AppColors.tint(AppColors.DOCS, 12));
+  // Back to where the reader stopped: an instant jump, then the body fades up,
+  // instead of scrolling through everything between.
+  const continueReading = () => {
+    if (reading.resume()) playArrival(body.current);
+  };
 
   return (
     <>
@@ -92,7 +91,7 @@ export function DocArticle({
       </HeaderSlot>
       <HeaderSlot side="end">
         {!doc.hub && <SidePanelToggle collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />}
-        {lastAt && <ContinueReading section={lastAt.title} lang={lang} onResume={continueReading} />}
+        {reading.last && <ContinueReading lang={lang} onResume={continueReading} />}
       </HeaderSlot>
 
       <DocHero
@@ -181,14 +180,6 @@ export function DocArticle({
         </main>
       )}
 
-      {resumeAt && (
-        <ResumeReading
-          section={resumeAt.title}
-          lang={lang}
-          onResume={continueReading}
-          onDismiss={reading.dismiss}
-        />
-      )}
     </>
   );
 }

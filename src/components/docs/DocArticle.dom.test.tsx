@@ -101,49 +101,49 @@ describe("DocArticle", () => {
     const longer: Record<Lang, Doc> = { en: long("en"), vi: long("vi") };
     const store = (value: object) =>
       window.localStorage.setItem("docs-position:guide", JSON.stringify(value));
-    const bar = () => document.body.querySelector('[role="status"]');
+    // The header's slot, where Continue reading is drawn.
+    let slot: HTMLDivElement;
+    beforeEach(() => {
+      slot = document.createElement("div");
+      slot.id = HEADER_SLOTS.end;
+      document.body.appendChild(slot);
+    });
+    afterEach(() => slot.remove());
+    const continueButton = () =>
+      [...slot.querySelectorAll("button")].find((button) => button.textContent === "Continue reading");
 
-    it("offers to go back to the section the reader was in", () => {
+    it("offers no bar at the foot of the window, only the header's button", () => {
       store({ section: "release", offset: 120, done: false });
       render(longer);
 
-      expect(bar()?.textContent).toContain("English release");
+      expect(document.body.querySelector('[role="status"]')).toBeNull();
+      expect(continueButton()).toBeDefined();
     });
 
-    it("jumps straight back there when asked, and puts the offer away", () => {
+    it("jumps straight back to the exact place, in one instant move", () => {
       const scrollBy = vi.fn();
       window.scrollBy = scrollBy as unknown as typeof window.scrollBy;
       store({ section: "release", offset: 120, done: false });
-      render(longer);
+      const page = render(longer);
+      page.querySelector<HTMLElement>("#release")!.getBoundingClientRect = () => ({ top: 900 }) as DOMRect;
 
-      const resume = [...bar()!.querySelectorAll("button")].find((button) => button.textContent === "Continue");
-      act(() => resume!.click());
+      act(() => continueButton()!.click());
 
-      // One instant jump, no smooth scroll through the page in between.
+      // The section's top lands 120px above the header line (at 0), as it was.
       expect(scrollBy).toHaveBeenCalledTimes(1);
-      expect(scrollBy.mock.calls[0][0]).toMatchObject({ behavior: "instant" });
-      expect(bar()).toBeNull();
+      expect(scrollBy.mock.calls[0][0]).toEqual({ top: 900, behavior: "instant" });
     });
 
-    it("puts the offer away when dismissed", () => {
-      store({ section: "release", offset: 0, done: false });
-      render(longer);
-
-      act(() => bar()!.querySelector<HTMLButtonElement>('button[aria-label="Dismiss"]')!.click());
-
-      expect(bar()).toBeNull();
-    });
-
-    it("offers nothing for the first section or a guide read to the end", () => {
+    it("goes back anywhere past the very top, even in the first section", () => {
       store({ section: "setup", offset: 400, done: false });
       render(longer);
-      expect(bar()).toBeNull();
+      expect(continueButton()).toBeDefined();
       act(() => root.unmount());
       container.remove();
 
-      store({ section: "release", offset: 0, done: true });
+      store({ section: "setup", offset: 0, done: false });
       render(longer);
-      expect(bar()).toBeNull();
+      expect(continueButton()).toBeUndefined();
     });
 
     it("saves where the reader is as they scroll", () => {
