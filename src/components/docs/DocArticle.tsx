@@ -8,12 +8,14 @@ import { DocHero } from "@/components/docs/DocHero";
 import { LanguageSwitch } from "@/components/docs/LanguageSwitch";
 import { ResumeReading } from "@/components/docs/ResumeReading";
 import { SeriesHub } from "@/components/docs/SeriesHub";
+import { SidePanelToggle } from "@/components/docs/SidePanelToggle";
 import { SeriesContents, SeriesPager, SeriesShortcuts } from "@/components/docs/SeriesNav";
 import { MobileToc, SidebarToc } from "@/components/policy/PolicyToc";
 import { Prose } from "@/components/policy/Prose";
 import { Section } from "@/components/policy/Section";
 import { useDocLanguage } from "@/hooks/docs/useDocLanguage";
 import { useReadingPosition } from "@/hooks/docs/useReadingPosition";
+import { useSidePanel } from "@/hooks/docs/useSidePanel";
 import { useSectionLinks } from "@/hooks/scroll/useSectionLinks";
 import {
   type Lang,
@@ -51,6 +53,7 @@ export function DocArticle({
   series?: SeriesPage[];
 }) {
   const [chosen, setLang] = useDocLanguage(versions.en.defaultLang);
+  const [collapsed, setCollapsed] = useSidePanel();
   // The body's own #section links scroll like the contents list does.
   const body = useRef<HTMLDivElement>(null);
   useSectionLinks(body);
@@ -104,14 +107,34 @@ export function DocArticle({
         <main lang={lang} className={`${AppSpacings.CONTAINER} ${AppSpacings.AFTER_HERO} ${AppSpacings.PAGE_BOTTOM}`}>
           <MobileToc items={toc} accent={AppColors.DOCS} numbered={numbered} />
 
-          <div className="grid gap-12 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12">
-            {/* Keyed by page, so moving through a series starts the panel at
-                the top, on the new page's first contents entry. */}
-            <SidebarToc key={doc.slug} items={toc} accent={AppColors.DOCS} numbered={numbered} framed>
-              {series && (
-                <SeriesContents pages={series} current={doc.slug} lang={lang} variant="sidebar" />
-              )}
-            </SidebarToc>
+          {/* Folded, the panel's column narrows to its toggle and the body takes the room. */}
+          <div
+            className={`grid gap-12 lg:gap-12 ${
+              collapsed ? "lg:grid-cols-[2.5rem_minmax(0,1fr)]" : "lg:grid-cols-[18rem_minmax(0,1fr)]"
+            }`}
+          >
+            {collapsed ? (
+              <aside className="hidden lg:block">
+                <div className="sticky top-24">
+                  <SidePanelToggle collapsed onToggle={() => setCollapsed(false)} />
+                </div>
+              </aside>
+            ) : (
+              // Keyed by page, so moving through a series starts the panel at
+              // the top, on the new page's first contents entry.
+              <SidebarToc
+                key={doc.slug}
+                items={toc}
+                accent={AppColors.DOCS}
+                numbered={numbered}
+                framed
+                toolbar={<SidePanelToggle collapsed={false} onToggle={() => setCollapsed(true)} />}
+              >
+                {series && (
+                  <SeriesContents pages={series} current={doc.slug} lang={lang} variant="sidebar" />
+                )}
+              </SidebarToc>
+            )}
 
             {/* Keyed by page, so opening another guide plays its body in afresh. */}
             <div key={`body-${doc.slug}`} ref={body} className="doc-content-in flex min-w-0 flex-col gap-14">

@@ -238,6 +238,21 @@ describe("DocArticle", () => {
     });
   });
 
+  it("folds the side panel away to a toggle, remembers it, and brings it back", () => {
+    const page = render();
+    const toggle = () => page.querySelector<HTMLButtonElement>("aside button[aria-expanded]")!;
+
+    expect(page.querySelector('aside nav[aria-label="On this page"]')).not.toBeNull();
+    act(() => toggle().click());
+    expect(page.querySelector('aside nav[aria-label="On this page"]')).toBeNull();
+    expect(toggle().getAttribute("aria-label")).toBe("Show menu");
+    expect(window.localStorage.getItem("docs-side-panel")).toBe("collapsed");
+
+    act(() => toggle().click());
+    expect(page.querySelector('aside nav[aria-label="On this page"]')).not.toBeNull();
+    expect(window.localStorage.getItem("docs-side-panel")).toBeNull();
+  });
+
   describe("as one page of a series", () => {
     const series: SeriesPage[] = [
       { slug: "intro", part: 0, title: { en: "The path", vi: "Lộ trình" } },
