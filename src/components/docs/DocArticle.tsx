@@ -11,6 +11,7 @@ import { SeriesHub } from "@/components/docs/SeriesHub";
 import { SidePanelToggle } from "@/components/docs/SidePanelToggle";
 import { ContinueReading } from "@/components/docs/ContinueReading";
 import { HeaderSlot } from "@/components/layout/HeaderSlot";
+import { DocHeaderTitle } from "@/components/docs/DocHeaderTitle";
 import { SeriesContents, SeriesPager, SeriesShortcuts } from "@/components/docs/SeriesNav";
 import { MobileToc, SidebarToc } from "@/components/policy/PolicyToc";
 import { Prose } from "@/components/policy/Prose";
@@ -80,8 +81,12 @@ export function DocArticle({
     <>
       <ReadingProgress accent={AppColors.DOCS} />
 
-      {/* The detail header's controls; the hub has no side panel to fold. */}
-      <HeaderSlot>
+      {/* The detail header: the guide's title on the left, its controls on the
+          right; the hub has no side panel to fold. */}
+      <HeaderSlot side="start">
+        <DocHeaderTitle title={doc.title} lang={lang} />
+      </HeaderSlot>
+      <HeaderSlot side="end">
         {!doc.hub && <SidePanelToggle collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />}
         {lastAt && <ContinueReading section={lastAt.title} lang={lang} onResume={reading.resume} />}
       </HeaderSlot>
