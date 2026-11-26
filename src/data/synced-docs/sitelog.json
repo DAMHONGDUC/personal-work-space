@@ -14,8 +14,7 @@
   "series": {
     "id": "sitelog",
     "part": 0,
-    "name": "SiteLog",
-    "panel": "Overview"
+    "name": "SiteLog"
   },
   "hub": [
     {
