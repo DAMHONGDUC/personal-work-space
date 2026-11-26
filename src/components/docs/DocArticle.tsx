@@ -74,7 +74,7 @@ export function DocArticle({
   }));
 
   // Where the reader left this guide last time, for the header's Continue reading.
-  const reading = useReadingPosition(doc.slug, toc.map((item) => item.id));
+  const reading = useReadingPosition(doc.slug);
   // Back to where the reader stopped: an instant jump, then the body fades up,
   // instead of scrolling through everything between.
   const continueReading = () => {

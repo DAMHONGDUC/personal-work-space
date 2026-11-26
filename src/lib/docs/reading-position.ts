@@ -1,19 +1,14 @@
 /**
  * Where a reader left a guide, kept in their own browser.
  *
- * Stored per guide as the section they were in and how far into it, not as a
- * page offset: the page's length changes with the language and the window, a
- * section's id does not. Only this browser ever sees it — the site is static
- * and sends it nowhere.
+ * Stored per guide as the exact scroll coordinate they stopped at, so going
+ * back lands on that very line, not at the top of its section. Only this
+ * browser ever sees it — the site is static and sends it nowhere.
  */
 
 export type ReadingPosition = {
-  /** Id of the section the reader was in. */
-  section: string;
-  /** How far past the section's top, in pixels, the reader had scrolled. */
-  offset: number;
-  /** They reached the end of the guide; there is nothing to pick up. */
-  done: boolean;
+  /** How far down the page the reader had scrolled, in pixels. */
+  y: number;
 };
 
 const key = (slug: string) => `docs-position:${slug}`;
@@ -28,14 +23,17 @@ export function readStoredPosition(slug: string): string | null {
   }
 }
 
-/** A stored value, checked; anything malformed reads as nothing saved. */
+/**
+ * A stored value, checked; anything malformed — including a position saved
+ * by section before coordinates were kept — reads as nothing saved.
+ */
 export function parsePosition(raw: string | null): ReadingPosition | null {
   if (!raw) return null;
 
   try {
     const value = JSON.parse(raw) as Partial<ReadingPosition>;
-    if (typeof value.section !== "string" || typeof value.offset !== "number") return null;
-    return { section: value.section, offset: Math.max(0, value.offset), done: value.done === true };
+    if (typeof value.y !== "number" || !Number.isFinite(value.y)) return null;
+    return { y: Math.max(0, Math.round(value.y)) };
   } catch {
     return null;
   }

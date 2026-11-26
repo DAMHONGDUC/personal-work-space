@@ -113,62 +113,58 @@ describe("DocArticle", () => {
       [...slot.querySelectorAll("button")].find((button) => button.textContent === "Continue reading");
 
     it("offers no bar at the foot of the window, only the header's button", () => {
-      store({ section: "release", offset: 120, done: false });
+      store({ y: 2400 });
       render(longer);
 
       expect(document.body.querySelector('[role="status"]')).toBeNull();
       expect(continueButton()).toBeDefined();
     });
 
-    it("jumps straight back to the exact place, in one instant move", () => {
-      const scrollBy = vi.fn();
-      window.scrollBy = scrollBy as unknown as typeof window.scrollBy;
-      store({ section: "release", offset: 120, done: false });
-      const page = render(longer);
-      page.querySelector<HTMLElement>("#release")!.getBoundingClientRect = () => ({ top: 900 }) as DOMRect;
+    it("jumps straight back to the exact coordinate, in one instant move", () => {
+      const scrollTo = vi.fn();
+      window.scrollTo = scrollTo as unknown as typeof window.scrollTo;
+      store({ y: 2400 });
+      render(longer);
 
       act(() => continueButton()!.click());
 
-      // The section's top lands 120px above the header line (at 0), as it was.
-      expect(scrollBy).toHaveBeenCalledTimes(1);
-      expect(scrollBy.mock.calls[0][0]).toEqual({ top: 900, behavior: "instant" });
+      expect(scrollTo).toHaveBeenCalledTimes(1);
+      expect(scrollTo.mock.calls[0][0]).toEqual({ top: 2400, behavior: "instant" });
     });
 
-    it("goes back anywhere past the very top, even in the first section", () => {
-      store({ section: "setup", offset: 400, done: false });
+    it("goes back anywhere past the very top, and ignores a position saved by section", () => {
+      store({ y: 40 });
       render(longer);
       expect(continueButton()).toBeDefined();
       act(() => root.unmount());
       container.remove();
 
-      store({ section: "setup", offset: 0, done: false });
+      store({ y: 0 });
+      render(longer);
+      expect(continueButton()).toBeUndefined();
+      act(() => root.unmount());
+      container.remove();
+
+      store({ section: "release", offset: 120, done: false });
       render(longer);
       expect(continueButton()).toBeUndefined();
     });
 
-    it("saves where the reader is as they scroll", () => {
+    it("saves the scroll coordinate as the reader scrolls", () => {
       vi.useFakeTimers();
       try {
-        const page = render(longer);
-        // A long page, not scrolled to its end.
-        Object.defineProperty(document.documentElement, "scrollHeight", { configurable: true, value: 5000 });
-        // "signing" has passed under the header line, 300px ago; "release" has not.
-        page.querySelector<HTMLElement>("#setup")!.getBoundingClientRect = () => ({ top: -900 }) as DOMRect;
-        page.querySelector<HTMLElement>("#signing")!.getBoundingClientRect = () => ({ top: -180 }) as DOMRect;
-        page.querySelector<HTMLElement>("#release")!.getBoundingClientRect = () => ({ top: 700 }) as DOMRect;
+        render(longer);
+        Object.defineProperty(window, "scrollY", { configurable: true, value: 1837.4 });
 
         act(() => {
           window.dispatchEvent(new Event("scroll"));
           vi.advanceTimersByTime(400);
         });
 
-        expect(JSON.parse(window.localStorage.getItem("docs-position:guide")!)).toEqual({
-          section: "signing",
-          offset: 300,
-          done: false,
-        });
+        expect(JSON.parse(window.localStorage.getItem("docs-position:guide")!)).toEqual({ y: 1837 });
       } finally {
         vi.useRealTimers();
+        Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
       }
     });
   });

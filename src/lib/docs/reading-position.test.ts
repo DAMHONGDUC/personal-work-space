@@ -5,20 +5,21 @@ import { parsePosition, readStoredPosition, writePosition } from "@/lib/docs/rea
 beforeEach(() => window.localStorage.clear());
 
 describe("reading position", () => {
-  it("round-trips through storage, one entry per guide", () => {
-    writePosition("ssh-git", { section: "agent", offset: 240, done: false });
+  it("round-trips the scroll coordinate through storage, one entry per guide", () => {
+    writePosition("ssh-git", { y: 2480 });
 
-    expect(parsePosition(readStoredPosition("ssh-git"))).toEqual({ section: "agent", offset: 240, done: false });
+    expect(parsePosition(readStoredPosition("ssh-git"))).toEqual({ y: 2480 });
     expect(readStoredPosition("xcode-setup")).toBeNull();
   });
 
-  it("reads anything malformed as nothing saved", () => {
+  it("reads anything malformed, or saved by section, as nothing saved", () => {
     expect(parsePosition("not json")).toBeNull();
-    expect(parsePosition('{"offset":3}')).toBeNull();
+    expect(parsePosition('{"section":"agent","offset":240}')).toBeNull();
     expect(parsePosition(null)).toBeNull();
   });
 
-  it("never stores a negative offset", () => {
-    expect(parsePosition('{"section":"a","offset":-50}')).toEqual({ section: "a", offset: 0, done: false });
+  it("never reads a negative or fractional coordinate", () => {
+    expect(parsePosition('{"y":-50}')).toEqual({ y: 0 });
+    expect(parsePosition('{"y":120.6}')).toEqual({ y: 121 });
   });
 });
