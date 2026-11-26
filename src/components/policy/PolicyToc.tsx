@@ -54,7 +54,8 @@ export function SidebarToc({
           className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto border-l border-border-soft [scrollbar-width:thin]"
         >
           <PanelHeading accent={accent}>On this page</PanelHeading>
-          <PolicyNav items={items} accent={accent} numbered={numbered} />
+          {/* Under a series list, the page's sections read as its children. */}
+          <PolicyNav items={items} accent={accent} numbered={numbered} nested={Boolean(children)} />
         </nav>
       </div>
     </aside>
