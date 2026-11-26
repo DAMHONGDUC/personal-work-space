@@ -10,11 +10,13 @@ export type SeriesPanel = { name?: string; items: SeriesItem[] };
  * A series' pages, in reading order, as its navigation draws them: split into
  * panels, and within a panel into loose pages and groups. A run of pages with
  * the same panel or group is one block; the page that opens a group heads it.
+ * A hub is the panels' parent, not a page of any of them, and is left out.
  */
 export function seriesPanels(pages: SeriesPage[]): SeriesPanel[] {
   const panels: SeriesPanel[] = [];
 
   for (const page of pages) {
+    if (page.hub) continue;
     let panel = panels.at(-1);
     if (!panel || panel.name !== page.panel) {
       panel = { name: page.panel, items: [] };
@@ -69,7 +71,8 @@ export function seriesTrail(pages: SeriesPage[], current: string): SeriesCrumb[]
   const position = panels.findIndex((panel) =>
     panel.items.some((item) => ("page" in item ? item.page.slug === current : groupHolds(item.group, current))),
   );
-  if (position > 0 && panels[position].name) {
+  // Under a hub every panel is named, the first too: the hub is in none.
+  if ((position > 0 || pages[0].hub) && panels[position]?.name) {
     trail.push({ page: panelStart(panels[position]), label: panels[position].name });
   }
 
@@ -86,13 +89,9 @@ export type HubEntry = { label: string; page: SeriesPage };
 /** A hub card with what it opens: its panel's first page, page count and entries. */
 export type HubPanel = { card: HubCard; start: SeriesPage; pages: number; entries: HubEntry[] };
 
-/**
- * The cards of a hub page, each matched to its panel. The hub page itself is
- * left out of the panel it sits in, so that card opens on real content. A card
- * whose panel has no other page is dropped.
- */
-export function hubPanels(cards: HubCard[], pages: SeriesPage[], hub: string, lang: Lang): HubPanel[] {
-  const panels = seriesPanels(pages.filter((page) => page.slug !== hub));
+/** The cards of a hub page, each matched to its panel; a card with no panel is dropped. */
+export function hubPanels(cards: HubCard[], pages: SeriesPage[], lang: Lang): HubPanel[] {
+  const panels = seriesPanels(pages);
 
   return cards.flatMap((card) => {
     const panel = panels.find((entry) => entry.name === card.panel);

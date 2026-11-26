@@ -7,8 +7,8 @@ import { AppColors } from "@/lib/design/app-colors";
 import { AppTextStyles } from "@/lib/design/app-text-styles";
 
 /**
- * A series' hub page: one card per panel ("Overview", "Backend", "Android",
- * "iOS"), each opening on its panel's first page and listing its pages and
+ * A series' hub page, the parent of its panels: one card per panel
+ * ("Overview", "Backend", "Android", "iOS"), each opening on its panel's first page and listing its pages and
  * groups as their own links, like a guide card in the index lists sections.
  *
  * Each card carries the id of the section that describes it, so the index
@@ -18,18 +18,16 @@ export function SeriesHub({
   cards,
   sections,
   pages,
-  current,
   lang,
 }: {
   cards: HubCard[];
   sections: DocSection[];
   pages: SeriesPage[];
-  current: string;
   lang: Lang;
 }) {
   return (
     <div className="grid gap-6 md:grid-cols-2">
-      {hubPanels(cards, pages, current, lang).map(({ card, start, pages: count, entries }) => (
+      {hubPanels(cards, pages, lang).map(({ card, start, pages: count, entries }) => (
         <article
           key={card.panel}
           id={sections.find((section) => section.title === card.panel)?.id}

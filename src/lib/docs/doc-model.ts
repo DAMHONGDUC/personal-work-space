@@ -175,7 +175,7 @@ export type DocData = {
   series?: DocSeriesRef;
   /**
    * Set on a series' hub page: one card per panel, drawn in place of the
-   * sections. Each card's section holds its description for the index and the
+   * sections. The hub is the panels' parent and sits in none of them. Each card's section holds its description for the index and the
    * search.
    */
   hub?: HubCard[];
@@ -234,6 +234,8 @@ export type SeriesPage = {
   opensGroup?: boolean;
   /** The page's first section, where a link from the series list lands. */
   firstSection?: string;
+  /** The series' hub: the parent of every panel, so in none of them. */
+  hub?: boolean;
 };
 
 /** One guide in one language. The slug comes from the filename. */

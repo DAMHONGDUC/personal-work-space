@@ -148,6 +148,7 @@ export function getDocSeries(id: string): SeriesPage[] {
       group: bundle.versions.en.series!.group,
       opensGroup: bundle.versions.en.series!.opensGroup,
       firstSection: bundle.versions.en.sections[0]?.id,
+      ...(bundle.versions.en.hub && { hub: true }),
       title: Object.fromEntries(
         LANGUAGES.map((lang) => [lang, bundle.versions[lang].title]),
       ) as Record<Lang, string>,
