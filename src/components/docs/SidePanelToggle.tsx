@@ -1,4 +1,4 @@
-import { TableOfContents } from "lucide-react";
+import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import { AppColors } from "@/lib/design/app-colors";
 
 const HIDE = "Hide menu";
@@ -11,27 +11,26 @@ const SHOW = "Show menu";
  */
 export function SidePanelToggle({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
   const label = collapsed ? SHOW : HIDE;
+  // Points where the panel goes: out to the right when shown, back in from it when folded.
+  const Icon = collapsed ? ChevronsLeft : ChevronsRight;
 
   return (
     <button
       type="button"
       onClick={onToggle}
       aria-expanded={!collapsed}
-      aria-pressed={!collapsed}
       aria-label={label}
       title={label}
       className="hidden size-8 shrink-0 items-center justify-center self-center rounded-lg border transition-colors duration-200 hover:bg-[var(--toggle-tint)] lg:flex"
-      // Pressed while the panel is shown: filled with the accent; folded, only outlined.
       style={
         {
-          color: collapsed ? AppColors.DOCS : "white",
-          backgroundColor: collapsed ? undefined : AppColors.DOCS,
-          borderColor: collapsed ? AppColors.tint(AppColors.DOCS, 35) : AppColors.DOCS,
+          color: AppColors.DOCS,
+          borderColor: AppColors.tint(AppColors.DOCS, 35),
           "--toggle-tint": AppColors.tint(AppColors.DOCS, 15),
         } as React.CSSProperties
       }
     >
-      <TableOfContents aria-hidden className="size-4" />
+      <Icon aria-hidden className="size-4" />
     </button>
   );
 }
