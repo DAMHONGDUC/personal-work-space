@@ -35,11 +35,14 @@ export function SidebarToc({
   items,
   accent,
   numbered,
+  framed = false,
   children,
 }: {
   items: NavItem[];
   accent: string;
   numbered?: boolean;
+  /** Draws the column as one rounded rectangle, as a guide's panel. */
+  framed?: boolean;
   children?: React.ReactNode;
 }) {
   return (
@@ -47,7 +50,12 @@ export function SidebarToc({
       {/* One fixed height for the column: each block above the contents has its
           own and scrolls on its own (`data-scroll-panel`), and the contents
           take the rest, so no block grows or shrinks with what it lists. */}
-      <div data-toc-column className="sticky top-24 flex h-[calc(100vh-7rem)] flex-col gap-8 pb-6">
+      <div
+        data-toc-column
+        className={`sticky top-24 flex h-[calc(100vh-7rem)] flex-col gap-8 ${
+          framed ? "rounded-2xl border border-border-soft bg-surface p-4" : "pb-6"
+        }`}
+      >
         {children}
         {/* Under a series list, the whole block sits 16px in: the page's
             sections read as that page's children. */}
