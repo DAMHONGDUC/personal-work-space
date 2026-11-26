@@ -18,8 +18,7 @@
     "id": "sitelog",
     "part": 90,
     "name": "SiteLog",
-    "panel": "iOS",
-    "group": "Base docs"
+    "panel": "iOS"
   },
   "intro": [
     "Everything around the features: dev tooling, diagnostics, testing, release pipeline, notifications and deep links, profiling.",

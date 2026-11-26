@@ -17,8 +17,7 @@
     "id": "sitelog",
     "part": 43,
     "name": "SiteLog",
-    "panel": "Android",
-    "group": "Base docs"
+    "panel": "Android"
   },
   "intro": [
     "Step-by-step guides, grouped by sprint: one folder per sprint, one guide per feature — same numbers as the iOS guides.",

@@ -18,8 +18,7 @@
     "id": "sitelog",
     "part": 49,
     "name": "SiteLog",
-    "panel": "Android",
-    "group": "Base docs"
+    "panel": "Android"
   },
   "intro": [
     "Everything around the features: dev tooling, diagnostics, testing, release pipeline, push and deep links, profiling.",

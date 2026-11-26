@@ -17,8 +17,7 @@
     "id": "sitelog",
     "part": 84,
     "name": "SiteLog",
-    "panel": "iOS",
-    "group": "Base docs"
+    "panel": "iOS"
   },
   "intro": [
     "Step-by-step guides, grouped by sprint: one folder per sprint, one guide per feature.",

@@ -19,8 +19,7 @@
     "id": "sitelog",
     "part": 8,
     "name": "SiteLog",
-    "panel": "Backend",
-    "group": "Base docs"
+    "panel": "Backend"
   },
   "intro": [
     "How the backend keeps devices in step, accepts files and reports their state. Request and response shapes: 01-api."

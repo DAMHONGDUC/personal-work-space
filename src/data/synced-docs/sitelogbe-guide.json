@@ -18,8 +18,7 @@
     "id": "sitelog",
     "part": 4,
     "name": "SiteLog",
-    "panel": "Backend",
-    "group": "Base docs"
+    "panel": "Backend"
   },
   "intro": [
     "Step-by-step build of the backend, one folder per sprint, one guide per feature. Same sprints and feature numbers as the iOS guides: a feature's app and backend work go in the same sprint.",

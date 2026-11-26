@@ -18,8 +18,7 @@
     "id": "sitelog",
     "part": 86,
     "name": "SiteLog",
-    "panel": "iOS",
-    "group": "Base docs"
+    "panel": "iOS"
   },
   "intro": [
     "What the supervisor does on site: organize the walk, capture, log and verify issues, pin them on plans, mark up photos, run checklists, read measuring tools.",

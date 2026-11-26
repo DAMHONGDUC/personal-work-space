@@ -19,8 +19,7 @@
     "id": "sitelog",
     "part": 5,
     "name": "SiteLog",
-    "panel": "Backend",
-    "group": "Base docs"
+    "panel": "Backend"
   },
   "intro": [
     "What the SiteLog backend does, how it is built and why. The app side: SiteLog iOS · SiteLog Android.",

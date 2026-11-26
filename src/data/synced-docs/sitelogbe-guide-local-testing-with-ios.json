@@ -18,8 +18,7 @@
     "id": "sitelog",
     "part": 12,
     "name": "SiteLog",
-    "panel": "Backend",
-    "group": "Base docs"
+    "panel": "Backend"
   },
   "intro": [
     "Run the backend on your Mac and point the SiteLog app at it, on the simulator or a real iPhone, to test a feature end to end before it reaches staging.",

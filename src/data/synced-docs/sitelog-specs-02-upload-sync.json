@@ -18,8 +18,7 @@
     "id": "sitelog",
     "part": 87,
     "name": "SiteLog",
-    "panel": "iOS",
-    "group": "Base docs"
+    "panel": "iOS"
   },
   "intro": [
     "How bytes and metadata leave the device and reach other devices. What the app calls: 03-backend.md; the server itself: site-log-be.",

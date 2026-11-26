@@ -19,8 +19,7 @@
     "id": "sitelog",
     "part": 6,
     "name": "SiteLog",
-    "panel": "Backend",
-    "group": "Base docs"
+    "panel": "Backend"
   },
   "intro": [
     "Every endpoint and WebSocket message the backend serves. The iOS and Android apps code against this page; the backend tests check it.",

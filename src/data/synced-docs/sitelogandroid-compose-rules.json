@@ -17,8 +17,7 @@
     "id": "sitelog",
     "part": 51,
     "name": "SiteLog",
-    "panel": "Android",
-    "group": "Base docs"
+    "panel": "Android"
   },
   "intro": [
     "Android twin of SwiftUI rules."

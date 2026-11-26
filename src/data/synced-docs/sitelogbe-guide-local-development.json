@@ -18,8 +18,7 @@
     "id": "sitelog",
     "part": 11,
     "name": "SiteLog",
-    "panel": "Backend",
-    "group": "Base docs"
+    "panel": "Backend"
   },
   "intro": [
     "Run the whole backend on your Mac — Postgres, S3 and the API — so the iOS and Android apps can be built against it before staging exists.",

@@ -19,8 +19,7 @@
     "id": "sitelog",
     "part": 7,
     "name": "SiteLog",
-    "panel": "Backend",
-    "group": "Base docs"
+    "panel": "Backend"
   },
   "intro": [
     "PostgreSQL 16. Every change is a numbered file in migrations/, run once, forward only (B08).",

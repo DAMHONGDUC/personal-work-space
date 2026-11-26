@@ -18,8 +18,7 @@
     "id": "sitelog",
     "part": 85,
     "name": "SiteLog",
-    "panel": "iOS",
-    "group": "Base docs"
+    "panel": "iOS"
   },
   "intro": [
     "Product, market, data model, architecture, data flows, infrastructure, conventions.",

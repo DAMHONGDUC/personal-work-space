@@ -18,8 +18,7 @@
     "id": "sitelog",
     "part": 45,
     "name": "SiteLog",
-    "panel": "Android",
-    "group": "Base docs"
+    "panel": "Android"
   },
   "intro": [
     "What the supervisor does on site: organize the walk, capture, log and verify issues, pin them on plans, mark up photos, run checklists, read measuring tools.",

@@ -18,8 +18,7 @@
     "id": "sitelog",
     "part": 44,
     "name": "SiteLog",
-    "panel": "Android",
-    "group": "Base docs"
+    "panel": "Android"
   },
   "intro": [
     "Product, data model, architecture, data flows, infrastructure, conventions and decisions for the Android app.",

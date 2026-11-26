@@ -18,8 +18,7 @@
     "id": "sitelog",
     "part": 88,
     "name": "SiteLog",
-    "panel": "iOS",
-    "group": "Base docs"
+    "panel": "iOS"
   },
   "intro": [
     "What the app calls on the backend, what it sends and gets back, how each call works on the server, and what the app must do with the answer.",

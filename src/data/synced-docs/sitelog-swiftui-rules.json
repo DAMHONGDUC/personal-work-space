@@ -17,8 +17,7 @@
     "id": "sitelog",
     "part": 93,
     "name": "SiteLog",
-    "panel": "iOS",
-    "group": "Base docs"
+    "panel": "iOS"
   },
   "intro": [
     "Small views, minimal state, logic outside the View, styles from the design system, text via keys, meaningful names."

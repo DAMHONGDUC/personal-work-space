@@ -19,8 +19,7 @@
     "id": "sitelog",
     "part": 9,
     "name": "SiteLog",
-    "panel": "Backend",
-    "group": "Base docs"
+    "panel": "Backend"
   },
   "intro": [
     "Every AWS resource, setting and secret of the backend, how a deploy works, and how to run it day to day.",

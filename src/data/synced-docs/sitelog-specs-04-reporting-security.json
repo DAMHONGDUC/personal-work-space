@@ -18,8 +18,7 @@
     "id": "sitelog",
     "part": 89,
     "name": "SiteLog",
-    "panel": "iOS",
-    "group": "Base docs"
+    "panel": "iOS"
   },
   "intro": [
     "The paid deliverable and the protection of the evidence behind it.",

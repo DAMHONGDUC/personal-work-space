@@ -17,8 +17,7 @@
     "id": "sitelog",
     "part": 42,
     "name": "SiteLog",
-    "panel": "Android",
-    "group": "Base docs"
+    "panel": "Android"
   },
   "intro": [
     "Work runs by sprint: 2 weeks each, 1 developer, ~50h. Same sprints and feature numbers as iOS.",

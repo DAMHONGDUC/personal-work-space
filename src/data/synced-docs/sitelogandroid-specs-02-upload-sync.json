@@ -18,8 +18,7 @@
     "id": "sitelog",
     "part": 46,
     "name": "SiteLog",
-    "panel": "Android",
-    "group": "Base docs"
+    "panel": "Android"
   },
   "intro": [
     "How bytes and metadata leave the phone and reach other devices (iOS or Android). What the app calls: 03-backend.md.",
