@@ -259,7 +259,8 @@ export function SeriesContents({
                 panel.name ? "h-[45vh]" : "max-h-[40vh]"
               }`}
             >
-              <PanelHeading accent={AppColors.DOCS}>
+              {/* Same highlight as "On this page" below, so the two blocks read alike. */}
+              <PanelHeading accent={AppColors.DOCS} strong>
                 <span>{heading}</span>
                 {count}
               </PanelHeading>
