@@ -36,6 +36,7 @@ export function SidebarToc({
   accent,
   numbered,
   framed = false,
+  toolbar,
   children,
 }: {
   items: NavItem[];
@@ -43,6 +44,8 @@ export function SidebarToc({
   numbered?: boolean;
   /** Draws the column as one rounded rectangle, as a guide's panel. */
   framed?: boolean;
+  /** A row above the blocks, inside the frame: a guide's collapse button. */
+  toolbar?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
@@ -56,6 +59,7 @@ export function SidebarToc({
           framed ? "gap-3 rounded-2xl border border-border-soft bg-surface p-4" : "gap-8 pb-6"
         }`}
       >
+        {toolbar}
         {children}
         {/* Under a series list, the whole block sits 16px in: the page's
             sections read as that page's children. */}
