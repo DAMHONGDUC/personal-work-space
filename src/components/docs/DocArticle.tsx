@@ -7,6 +7,7 @@ import { DocBlocks } from "@/components/docs/DocBlocks";
 import { DocHero } from "@/components/docs/DocHero";
 import { LanguageSwitch } from "@/components/docs/LanguageSwitch";
 import { ResumeReading } from "@/components/docs/ResumeReading";
+import { SeriesHub } from "@/components/docs/SeriesHub";
 import { SeriesContents, SeriesPager, SeriesShortcuts } from "@/components/docs/SeriesNav";
 import { MobileToc, SidebarToc } from "@/components/policy/PolicyToc";
 import { Prose } from "@/components/policy/Prose";
@@ -38,6 +39,8 @@ import { AppTextStyles } from "@/lib/design/app-text-styles";
  * and the sections a collapsed list. The previous and next page are linked
  * below the last section. The page remembers where the reader stopped and,
  * next time, offers to go back there.
+ *
+ * A series' hub page draws its cards, one per panel, in place of sections.
  */
 export function DocArticle({
   versions,
@@ -104,7 +107,11 @@ export function DocArticle({
 
             <Prose paragraphs={doc.intro} />
 
-            {doc.sections.map((section, index) => (
+            {doc.hub && series && (
+              <SeriesHub cards={doc.hub} sections={doc.sections} pages={series} current={doc.slug} lang={lang} />
+            )}
+
+            {!doc.hub && doc.sections.map((section, index) => (
               <Section
                 key={section.id}
                 id={section.id}
