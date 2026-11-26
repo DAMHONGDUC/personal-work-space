@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { Lang } from "@/lib/docs/doc-model";
+import { AppTextStyles } from "@/lib/design/app-text-styles";
 
 /** The id of the guide's own title in its hero, which the header's copy waits on. */
 export const DOC_TITLE_ID = "doc-title";
@@ -31,7 +32,7 @@ export function DocHeaderTitle({ title, lang }: { title: string; lang: Lang }) {
     <p
       lang={lang}
       aria-hidden={!shown}
-      className={`truncate text-sm font-semibold tracking-tight transition-[opacity,translate] duration-300 ease-(--pf-ease) motion-reduce:transition-none ${
+      className={`${AppTextStyles.CARD_TITLE_SM} truncate transition-[opacity,translate] duration-300 ease-(--pf-ease) motion-reduce:transition-none ${
         shown ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-1 opacity-0"
       }`}
     >
