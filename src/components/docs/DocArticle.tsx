@@ -38,7 +38,7 @@ import { AppTextStyles } from "@/lib/design/app-text-styles";
  * is a re-render: no request, no navigation, and because section ids are the
  * same in both, the anchor you arrived on still points at the same place.
  *
- * The contents panel is pinned on the left on wide screens: the series' pages
+ * The contents panel is pinned on the right on wide screens: the series' pages
  * (when the guide is one page of a series) above the page's own sections. On
  * smaller screens, which have no panel, the series is a card above the intro
  * and the sections a collapsed list. The previous and next page are linked
@@ -122,23 +122,7 @@ export function DocArticle({
           <MobileToc items={toc} accent={AppColors.DOCS} numbered={numbered} />
 
           {/* Folded from the header's button, the panel's column goes and the body takes the room. */}
-          <div className={`grid gap-12 lg:gap-12 ${collapsed ? "" : "lg:grid-cols-[18rem_minmax(0,1fr)]"}`}>
-            {collapsed ? null : (
-              // Keyed by page, so moving through a series starts the panel at
-              // the top, on the new page's first contents entry.
-              <SidebarToc
-                key={doc.slug}
-                items={toc}
-                accent={AppColors.DOCS}
-                numbered={numbered}
-                framed
-              >
-                {series && (
-                  <SeriesContents pages={series} current={doc.slug} lang={lang} variant="sidebar" />
-                )}
-              </SidebarToc>
-            )}
-
+          <div className={`grid gap-12 lg:gap-12 ${collapsed ? "" : "lg:grid-cols-[minmax(0,1fr)_18rem]"}`}>
             {/* Keyed by page, so opening another guide plays its body in afresh. */}
             <div key={`body-${doc.slug}`} ref={body} className="doc-content-in flex min-w-0 flex-col gap-14">
               {series && <SeriesContents pages={series} current={doc.slug} lang={lang} />}
@@ -168,6 +152,23 @@ export function DocArticle({
 
               {series && <SeriesPager pages={series} current={doc.slug} lang={lang} />}
             </div>
+
+            {/* On the right of the body, where the eye ends a line. */}
+            {collapsed ? null : (
+              // Keyed by page, so moving through a series starts the panel at
+              // the top, on the new page's first contents entry.
+              <SidebarToc
+                key={doc.slug}
+                items={toc}
+                accent={AppColors.DOCS}
+                numbered={numbered}
+                framed
+              >
+                {series && (
+                  <SeriesContents pages={series} current={doc.slug} lang={lang} variant="sidebar" />
+                )}
+              </SidebarToc>
+            )}
           </div>
         </main>
       )}

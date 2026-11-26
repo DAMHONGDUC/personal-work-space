@@ -1,4 +1,4 @@
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { PanelRightClose, PanelRightOpen } from "lucide-react";
 import { AppColors } from "@/lib/design/app-colors";
 
 const HIDE = "Hide menu";
@@ -10,7 +10,7 @@ const SHOW = "Show menu";
  * screens only, the only ones with a panel.
  */
 export function SidePanelToggle({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
-  const Icon = collapsed ? PanelLeftOpen : PanelLeftClose;
+  const Icon = collapsed ? PanelRightOpen : PanelRightClose;
   const label = collapsed ? SHOW : HIDE;
 
   return (
