@@ -34,6 +34,9 @@
  *   shown; the Code fold stays, closed.
  * - A `## Contents` section is dropped: the page draws its own.
  *
+ * A series may also name a `hub`: a page written here as part 0, before every
+ * repo page, holding one card per panel. The index lists the series by it.
+ *
  * Run by hand — `make site-log-docs-sync` — and commit the result. The build
  * never reads the other repo.
  */
@@ -90,11 +93,28 @@ type Repo = {
   /** Repo folders copied to the site as they are, and linked there instead of GitHub. */
   host?: string[];
 };
+/** One card of a hub: a panel of the series, opened from the hub page. */
+type HubCard = { panel: string; icon: string; description: string };
+/**
+ * A page made here, not read from a repo: the series' part 0, whose body is a
+ * card per panel. The index lists the series by it.
+ */
+type Hub = {
+  slug: string;
+  title: string;
+  tagline: string;
+  icon: string;
+  tags: string[];
+  /** The panel the hub page itself sits in. */
+  panel: string;
+  cards: HubCard[];
+};
 type Series = {
   id: string;
   name: string;
   topic: string;
   tags: string[];
+  hub?: Hub;
   repos: Repo[];
   parts: Part[];
 };
@@ -166,7 +186,8 @@ function folderPages(
   const folders = entries
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
-    .sort();
+    // Numeric, so S10 follows S9 rather than S1.
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
   return [
     ...files.map((file) => ({
@@ -763,6 +784,34 @@ async function convert(
 }
 
 /**
+ * The hub page: one section per card, holding the card's description, so the
+ * index card links to each and the search finds them. The page draws the
+ * cards from `hub` instead of the sections.
+ */
+function hubDoc(series: Series, hub: Hub) {
+  const slugger = new GithubSlugger();
+
+  return {
+    title: hub.title,
+    tagline: hub.tagline,
+    icon: hub.icon,
+    topic: series.topic,
+    tags: hub.tags,
+    readingTime: "1 min",
+    languages: ["en"],
+    numbered: false,
+    series: { id: series.id, part: 0, name: series.name, panel: hub.panel },
+    hub: hub.cards,
+    intro: ["Start with the Overview, then open the part you are building."],
+    sections: hub.cards.map((card) => ({
+      id: slugger.slug(card.panel),
+      title: card.panel,
+      blocks: [{ type: "html" as const, html: `<p>${escapeAttribute(card.description)}</p>`, text: card.description }],
+    })),
+  };
+}
+
+/**
  * Copies a repo's hosted folders to the site at their repo paths, so a page
  * in one (a mockup) still finds its neighbours by the same relative links.
  */
@@ -825,7 +874,11 @@ async function sync() {
     all.map(async ({ series, pages: list }) => ({
       series,
       converted: await Promise.all(
-        list.map(async (page, part) => ({ page, ...(await convert(series, page, part, pages, folders)) })),
+        // A hub is part 0, so the repo pages start after it.
+        list.map(async (page, part) => ({
+          page,
+          ...(await convert(series, page, part + (series.hub ? 1 : 0), pages, folders)),
+        })),
       ),
     })),
   );
@@ -846,6 +899,14 @@ async function sync() {
       const data = { ...doc, effectiveDate: dates.first, lastUpdated: updated };
       fs.writeFileSync(out, `${JSON.stringify(data, null, 2)}\n`);
       log(`${series.id}: ${path.basename(page.absolute)} → ${path.relative(root, out)} (${doc.sections.length} sections)`);
+    }
+
+    if (series.hub) {
+      const first = converted.map(({ dates }) => dates.first).sort()[0];
+      const out = path.join(outDir, `${series.hub.slug}.json`);
+      const data = { ...hubDoc(series, series.hub), effectiveDate: first, lastUpdated: updated };
+      fs.writeFileSync(out, `${JSON.stringify(data, null, 2)}\n`);
+      log(`${series.id}: hub → ${path.relative(root, out)} (${series.hub.cards.length} cards)`);
     }
   }
 
