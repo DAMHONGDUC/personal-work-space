@@ -10,7 +10,7 @@ import { AppTextStyles } from "@/lib/design/app-text-styles";
 import { PanelButton } from "@/components/docs/PanelButton";
 import { PanelHeading } from "@/components/shared/PanelHeading";
 import { SlidingMarker } from "@/components/shared/SlidingMarker";
-import { groupHolds, panelStart, seriesPanels, type SeriesItem } from "@/lib/docs/series-tree";
+import { groupHolds, panelPages, panelStart, seriesPanels, type SeriesItem } from "@/lib/docs/series-tree";
 
 /** The few words the series navigation prints, in the language of the guide. */
 const LABELS = {
@@ -19,6 +19,7 @@ const LABELS = {
   next: { en: "Next", vi: "Trang tiếp" },
   of: { en: "of", vi: "/" },
   overview: { en: "Overview", vi: "Tổng quan" },
+  pages: { en: "Pages", vi: "Trang" },
 } satisfies Record<string, Record<Lang, string>>;
 
 /**
@@ -65,7 +66,6 @@ export function SeriesContents({
   lang: Lang;
   variant?: "card" | "sidebar";
 }) {
-  const index = pages.findIndex((page) => page.slug === current);
   const name = seriesName(pages, lang);
   const panels = seriesPanels(pages);
   const sidebar = variant === "sidebar";
@@ -150,7 +150,7 @@ export function SeriesContents({
     if (!group.head) {
       return (
         <Fragment key={group.name}>
-          <li role="presentation" className={`${AppTextStyles.EYEBROW_STRONG} ${sidebar ? "pt-2 pb-0.5 pl-4" : "px-3 pt-3 pb-1"}`}>
+          <li role="presentation" className={`${AppTextStyles.EYEBROW} ${sidebar ? "pt-2 pb-0.5 pl-4" : "px-3 pt-3 pb-1"}`}>
             {group.name}
           </li>
           {group.pages.map((page) => (
@@ -225,13 +225,17 @@ export function SeriesContents({
     >
       {shown.map((panel) => {
         const position = panels.indexOf(panel);
-        const count = position === countedPanel && (
+        // A named panel counts its own pages, so "1/43" reads as a place in Android, not in the series.
+        const counted = panel.name ? panelPages(panel) : pages;
+        const at = counted.findIndex((page) => page.slug === current);
+        const count = position === countedPanel && at >= 0 && (
           <span className="shrink-0 tabular-nums normal-case tracking-normal">
             {sidebar
-              ? `${index + 1}/${pages.length}`
-              : `${LABELS.page[lang]} ${index + 1} ${LABELS.of[lang]} ${pages.length}`}
+              ? `${at + 1}/${counted.length}`
+              : `${LABELS.page[lang]} ${at + 1} ${LABELS.of[lang]} ${counted.length}`}
           </span>
         );
+        const heading = panel.name ? `${panel.name} · ${LABELS.pages[lang]}` : name;
         const list = (
           <ol className={`relative flex flex-col ${sidebar ? "gap-0.5" : "gap-1"}`}>
             <SlidingMarker
@@ -256,7 +260,7 @@ export function SeriesContents({
               }`}
             >
               <PanelHeading accent={AppColors.DOCS}>
-                <span>{panel.name ?? name}</span>
+                <span>{heading}</span>
                 {count}
               </PanelHeading>
               {list}
@@ -274,7 +278,7 @@ export function SeriesContents({
               className={`${AppTextStyles.EYEBROW} flex items-baseline justify-between gap-2`}
               style={panel.name ? { color: AppColors.DOCS } : undefined}
             >
-              <span>{panel.name ?? name}</span>
+              <span>{heading}</span>
               {count}
             </p>
             {panel.name ? (

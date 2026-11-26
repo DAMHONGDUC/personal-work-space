@@ -314,7 +314,8 @@ describe("DocArticle", () => {
         const block = page.querySelector("aside [data-panel]")!;
         expect(block.hasAttribute("data-scroll-panel")).toBe(true);
         expect(block.classList.contains("h-[45vh]")).toBe(true);
-        expect(block.querySelector("p")?.textContent).toBe("Sprint guides3/5");
+        // Named for its part, and counted within it: page 2 of the panel's 4.
+        expect(block.querySelector("p")?.textContent).toBe("Sprint guides · Pages2/4");
         // The header offers both panels on a sprint page too, this one marked.
         const buttons = [...page.querySelectorAll("header [data-shortcuts] a")];
         expect(buttons.map((button) => button.getAttribute("aria-current"))).toEqual([null, "true"]);

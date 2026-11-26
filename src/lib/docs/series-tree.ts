@@ -45,6 +45,13 @@ export function groupHolds(group: SeriesGroup, slug: string): boolean {
   return group.head?.slug === slug || group.pages.some((page) => page.slug === slug);
 }
 
+/** Every page of a panel in reading order, each group's own page first. */
+export function panelPages(panel: SeriesPanel): SeriesPage[] {
+  return panel.items.flatMap((item) =>
+    "page" in item ? [item.page] : [...(item.group.head ? [item.group.head] : []), ...item.group.pages],
+  );
+}
+
 /** The page a link to a panel opens: its first page, or its first group's. */
 export function panelStart(panel: SeriesPanel): SeriesPage {
   const first = panel.items[0];
@@ -102,11 +109,6 @@ export function hubPanels(cards: HubCard[], pages: SeriesPage[], lang: Lang): Hu
         ? { label: item.page.title[lang], page: item.page }
         : { label: item.group.head?.title[lang] ?? item.group.name, page: item.group.head ?? item.group.pages[0] },
     );
-    const count = panel.items.reduce(
-      (sum, item) => sum + ("page" in item ? 1 : item.group.pages.length + (item.group.head ? 1 : 0)),
-      0,
-    );
-
-    return [{ card, start: panelStart(panel), pages: count, entries }];
+    return [{ card, start: panelStart(panel), pages: panelPages(panel).length, entries }];
   });
 }
