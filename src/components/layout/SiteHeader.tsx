@@ -1,14 +1,14 @@
 import { HeaderBrand } from "@/components/layout/HeaderBrand";
 import { HeaderNav } from "@/components/layout/HeaderNav";
-import { HEADER_SLOT_ID } from "@/components/layout/HeaderSlot";
+import { HEADER_SLOTS } from "@/lib/layout/header-slots";
 import { AppSpacings } from "@/lib/design/app-spacings";
 
 /**
  * Sticky top bar, in two kinds. The base header, on every page but a guide's:
  * `HeaderBrand` on the left, `HeaderNav` on the right. The detail header, on a
- * guide's own page: no name; the left holds the page's controls, put in the
- * slot through `HeaderSlot` (the side panel toggle, continue reading). An empty
- * slot takes no room. On an
+ * guide's own page: no name; the guide's title on the left and its controls
+ * (the side panel toggle, continue reading) on the right before `HeaderNav`,
+ * each put in its slot through `HeaderSlot`. An empty slot takes no room. On an
  * ordinary page the two lead home. On a standalone page — the portfolio — the
  * header belongs to the page: its sections are pinned on the right, and the
  * name returns to its top.
@@ -23,12 +23,15 @@ export function SiteHeader({ publisher }: { publisher: string }) {
   return (
     <header className="site-header sticky top-0 z-20 border-b">
       <div className={`${AppSpacings.CONTAINER} flex h-16 items-center justify-between gap-6`}>
-        <div className="flex items-center gap-4">
-          <div id={HEADER_SLOT_ID} className="flex items-center gap-2 empty:hidden" />
+        <div className="flex min-w-0 items-center gap-4">
+          <div id={HEADER_SLOTS.start} className="min-w-0 empty:hidden" />
           <HeaderBrand publisher={publisher} />
         </div>
 
-        <HeaderNav />
+        <div className="flex shrink-0 items-center gap-4">
+          <div id={HEADER_SLOTS.end} className="flex items-center gap-2 empty:hidden" />
+          <HeaderNav />
+        </div>
       </div>
     </header>
   );
