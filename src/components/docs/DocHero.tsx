@@ -11,7 +11,6 @@ import { routes } from "@/lib/routes/routes";
 import { AppSpacings } from "@/lib/design/app-spacings";
 import { AppColors } from "@/lib/design/app-colors";
 import { AppTextStyles } from "@/lib/design/app-text-styles";
-import { DOC_TITLE_ID } from "@/components/docs/DocHeaderTitle";
 
 /**
  * Header of one guide. Same gradient trick as the policy hero: it runs up behind
@@ -93,7 +92,6 @@ export function DocHero({
               ))}
             </div>
             <h1
-              id={DOC_TITLE_ID}
               lang={lang}
               className={AppTextStyles.HERO_TITLE}
             >
