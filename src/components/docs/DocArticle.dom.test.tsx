@@ -3,6 +3,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DocArticle } from "./DocArticle";
+import { HEADER_SLOT_ID } from "@/components/layout/HeaderSlot";
 import type { Lang, Doc, SeriesPage } from "@/lib/docs/doc-model";
 
 function version(lang: Lang): Doc {
@@ -239,8 +240,12 @@ describe("DocArticle", () => {
   });
 
   it("folds the side panel away to a toggle, remembers it, and brings it back", () => {
+    // The site header's slot, which the toggle is drawn into.
+    const slot = document.createElement("div");
+    slot.id = HEADER_SLOT_ID;
+    document.body.appendChild(slot);
     const page = render();
-    const toggle = () => page.querySelector<HTMLButtonElement>("header button[aria-expanded]")!;
+    const toggle = () => slot.querySelector<HTMLButtonElement>("button[aria-expanded]")!;
 
     expect(page.querySelector('aside nav[aria-label="On this page"]')).not.toBeNull();
     act(() => toggle().click());
@@ -251,6 +256,7 @@ describe("DocArticle", () => {
     act(() => toggle().click());
     expect(page.querySelector('aside nav[aria-label="On this page"]')).not.toBeNull();
     expect(window.localStorage.getItem("docs-side-panel")).toBeNull();
+    slot.remove();
   });
 
   describe("as one page of a series", () => {

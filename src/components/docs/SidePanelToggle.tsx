@@ -5,9 +5,9 @@ const HIDE = "Hide menu";
 const SHOW = "Show menu";
 
 /**
- * Folds a guide's side panel away or brings it back, from the page header,
- * where the breadcrumb starts: the panel sits right below it, so the button
- * reads as the panel's own. Wide screens only, the only ones with a panel.
+ * Folds a guide's side panel away or brings it back, from the site header,
+ * before the brand: in reach on every scroll, above the panel it folds. Wide
+ * screens only, the only ones with a panel.
  */
 export function SidePanelToggle({ collapsed, onToggle }: { collapsed: boolean; onToggle: () => void }) {
   const Icon = collapsed ? PanelLeftOpen : PanelLeftClose;
@@ -20,7 +20,7 @@ export function SidePanelToggle({ collapsed, onToggle }: { collapsed: boolean; o
       aria-expanded={!collapsed}
       aria-label={label}
       title={label}
-      className="mr-3 hidden size-8 shrink-0 items-center justify-center self-center rounded-lg border transition-colors duration-200 hover:bg-[var(--toggle-tint)] lg:flex"
+      className="hidden size-8 shrink-0 items-center justify-center self-center rounded-lg border transition-colors duration-200 hover:bg-[var(--toggle-tint)] lg:flex"
       style={
         {
           color: AppColors.DOCS,

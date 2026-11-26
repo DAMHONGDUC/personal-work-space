@@ -9,6 +9,7 @@ import { LanguageSwitch } from "@/components/docs/LanguageSwitch";
 import { ResumeReading } from "@/components/docs/ResumeReading";
 import { SeriesHub } from "@/components/docs/SeriesHub";
 import { SidePanelToggle } from "@/components/docs/SidePanelToggle";
+import { HeaderSlot } from "@/components/layout/HeaderSlot";
 import { SeriesContents, SeriesPager, SeriesShortcuts } from "@/components/docs/SeriesNav";
 import { MobileToc, SidebarToc } from "@/components/policy/PolicyToc";
 import { Prose } from "@/components/policy/Prose";
@@ -77,6 +78,13 @@ export function DocArticle({
     <>
       <ReadingProgress accent={AppColors.DOCS} />
 
+      {/* The hub has no side panel to fold. */}
+      {!doc.hub && (
+        <HeaderSlot>
+          <SidePanelToggle collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />
+        </HeaderSlot>
+      )}
+
       <DocHero
         doc={doc}
         lang={lang}
@@ -88,8 +96,6 @@ export function DocArticle({
           }))
         }
         actions={series && !doc.hub && <SeriesShortcuts pages={series} current={doc.slug} />}
-        // The hub has no side panel to fold.
-        leading={!doc.hub && <SidePanelToggle collapsed={collapsed} onToggle={() => setCollapsed(!collapsed)} />}
       >
         {!only && <LanguageSwitch lang={lang} onChange={setLang} accent={AppColors.DOCS} />}
       </DocHero>
