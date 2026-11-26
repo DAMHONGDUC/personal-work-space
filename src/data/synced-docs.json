@@ -2,9 +2,41 @@
   "series": [
     {
       "id": "sitelog",
-      "name": "SiteLog: an iOS app, an Android app and their API, built",
-      "topic": "ios",
+      "name": "SiteLog",
+      "topic": "sitelog",
       "tags": [],
+      "hub": {
+        "slug": "sitelog",
+        "title": "SiteLog",
+        "tagline": "An offline-first construction site log: one backend, an Android app and an iOS app, built step by step.",
+        "icon": "🏗️",
+        "tags": [
+          "SiteLog"
+        ],
+        "panel": "Overview",
+        "cards": [
+          {
+            "panel": "Overview",
+            "icon": "🧭",
+            "description": "What each repo is: the backend, the Android app and the iOS app, side by side."
+          },
+          {
+            "panel": "Backend",
+            "icon": "🖥️",
+            "description": "Node.js and TypeScript API on AWS: specs, local development and the sprint guides."
+          },
+          {
+            "panel": "Android",
+            "icon": "🤖",
+            "description": "Jetpack Compose app: roadmap, specs, Compose rules and the sprint guides."
+          },
+          {
+            "panel": "iOS",
+            "icon": "📱",
+            "description": "SwiftUI app: roadmap, specs, design plan, SwiftUI rules and the sprint guides."
+          }
+        ]
+      },
       "repos": [
         {
           "id": "sitelog",
@@ -45,99 +77,86 @@
       "parts": [
         {
           "file": "README.md",
-          "repo": "sitelog",
-          "slug": "sitelog-overview",
-          "panel": "Base docs",
-          "icon": "📱",
+          "repo": "sitelogbe",
+          "slug": "sitelogbe-overview",
+          "icon": "🖥️",
           "tags": [
             "Overview"
           ],
-          "group": "iOS app"
-        },
-        {
-          "file": "docs/ROADMAP.md",
-          "repo": "sitelog",
-          "slug": "sitelog-roadmap",
-          "panel": "Base docs",
-          "icon": "🗺️",
-          "tags": [
-            "Roadmap"
-          ],
-          "group": "iOS app"
-        },
-        {
-          "file": "docs/feature-guide/README.md",
-          "repo": "sitelog",
-          "slug": "sitelog-guide",
-          "panel": "Base docs",
-          "icon": "🛠️",
-          "tags": [
-            "Step by step"
-          ],
-          "group": "iOS app"
-        },
-        {
-          "dir": "docs/feature-docs",
-          "repo": "sitelog",
-          "slugPrefix": "sitelog-specs",
-          "panel": "Base docs",
-          "icon": "📐",
-          "tags": [
-            "Architecture",
-            "Specs"
-          ],
-          "group": "iOS app"
-        },
-        {
-          "file": "docs/design/00-design-plan.md",
-          "repo": "sitelog",
-          "slug": "sitelog-design-plan",
-          "panel": "Base docs",
-          "icon": "🎨",
-          "tags": [
-            "Design"
-          ],
-          "group": "iOS app"
-        },
-        {
-          "file": "docs/swiftui-rules.md",
-          "repo": "sitelog",
-          "slug": "sitelog-swiftui-rules",
-          "panel": "Base docs",
-          "icon": "📏",
-          "tags": [
-            "Rules"
-          ],
-          "group": "iOS app"
+          "panel": "Overview"
         },
         {
           "repo": "sitelogandroid",
-          "panel": "Base docs",
-          "group": "Android app",
           "file": "README.md",
           "slug": "sitelogandroid-overview",
           "icon": "🤖",
           "tags": [
             "Overview"
-          ]
+          ],
+          "panel": "Overview"
         },
         {
-          "repo": "sitelogandroid",
-          "panel": "Base docs",
-          "group": "Android app",
-          "file": "docs/ROADMAP.md",
-          "slug": "sitelogandroid-roadmap",
-          "icon": "🗺️",
+          "file": "README.md",
+          "repo": "sitelog",
+          "slug": "sitelog-overview",
+          "icon": "📱",
           "tags": [
-            "Roadmap"
-          ]
+            "Overview"
+          ],
+          "panel": "Overview",
+          "title": "SiteLog iOS"
         },
         {
-          "repo": "sitelogandroid",
-          "panel": "Base docs",
-          "group": "Android app",
+          "repo": "sitelogbe",
+          "icon": "🛠️",
+          "tags": [
+            "Step by step"
+          ],
+          "panel": "Backend",
+          "group": "Base docs",
           "file": "docs/feature-guide/README.md",
-          "slug": "sitelogandroid-guide",
+          "slug": "sitelogbe-guide"
+        },
+        {
+          "dir": "docs/feature-docs",
+          "repo": "sitelogbe",
+          "slugPrefix": "sitelogbe-specs",
+          "icon": "📐",
+          "tags": [
+            "Architecture",
+            "Specs"
+          ],
+          "panel": "Backend",
+          "group": "Base docs"
+        },
+        {
+          "file": "docs/feature-guide/local-development.md",
+          "repo": "sitelogbe",
+          "slug": "sitelogbe-guide-local-development",
+          "icon": "💻",
+          "tags": [
+            "Local testing"
+          ],
+          "panel": "Backend",
+          "group": "Base docs"
+        },
+        {
+          "file": "docs/feature-guide/local-testing-with-ios.md",
+          "repo": "sitelogbe",
+          "slug": "sitelogbe-guide-local-testing-with-ios",
+          "icon": "🧪",
+          "tags": [
+            "Local testing"
+          ],
+          "panel": "Backend",
+          "group": "Base docs"
+        },
+        {
+          "dir": "docs/feature-guide",
+          "repo": "sitelogbe",
+          "slugPrefix": "sitelogbe-guide",
+          "panel": "Backend",
+          "groupBy": "folder",
           "icon": "🛠️",
           "tags": [
             "Step by step"
@@ -145,99 +164,54 @@
         },
         {
           "repo": "sitelogandroid",
-          "panel": "Base docs",
-          "group": "Android app",
+          "file": "docs/ROADMAP.md",
+          "slug": "sitelogandroid-roadmap",
+          "icon": "🗺️",
+          "tags": [
+            "Roadmap"
+          ],
+          "panel": "Android",
+          "group": "Base docs"
+        },
+        {
+          "repo": "sitelogandroid",
+          "icon": "🛠️",
+          "tags": [
+            "Step by step"
+          ],
+          "panel": "Android",
+          "group": "Base docs",
+          "file": "docs/feature-guide/README.md",
+          "slug": "sitelogandroid-guide"
+        },
+        {
+          "repo": "sitelogandroid",
           "dir": "docs/feature-docs",
           "slugPrefix": "sitelogandroid-specs",
           "icon": "📐",
           "tags": [
             "Architecture",
             "Specs"
-          ]
+          ],
+          "panel": "Android",
+          "group": "Base docs"
         },
         {
           "repo": "sitelogandroid",
-          "panel": "Base docs",
-          "group": "Android app",
           "file": "docs/compose-rules.md",
           "slug": "sitelogandroid-compose-rules",
           "icon": "📏",
           "tags": [
             "Rules"
-          ]
-        },
-        {
-          "file": "README.md",
-          "repo": "sitelogbe",
-          "slug": "sitelogbe-overview",
-          "panel": "Base docs",
-          "icon": "🖥️",
-          "tags": [
-            "Overview"
           ],
-          "group": "Backend"
-        },
-        {
-          "file": "docs/feature-guide/README.md",
-          "repo": "sitelogbe",
-          "slug": "sitelogbe-guide",
-          "panel": "Base docs",
-          "icon": "🛠️",
-          "tags": [
-            "Step by step"
-          ],
-          "group": "Backend"
-        },
-        {
-          "dir": "docs/feature-docs",
-          "repo": "sitelogbe",
-          "slugPrefix": "sitelogbe-specs",
-          "panel": "Base docs",
-          "icon": "📐",
-          "tags": [
-            "Architecture",
-            "Specs"
-          ],
-          "group": "Backend"
-        },
-        {
-          "file": "docs/feature-guide/local-development.md",
-          "repo": "sitelogbe",
-          "slug": "sitelogbe-guide-local-development",
-          "panel": "Base docs",
-          "icon": "💻",
-          "tags": [
-            "Local testing"
-          ],
-          "group": "Backend"
-        },
-        {
-          "file": "docs/feature-guide/local-testing-with-ios.md",
-          "repo": "sitelogbe",
-          "slug": "sitelogbe-guide-local-testing-with-ios",
-          "panel": "Base docs",
-          "icon": "🧪",
-          "tags": [
-            "Local testing"
-          ],
-          "group": "Backend"
-        },
-        {
-          "dir": "docs/feature-guide",
-          "repo": "sitelog",
-          "slugPrefix": "sitelog-guide",
-          "panel": "iOS sprint guides",
-          "groupBy": "folder",
-          "icon": "🛠️",
-          "tags": [
-            "Step by step"
-          ]
+          "panel": "Android",
+          "group": "Base docs"
         },
         {
           "dir": "docs/feature-guide",
           "repo": "sitelogandroid",
           "slugPrefix": "sitelogandroid-guide",
-          "panel": "Android sprint guides",
+          "panel": "Android",
           "groupBy": "folder",
           "icon": "🛠️",
           "tags": [
@@ -245,10 +219,66 @@
           ]
         },
         {
+          "file": "docs/ROADMAP.md",
+          "repo": "sitelog",
+          "slug": "sitelog-roadmap",
+          "icon": "🗺️",
+          "tags": [
+            "Roadmap"
+          ],
+          "panel": "iOS",
+          "group": "Base docs"
+        },
+        {
+          "repo": "sitelog",
+          "icon": "🛠️",
+          "tags": [
+            "Step by step"
+          ],
+          "panel": "iOS",
+          "group": "Base docs",
+          "file": "docs/feature-guide/README.md",
+          "slug": "sitelog-guide"
+        },
+        {
+          "dir": "docs/feature-docs",
+          "repo": "sitelog",
+          "slugPrefix": "sitelog-specs",
+          "icon": "📐",
+          "tags": [
+            "Architecture",
+            "Specs"
+          ],
+          "panel": "iOS",
+          "group": "Base docs"
+        },
+        {
+          "file": "docs/design/00-design-plan.md",
+          "repo": "sitelog",
+          "slug": "sitelog-design-plan",
+          "icon": "🎨",
+          "tags": [
+            "Design"
+          ],
+          "panel": "iOS",
+          "group": "Base docs"
+        },
+        {
+          "file": "docs/swiftui-rules.md",
+          "repo": "sitelog",
+          "slug": "sitelog-swiftui-rules",
+          "icon": "📏",
+          "tags": [
+            "Rules"
+          ],
+          "panel": "iOS",
+          "group": "Base docs"
+        },
+        {
           "dir": "docs/feature-guide",
-          "repo": "sitelogbe",
-          "slugPrefix": "sitelogbe-guide",
-          "panel": "BE sprint guides",
+          "repo": "sitelog",
+          "slugPrefix": "sitelog-guide",
+          "panel": "iOS",
           "groupBy": "folder",
           "icon": "🛠️",
           "tags": [
