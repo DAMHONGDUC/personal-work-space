@@ -16,8 +16,8 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 62,
-    "name": "SiteLog: an iOS app and its API, built",
+    "part": 111,
+    "name": "SiteLog: an iOS app, an Android app and their API, built",
     "panel": "BE sprint guides",
     "group": "S5-issues-markup",
     "opensGroup": true
@@ -32,8 +32,8 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> issues, their photos, phrases and markup sync; adding a table is now one migration and one registry entry.</li>\n<li><strong>Demo:</strong> an issue with two photos and an arrow drawn on one, made on the iPhone, appears on the iPad.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f08-issues/\">F08 Issues</a></td><td><code>0005_issues.sql</code>, three entries</td><td>2</td></tr><tr><td><a href=\"../sitelogbe-guide-f09-annotations/\">F09 Annotations</a></td><td><code>0006_annotations.sql</code>, one entry</td><td>1</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-811511014fd8-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-811511014fd8-light.svg\" alt=\"Diagram: migration .sql → registry entry, src/sync/tables.ts → /sync/push accepts it → /sync/pull returns it → DELETE /account removes it\" width=\"563\" height=\"336\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
-          "text": "Goal: issues, their photos, phrases and markup sync; adding a table is now one migration and one registry entry. Demo: an issue with two photos and an arrow drawn on one, made on the iPhone, appears on the iPad. Guide Builds HoursF08 Issues 0005_issues.sql, three entries 2 F09 Annotations 0006_annotations.sql, one entry 1 Diagram: migration .sql → registry entry, src/sync/tables.ts → /sync/push accepts it → /sync/pull returns it → DELETE /account removes it"
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> issues, their photos, phrases and markup sync; adding a table is now one migration and one registry entry.</li>\n<li><strong>Demo:</strong> an issue with two photos and an arrow drawn on one, made on the iPhone, appears on the iPad.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f08-issues/\">F08 Issues</a></td><td><code>0005_issues.sql</code>, three entries</td><td>2</td></tr><tr><td><a href=\"../sitelogbe-guide-f09-annotations/\">F09 Annotations</a></td><td><code>0006_annotations.sql</code>, one entry</td><td>1</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-ca66955b444f-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-ca66955b444f-light.svg\" alt=\"Diagram: migration .sql → registry entry, src/modules/sync/tables.ts → /sync/push accepts it → /sync/pull returns it → DELETE /account removes it\" width=\"631\" height=\"336\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: issues, their photos, phrases and markup sync; adding a table is now one migration and one registry entry. Demo: an issue with two photos and an arrow drawn on one, made on the iPhone, appears on the iPad. Guide Builds HoursF08 Issues 0005_issues.sql, three entries 2 F09 Annotations 0006_annotations.sql, one entry 1 Diagram: migration .sql → registry entry, src/modules/sync/tables.ts → /sync/push accepts it → /sync/pull returns it → DELETE /account removes it"
         }
       ]
     },
@@ -72,5 +72,5 @@
     }
   ],
   "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-11-26"
 }

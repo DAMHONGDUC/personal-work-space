@@ -16,8 +16,8 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 70,
-    "name": "SiteLog: an iOS app and its API, built",
+    "part": 119,
+    "name": "SiteLog: an iOS app, an Android app and their API, built",
     "panel": "BE sprint guides",
     "group": "S8-realtime-push",
     "opensGroup": true
@@ -32,8 +32,8 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the server tells the app what it knows first — completed, verified, failed — over a socket and, when the app is closed, a push. F17 has no backend work.</li>\n<li><strong>Demo:</strong> 50 photos upload; the list turns \"verified\" live; with the app closed, a notification arrives when the last one is verified.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f15-realtime/\">F15 Realtime</a></td><td>Hub, <code>/ws</code>, verify worker, abandoned uploads, worker container</td><td>8</td></tr><tr><td><a href=\"../sitelogbe-guide-f16-push/\">F16 Push</a></td><td><code>devices</code>, APNs sender, push on session verified</td><td>3</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-99a0aa690753-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-99a0aa690753-light.svg\" alt=\"Diagram: api: complete → pg_notify → Postgres → worker: verify → pg_notify → LISTEN → hub in api → WSS → app (open) → APNs → app (closed)\" width=\"1021\" height=\"198\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
-          "text": "Goal: the server tells the app what it knows first — completed, verified, failed — over a socket and, when the app is closed, a push. F17 has no backend work. Demo: 50 photos upload; the list turns \"verified\" live; with the app closed, a notification arrives when the last one is verified. Guide Builds HoursF15 Realtime Hub, /ws, verify worker, abandoned uploads, worker container 8 F16 Push devices, APNs sender, push on session verified 3 Diagram: api: complete → pg_notify → Postgres → worker: verify → pg_notify → LISTEN → hub in api → WSS → app (open) → APNs → app (closed)"
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the server tells the app what it knows first — completed, verified, failed — over a socket and, when the app is closed, a push. F17 has no backend work.</li>\n<li><strong>Demo:</strong> 50 photos upload; the list turns \"verified\" live; with the app closed, a notification arrives when the last one is verified.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f15-realtime/\">F15 Realtime</a></td><td>Hub, <code>/ws</code>, verify worker, abandoned uploads, worker container</td><td>8</td></tr><tr><td><a href=\"../sitelogbe-guide-f16-push/\">F16 Push</a></td><td><code>devices</code>, FCM sender, push on session verified</td><td>3</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-8a918bcc107a-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-8a918bcc107a-light.svg\" alt=\"Diagram: api: complete → pg_notify → Postgres → worker: verify → pg_notify → LISTEN → hub in api → WSS → app (open) → FCM → app (closed)\" width=\"1021\" height=\"198\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: the server tells the app what it knows first — completed, verified, failed — over a socket and, when the app is closed, a push. F17 has no backend work. Demo: 50 photos upload; the list turns \"verified\" live; with the app closed, a notification arrives when the last one is verified. Guide Builds HoursF15 Realtime Hub, /ws, verify worker, abandoned uploads, worker container 8 F16 Push devices, FCM sender, push on session verified 3 Diagram: api: complete → pg_notify → Postgres → worker: verify → pg_notify → LISTEN → hub in api → WSS → app (open) → FCM → app (closed)"
         }
       ]
     },
@@ -43,8 +43,8 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>What</th><th>Guide</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>F15.1</td><td>Hub</td><td><a href=\"../sitelogbe-guide-f15-realtime/#1-hub\">F15 §1</a></td><td>2</td><td>not start</td></tr><tr><td>F15.2</td><td><code>/ws</code> route, app, main</td><td><a href=\"../sitelogbe-guide-f15-realtime/#2-websocket-route\">F15 §2</a></td><td>2</td><td>not start</td></tr><tr><td>F15.3</td><td>Worker: verify, abandoned (split: claim · hash · loop)</td><td><a href=\"../sitelogbe-guide-f15-realtime/#3-worker\">F15 §3</a></td><td>2.5</td><td>not start</td></tr><tr><td>F15.4</td><td>Worker container, tests</td><td><a href=\"../sitelogbe-guide-f15-realtime/#4-run-the-worker-on-the-server\">F15 §4</a></td><td>1.5</td><td>not start</td></tr><tr><td>F16.1</td><td>APNs key, devices</td><td><a href=\"../sitelogbe-guide-f16-push/#1-apns-key\">F16 §1–2</a></td><td>1.5</td><td>not start</td></tr><tr><td>F16.2</td><td>Sending, tests</td><td><a href=\"../sitelogbe-guide-f16-push/#3-sending\">F16 §3</a></td><td>1.5</td><td>not start</td></tr></tbody></table></div>\n</dd></dl>",
-          "text": "Task What Guide Hours StatusF15.1 Hub F15 §1 2 not start F15.2 /ws route, app, main F15 §2 2 not start F15.3 Worker: verify, abandoned (split: claim · hash · loop) F15 §3 2.5 not start F15.4 Worker container, tests F15 §4 1.5 not start F16.1 APNs key, devices F16 §1–2 1.5 not start F16.2 Sending, tests F16 §3 1.5 not start"
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>What</th><th>Guide</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>F15.1</td><td>Hub</td><td><a href=\"../sitelogbe-guide-f15-realtime/#1-hub\">F15 §1</a></td><td>2</td><td>not start</td></tr><tr><td>F15.2</td><td><code>/ws</code> route, app, main</td><td><a href=\"../sitelogbe-guide-f15-realtime/#2-websocket-route\">F15 §2</a></td><td>2</td><td>not start</td></tr><tr><td>F15.3</td><td>Worker: verify, abandoned (split: claim · hash · loop)</td><td><a href=\"../sitelogbe-guide-f15-realtime/#3-worker\">F15 §3</a></td><td>2.5</td><td>not start</td></tr><tr><td>F15.4</td><td>Worker container, tests</td><td><a href=\"../sitelogbe-guide-f15-realtime/#4-run-the-worker-on-the-server\">F15 §4</a></td><td>1.5</td><td>not start</td></tr><tr><td>F16.1</td><td>Firebase setup, devices</td><td><a href=\"../sitelogbe-guide-f16-push/#1-firebase-setup\">F16 §1–2</a></td><td>1.5</td><td>not start</td></tr><tr><td>F16.2</td><td>Sending, tests</td><td><a href=\"../sitelogbe-guide-f16-push/#3-sending\">F16 §3</a></td><td>1.5</td><td>not start</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Task What Guide Hours StatusF15.1 Hub F15 §1 2 not start F15.2 /ws route, app, main F15 §2 2 not start F15.3 Worker: verify, abandoned (split: claim · hash · loop) F15 §3 2.5 not start F15.4 Worker container, tests F15 §4 1.5 not start F16.1 Firebase setup, devices F16 §1–2 1.5 not start F16.2 Sending, tests F16 §3 1.5 not start"
         }
       ]
     },
@@ -54,8 +54,8 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <code>npm test</code> green; staging runs <code>api</code>, <code>worker</code>, <code>caddy</code></li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> The iOS F15 demo shows \"verified\" without polling; the F16 push arrives on a real iPhone</li>\n</ul>\n</dd></dl>",
-          "text": "npm test green; staging runs api, worker, caddy The iOS F15 demo shows \"verified\" without polling; the F16 push arrives on a real iPhone"
+          "html": "<dl><dd>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <code>npm test</code> green; staging runs <code>api</code>, <code>worker</code>, <code>caddy</code></li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> The iOS F15 demo shows \"verified\" without polling; the F16 push arrives on an iPhone and an Android phone</li>\n</ul>\n</dd></dl>",
+          "text": "npm test green; staging runs api, worker, caddy The iOS F15 demo shows \"verified\" without polling; the F16 push arrives on an iPhone and an Android phone"
         }
       ]
     },
@@ -72,5 +72,5 @@
     }
   ],
   "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-11-26"
 }

@@ -1,0 +1,76 @@
+{
+  "title": "S10 — Team and roles",
+  "tagline": "SiteLog becomes a team tool: one company, four roles (Admin, Manager, Inspector, Viewer), projects shared by their members.",
+  "icon": "🛠️",
+  "topic": "ios",
+  "tags": [
+    "Node.js",
+    "TypeScript",
+    "AWS",
+    "Step by step"
+  ],
+  "readingTime": "1 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 102,
+    "name": "SiteLog: an iOS app, an Android app and their API, built",
+    "panel": "BE sprint guides",
+    "group": "S10-team-roles",
+    "opensGroup": true
+  },
+  "intro": [
+    "Sprint 10 · 2 weeks · 26h · all sprints · app side: S10 iOS · S10 Android"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> SiteLog becomes a team tool: one company, four roles (Admin, Manager, Inspector, Viewer), projects shared by their members.</li>\n<li><strong>Demo:</strong> an Admin invites an Inspector by email; the Inspector joins from the link and sees only the projects they were added to; a Viewer reads but cannot change anything.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F19</td><td>Team and roles</td><td><a href=\"../sitelogbe-guide-f19-team-roles/\">F19-team-roles.md</a></td><td>26</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-000e94f9c692-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-000e94f9c692-light.svg\" alt=\"Diagram: roles + permissions → shared sync and files → team screens → invite link, join\" width=\"744\" height=\"88\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: SiteLog becomes a team tool: one company, four roles (Admin, Manager, Inspector, Viewer), projects shared by their members. Demo: an Admin invites an Inspector by email; the Inspector joins from the link and sees only the projects they were added to; a Viewer reads but cannot change anything. F Feature Guide HoursF19 Team and roles F19-team-roles.md 26 Diagram: roles + permissions → shared sync and files → team screens → invite link, join"
+        }
+      ]
+    },
+    {
+      "id": "tasks",
+      "title": "Tasks",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>F19.1</td><td>Migration: project_id, created_by, team tables, one rev counter</td><td>Data</td><td>3</td><td>not start</td></tr><tr><td>F19.2</td><td>Access: members, reachable, permissions, seed Admin</td><td>API</td><td>2</td><td>not start</td></tr><tr><td>F19.3</td><td>Sync scope: pull filter, push refusal, resync</td><td>Sync</td><td>3</td><td>not start</td></tr><tr><td>F19.4</td><td>Files: project keys, upload and media checks, move old keys</td><td>Files</td><td>2</td><td>not start</td></tr><tr><td>F19.5</td><td>Team API, invitations, SES email, account deletion</td><td>API</td><td>3</td><td>not start</td></tr><tr><td>F19.6</td><td>Realtime and push to project members</td><td>Realtime</td><td>1</td><td>not start</td></tr><tr><td>F19.7</td><td>Tests</td><td>Tests</td><td>2</td><td>not start</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Task Step Layer Hours StatusF19.1 Migration: project_id, created_by, team tables, one rev counter Data 3 not start F19.2 Access: members, reachable, permissions, seed Admin API 2 not start F19.3 Sync scope: pull filter, push refusal, resync Sync 3 not start F19.4 Files: project keys, upload and media checks, move old keys Files 2 not start F19.5 Team API, invitations, SES email, account deletion API 3 not start F19.6 Realtime and push to project members Realtime 1 not start F19.7 Tests Tests 2 not start"
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "title": "Done",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Two members on two phones see the same project; a third member on another project sees nothing of it</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Every role tried on every screen: nothing it may not do is offered, and the server refuses it anyway</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> An invite email signs a new member in and lands on their project</li>\n</ul>\n</dd></dl>",
+          "text": "Two members on two phones see the same project; a third member on another project sees nothing of it Every role tried on every screen: nothing it may not do is offered, and the server refuses it anyway An invite email signs a new member in and lands on their project"
+        }
+      ]
+    },
+    {
+      "id": "self-check",
+      "title": "Self-check",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Why does the server check every permission again when the app already hides the button?</li>\n<li>What happens to a member's photos and issues when they leave the company, and why?</li>\n</ul>\n</dd></dl>",
+          "text": "Why does the server check every permission again when the app already hides the button? What happens to a member's photos and issues when they leave the company, and why?"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}
