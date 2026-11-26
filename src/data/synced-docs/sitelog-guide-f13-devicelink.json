@@ -2,7 +2,7 @@
   "title": "F13 — DeviceLink (BLE meters)",
   "tagline": "scan → connect → read a laser or moisture meter → attach the reading to a capture; never block the camera.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 56,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 115,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S7-checklists-devices-diagnostics"
   },
   "intro": [

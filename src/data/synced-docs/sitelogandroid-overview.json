@@ -2,7 +2,7 @@
   "title": "SiteLog Android",
   "tagline": "Android (Jetpack Compose) edition of the SiteLog docs: same product, same backend, same sprints and feature numbers as the iOS app.",
   "icon": "🤖",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,10 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 12,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "Android app"
+    "part": 2,
+    "name": "SiteLog",
+    "panel": "Overview"
   },
   "intro": [
     "Android (Jetpack Compose) edition of the SiteLog docs: same product, same backend, same sprints and feature numbers as the iOS app.",

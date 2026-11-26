@@ -2,7 +2,7 @@
   "title": "F15 — Realtime and verification (backend)",
   "tagline": "registered → verified (or mismatch) without polling; every API process forwards events to its own sockets.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 120,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "BE sprint guides",
+    "part": 36,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S8-realtime-push"
   },
   "intro": [

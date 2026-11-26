@@ -2,7 +2,7 @@
   "title": "03 — Backend API (client guide)",
   "tagline": "What the app calls on the backend, what it sends and gets back, how each call works on the server, and what the app must do with the answer.",
   "icon": "📐",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -16,10 +16,10 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 6,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "iOS app"
+    "part": 88,
+    "name": "SiteLog",
+    "panel": "iOS",
+    "group": "Base docs"
   },
   "intro": [
     "What the app calls on the backend, what it sends and gets back, how each call works on the server, and what the app must do with the answer.",

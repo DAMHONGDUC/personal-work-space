@@ -2,7 +2,7 @@
   "title": "F02 — Auth (backend)",
   "tagline": "requireUser turns a Firebase ID token into request.uid or a 401; DELETE /account removes the user's files, rows and Firebase user.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 100,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "BE sprint guides",
+    "part": 18,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S1-auth-projects"
   },
   "intro": [

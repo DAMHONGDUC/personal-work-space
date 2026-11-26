@@ -2,7 +2,7 @@
   "title": "F02 — Auth",
   "tagline": "sign in with Google, Apple or email next to Continue offline; every backend call carries a fresh ID token; the account can be deleted.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 68,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 56,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S1-auth-projects"
   },
   "intro": [

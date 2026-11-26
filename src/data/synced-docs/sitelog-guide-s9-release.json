@@ -2,7 +2,7 @@
   "title": "S9 — UI finish and App Store",
   "tagline": "every screen goes from the ~30% skeleton to its Figma frame, on the logic built in S0–S8; the backend runs in production; the build is submitted.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 62,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 121,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S9-release",
     "opensGroup": true
   },

@@ -2,7 +2,7 @@
   "title": "06 — Navigation map",
   "tagline": "Where every screen lives, how it opens and which route reaches it. The rule behind it: D19; screen ids and flows: design page 04 (46 flows, every screen in at least one) and the screen inventory.",
   "icon": "📐",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -16,10 +16,10 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 9,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "iOS app"
+    "part": 91,
+    "name": "SiteLog",
+    "panel": "iOS",
+    "group": "Base docs"
   },
   "intro": [
     "Where every screen lives, how it opens and which route reaches it. The rule behind it: D19; screen ids and flows: design page 04 (46 flows, every screen in at least one) and the screen inventory.",

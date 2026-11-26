@@ -2,7 +2,7 @@
   "title": "F10 — Reports and audit log",
   "tagline": "a signed, branded PDF and a CSV from one session snapshot; every sensitive action written to an HMAC-chained audit log.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 83,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 69,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S6-reports-plans"
   },
   "intro": [

@@ -2,7 +2,7 @@
   "title": "F11 — Floor plans and pins",
   "tagline": "import PDF or image plans, view them tiled, pin each issue at one 0…1 point.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 84,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 70,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S6-reports-plans"
   },
   "intro": [

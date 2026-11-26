@@ -1,8 +1,8 @@
 {
-  "title": "SiteLog",
+  "title": "SiteLog iOS",
   "tagline": "Offline-first iOS app for site supervisors: record construction site conditions, export a signed PDF inspection report.",
   "icon": "📱",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,10 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 0,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "iOS app"
+    "part": 3,
+    "name": "SiteLog",
+    "panel": "Overview"
   },
   "intro": [
     "Offline-first iOS app for site supervisors: record construction site conditions, export a signed PDF inspection report.",

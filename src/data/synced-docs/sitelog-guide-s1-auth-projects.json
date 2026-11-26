@@ -2,7 +2,7 @@
   "title": "S1 — Auth and projects",
   "tagline": "real sign-in next to Continue offline; projects, sessions and locations stored on the device with sync-ready fields.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 36,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 97,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S1-auth-projects",
     "opensGroup": true
   },

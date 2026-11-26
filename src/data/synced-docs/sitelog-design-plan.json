@@ -2,7 +2,7 @@
   "title": "00 — UI design plan (Figma)",
   "tagline": "Screen inventory and Figma file structure for the whole app, derived from docs/feature-docs/.",
   "icon": "🎨",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,10 +15,10 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 10,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "iOS app"
+    "part": 92,
+    "name": "SiteLog",
+    "panel": "iOS",
+    "group": "Base docs"
   },
   "intro": [
     "Screen inventory and Figma file structure for the whole app, derived from docs/feature-docs/.",

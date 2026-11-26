@@ -2,7 +2,7 @@
   "title": "F01 — Access and app lock",
   "tagline": "A2 sign in (Continue offline), A1 biometric lock, A3 passcode, privacy (FLAG_SECURE), re-lock after Lock after, S4 app lock and S5 set passcode — on the real AccessRepositoryImpl from the start; data sources hold in-memory values first, DataStore + Keystore + BiometricPrompt in step 4.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 66,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 54,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S0-foundation-access"
   },
   "intro": [

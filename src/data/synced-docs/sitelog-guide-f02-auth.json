@@ -2,7 +2,7 @@
   "title": "F02 — Auth",
   "tagline": "Sign in with Apple or email next to Continue offline; every backend call carries a fresh ID token; the account can be deleted.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 37,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 98,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S1-auth-projects"
   },
   "intro": [

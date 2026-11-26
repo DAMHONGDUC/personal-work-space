@@ -2,7 +2,7 @@
   "title": "F18 — UI finish and Google Play",
   "tagline": "take every screen from the ~30% skeleton to Figma, on real logic, then release on Google Play.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 94,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 80,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S9-release"
   },
   "intro": [

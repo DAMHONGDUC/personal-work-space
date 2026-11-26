@@ -2,7 +2,7 @@
   "title": "F07 — Resumable upload · internal testing #1",
   "tagline": "files over 5 MiB upload in 8 MiB parts and resume part by part after process death, reboot, an expired URL or airplane mode; the first Play internal testing build ships.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 78,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 64,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S4-resumable-upload"
   },
   "intro": [

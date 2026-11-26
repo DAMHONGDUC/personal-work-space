@@ -2,7 +2,7 @@
   "title": "05 — Team and roles",
   "tagline": "SiteLog is one company's internal tool: one company, many members, four roles, and projects shared between the members who work on them.",
   "icon": "📐",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -17,10 +17,10 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 30,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "Backend"
+    "part": 10,
+    "name": "SiteLog",
+    "panel": "Backend",
+    "group": "Base docs"
   },
   "intro": [
     "SiteLog is one company's internal tool: one company, many members, four roles, and projects shared between the members who work on them.",

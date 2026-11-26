@@ -2,7 +2,7 @@
   "title": "S9 — Production · App Store",
   "tagline": "production ready for real users before the App Store build is submitted.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 122,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "BE sprint guides",
+    "part": 38,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S9-release",
     "opensGroup": true
   },

@@ -2,7 +2,7 @@
   "title": "F08 — Issues and before/after",
   "tagline": "log an issue from the camera, surface it next session, close it by a verification photo as a before/after pair.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 49,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 108,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S5-issues-markup"
   },
   "intro": [

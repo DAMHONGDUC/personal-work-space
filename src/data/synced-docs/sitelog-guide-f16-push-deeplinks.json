@@ -2,7 +2,7 @@
   "title": "F16 — Push and deep links",
   "tagline": "a push carries only a destination; sitelog://<route>/<id> is parsed once and routed, even after a cold launch; the app works fully with push denied.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 60,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 119,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S8-realtime-push-quality"
   },
   "intro": [

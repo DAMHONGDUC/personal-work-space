@@ -2,7 +2,7 @@
   "title": "F17 — Accessibility and performance",
   "tagline": "every screen works with TalkBack, font scale 200% and high-contrast text; every profiling budget is met with a saved trace; internal-testing feedback is closed. Submission is F18.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 92,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 78,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S8-realtime-push-quality"
   },
   "intro": [

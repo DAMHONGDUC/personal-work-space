@@ -2,7 +2,7 @@
   "title": "F16 — Push (backend)",
   "tagline": "the worker sends through FCM with the Firebase service account it already has; tokens FCM rejects are forgotten.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 121,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "BE sprint guides",
+    "part": 37,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S8-realtime-push"
   },
   "intro": [

@@ -2,7 +2,7 @@
   "title": "F09 — Markup and stamps",
   "tagline": "markup is a vector layer over the original photo; a stamped copy carries trusted time. The original is never touched.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 81,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 67,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S5-issues-markup"
   },
   "intro": [

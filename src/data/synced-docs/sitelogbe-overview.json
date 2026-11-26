@@ -2,7 +2,7 @@
   "title": "SiteLog backend",
   "tagline": "The server behind the SiteLog iOS and Android apps: sign-in check, delta sync, presigned S3 uploads, verification codes, realtime upload state, push (Firebase Cloud Messaging).",
   "icon": "🖥️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,10 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 23,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "Backend"
+    "part": 1,
+    "name": "SiteLog",
+    "panel": "Overview"
   },
   "intro": [
     "The server behind the SiteLog iOS and Android apps: sign-in check, delta sync, presigned S3 uploads, verification codes, realtime upload state, push (Firebase Cloud Messaging).",

@@ -2,7 +2,7 @@
   "title": "02 — Upload and sync (Android)",
   "tagline": "How bytes and metadata leave the phone and reach other devices (iOS or Android). What the app calls: 03-backend.md.",
   "icon": "📐",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -16,10 +16,10 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 17,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "Android app"
+    "part": 46,
+    "name": "SiteLog",
+    "panel": "Android",
+    "group": "Base docs"
   },
   "intro": [
     "How bytes and metadata leave the phone and reach other devices (iOS or Android). What the app calls: 03-backend.md.",

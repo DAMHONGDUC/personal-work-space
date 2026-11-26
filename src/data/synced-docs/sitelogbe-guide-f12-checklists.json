@@ -2,7 +2,7 @@
   "title": "F12 — Checklists (backend)",
   "tagline": "four tables; checklist_results keeps one live answer per (run, item); an issue can point back to the answer that raised it.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 118,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "BE sprint guides",
+    "part": 34,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S7-checklists"
   },
   "intro": [

@@ -2,7 +2,7 @@
   "title": "F12 — Checklists",
   "tagline": "pick a template, answer one tap per item, and every Fail opens one prefilled issue.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 86,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 72,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S7-checklists-devices-diagnostics"
   },
   "intro": [

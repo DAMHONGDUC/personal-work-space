@@ -2,7 +2,7 @@
   "title": "S10 — Team and roles",
   "tagline": "SiteLog becomes a team tool: one company, four roles (Admin, Manager, Inspector, Viewer), projects shared by their members.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 39,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 123,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S10-team-roles",
     "opensGroup": true
   },

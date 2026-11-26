@@ -2,7 +2,7 @@
   "title": "S7 — Checklists · TestFlight #2",
   "tagline": "checklists sync; every table of the app is now on the server. F13 DeviceLink and F14 Diagnostics have no backend work.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 117,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "BE sprint guides",
+    "part": 33,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S7-checklists",
     "opensGroup": true
   },

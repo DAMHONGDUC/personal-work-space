@@ -2,7 +2,7 @@
   "title": "00 — Overview",
   "tagline": "Product, market, data model, architecture, data flows, infrastructure, conventions.",
   "icon": "📐",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -16,10 +16,10 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 3,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "iOS app"
+    "part": 85,
+    "name": "SiteLog",
+    "panel": "iOS",
+    "group": "Base docs"
   },
   "intro": [
     "Product, market, data model, architecture, data flows, infrastructure, conventions.",

@@ -2,7 +2,7 @@
   "title": "F14 — Diagnostics · TestFlight #2",
   "tagline": "integrity checks, synced-only cleanup, a redacted diagnostic bundle, crash reports; second TestFlight build.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 57,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 116,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S7-checklists-devices-diagnostics"
   },
   "intro": [

@@ -2,7 +2,7 @@
   "title": "S2 — Sync engine",
   "tagline": "one sync engine that every later feature plugs into; projects, sessions and locations are the first synced tables.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 41,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 100,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S2-sync-engine",
     "opensGroup": true
   },

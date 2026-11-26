@@ -2,7 +2,7 @@
   "title": "F19 — Team and roles",
   "tagline": "the app knows the member's role and projects, shows only what the role can do, lets Admins run the team and Managers set project members, and joins new members from an invite link.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 71,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 82,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S10-team-roles"
   },
   "intro": [

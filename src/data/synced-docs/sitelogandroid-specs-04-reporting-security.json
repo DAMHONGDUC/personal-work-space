@@ -2,7 +2,7 @@
   "title": "04 — Reporting and security (Android)",
   "tagline": "The paid deliverable and the protection of the evidence behind it.",
   "icon": "📐",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -16,10 +16,10 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 19,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "Android app"
+    "part": 48,
+    "name": "SiteLog",
+    "panel": "Android",
+    "group": "Base docs"
   },
   "intro": [
     "The paid deliverable and the protection of the evidence behind it.",

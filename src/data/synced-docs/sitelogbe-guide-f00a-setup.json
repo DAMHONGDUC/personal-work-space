@@ -2,7 +2,7 @@
   "title": "F00a — Setup: tools and accounts",
   "tagline": "every tool and account the backend needs, checked once, so later steps only write code.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 96,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "BE sprint guides",
+    "part": 14,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S0-foundation"
   },
   "intro": [

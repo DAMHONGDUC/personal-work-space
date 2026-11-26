@@ -2,7 +2,7 @@
   "title": "S3 — Capture and upload",
   "tagline": "photos are captured and hashed offline; small files reach storage through a background upload.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 43,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 102,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S3-capture-upload",
     "opensGroup": true
   },

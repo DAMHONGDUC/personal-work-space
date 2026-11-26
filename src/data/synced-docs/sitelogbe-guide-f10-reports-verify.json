@@ -2,7 +2,7 @@
   "title": "F10 — Reports and verify (backend)",
   "tagline": "branding shared by all of a user's devices; a public lookup that tells only facts about a file and leaks nothing else.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 115,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "BE sprint guides",
+    "part": 31,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S6-reports-plans"
   },
   "intro": [

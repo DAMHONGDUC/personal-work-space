@@ -2,7 +2,7 @@
   "title": "S3 — Capture and upload",
   "tagline": "photos are captured with CameraX and hashed offline; small files reach S3 through a WorkManager upload that survives process death.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 74,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 60,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S3-capture-upload",
     "opensGroup": true
   },

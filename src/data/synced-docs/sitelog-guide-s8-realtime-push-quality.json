@@ -2,7 +2,7 @@
   "title": "S8 — Realtime, push, accessibility and performance",
   "tagline": "the Sync tab shows server-confirmed state as it happens; a backend worker re-checks every object; pushes and sitelog:// links open the right screen; every screen passes VoiceOver and every Instruments budget.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 58,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 117,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S8-realtime-push-quality",
     "opensGroup": true
   },

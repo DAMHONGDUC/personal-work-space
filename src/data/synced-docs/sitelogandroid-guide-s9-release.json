@@ -2,7 +2,7 @@
   "title": "S9 — UI finish and Google Play",
   "tagline": "every screen goes from the ~30% skeleton to its Figma frame (Material 3 components, SiteLog tokens), on the logic built in S0–S8; the app is released on Google Play.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 93,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 79,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S9-release",
     "opensGroup": true
   },

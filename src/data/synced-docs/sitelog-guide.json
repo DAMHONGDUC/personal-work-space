@@ -2,7 +2,7 @@
   "title": "Feature guides",
   "tagline": "Step-by-step guides, grouped by sprint: one folder per sprint, one guide per feature.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,10 +15,10 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 2,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "iOS app"
+    "part": 84,
+    "name": "SiteLog",
+    "panel": "iOS",
+    "group": "Base docs"
   },
   "intro": [
     "Step-by-step guides, grouped by sprint: one folder per sprint, one guide per feature.",

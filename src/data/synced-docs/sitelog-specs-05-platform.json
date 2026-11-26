@@ -2,7 +2,7 @@
   "title": "05 — Platform",
   "tagline": "Everything around the features: dev tooling, diagnostics, testing, release pipeline, notifications and deep links, profiling.",
   "icon": "📐",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -16,10 +16,10 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 8,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "iOS app"
+    "part": 90,
+    "name": "SiteLog",
+    "panel": "iOS",
+    "group": "Base docs"
   },
   "intro": [
     "Everything around the features: dev tooling, diagnostics, testing, release pipeline, notifications and deep links, profiling.",

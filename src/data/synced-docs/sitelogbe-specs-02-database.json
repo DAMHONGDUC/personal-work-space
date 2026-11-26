@@ -2,7 +2,7 @@
   "title": "02 — Database",
   "tagline": "PostgreSQL 16. Every change is a numbered file in migrations/, run once, forward only (B08).",
   "icon": "📐",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -17,10 +17,10 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 27,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "Backend"
+    "part": 7,
+    "name": "SiteLog",
+    "panel": "Backend",
+    "group": "Base docs"
   },
   "intro": [
     "PostgreSQL 16. Every change is a numbered file in migrations/, run once, forward only (B08).",

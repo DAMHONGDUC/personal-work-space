@@ -2,7 +2,7 @@
   "title": "02 — Upload and sync",
   "tagline": "How bytes and metadata leave the device and reach other devices. What the app calls: 03-backend.md; the server itself: site-log-be.",
   "icon": "📐",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -16,10 +16,10 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 5,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "iOS app"
+    "part": 87,
+    "name": "SiteLog",
+    "panel": "iOS",
+    "group": "Base docs"
   },
   "intro": [
     "How bytes and metadata leave the device and reach other devices. What the app calls: 03-backend.md; the server itself: site-log-be.",

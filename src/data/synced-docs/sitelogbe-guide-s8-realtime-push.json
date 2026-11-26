@@ -2,7 +2,7 @@
   "title": "S8 — Realtime and push",
   "tagline": "the server tells the app what it knows first — completed, verified, failed — over a socket and, when the app is closed, a push. F17 has no backend work.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 119,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "BE sprint guides",
+    "part": 35,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S8-realtime-push",
     "opensGroup": true
   },

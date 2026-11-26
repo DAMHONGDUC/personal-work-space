@@ -2,7 +2,7 @@
   "title": "S4 — Resumable upload · internal testing #1",
   "tagline": "large files upload in 8 MiB parts and resume part by part after process death, reboot, expired URLs and airplane mode; first Play internal testing build.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 77,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 63,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S4-resumable-upload",
     "opensGroup": true
   },

@@ -2,7 +2,7 @@
   "title": "S8 — Realtime, push, accessibility and performance",
   "tagline": "the Sync tab shows server-confirmed state as it happens; FCM pushes and sitelog:// links open the right screen; every screen passes TalkBack and every profiling budget.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 89,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 75,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S8-realtime-push-quality",
     "opensGroup": true
   },

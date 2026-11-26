@@ -2,7 +2,7 @@
   "title": "F16 — Push and deep links",
   "tagline": "a push carries only a destination; sitelog://<route>/<id> is parsed once and routed, even after a cold start; the app works fully with notifications denied.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 91,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 77,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S8-realtime-push-quality"
   },
   "intro": [

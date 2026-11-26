@@ -2,7 +2,7 @@
   "title": "F19 — Team and roles",
   "tagline": "the app knows the member's role and projects, shows only what the role can do, lets Admins run the team and Managers set project members, and joins new members from an invite link.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 40,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 124,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S10-team-roles"
   },
   "intro": [

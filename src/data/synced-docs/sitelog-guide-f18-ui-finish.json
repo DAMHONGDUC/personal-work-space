@@ -2,7 +2,7 @@
   "title": "F18 — UI finish and App Store",
   "tagline": "take every screen from the ~30% skeleton to Figma, on real logic, then ship to the App Store.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 63,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 122,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S9-release"
   },
   "intro": [

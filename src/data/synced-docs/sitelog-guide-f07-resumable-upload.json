@@ -2,7 +2,7 @@
   "title": "F07 — Resumable upload · TestFlight #1",
   "tagline": "files from 5 MiB upload in 8 MiB parts and resume part by part after a kill, an expired URL or airplane mode; the first TestFlight build ships.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 47,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 106,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S4-resumable-upload"
   },
   "intro": [

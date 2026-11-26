@@ -2,7 +2,7 @@
   "title": "F06 — Upload (single PUT)",
   "tagline": "files under 5 MiB reach storage through a background URLSession, survive suspension, and get a server-confirmed hash. Large files and resume are F07.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 45,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 104,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S3-capture-upload"
   },
   "intro": [

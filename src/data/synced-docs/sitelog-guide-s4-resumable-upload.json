@@ -2,7 +2,7 @@
   "title": "S4 — Resumable upload · TestFlight #1",
   "tagline": "large files upload in parts and survive app kill, expired URLs and airplane mode; first TestFlight build.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 46,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 105,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S4-resumable-upload",
     "opensGroup": true
   },

@@ -2,7 +2,7 @@
   "title": "S6 — Reports and floor plans",
   "tagline": "the paid deliverable — a signed, branded PDF and a CSV from a real session, backed by a tamper-evident audit log — and issues pinned on real floor plans.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 51,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 110,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S6-reports-plans",
     "opensGroup": true
   },

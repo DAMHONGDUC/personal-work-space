@@ -2,7 +2,7 @@
   "title": "F15 — Realtime progress and verification",
   "tagline": "an observation-only channel tells the app what the server has confirmed; a worker re-reads every object and flips it to verified or mismatch.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 59,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 118,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S8-realtime-push-quality"
   },
   "intro": [

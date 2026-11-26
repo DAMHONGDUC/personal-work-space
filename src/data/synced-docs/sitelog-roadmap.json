@@ -2,7 +2,7 @@
   "title": "Roadmap",
   "tagline": "Work runs by sprint: 2 weeks each, 1 developer, ~60h. Inside a sprint, a feature's app and backend work go together; the backend is built in site-log-be and its rows here link to its guides.",
   "icon": "🗺️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,10 +15,10 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 1,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "iOS app"
+    "part": 83,
+    "name": "SiteLog",
+    "panel": "iOS",
+    "group": "Base docs"
   },
   "intro": [
     "Work runs by sprint: 2 weeks each, 1 developer, ~60h. Inside a sprint, a feature's app and backend work go together; the backend is built in site-log-be and its rows here link to its guides.",

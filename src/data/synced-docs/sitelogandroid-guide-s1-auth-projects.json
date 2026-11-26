@@ -2,7 +2,7 @@
   "title": "S1 — Auth and projects",
   "tagline": "real sign-in next to Continue offline; projects, sessions and locations stored in Room with sync-ready fields.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 67,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 55,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S1-auth-projects",
     "opensGroup": true
   },

@@ -2,7 +2,7 @@
   "title": "F10 — Reports and audit log",
   "tagline": "a signed, branded PDF and a CSV from one session snapshot; every sensitive action written to an HMAC-chained audit log.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 52,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 111,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S6-reports-plans"
   },
   "intro": [

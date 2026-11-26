@@ -2,7 +2,7 @@
   "title": "Local development",
   "tagline": "Run the whole backend on your Mac — Postgres, S3 and the API — so the iOS and Android apps can be built against it before staging exists.",
   "icon": "💻",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,10 +16,10 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 31,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "Backend"
+    "part": 11,
+    "name": "SiteLog",
+    "panel": "Backend",
+    "group": "Base docs"
   },
   "intro": [
     "Run the whole backend on your Mac — Postgres, S3 and the API — so the iOS and Android apps can be built against it before staging exists.",

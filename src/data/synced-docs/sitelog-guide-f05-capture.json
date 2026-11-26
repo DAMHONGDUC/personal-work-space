@@ -2,7 +2,7 @@
   "title": "F05 — Capture",
   "tagline": "a photo is captured, written, hashed and linked to a location — offline, before any upload exists.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 44,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 103,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S3-capture-upload"
   },
   "intro": [

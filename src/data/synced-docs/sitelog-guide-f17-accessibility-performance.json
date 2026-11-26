@@ -2,7 +2,7 @@
   "title": "F17 — Accessibility and performance",
   "tagline": "every screen works with Dynamic Type, VoiceOver and high contrast; every Instruments budget is met with a saved trace; TestFlight feedback is closed. Submission is F18.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 61,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 120,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S8-realtime-push-quality"
   },
   "intro": [

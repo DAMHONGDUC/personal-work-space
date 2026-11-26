@@ -2,7 +2,7 @@
   "title": "S6 — Reports and floor plans",
   "tagline": "codes printed in reports can be checked by anyone; plans and branding sync.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 114,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "BE sprint guides",
+    "part": 30,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S6-reports-plans",
     "opensGroup": true
   },

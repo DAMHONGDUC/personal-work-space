@@ -2,7 +2,7 @@
   "title": "S0 — Foundation and access",
   "tagline": "the app and the backend both build, test and run in CI; the app opens behind Face ID or a passcode.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 33,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 94,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S0-foundation-access",
     "opensGroup": true
   },

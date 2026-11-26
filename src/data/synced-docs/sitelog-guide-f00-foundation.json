@@ -2,7 +2,7 @@
   "title": "F00 — Foundation",
   "tagline": "what every feature builds on — layer packages, DI, CI, DesignSystem, and the backend URL per build configuration. The backend itself is built in site-log-be the same sprint.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 34,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 95,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S0-foundation-access"
   },
   "intro": [

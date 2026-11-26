@@ -2,7 +2,7 @@
   "title": "F00b — API skeleton",
   "tagline": "the ground every feature builds on: settings, database, error contract, migrations, tests, image, CI.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 97,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "BE sprint guides",
+    "part": 15,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S0-foundation"
   },
   "intro": [

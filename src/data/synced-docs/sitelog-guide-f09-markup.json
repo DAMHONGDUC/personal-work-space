@@ -2,7 +2,7 @@
   "title": "F09 — Markup and stamps",
   "tagline": "markup is a vector layer over the original photo; a stamped copy carries trusted time. The original is never touched.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 50,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 109,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S5-issues-markup"
   },
   "intro": [

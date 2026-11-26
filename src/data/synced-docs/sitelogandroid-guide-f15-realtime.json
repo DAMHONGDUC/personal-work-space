@@ -2,7 +2,7 @@
   "title": "F15 — Realtime progress and verification",
   "tagline": "an observation-only channel tells the app what the server has confirmed; uploads turn verified or mismatch live.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 90,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 76,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S8-realtime-push-quality"
   },
   "intro": [

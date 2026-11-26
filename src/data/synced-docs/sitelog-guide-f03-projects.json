@@ -2,7 +2,7 @@
   "title": "F03 — Projects, sessions, locations",
   "tagline": "projects, sessions and locations end to end on the device, with every field the sync engine (F04) needs.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 38,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 99,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S1-auth-projects"
   },
   "intro": [

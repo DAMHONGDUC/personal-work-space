@@ -2,7 +2,7 @@
   "title": "F12 — Checklists",
   "tagline": "pick a template, answer one tap per item, and every Fail opens one prefilled issue.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 55,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 114,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S7-checklists-devices-diagnostics"
   },
   "intro": [

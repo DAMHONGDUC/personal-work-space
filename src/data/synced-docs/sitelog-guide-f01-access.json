@@ -2,7 +2,7 @@
   "title": "F01 — Access and app lock",
   "tagline": "A2 sign in, A1 Face ID lock, A3 passcode, privacy overlay, re-lock after Lock after, S4 app lock and S5 set passcode — on the real AccessRepositoryImpl from the start; its data sources hold in-memory values first, Keychain + Face ID in step 4.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 35,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "iOS sprint guides",
+    "part": 96,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S0-foundation-access"
   },
   "intro": [

@@ -2,7 +2,7 @@
   "title": "F03 — Projects, sessions, locations",
   "tagline": "projects, sessions and locations end to end on the phone, with every field the sync engine (F04) needs.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 69,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 57,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S1-auth-projects"
   },
   "intro": [

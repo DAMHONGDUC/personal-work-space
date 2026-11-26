@@ -2,7 +2,7 @@
   "title": "F14 — Diagnostics · internal testing #2",
   "tagline": "integrity checks, synced-only cleanup, a redacted diagnostic bundle, background-restriction hints, crash reports; second internal testing build.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 88,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 74,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S7-checklists-devices-diagnostics"
   },
   "intro": [

@@ -2,7 +2,7 @@
   "title": "S7 — Checklists, DeviceLink, diagnostics · internal testing #2",
   "tagline": "checklist runs that turn a Fail into an issue; laser readings over Bluetooth, tested with a second Android phone as the meter; integrity checks, cleanup and crash reports; internal testing #2.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 85,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 71,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S7-checklists-devices-diagnostics",
     "opensGroup": true
   },

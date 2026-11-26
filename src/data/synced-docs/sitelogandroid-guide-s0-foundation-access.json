@@ -2,7 +2,7 @@
   "title": "S0 — Foundation and access",
   "tagline": "the Android app builds, lints and tests in CI; every screen exists as a skeleton; the app opens behind biometrics or a passcode.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 64,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 52,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S0-foundation-access",
     "opensGroup": true
   },

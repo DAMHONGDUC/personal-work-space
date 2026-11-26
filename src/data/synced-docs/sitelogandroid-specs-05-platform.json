@@ -2,7 +2,7 @@
   "title": "05 — Platform (Android)",
   "tagline": "Everything around the features: dev tooling, diagnostics, testing, release pipeline, push and deep links, profiling.",
   "icon": "📐",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -16,10 +16,10 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 20,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "Android app"
+    "part": 49,
+    "name": "SiteLog",
+    "panel": "Android",
+    "group": "Base docs"
   },
   "intro": [
     "Everything around the features: dev tooling, diagnostics, testing, release pipeline, push and deep links, profiling.",

@@ -2,7 +2,7 @@
   "title": "F05 — Captures (backend)",
   "tagline": "captures sync like every other table, but what proves the evidence (hash, size, time, place, device) can never change.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 107,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "BE sprint guides",
+    "part": 23,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S3-capture-upload"
   },
   "intro": [

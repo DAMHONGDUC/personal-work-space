@@ -2,7 +2,7 @@
   "title": "S5 — Issues and markup",
   "tagline": "issues are logged from the camera, carried into the next session and closed as before/after pairs; photos get a markup layer and a stamped copy with trusted time.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Jetpack Compose",
     "Android",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 79,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Android sprint guides",
+    "part": 65,
+    "name": "SiteLog",
+    "panel": "Android",
     "group": "S5-issues-markup",
     "opensGroup": true
   },

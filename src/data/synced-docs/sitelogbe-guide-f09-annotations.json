@@ -2,7 +2,7 @@
   "title": "F09 — Annotations (backend)",
   "tagline": "one annotations row per capture, its id is the capture id; shapes is stored as jsonb, returned as sent.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 113,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "BE sprint guides",
+    "part": 29,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S5-issues-markup"
   },
   "intro": [

@@ -2,7 +2,7 @@
   "title": "F04 — Sync (backend)",
   "tagline": "two devices of the same user converge, whatever order their offline edits arrive in.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 105,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "BE sprint guides",
+    "part": 21,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S2-sync-engine"
   },
   "intro": [

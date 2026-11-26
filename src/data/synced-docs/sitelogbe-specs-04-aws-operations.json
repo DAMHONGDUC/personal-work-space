@@ -2,7 +2,7 @@
   "title": "04 — AWS and operations",
   "tagline": "Every AWS resource, setting and secret of the backend, how a deploy works, and how to run it day to day.",
   "icon": "📐",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -17,10 +17,10 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 29,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "Backend"
+    "part": 9,
+    "name": "SiteLog",
+    "panel": "Backend",
+    "group": "Base docs"
   },
   "intro": [
     "Every AWS resource, setting and secret of the backend, how a deploy works, and how to run it day to day.",

@@ -2,7 +2,7 @@
   "title": "03 — Sync, uploads, realtime",
   "tagline": "How the backend keeps devices in step, accepts files and reports their state. Request and response shapes: 01-api.",
   "icon": "📐",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -17,10 +17,10 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 28,
-    "name": "SiteLog: an iOS app, an Android app and their API, built",
-    "panel": "Base docs",
-    "group": "Backend"
+    "part": 8,
+    "name": "SiteLog",
+    "panel": "Backend",
+    "group": "Base docs"
   },
   "intro": [
     "How the backend keeps devices in step, accepts files and reports their state. Request and response shapes: 01-api."
