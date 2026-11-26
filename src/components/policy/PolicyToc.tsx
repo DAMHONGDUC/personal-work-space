@@ -52,8 +52,8 @@ export function SidebarToc({
           take the rest, so no block grows or shrinks with what it lists. */}
       <div
         data-toc-column
-        className={`sticky top-24 flex h-[calc(100vh-7rem)] flex-col gap-8 ${
-          framed ? "rounded-2xl border border-border-soft bg-surface p-4" : "pb-6"
+        className={`sticky top-24 flex h-[calc(100vh-7rem)] flex-col ${
+          framed ? "gap-3 rounded-2xl border border-border-soft bg-surface p-4" : "gap-8 pb-6"
         }`}
       >
         {children}
