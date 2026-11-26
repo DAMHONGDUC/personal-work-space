@@ -1,27 +1,7 @@
+import { PanelRight } from "lucide-react";
+
 const HIDE = "Hide menu";
 const SHOW = "Show menu";
-
-/**
- * Lines with a panel beside them on the right: the page's text and the side
- * panel next to it. Drawn here, as no icon in the set reads that way.
- */
-function PanelIcon() {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="size-[18px]"
-    >
-      <path d="M3 7h6M3 12h6M3 17h6" />
-      <rect x="13" y="4" width="8" height="16" rx="2.5" />
-    </svg>
-  );
-}
 
 /**
  * Folds a guide's side panel away or brings it back, from the detail header.
@@ -45,7 +25,8 @@ export function SidePanelToggle({ collapsed, onToggle }: { collapsed: boolean; o
           : "bg-foreground/15 text-foreground hover:bg-foreground/20"
       }`}
     >
-      <PanelIcon />
+      {/* A window with its panel on the right, where the guide's panel sits. */}
+      <PanelRight aria-hidden className="size-[18px]" />
     </button>
   );
 }
