@@ -40,7 +40,8 @@ import { AppTextStyles } from "@/lib/design/app-text-styles";
  * below the last section. The page remembers where the reader stopped and,
  * next time, offers to go back there.
  *
- * A series' hub page draws its cards, one per panel, in place of sections.
+ * A series' hub page is the parent of its panels: its cards, one per panel,
+ * take the whole width, with no contents column, panel tabs or pager.
  */
 export function DocArticle({
   versions,
@@ -83,59 +84,62 @@ export function DocArticle({
             href: routes.doc(page.slug),
           }))
         }
-        actions={series && <SeriesShortcuts pages={series} current={doc.slug} />}
+        actions={series && !doc.hub && <SeriesShortcuts pages={series} current={doc.slug} />}
       >
         {!only && <LanguageSwitch lang={lang} onChange={setLang} accent={AppColors.DOCS} />}
       </DocHero>
 
       {/* The chrome around the guide is English whatever the body is, so the
           body carries its own lang for screen readers and hyphenation. */}
-      <main lang={lang} className={`${AppSpacings.CONTAINER} ${AppSpacings.AFTER_HERO} ${AppSpacings.PAGE_BOTTOM}`}>
-        <MobileToc items={toc} accent={AppColors.DOCS} numbered={numbered} />
+      {doc.hub && series ? (
+        <main lang={lang} className={`${AppSpacings.CONTAINER} ${AppSpacings.AFTER_HERO} ${AppSpacings.PAGE_BOTTOM} flex flex-col gap-10`}>
+          <Prose paragraphs={doc.intro} />
+          <SeriesHub cards={doc.hub} sections={doc.sections} pages={series} lang={lang} />
+        </main>
+      ) : (
+        <main lang={lang} className={`${AppSpacings.CONTAINER} ${AppSpacings.AFTER_HERO} ${AppSpacings.PAGE_BOTTOM}`}>
+          <MobileToc items={toc} accent={AppColors.DOCS} numbered={numbered} />
 
-        <div className="grid gap-12 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12">
-          {/* Keyed by page, so moving through a series starts the panel at
-              the top, on the new page's first contents entry. */}
-          <SidebarToc key={doc.slug} items={toc} accent={AppColors.DOCS} numbered={numbered}>
-            {series && (
-              <SeriesContents pages={series} current={doc.slug} lang={lang} variant="sidebar" />
-            )}
-          </SidebarToc>
+          <div className="grid gap-12 lg:grid-cols-[18rem_minmax(0,1fr)] lg:gap-12">
+            {/* Keyed by page, so moving through a series starts the panel at
+                the top, on the new page's first contents entry. */}
+            <SidebarToc key={doc.slug} items={toc} accent={AppColors.DOCS} numbered={numbered}>
+              {series && (
+                <SeriesContents pages={series} current={doc.slug} lang={lang} variant="sidebar" />
+              )}
+            </SidebarToc>
 
-          <div ref={body} className="flex min-w-0 flex-col gap-14">
-            {series && <SeriesContents pages={series} current={doc.slug} lang={lang} />}
+            <div ref={body} className="flex min-w-0 flex-col gap-14">
+              {series && <SeriesContents pages={series} current={doc.slug} lang={lang} />}
 
-            <Prose paragraphs={doc.intro} />
+              <Prose paragraphs={doc.intro} />
 
-            {doc.hub && series && (
-              <SeriesHub cards={doc.hub} sections={doc.sections} pages={series} current={doc.slug} lang={lang} />
-            )}
-
-            {!doc.hub && doc.sections.map((section, index) => (
-              <Section
-                key={section.id}
-                id={section.id}
-                number={numbered ? index + 1 : undefined}
-                title={section.title}
-                accent={AppColors.DOCS}
-              >
-                {section.summary && (
-                  <p className={`${AppTextStyles.BODY} -mt-1 max-w-[80ch]`}>
-                    {section.summary}
-                  </p>
-                )}
-                <DocBlocks
-                  blocks={section.blocks}
+              {doc.sections.map((section, index) => (
+                <Section
+                  key={section.id}
+                  id={section.id}
+                  number={numbered ? index + 1 : undefined}
+                  title={section.title}
                   accent={AppColors.DOCS}
-                  lang={lang}
-                />
-              </Section>
-            ))}
+                >
+                  {section.summary && (
+                    <p className={`${AppTextStyles.BODY} -mt-1 max-w-[80ch]`}>
+                      {section.summary}
+                    </p>
+                  )}
+                  <DocBlocks
+                    blocks={section.blocks}
+                    accent={AppColors.DOCS}
+                    lang={lang}
+                  />
+                </Section>
+              ))}
 
-            {series && <SeriesPager pages={series} current={doc.slug} lang={lang} />}
+              {series && <SeriesPager pages={series} current={doc.slug} lang={lang} />}
+            </div>
           </div>
-        </div>
-      </main>
+        </main>
+      )}
 
       {resumeAt && (
         <ResumeReading

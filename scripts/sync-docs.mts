@@ -105,8 +105,6 @@ type Hub = {
   tagline: string;
   icon: string;
   tags: string[];
-  /** The panel the hub page itself sits in. */
-  panel: string;
   cards: HubCard[];
 };
 type Series = {
@@ -800,7 +798,8 @@ function hubDoc(series: Series, hub: Hub) {
     readingTime: "1 min",
     languages: ["en"],
     numbered: false,
-    series: { id: series.id, part: 0, name: series.name, panel: hub.panel },
+    // The panels' parent, so in none of them.
+    series: { id: series.id, part: 0, name: series.name },
     hub: hub.cards,
     intro: ["Start with the Overview, then open the part you are building."],
     sections: hub.cards.map((card) => ({
