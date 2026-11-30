@@ -33,6 +33,11 @@ describe("routes", () => {
     expect(routes.doc("xcode-setup")).toBe(`${routes.docs}/xcode-setup`);
   });
 
+  it("nests an interview under the interview history", () => {
+    expect(routes.interviews).toBe("/interview-history");
+    expect(routes.interview("momo")).toBe(`${routes.interviews}/momo`);
+  });
+
   it("nests an effects category under the effects section", () => {
     expect(routes.effectCategory("transitions")).toBe(`${routes.effects}/transitions`);
   });
@@ -47,6 +52,8 @@ describe("routes", () => {
       routes.privacyPolicy("focus-timer"),
       routes.doc("xcode-setup"),
       routes.effectCategory("transitions"),
+      routes.interviews,
+      routes.interview("momo"),
     ]) {
       expect(path).not.toMatch(/\/$/);
       expect(path).toMatch(/^\//);
@@ -55,7 +62,14 @@ describe("routes", () => {
 
   it("reserves the first segment of every section", () => {
     // An app slug matching one of these would be shadowed by the static route.
-    const sections = [routes.apps, routes.docs, routes.effects, routes.portfolio, routes.cv].map(
+    const sections = [
+      routes.apps,
+      routes.docs,
+      routes.effects,
+      routes.portfolio,
+      routes.cv,
+      routes.interviews,
+    ].map(
       (path) => path.split("/")[1],
     );
 

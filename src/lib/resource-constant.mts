@@ -50,6 +50,19 @@ export class ResourceConstant {
   /** The Drive folder the packs are read from, and the categories they sort into. */
   static readonly EFFECT_LIBRARY_FILE = "src/data/effect-library.json";
 
+  /**
+   * One JSON file per job interview; the filename is its slug. The loader
+   * reads the whole directory.
+   */
+  static readonly INTERVIEWS_DIR = "src/data/interviews";
+
+  /**
+   * The material each interview links to — question banks, practice tests, the
+   * CV sent — one folder per interview, served as plain files. A material's
+   * `file` in the JSON is its URL path, this folder minus `public`.
+   */
+  static readonly INTERVIEWS_PUBLIC_DIR = "public/interview-history";
+
   /** Publisher details and the privacy-policy sections every app shares. */
   static readonly SITE_FILE = "src/data/site.json";
 
