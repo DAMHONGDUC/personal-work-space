@@ -1,0 +1,29 @@
+{
+  "company": "MoMo",
+  "role": "Mobile Developer II, Authentication",
+  "level": "Middle",
+  "icon": "👛",
+  "accent": "#a50064",
+  "lastUpdated": "2026-11-28",
+  "summary": "Mobile Developer II on MoMo's authentication team: native modules, login security, applied with the CV without SiteLog.",
+  "materials": [
+    {
+      "title": "Interview questions",
+      "description": "Questions predicted from the job description, the HR call and the CV sent, each with an answer, from the big picture to the detail.",
+      "file": "/interview-history/momo/interview-questions.html",
+      "icon": "❓"
+    },
+    {
+      "title": "Cognitive test practice",
+      "description": "Timed rounds of numerical, verbal and abstract reasoning questions, with the trap behind every wrong option explained.",
+      "file": "/interview-history/momo/cognitive-practice.html",
+      "icon": "🧠"
+    },
+    {
+      "title": "CV sent",
+      "description": "The exact CV applied with: the normal version without SiteLog, as built at commit cd257e1.",
+      "file": "/interview-history/momo/cv.pdf",
+      "icon": "📄"
+    }
+  ]
+}
