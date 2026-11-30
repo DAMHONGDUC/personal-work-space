@@ -4,7 +4,7 @@
 
 | Rule | Reason | Example |
 |---|---|---|
-| `src/lib`, `src/hooks`, `src/components` hold one folder per scope | Find a feature in one place | `apps` `cv` `docs` `effects` `portfolio` `projects` `routes` `scroll` `layout` `policy` `shared` |
+| `src/lib`, `src/hooks`, `src/components` hold one folder per scope | Find a feature in one place | `apps` `cv` `docs` `effects` `interviews` `portfolio` `projects` `routes` `scroll` `layout` `policy` `shared` |
 | A test sits beside its file | Moves together | `src/lib/apps/apps.ts` + `apps.test.ts` |
 | Only cross-scope files stay at a root | Keeps roots small | `src/lib/resource-constant.mts`, `format.ts`, `utils.ts` (shadcn alias) |
 | Design tokens are their own scope | See [ui.md](ui.md) | `src/lib/design/` |
@@ -23,7 +23,7 @@
 | Rule | Reason | Example |
 |---|---|---|
 | Every URL comes from [routes.ts](../../src/lib/routes/routes.ts) | No hand-written paths in components, tests or the sitemap | `routes.doc(slug)` |
-| Top-level sections: `/apps`, `/docs`, `/effects`, `/personal` | — | `/personal` holds the portfolio and the CV; its root forwards to the portfolio |
+| Top-level sections: `/apps`, `/docs`, `/effects`, `/personal`, `/interview-history` | — | `/personal` holds the portfolio and the CV; its root forwards to the portfolio |
 | Keep `/<slug>/` and `/<slug>/privacy_policy/` | Legacy addresses submitted to the app stores | They render a `noindex` meta refresh |
 | An app slug may not match a top-level section | `RESERVED_SLUGS`, test-enforced | — |
 | Back restores the scroll offset | `ScrollMemory` in the root layout | A fresh navigation starts at the top; an anchor is left alone |

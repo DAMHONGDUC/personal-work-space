@@ -69,6 +69,19 @@ Markdown kept in another repo, published as guide series. Enforced by [synced-do
 | Only a task's Code folds, closed ("Show code", `md-code-fold`); every other `<details>` becomes a framed block that is always shown (`md-panel`) | Hints and groups are read in passing; the Code holds the answer, checked after trying; test-checked | `unfoldDetails` in the sync |
 | A `## Contents` section is dropped | The page draws its own | — |
 
+## Interview history — `src/data/interviews/<slug>.json`
+
+Enforced by [interviews.test.ts](../../src/lib/interviews/interviews.test.ts).
+
+| Rule | Reason | Example |
+|---|---|---|
+| One file per interview; the filename is the URL slug | The loader reads the directory; nothing to register | `momo.json` → `/interview-history/momo/` |
+| Its material is plain files in `public/interview-history/<slug>/`, each a card that opens the file in a new tab (`HubCard file`) | A question bank or practice test is a self-contained HTML page of its own; the router never sees it | `interview-questions.html`, `cognitive-practice.html`, `cv.pdf` |
+| Every material file exists | Static export has no server to notice a 404 | — |
+| `accent` is the company's colour; the home card takes `AppColors.INTERVIEWS` | Same split as an app's accent | MoMo `#a50064` |
+| Both pages are `noindex` and out of the sitemap | Personal preparation notes: reachable by link, not by search | — |
+| Newest `lastUpdated` first | The latest interview leads | — |
+
 ## Project details — `src/data/project-details.json`
 
 Enforced by [project-details.test.ts](../../src/lib/projects/project-details.test.ts).
