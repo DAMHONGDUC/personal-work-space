@@ -43,7 +43,14 @@ export default async function InterviewPage(props: PageProps<"/interview-history
     notFound();
   }
 
-  const level = interview.level ? ` · ${interview.level}` : "";
+  const facts = [
+    interview.level && `Level ${interview.level}`,
+    `Applied ${formatDate(interview.appliedOn)}`,
+    interview.interviewedOn && `Interview ${formatDate(interview.interviewedOn)}`,
+    `Updated ${formatDate(interview.lastUpdated)}`,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 
   return (
     <PageContainer>
@@ -56,7 +63,7 @@ export default async function InterviewPage(props: PageProps<"/interview-history
         }
         title={`${interview.company} — ${interview.role}`}
       >
-        {interview.summary} Updated {formatDate(interview.lastUpdated)}{level}.
+        {interview.summary} {facts}.
       </PageIntro>
 
       <CardGrid>
@@ -69,7 +76,7 @@ export default async function InterviewPage(props: PageProps<"/interview-history
             accent={interview.accent}
             title={material.title}
             description={material.description}
-            meta={fileKind(material.file)}
+            meta={`${fileKind(material.file)} · ${formatDate(material.date)}`}
           />
         ))}
       </CardGrid>

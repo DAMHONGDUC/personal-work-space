@@ -18,8 +18,8 @@ describe("getInterviews", () => {
     expect(getInterview("momo")?.company).toBe("MoMo");
   });
 
-  it("lists the newest first", () => {
-    const dates = interviews.map((interview) => interview.lastUpdated);
+  it("lists the latest application first", () => {
+    const dates = interviews.map((interview) => interview.appliedOn);
     expect(dates).toEqual([...dates].sort().reverse());
   });
 });
@@ -32,8 +32,19 @@ describe.each(interviews.map((interview) => [interview.slug, interview] as const
       expect([...RESERVED_SLUGS] as string[]).not.toContain(slug);
     });
 
-    it("has a date, an accent and at least one material", () => {
-      expect(interview.lastUpdated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    it("dates the application, the interview and every material as ISO days", () => {
+      const iso = /^\d{4}-\d{2}-\d{2}$/;
+      expect(interview.appliedOn).toMatch(iso);
+      if (interview.interviewedOn) expect(interview.interviewedOn).toMatch(iso);
+      for (const material of interview.materials) expect(material.date).toMatch(iso);
+    });
+
+    it("is updated on its newest material's day", () => {
+      const newest = [interview.appliedOn, ...interview.materials.map((m) => m.date)].sort().at(-1);
+      expect(interview.lastUpdated).toBe(newest);
+    });
+
+    it("has an accent and at least one material", () => {
       expect(interview.accent).toMatch(/^#[0-9a-f]{6}$/i);
       expect(interview.materials.length).toBeGreaterThan(0);
     });

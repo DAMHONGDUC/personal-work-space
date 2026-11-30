@@ -9,6 +9,8 @@ export type InterviewMaterial = {
   /** Its URL path, a file under `public/interview-history/<slug>/`. */
   file: string;
   icon: string;
+  /** When it was made, ISO `yyyy-mm-dd`. */
+  date: string;
 };
 
 /** The shape of one file in src/data/interviews. The slug comes from the filename. */
@@ -19,17 +21,24 @@ export type InterviewData = {
   icon: string;
   /** The company's colour, drawn on its card. */
   accent: string;
-  lastUpdated: string;
+  /** The day the application went in, ISO `yyyy-mm-dd`. */
+  appliedOn: string;
+  /** The day of the interview itself, once it is known. */
+  interviewedOn?: string;
   summary: string;
   materials: InterviewMaterial[];
 };
 
-export type Interview = InterviewData & { slug: string };
+export type Interview = InterviewData & {
+  slug: string;
+  /** The newest material's date: when the preparation last moved. */
+  lastUpdated: string;
+};
 
 const interviewsDir = path.join(process.cwd(), ResourceConstant.INTERVIEWS_DIR);
 
 /**
- * Every .json file in src/data/interviews, newest first. Runs at build time
+ * Every .json file in src/data/interviews, the latest application first. Runs at build time
  * only — every route is prerendered — so it reads the directory fresh.
  */
 export function getInterviews(): Interview[] {
@@ -41,14 +50,19 @@ export function getInterviews(): Interview[] {
       const raw = fs.readFileSync(path.join(interviewsDir, file), "utf8");
 
       try {
-        return { slug, ...(JSON.parse(raw) as InterviewData) };
+        const data = JSON.parse(raw) as InterviewData;
+        const lastUpdated = data.materials
+          .map((material) => material.date)
+          .reduce((latest, date) => (date > latest ? date : latest), data.appliedOn);
+
+        return { slug, ...data, lastUpdated };
       } catch (error) {
         throw new Error(
           `${ResourceConstant.INTERVIEWS_DIR}/${file} is not valid JSON: ${(error as Error).message}`,
         );
       }
     })
-    .sort((a, b) => b.lastUpdated.localeCompare(a.lastUpdated) || a.slug.localeCompare(b.slug));
+    .sort((a, b) => b.appliedOn.localeCompare(a.appliedOn) || a.slug.localeCompare(b.slug));
 }
 
 export function getInterview(slug: string): Interview | undefined {
