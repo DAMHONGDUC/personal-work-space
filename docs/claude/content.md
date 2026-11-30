@@ -2,6 +2,10 @@
 
 Content lives in JSON under `src/data/`, never in markup.
 
+| Rule | Reason | Example |
+|---|---|---|
+| A date is stored ISO (`yyyy-mm-dd`) and printed `dd/mm/yyyy`, everywhere, only through `formatDate` in [format.ts](../../src/lib/format.ts) | One way to read a date; ISO sorts and compares as text; `formatDate` throws on anything else | `"2026-11-10"` prints `10/11/2026` |
+
 ## Site — `src/data/site.json`
 
 | Field | Used for |
@@ -79,8 +83,9 @@ Enforced by [interviews.test.ts](../../src/lib/interviews/interviews.test.ts).
 | Its material is plain files in `public/interview-history/<slug>/`, each a card that opens the file in a new tab (`HubCard file`) | A question bank or practice test is a self-contained HTML page of its own; the router never sees it | `interview-questions.html`, `cognitive-practice.html`, `cv.pdf` |
 | Every material file exists | Static export has no server to notice a 404 | — |
 | `accent` is the company's colour; the home card takes `AppColors.INTERVIEWS` | Same split as an app's accent | MoMo `#a50064` |
+| Dated: `appliedOn`, `interviewedOn` once known, a `date` on every material; updated is the newest of them, computed | Each card says when it applied, was interviewed and was prepared | `Applied 10/11/2026 · 3 materials`; a material `Interactive page · 11/11/2026` |
 | Both pages are `noindex` and out of the sitemap | Personal preparation notes: reachable by link, not by search | — |
-| Newest `lastUpdated` first | The latest interview leads | — |
+| Latest `appliedOn` first | The latest application leads | — |
 
 ## Project details — `src/data/project-details.json`
 
