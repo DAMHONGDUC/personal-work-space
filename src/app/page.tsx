@@ -6,6 +6,7 @@ import { formatDate, getApps, site } from "@/lib/apps/apps";
 import { cv } from "@/lib/cv/cv";
 import { getDocBundles } from "@/lib/docs/docs";
 import { getEffectCategories } from "@/lib/effects/effects";
+import { getInterviews } from "@/lib/interviews/interviews";
 import { portfolio } from "@/lib/portfolio/portfolio";
 import { routes } from "@/lib/routes/routes";
 import { AppColors } from "@/lib/design/app-colors";
@@ -14,6 +15,7 @@ export default function Home() {
   const apps = getApps();
   const docs = getDocBundles();
   const effectCategories = getEffectCategories();
+  const interviews = getInterviews();
   const effectCount = effectCategories.reduce((sum, category) => sum + category.total, 0);
 
   return (
@@ -62,6 +64,14 @@ export default function Home() {
           title="CV"
           description="Background, experience and contact details, available to read online or download."
           meta={`Updated ${formatDate(cv.lastUpdated)}`}
+        />
+        <HubCard
+          href={routes.interviews}
+          icon="🎤"
+          accent={AppColors.INTERVIEWS}
+          title="Interview history"
+          description="Each job interview I prepared for: the questions, the practice tests and the CV I sent."
+          meta={`${interviews.length} ${interviews.length === 1 ? "interview" : "interviews"}`}
         />
       </CardGrid>
     </PageContainer>
