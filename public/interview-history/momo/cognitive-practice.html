@@ -1,0 +1,1507 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cognitive Test Practice</title>
+<style>
+:root{
+  --bg:#f7f6f3;--surface:#ffffff;--surface-2:#f1efea;--text:#1c1b1a;--muted:#6b6862;--border:#e6e3dd;
+  --accent:#a50064;--accent-soft:#fbe9f3;--ok:#1f7a4d;--ok-soft:#e5f4ec;--bad:#b42318;--bad-soft:#fdecea;
+  --warn:#9a5b00;--warn-soft:#fdf1dc;--fig:#26241f;--marker:#a50064;
+  --qidx:#1d5fd1;--qidx-soft:#e3edfd;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#141312;--surface:#1d1c1a;--surface-2:#26241f;--text:#ecebe8;--muted:#a19d96;--border:#2f2d2a;
+    --accent:#ff5cb4;--accent-soft:#3a1a2c;--ok:#5fd19a;--ok-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1d1a;
+    --warn:#f0b35a;--warn-soft:#3a2a12;--fig:#ecebe8;--marker:#ff5cb4;
+  --qidx:#8ab8ff;--qidx-soft:#1a2b4a;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141312;--surface:#1d1c1a;--surface-2:#26241f;--text:#ecebe8;--muted:#a19d96;--border:#2f2d2a;
+  --accent:#ff5cb4;--accent-soft:#3a1a2c;--ok:#5fd19a;--ok-soft:#173326;--bad:#ff8a80;--bad-soft:#3a1d1a;
+  --warn:#f0b35a;--warn-soft:#3a2a12;--fig:#ecebe8;--marker:#ff5cb4;
+  --qidx:#8ab8ff;--qidx-soft:#1a2b4a;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+html{scroll-padding-top:120px}
+body{background:var(--bg);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.top-in{max-width:820px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.brand{font-weight:700;letter-spacing:-.01em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)}
+.timer.low{color:var(--bad);background:var(--bad-soft);border-color:transparent}
+.linkbtn{background:none;border:0;color:var(--muted);cursor:pointer;padding:6px 4px;font-size:14px}
+.linkbtn:hover{color:var(--text)}
+main{max-width:820px;margin:0 auto;padding:20px 16px 64px}
+h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;margin:4px 0 10px}
+h2{font-size:20px;margin:28px 0 12px;letter-spacing:-.01em}
+h3{font-size:16px;margin:22px 0 10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:0}
+.lead{color:var(--muted);margin:0 0 14px;max-width:70ch}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.facts{margin:0 0 18px;padding:12px 14px 12px 32px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.facts li{margin:3px 0}
+.switch{display:inline-flex;gap:8px;align-items:center;cursor:pointer;margin:4px 0 14px;font-size:15px}
+.switch input{width:18px;height:18px;accent-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;border:1px solid var(--border);background:var(--surface);padding:10px 18px;cursor:pointer;font-weight:600}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.big{width:100%;padding:14px 18px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px}
+.sec{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;cursor:pointer}
+.sec:hover{border-color:var(--accent)}
+.sec-name{font-weight:700;font-size:17px}
+.sec-meta{color:var(--muted);font-size:14px}
+.sec-pace{font-size:13px;font-weight:600;color:var(--warn);background:var(--warn-soft);padding:1px 8px;border-radius:999px;margin-top:6px}
+.sec-best{font-size:13px;color:var(--muted);margin-top:4px}
+.tips{margin:8px 0 18px;padding-left:20px}
+.tips li{margin:4px 0}
+.bar{height:4px;background:var(--surface-2);border-radius:99px;overflow:hidden;margin:8px 0 18px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .2s}
+.qhead{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);font-weight:600}
+.stem{font-size:17px;margin:4px 0 14px}
+.extra{margin-bottom:12px}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+table.data{border-collapse:collapse;width:100%;font-size:14.5px;font-variant-numeric:tabular-nums}
+table.data caption{caption-side:top;text-align:left;font-weight:700;padding:10px 12px 6px;font-size:14px}
+table.data th,table.data td{padding:7px 12px;border-top:1px solid var(--border);text-align:right;white-space:nowrap}
+table.data thead th{background:var(--surface-2);font-size:13px}
+table.data th:first-child{text-align:left}
+table.data tbody th{font-weight:600}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface);cursor:pointer}
+.opt:hover{border-color:var(--muted)}
+.opt[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.key{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--surface-2);color:var(--muted)}
+.opt[aria-checked="true"] .key{background:var(--accent);color:#fff}
+.otext{min-width:0}
+.opts.figs,.opts.figs5{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.opts.figs5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.opts.figs .opt,.opts.figs5 .opt{flex-direction:column;padding:8px;gap:6px}
+.opts.figs .otext,.opts.figs5 .otext{width:100%}
+.series{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.series6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.set{border:1px solid var(--border);border-radius:12px;padding:8px;background:var(--surface-2)}
+.frame{aspect-ratio:1;border:1.5px solid var(--border);border-radius:10px;background:var(--surface);padding:3px;display:grid;place-items:center}
+.frame.q{border-style:dashed;font-size:28px;font-weight:700;color:var(--muted)}
+.fig{width:100%;height:auto;display:block;color:var(--fig)}
+.qfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score b{font-size:34px;letter-spacing:-.02em}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.stat{background:var(--surface-2);border-radius:10px;padding:8px 10px}
+.stat span{display:block;font-size:12px;color:var(--muted)}
+.stat strong{font-variant-numeric:tabular-nums}
+.stat.slow strong{color:var(--bad)}
+.stat.fast strong{color:var(--ok)}
+.review{border:1px solid var(--border);border-radius:10px;background:var(--surface);margin:6px 0}
+.review summary{cursor:pointer;padding:9px 12px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.rbody{padding:0 12px 12px}
+.badge{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}
+.badge.bad{background:var(--bad-soft);color:var(--bad)}
+.badge.skip{background:var(--surface-2);color:var(--muted)}
+.ropts{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.ropts.figs,.ropts.figs5{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ropts.figs5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ropt{display:flex;gap:10px;align-items:center;padding:7px 10px;border-radius:8px;border:1.5px solid var(--border)}
+.ropts.figs .ropt,.ropts.figs5 .ropt{flex-direction:column;padding:6px}
+.ropts.figs .ropt>div,.ropts.figs5 .ropt>div{width:100%}
+.ropt.is-correct{border-color:var(--ok);background:var(--ok-soft)}
+.ropt.is-wrong{border-color:var(--bad);background:var(--bad-soft)}
+.explain{padding:12px 14px;background:var(--warn-soft);border-radius:10px;font-size:15px}
+.explain-h{font-weight:700;margin:0 0 6px}
+.steps{margin:0;padding-left:22px}
+.steps li{margin:5px 0}
+.sub{font-weight:700;margin:12px 0 4px;font-size:14px}
+.sol-hr{border:0;border-top:1px solid color-mix(in srgb,var(--muted) 35%,transparent);margin:12px 0 0}
+.trap-h{color:var(--bad)}
+.chart{margin:0;max-width:440px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px 8px}
+.chart figcaption{font-size:13.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.chart svg{width:100%;height:auto;display:block;font-family:inherit}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:2px}
+.legend i{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.ex .chart{margin-top:8px}
+.sol-hr + .sub{margin-top:10px}
+.why{margin:0;padding-left:20px;font-size:14.5px}
+.why li{margin:4px 0}
+.filter{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 12px;cursor:pointer;font-size:14px}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+table.hist{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+table.hist th,table.hist td{text-align:left;padding:6px 8px;border-top:1px solid var(--border)}
+table.hist th{color:var(--muted);font-weight:600;font-size:13px;border-top:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.vrel{margin-top:14px}
+.stmts{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.stmts p{margin:4px 0}
+.vrel h2{margin:0 0 4px}
+.vtable th,.vtable td{text-align:left}
+.vtable td:first-child,.vtable th:first-child{width:56px;text-align:center}
+.vtable input{width:18px;height:18px;accent-color:var(--accent)}
+.opt.v-ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.v-bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.vocab-link{border-color:var(--qidx);background:var(--qidx-soft)}
+.vocab-link .sec-name{color:var(--qidx)}
+.hrow{cursor:pointer}
+.hrow:hover td{background:var(--surface-2)}
+.hrow:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hrow td.go{color:var(--accent);font-weight:600;white-space:nowrap;text-align:right}
+.hrow.nodetail{cursor:default}
+.hrow.nodetail:hover td{background:none}
+.hrow.nodetail td.go{color:var(--muted);font-weight:400}
+.hsec{display:block;font-size:13px;color:var(--muted)}
+.hhead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.hhead h2{margin-bottom:8px}
+.linkbtn{background:none;border:0;padding:0;color:var(--accent);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.linkbtn.danger{color:var(--bad)}
+.hist-wrap{overflow-x:auto}
+.ex .mini{margin-top:8px}
+.passage{margin:0 0 12px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;line-height:1.6}
+table.res{table-layout:fixed;width:100%}
+table.res th,table.res td{text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere}
+table.res th:nth-child(1){width:58%}
+table.res th:nth-child(2){width:18%}
+table.res a{color:var(--accent);font-weight:600}
+.res-use{display:block;margin-top:2px}
+.guide-link{display:flex;flex-direction:column;align-items:flex-start;gap:4px;width:100%;text-align:left;cursor:pointer;margin-bottom:14px;border-color:var(--accent);background:var(--accent-soft)}
+.guide-link .sec-name{color:var(--accent)}
+.gnav{position:sticky;top:53px;z-index:4;background:var(--bg);padding:8px 0;margin:0 0 8px;border-bottom:1px solid var(--border);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.gnav .chip{flex:none}
+.gsec{padding-top:8px;margin-bottom:28px}
+.gsec-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gsec-head h2{margin:20px 0 4px}
+.gsec-head .sec-pace{margin-top:16px}
+.type{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 16px;margin:10px 0}
+.type h4{margin:0 0 4px;font-size:16.5px}
+.type p{margin:6px 0}
+.ex{background:var(--surface-2);border-radius:8px;padding:9px 12px;margin:8px 0;font-size:15px}
+.qidx{display:inline-block;font-weight:700;font-size:12.5px;letter-spacing:.02em;text-transform:none;color:var(--qidx);background:var(--qidx-soft);border:1px solid color-mix(in srgb,var(--qidx) 35%,transparent);border-radius:6px;padding:1px 8px;line-height:1.5;vertical-align:1px}
+.mini-lab{color:var(--qidx)!important}
+.mini-lab{flex:none;font-weight:700;font-size:14px;color:var(--muted);margin-right:2px}
+.trans{margin:0 0 12px;border:1px dashed var(--border);border-radius:8px;background:var(--surface-2)}
+.ex + .trans{margin:8px 0}
+.trans summary{cursor:pointer;padding:6px 12px;font-weight:600;font-size:13.5px;color:var(--muted);list-style:none}
+.trans summary::-webkit-details-marker{display:none}
+.trans summary::before{content:"▸ "}
+.trans[open] summary::before{content:"▾ "}
+.trans-body{padding:2px 12px 10px;font-size:15px}
+.trans-body p{margin:6px 0}
+.sol{margin:8px 0;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
+.sol summary{cursor:pointer;padding:7px 12px;font-weight:600;font-size:14px;color:var(--accent);list-style:none}
+.sol summary::-webkit-details-marker{display:none}
+.sol summary::before{content:"▸ "}
+.sol[open] summary::before{content:"▾ "}
+.sol[open] summary{border-bottom:1px solid var(--border)}
+.sol-fig{display:inline-block;width:64px;vertical-align:middle}
+.lab{text-align:center;font-size:12px;font-weight:700;color:var(--muted);margin-top:2px}
+.card-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+.type-name{font-weight:700;font-size:16px}
+.type .ex{margin:0 0 8px;font-size:15.5px}
+.sol-body{padding:8px 12px 10px}
+.sol-body .steps{padding:0 0 0 22px;font-size:15px}
+.sol-desc{margin:0 0 6px;font-size:15px}
+.sol-body .how{margin:8px 0 0}
+.how{font-size:15px;color:var(--muted)}
+.how b{color:var(--text)}
+.note{font-size:14px;color:var(--warn);background:var(--warn-soft);border-radius:8px;padding:8px 12px;margin:10px 0}
+table.data.rules th,table.data.rules td{white-space:normal;text-align:left;vertical-align:top}
+table.data.rules th{width:28%;min-width:110px}
+.mini{margin:10px 0}
+.mini-row{display:flex;align-items:center;gap:6px;max-width:440px}
+.mini-row .frame{flex:1;min-width:0}
+.mini-row .frame.ans{border-color:var(--ok);background:var(--ok-soft)}
+.mini-arrow{color:var(--muted);font-weight:700}
+.mini p{margin:4px 0 0}
+@media (max-width:560px){
+  .series6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  h1{font-size:24px}
+  .grid{grid-template-columns:1fr}
+  .opts.figs,.ropts.figs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .opts.figs5,.ropts.figs5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .series{gap:5px}
+  .stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <div class="brand" id="brand">Cognitive Test Practice</div>
+  <span class="timer" id="timer" hidden>10:00</span>
+  <button class="linkbtn" id="exit" hidden>Thoát</button>
+</div></header>
+<main id="app"></main>
+
+<script>
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const app = $('#app');
+const KEYS = ['A','B','C','D','E'];
+const rnd = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+const pick = arr => arr[Math.floor(Math.random()*arr.length)];
+const shuffle = arr => { const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const sum = arr => arr.reduce((s,x)=>s+x,0);
+const mod = (a,n) => ((a%n)+n)%n;
+const fmtNum = (v,d=0) => Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const mmss = s => { s=Math.max(0,Math.ceil(s)); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); };
+
+/* numeric options: wrongs are [value, why] (a known trap) or a bare value (noise) */
+function numOptions(correct, wrongs, f, opts={}){
+  const count = opts.count || 5;
+  const seen = new Set([f(correct)]); const out=[f(correct)]; const traps=[]; const fillers=[];
+  const ok = w => isFinite(w) && (!opts.range || (w/correct>0.2 && w/correct<5));
+  for (const item of wrongs){
+    if (out.length===count) break;
+    const [w,why] = Array.isArray(item) ? item : [item,''];
+    if (!ok(w)) continue;
+    const s=f(w); if (seen.has(s)) continue;
+    seen.add(s); out.push(s); (why ? traps.push({s,why}) : fillers.push(s));
+  }
+  for (let k=1; out.length<count && k<40; k++){
+    for (const sg of [1,-1]){ if(out.length===count) break; const s=f(correct*(1+sg*0.035*k)); if(!seen.has(s)){seen.add(s);out.push(s);fillers.push(s);} }
+  }
+  const sh = shuffle(out);
+  const L = s => `${KEYS[sh.indexOf(s)]}. ${s}`;
+  const others = traps.map(t=>({label:L(t.s), why:t.why}));
+  if (fillers.length) others.push({label: fillers.map(L).sort().join(' · '), why:'số gây nhiễu, chỉ lệch vài % so với đáp án đúng. Ước lượng thô không phân biệt được, phải tính đủ chính xác.'});
+  others.sort((a,b)=>a.label.localeCompare(b.label));
+  return {options:sh, answer:sh.indexOf(f(correct)), others};
+}
+/* text options: why[i] says why option i is wrong */
+function choiceOptions(options, answer, why){
+  const idx = shuffle(options.map((_,i)=>i));
+  const others = [];
+  idx.forEach((orig,j)=>{ if (orig!==answer && why && why[orig]) others.push({label:`${KEYS[j]}. ${options[orig]}`, why:why[orig]}); });
+  others.sort((a,b)=>a.label.localeCompare(b.label));
+  return {options: idx.map(i=>options[i]), answer: idx.indexOf(answer), others};
+}
+/* a step's "Bẫy: …" (at its start or after a sentence) is moved out of the steps, below a divider */
+function splitTraps(steps){
+  const main=[], traps=[];
+  for (const st of steps){
+    const m=st.match(/(^|\.\s+)Bẫy:\s*/);
+    if (!m){ main.push(st); continue; }
+    const head=st.slice(0, m.index + (m[1] ? 1 : 0)).trim(), trap=st.slice(m.index + m[0].length).trim();
+    if (head) main.push(head);
+    traps.push(trap.charAt(0).toUpperCase()+trap.slice(1));
+  }
+  return {main, traps};
+}
+const stepsHtml = main => `<ol class="steps">${main.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+const trapsHtml = traps => traps.length ? `<hr class="sol-hr"><p class="sub trap-h">Bẫy</p><ul class="why">${traps.map(t=>`<li>${t}</li>`).join('')}</ul>` : '';
+function solution(steps, others, diagram=''){
+  const {main, traps} = splitTraps(steps);
+  return stepsHtml(main) + diagram + trapsHtml(traps)
+    + (others && others.length ? `<hr class="sol-hr"><p class="sub trap-h">Vì sao các đáp án khác sai</p><ul class="why">${others.map(o=>`<li><b>${o.label}</b>: ${o.why}</li>`).join('')}</ul>` : '');
+}
+const mk = (vi, stem, extra, o, steps) => ({kind:'text', vi, stem, extra, options:o.options, answer:o.answer, explain:solution(steps, o.others)});
+function table(caption, head, body){
+  return `<div class="tbl-wrap"><table class="data"><caption>${caption}</caption><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${body.map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
+/* ---------- Numerical (generated fresh every attempt) ---------- */
+const CATS=['Bill payment','Mobile top-up','P2P transfer','QR payment','Online shopping','Insurance'];
+const QS=['Q1','Q2','Q3','Q4'];
+const signedPct = v => (v<0?'−':'+')+fmtNum(Math.abs(v),1)+'%';
+const pct = v => fmtNum(v,1)+'%';
+function quarterTable(){
+  const rows = shuffle(CATS).slice(0,4).map(c=>({name:c, v:QS.map(()=>rnd(150,950))}));
+  return {rows, html: table('Transactions by service, 2026 (thousands)', ['Service',...QS], rows.map(r=>[r.name,...r.v.map(x=>fmtNum(x))]))};
+}
+function nPctChange(){
+  const t=quarterTable(), r=pick(t.rows), b=pick([2,3]), v1=r.v[0], v2=r.v[b];
+  if (v1===v2) return nPctChange();
+  const c=(v2-v1)/v1*100, Qb=QS[b];
+  const vi=withTable(`Giao dịch <b>${r.name}</b> đã thay đổi khoảng bao nhiêu phần trăm từ Q1 đến ${Qb}?`,'quarter');
+  return mk(vi, `By approximately what percentage did <b>${r.name}</b> transactions change from Q1 to ${Qb}?`, t.html,
+    numOptions(c,[[(v2-v1)/v2*100,`chia cho giá trị mới (${Qb}) thay vì giá trị cũ (Q1)`],[v2/v1*100,'lấy tỷ số mới / cũ × 100 nhưng quên trừ đi 100%'],[-c,'đảo dấu (tính cũ − mới)'],[(v2-v1)/v1*10,'nhân 10 thay vì 100']],signedPct),
+    [`Đọc bảng, hàng <b>${r.name}</b>: Q1 = ${fmtNum(v1)}, ${Qb} = ${fmtNum(v2)} (đơn vị nghìn, nhưng tính % thì đơn vị tự triệt tiêu).`,
+     `Chênh lệch = ${Qb} − Q1 = ${fmtNum(v2)} − ${fmtNum(v1)} = ${fmtNum(v2-v1)}.`,
+     `Chia cho giá trị <b>cũ</b> (Q1): ${fmtNum(v2-v1)} / ${fmtNum(v1)} = ${fmtNum((v2-v1)/v1,4)}.`,
+     `Nhân 100 ⇒ <b>${signedPct(c)}</b>.`]);
+}
+function nShare(){
+  const t=quarterTable(), ci=rnd(0,3), Q=QS[ci], r=pick(t.rows), col=sum(t.rows.map(x=>x.v[ci])), v=r.v[ci], c=v/col*100;
+  const vi=withTable(`Bao nhiêu phần trăm tổng số giao dịch trong ${Q} đến từ <b>${r.name}</b>?`,'quarter');
+  return mk(vi, `What percentage of all ${Q} transactions came from <b>${r.name}</b>?`, t.html,
+    numOptions(c,[[v/sum(r.v)*100,`chia cho tổng cả năm của ${r.name} (tổng theo hàng) thay vì tổng cột ${Q}`],[v/(col-v)*100,`chia cho tổng các dịch vụ khác (tổng ${Q} trừ ${r.name})`],[(col-v)/col*100,'tính phần còn lại (100% − đáp án đúng)']],pct),
+    [`Cần tổng của <b>cột ${Q}</b>: ${t.rows.map(x=>fmtNum(x.v[ci])).join(' + ')} = ${fmtNum(col)}.`,
+     `Giá trị của ${r.name} trong ${Q}: ${fmtNum(v)}.`,
+     `Tỷ trọng = ${fmtNum(v)} / ${fmtNum(col)} = ${fmtNum(v/col,4)}.`,
+     `Nhân 100 ⇒ <b>${pct(c)}</b>.`]);
+}
+function nAverage(){
+  const t=quarterTable(), r=pick(t.rows), s=sum(r.v), c=s/4, f=v=>fmtNum(v,1);
+  const vi=withTable(`Số giao dịch <b>${r.name}</b> trung bình mỗi quý trong năm 2026 là bao nhiêu (đơn vị: nghìn)?`,'quarter');
+  return mk(vi, `What was the average quarterly number of <b>${r.name}</b> transactions in 2026, in thousands?`, t.html,
+    numOptions(c,[[s/3,'chia cho 3 thay vì 4 quý'],[(r.v[0]+r.v[3])/2,'chỉ lấy trung bình của Q1 và Q4'],[(r.v[1]+r.v[2])/2,'chỉ lấy trung bình của Q2 và Q3']],f),
+    [`Lấy 4 giá trị của hàng ${r.name}: ${r.v.map((x,i)=>`${QS[i]} = ${fmtNum(x)}`).join(', ')}.`,
+     `Cộng lại: ${r.v.map(x=>fmtNum(x)).join(' + ')} = ${fmtNum(s)}.`,
+     `Chia cho 4 quý: ${fmtNum(s)} / 4 = <b>${f(c)}</b> (nghìn).`]);
+}
+function nProjection(){
+  const t=quarterTable(), r=pick(t.rows), v3=r.v[2], v4=r.v[3];
+  if (Math.abs(v4-v3)<20) return nProjection();
+  const g=v4/v3, c=v4*g, f=v=>fmtNum(v,0);
+  const vi=withTable(`Nếu giao dịch <b>${r.name}</b> thay đổi từ Q4 2026 sang Q1 2027 với cùng <i>tỷ lệ phần trăm</i> như từ Q3 sang Q4, thì Q1 2027 sẽ có khoảng bao nhiêu nghìn giao dịch?`,'quarter');
+  return mk(vi, `If <b>${r.name}</b> transactions change from Q4 2026 to Q1 2027 at the same <i>percentage rate</i> as from Q3 to Q4, approximately how many thousand will there be in Q1 2027?`, t.html,
+    numOptions(c,[[2*v4-v3,'cộng thêm đúng số tuyệt đối (Q4 + (Q4 − Q3)), tức là tăng tuyến tính chứ không phải cùng %'],[c*g,'áp dụng hệ số tăng trưởng hai lần'],[v4+(v4-v3)/2,'chỉ cộng một nửa mức chênh lệch']],f),
+    [`Đọc bảng: Q3 = ${fmtNum(v3)}, Q4 = ${fmtNum(v4)}.`,
+     `Hệ số tăng trưởng Q3 → Q4 = ${fmtNum(v4)} / ${fmtNum(v3)} ≈ ${fmtNum(g,4)}, tức là ${signedPct((g-1)*100)}.`,
+     `Cùng % cho quý tiếp theo: Q1 2027 = Q4 × hệ số = ${fmtNum(v4)} × ${fmtNum(g,4)} ≈ <b>${f(c)}</b>.`,
+     `Lưu ý: "same percentage rate" là nhân với hệ số; "same amount" mới là cộng thêm ${fmtNum(v4-v3)}.`]);
+}
+function nExchange(){
+  const R={USD:rnd(2500,2580)*10, EUR:rnd(2700,2900)*10, SGD:rnd(1880,1980)*10, JPY:rnd(160,175)};
+  const from=pick(['USD','EUR']), to=pick(['SGD','JPY']), A=rnd(2,12)*50, d=to==='JPY'?0:2;
+  const vnd=A*R[from], c=vnd/R[to], f=v=>fmtNum(v,d)+' '+to, other=from==='USD'?'EUR':'USD', otherTo=to==='SGD'?'JPY':'SGD';
+  const html=table('Exchange rates (VND per 1 unit)',['Currency','VND'],Object.entries(R).map(([k,v])=>[k,fmtNum(v)]));
+  const vi=withTable(`Dùng bảng tỷ giá bên dưới, một du khách đổi <b>${fmtNum(A)} ${from}</b> sang <b>${to}</b> (quy đổi qua VND, không mất phí) thì nhận được bao nhiêu ${to}?`,'rates');
+  return mk(vi, `Using the rates below, how many <b>${to}</b> would a traveller receive for <b>${fmtNum(A)} ${from}</b>, converting through VND with no fees?`, html,
+    numOptions(c,[[A*R[to]/R[from],'đảo ngược tỷ giá (nhân tỷ giá đích, chia tỷ giá nguồn)'],[A*R[other]/R[to],`đọc nhầm hàng ${other} thay vì ${from}`],[A*R[from]/R[otherTo],`đọc nhầm hàng ${otherTo} thay vì ${to}`]],f,{range:true}),
+    [`Bảng cho "VND per 1 unit": 1 ${from} = ${fmtNum(R[from])} VND, 1 ${to} = ${fmtNum(R[to])} VND.`,
+     `${from} → VND (nhân): ${fmtNum(A)} × ${fmtNum(R[from])} = ${fmtNum(vnd)} VND.`,
+     `VND → ${to} (chia): ${fmtNum(vnd)} / ${fmtNum(R[to])} = <b>${f(c)}</b>.`,
+     `Mẹo kiểm tra: 1 ${from} đắt hơn 1 ${to} nên số ${to} nhận được phải <i>lớn hơn</i> ${fmtNum(A)}.`]);
+}
+function nPP(){
+  const b1=rnd(16,30), b2=b1+rnd(2,8), p1=rnd(20,40), p2=p1+rnd(3,10), c=b2*p2-b1*p1, f=v=>fmtNum(v,0)+' thousand';
+  const html=table('App users paying by QR',['Year','Users (million)','Share paying by QR'],[['2025',fmtNum(b1/10,1),p1+'%'],['2026',fmtNum(b2/10,1),p2+'%']]);
+  const vi=withTable(`Số user thanh toán bằng QR đã tăng thêm bao nhiêu người từ năm 2025 đến năm 2026?`,'qr');
+  return mk(vi, `By how many users did the number paying by QR increase from 2025 to 2026?`, html,
+    numOptions(c,[[b2*(p2-p1),`nhân chênh lệch ${p2-p1} điểm % với user base 2026; bỏ qua việc user base cũng tăng`],[b1*(p2-p1),`nhân chênh lệch ${p2-p1} điểm % với user base 2025`],[(b2-b1)*p2,'chỉ tính phần user mới tăng thêm (theo tỷ lệ 2026)'],[(b2-b1)*p1,'chỉ tính phần user mới tăng thêm (theo tỷ lệ 2025)']],f),
+    [`Số user QR năm 2025 = ${fmtNum(b1/10,1)} triệu × ${p1}% = ${fmtNum(b1*100)} nghìn × ${p1/100} = ${fmtNum(b1*p1)} nghìn.`,
+     `Số user QR năm 2026 = ${fmtNum(b2/10,1)} triệu × ${p2}% = ${fmtNum(b2*100)} nghìn × ${p2/100} = ${fmtNum(b2*p2)} nghìn.`,
+     `Tăng = ${fmtNum(b2*p2)} − ${fmtNum(b1*p1)} = <b>${f(c)}</b>.`,
+     `Bẫy: cả tỷ lệ % lẫn tổng user đều thay đổi, nên phải tính số tuyệt đối của từng năm rồi mới trừ.`]);
+}
+const PRODUCTS=['Smart speaker','Earbuds','Power bank','Phone case','Smartwatch','Charger'];
+function nProfit(){
+  const rows=shuffle(PRODUCTS).slice(0,3).map(name=>{ const price=rnd(60,240); return {name, units:rnd(12,90)*10, price, cost:price-rnd(10,Math.min(70,price-20))}; });
+  const f=v=>fmtNum(v,2)+' million VND';
+  const lines=rows.map(r=>r.units*(r.price-r.cost)), total=sum(lines);
+  const html=table('Online store, March',['Product','Units sold','Price (thousand VND)','Unit cost (thousand VND)'],rows.map(r=>[r.name,fmtNum(r.units),fmtNum(r.price),fmtNum(r.cost)]));
+  const vi=withTable(`Tổng lợi nhuận của cửa hàng trong tháng 3 cho cả ba sản phẩm là bao nhiêu?`,'store');
+  return mk(vi, `What was the store's total profit in March across the three products?`, html,
+    numOptions(total/1000,[[sum(rows.map(r=>r.units*r.price))/1000,'tính doanh thu (units × price) mà quên trừ chi phí'],[sum(rows.map(r=>r.units*r.cost))/1000,'tính tổng chi phí thay vì lợi nhuận'],[(lines[0]+lines[1])/1000,`bỏ sót sản phẩm ${rows[2].name}`],[sum(rows.map(r=>r.price-r.cost))*sum(rows.map(r=>r.units))/3000,'lấy tổng lãi/đơn vị nhân số lượng trung bình, thay vì tính riêng từng sản phẩm']],f),
+    [`Lãi mỗi sản phẩm = price − unit cost: ${rows.map(r=>`${r.name} ${r.price} − ${r.cost} = ${r.price-r.cost}`).join('; ')} (nghìn VND).`,
+     `Nhân với số lượng bán: ${rows.map((r,i)=>`${r.name} ${fmtNum(r.units)} × ${r.price-r.cost} = ${fmtNum(lines[i])}`).join('; ')} (nghìn VND).`,
+     `Cộng lại: ${lines.map(x=>fmtNum(x)).join(' + ')} = ${fmtNum(total)} nghìn VND.`,
+     `Đổi sang triệu (÷ 1,000) ⇒ <b>${f(total/1000)}</b>.`]);
+}
+function nMargin(){
+  for(;;){
+    const rows=shuffle(PRODUCTS).slice(0,4).map(name=>{const price=rnd(50,300); return {name,price,cost:Math.round(price*rnd(45,85)/100)};});
+    const m=rows.map(r=>(r.price-r.cost)/r.price*100), u=rows.map(r=>r.price-r.cost);
+    const best=m.indexOf(Math.max(...m)), bestU=u.indexOf(Math.max(...u));
+    const sorted=[...m].sort((a,b)=>b-a);
+    if (best===bestU || sorted[0]-sorted[1]<1.5) continue;
+    const html=table('Product pricing',['Product','Price (thousand VND)','Unit cost (thousand VND)'],rows.map(r=>[r.name,fmtNum(r.price),fmtNum(r.cost)]));
+    const why=rows.map((r,i)=> i===bestU ? `lãi tuyệt đối mỗi sản phẩm cao nhất (${u[i]} nghìn) nhưng margin chỉ ${pct(m[i])} < ${pct(m[best])}` : `margin ${pct(m[i])} < ${pct(m[best])}`);
+    const vi=withTable(`Sản phẩm nào có profit margin cao nhất (lãi mỗi sản phẩm tính theo phần trăm giá bán)?`,'pricing');
+    return mk(vi, `Which product has the highest profit margin (profit per unit as a percentage of its price)?`, html,
+      choiceOptions(rows.map(r=>r.name), best, why),
+      [`Margin = (price − cost) / <b>price</b> × 100. Mẫu số là giá bán, không phải cost.`,
+       ...rows.map((r,i)=>`${r.name}: (${r.price} − ${r.cost}) / ${r.price} = ${u[i]} / ${r.price} = ${pct(m[i])}.`),
+       `So sánh: cao nhất là <b>${rows[best].name}</b> với ${pct(m[best])}.`]);
+  }
+}
+/* charts: inline SVG in the theme colours */
+const MONTHS=['Jan','Feb','Mar','Apr','May','Jun'];
+const chartBox=(caption, svg, legend='')=>`<figure class="chart"><figcaption>${caption}</figcaption>${svg}${legend}</figure>`;
+function barChart(caption, labels, values){
+  const W=360,H=190,top=22,bot=24,pad=6,n=values.length,max=Math.max(...values)*1.12,bw=(W-2*pad)/n;
+  const y=v=>top+(H-top-bot)*(1-v/max);
+  const bars=values.map((v,i)=>{ const x=pad+i*bw+bw*0.17, w=bw*0.66;
+    return `<rect x="${x}" y="${y(v)}" width="${w}" height="${H-bot-y(v)}" rx="3" fill="var(--accent)" fill-opacity=".75"/><text x="${x+w/2}" y="${y(v)-6}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">${fmtNum(v)}</text><text x="${x+w/2}" y="${H-7}" text-anchor="middle" font-size="12" fill="var(--muted)">${labels[i]}</text>`; }).join('');
+  return chartBox(caption, `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${caption}"><line x1="${pad}" x2="${W-pad}" y1="${H-bot}" y2="${H-bot}" stroke="var(--border)" stroke-width="1.5"/>${bars}</svg>`);
+}
+function lineChart(caption, labels, series){
+  const W=360,H=210,top=24,bot=26,pad=20,n=labels.length, all=series.flatMap(s=>s.values);
+  const lo=Math.max(0,Math.min(...all)*0.75), hi=Math.max(...all)*1.08;
+  const x=i=>pad+(W-2*pad)*i/(n-1), y=v=>top+(H-top-bot)*(1-(v-lo)/(hi-lo));
+  const grid=[0,1,2,3].map(k=>{ const yy=top+(H-top-bot)*k/3; return `<line x1="${pad-8}" x2="${W-pad+8}" y1="${yy}" y2="${yy}" stroke="var(--border)" stroke-dasharray="${k===3?'0':'3 4'}"/>`; }).join('');
+  const lines=series.map((s,si)=>{ const other=series[1-si];
+    return `<polyline fill="none" stroke="${s.color}" stroke-width="2.5" points="${s.values.map((v,i)=>`${x(i)},${y(v)}`).join(' ')}"/>`
+      + s.values.map((v,i)=>{ const above=!other || v>=other.values[i]; return `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${s.color}"/><text x="${x(i)}" y="${above?y(v)-8:y(v)+17}" text-anchor="middle" font-size="11.5" font-weight="600" fill="${s.color}">${fmtNum(v)}</text>`; }).join(''); }).join('');
+  const xl=labels.map((l,i)=>`<text x="${x(i)}" y="${H-7}" text-anchor="middle" font-size="12" fill="var(--muted)">${l}</text>`).join('');
+  const legend=`<div class="legend">${series.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>`;
+  return chartBox(caption, `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${caption}">${grid}${lines}${xl}</svg>`, legend);
+}
+function nChartBar(){
+  for (;;){
+    const v=MONTHS.map(()=>rnd(18,60)*5), inc=v.slice(1).map((x,i)=>x-v[i]), best=Math.max(...inc);
+    if (best<=0 || inc.filter(x=>x===best).length>1) continue;
+    const bi=inc.indexOf(best), top=Math.max(...v), hi=v.indexOf(top);
+    if (v.filter(x=>x===top).length>1 || hi===bi+1 || hi===0) continue;   // the highest bar is a trap, never the answer
+    const pinc=inc.map((d,i)=>d/v[i]), pi=pinc.indexOf(Math.max(...pinc));
+    const months=MONTHS.slice(1);
+    const why=months.map((m,i)=>{
+      if (i===bi) return '';
+      const d=inc[i], base=`${MONTHS[i]} → ${m}: ${d>=0?'tăng':'giảm'} ${fmtNum(Math.abs(d))}`;
+      if (i+1===hi) return `${base}. Đây là tháng có cột <b>cao nhất</b> (${fmtNum(top)}), nhưng đề hỏi mức <i>tăng so với tháng trước</i>, không hỏi tháng cao nhất.`;
+      if (i===pi) return `${base}, tức +${fmtNum(pinc[i]*100,1)}%: tăng nhiều nhất tính theo <i>%</i>, nhưng đề hỏi số lượng tăng thêm (increase), không hỏi %.`;
+      return `${base}, ít hơn mức tăng ${fmtNum(best)} của ${months[bi]}.`;
+    });
+    const others=months.map((m,i)=>i===bi?null:{label:`${KEYS[i]}. ${m}`, why:why[i]}).filter(Boolean);
+    const vi=`Ở tháng nào, số user ví mới đăng ký <b>tăng nhiều nhất so với tháng liền trước</b>?<br><span class="muted small">Biểu đồ: số user ví mới đăng ký mỗi tháng năm 2026 (đơn vị: nghìn).</span>`;
+    return {kind:'text', vi, extra:barChart('New wallet sign-ups per month, 2026 (thousands)', MONTHS, v),
+      stem:`In which month did new wallet sign-ups <b>increase the most</b> compared with the previous month?`,
+      options:months, answer:bi,
+      explain:solution([
+        `Đọc giá trị từng cột: ${MONTHS.map((m,i)=>`${m} ${fmtNum(v[i])}`).join(', ')}.`,
+        `Lấy mỗi tháng trừ tháng liền trước: ${months.map((m,i)=>`${m} ${inc[i]>=0?'+':'−'}${fmtNum(Math.abs(inc[i]))}`).join(', ')}.`,
+        `Mức tăng lớn nhất là +${fmtNum(best)} ⇒ <b>${months[bi]}</b>.`,
+        `Bẫy: chọn tháng có cột cao nhất (${MONTHS[hi]}). Cột cao nhất chưa chắc là tháng tăng mạnh nhất.`], others)};
+  }
+}
+function nChartLine(){
+  for (;;){
+    const k=MONTHS.map(()=>rnd(22,30)), b=rnd(14,20), st=rnd(3,5), q=MONTHS.map((_,i)=>b+i*st+rnd(-1,1));
+    const cand=MONTHS.map((_,i)=>i).filter(i=>i>=2 && q[i]>k[i]+2);
+    if (!cand.length) continue;
+    const i=pick(cand), m=MONTHS[i], Q=q[i], K=k[i], c=(Q-K)/K*100;
+    const vi=`Trong tháng <b>${m}</b>, số giao dịch thanh toán QR cao hơn số giao dịch thẻ khoảng bao nhiêu phần trăm?<br><span class="muted small">Biểu đồ: số giao dịch mỗi tháng năm 2026 theo phương thức thanh toán (đơn vị: triệu), đường QR và đường thẻ.</span>`;
+    return mk(vi, `In <b>${m}</b>, QR payments were approximately what percentage <b>higher</b> than card payments?`,
+      lineChart('Payments per month by method, 2026 (millions)', MONTHS, [{name:'QR payments', color:'var(--accent)', values:q},{name:'Card payments', color:'var(--qidx)', values:k}]),
+      numOptions(c,[[(Q-K)/Q*100,'chia cho số QR thay vì số thẻ. "Higher than card" thì mẫu số là card'],[Q/K*100,'lấy QR / thẻ × 100 nhưng quên trừ 100%'],[Q-K,`lấy hiệu số (${fmtNum(Q-K)} triệu) rồi ghi thành %`]],pct),
+      [`Dò đúng tháng ${m} trên trục ngang, đọc hai điểm: QR = ${fmtNum(Q)}, thẻ = ${fmtNum(K)} (triệu). Phân biệt hai đường bằng chú thích bên dưới biểu đồ.`,
+       `Chênh lệch = ${fmtNum(Q)} − ${fmtNum(K)} = ${fmtNum(Q-K)}.`,
+       `"Higher than <i>card</i>" ⇒ chia cho số thẻ: ${fmtNum(Q-K)} / ${fmtNum(K)} = ${fmtNum((Q-K)/K,4)}.`,
+       `Nhân 100 ⇒ <b>${pct(c)}</b>.`]);
+  }
+}
+/* a table whose last cell is "?": every row follows one rule, found from the full rows */
+const TABLE_RULES3=[
+  {f:(a,b)=>a+b, d:'C = A + B'},
+  {f:(a,b)=>a*b, d:'C = A × B'},
+  {f:(a,b)=>(a+b)*2, d:'C = (A + B) × 2'},
+  {f:(a,b)=>a*a+b, d:'C = A² + B'},
+  {f:(a,b)=>a*b-a, d:'C = A × B − A'},
+  {f:(a,b)=>a*b+b, d:'C = A × B + B'},
+  {f:(a,b)=>(a-b)*3, d:'C = (A − B) × 3'},
+  {f:(a,b)=>a*a-b*b, d:'C = A² − B²'},
+];
+const TABLE_RULES4=[
+  {f:(a,b,c)=>a+b+c, d:'D = A + B + C'},
+  {f:(a,b,c)=>a*b+c, d:'D = A × B + C'},
+  {f:(a,b,c)=>(a+b)*c, d:'D = (A + B) × C'},
+  {f:(a,b,c)=>a*b-c, d:'D = A × B − C'},
+  {f:(a,b,c)=>a*b*c, d:'D = A × B × C'},
+  {f:(a,b,c)=>a*(b-c), d:'D = A × (B − C)'},
+];
+function nTablePattern(){
+  const four=Math.random()<0.4, rules=four?TABLE_RULES4:TABLE_RULES3, cols=four?['A','B','C','D']:['A','B','C'];
+  for (;;){
+    const rule=pick(rules);
+    const rows=Array.from({length:4},()=>{ const a=rnd(3,12), b=rnd(2,a-1), c=rnd(2,Math.max(2,b-1)); return four?[a,b,c]:[a,b]; });
+    const val=r=>rule.f(...r);
+    if (rows.some(r=>val(r)<=0) || new Set(rows.map(r=>r.join())).size<4) continue;
+    const known=rows.slice(0,3);
+    if (rules.some(x=>x!==rule && known.every(r=>x.f(...r)===val(r)))) continue;      // the full rows must pin down one rule
+    const last=rows[3], c=val(last);
+    const fitsFirst=rules.filter(x=>x!==rule && x.f(...known[0])===val(known[0]));    // a rule that only matches row 1 is the trap
+    const wrongs=rules.filter(x=>x!==rule).map(x=>[x.f(...last), fitsFirst.includes(x)?`dùng quy luật ${x.d}: khớp hàng 1 nhưng sai ở hàng 2 hoặc 3, phải kiểm tra mọi hàng`:`dùng quy luật ${x.d}, không khớp với các hàng đã cho`]).filter(([v])=>v>0&&v!==c);
+    const body=rows.map((r,i)=>[`${i+1}`, ...r.map(x=>fmtNum(x)), i===3?'<b>?</b>':fmtNum(val(r))]);
+    const lastCol=cols.at(-1);
+    const vi=`Mỗi hàng của bảng theo cùng một quy luật. Số nào thay cho dấu <b>?</b>?<br><span class="muted small">Bảng: ${rows.length} hàng, các cột ${cols.join(', ')}; ô ${lastCol} của hàng cuối bị ẩn.</span>`;
+    return mk(vi, `Each row of the table follows the same rule. Which number replaces the <b>?</b>`, table('Find the missing number', ['Row',...cols], body),
+      numOptions(c, shuffle(wrongs).slice(0,3), v=>fmtNum(v)),
+      [`Tìm quy luật từ hàng 1 rồi <b>kiểm tra trên hàng 2 và 3</b>. Thử theo thứ tự: cộng, nhân, rồi kết hợp (nhân rồi cộng/trừ, bình phương).`,
+       ...known.map((r,i)=>`Hàng ${i+1}: ${rule.d.split(' = ')[1].replace(/A/g,r[0]).replace(/B/g,r[1]).replace(/C(?!\s*=)/g,four?r[2]:'C')} = ${fmtNum(val(r))} ✔`),
+       `Quy luật: <b>${rule.d}</b>. Hàng 4: ${rule.d.split(' = ')[1].replace(/A/g,last[0]).replace(/B/g,last[1]).replace(/C/g,four?last[2]:'C')} = <b>${fmtNum(c)}</b>.`,
+       ...(fitsFirst.length?[`Bẫy: ${fitsFirst[0].d} cũng khớp hàng 1, nhưng sai ở hàng sau. Luôn kiểm tra đủ các hàng trước khi tính ô cuối.`]:[])]);
+  }
+}
+/* work rate: people × hours per task, or two people working together (the "10 people, 5 tasks, 10 hours" type) */
+const TOGETHER=[[6,3],[12,6],[10,15],[4,12],[20,30],[6,12],[8,24],[9,18],[12,4],[15,10]];
+function nWorkRate(){
+  const kind=pick(['time','people','together']);
+  if (kind==='together'){
+    const [x,y]=pick(TOGETHER), c=x*y/(x+y), f=v=>fmtNum(v, v%1?1:0)+' hours';
+    const vi=`Developer A làm một mình xong dự án trong <b>${x} giờ</b>, developer B làm một mình mất <b>${y} giờ</b>. Nếu làm cùng nhau với tốc độ như vậy, họ mất bao lâu?`;
+    return mk(vi, `Developer A completes a project alone in <b>${x} hours</b>; developer B alone takes <b>${y} hours</b>. Working together at the same rates, how long will they take?`, '',
+      numOptions(c,[[(x+y)/2,'lấy trung bình hai thời gian; thời gian không cộng hay chia trung bình được'],[Math.min(x,y),'bằng thời gian người nhanh hơn làm một mình, trong khi làm cùng phải nhanh hơn'],[Math.abs(x-y),'lấy hiệu hai thời gian, không có cơ sở'],[x+y,'cộng hai thời gian: làm cùng lại chậm hơn làm một mình, vô lý']],f),
+      [`Đổi ra tốc độ: A làm 1/${x} dự án mỗi giờ, B làm 1/${y} dự án mỗi giờ.`,
+       `Cộng tốc độ: 1/${x} + 1/${y} = ${x+y}/${x*y} dự án mỗi giờ.`,
+       `Thời gian = 1 ÷ (${x+y}/${x*y}) = ${x*y}/${x+y} = <b>${f(c)}</b>. Mẹo nhanh: x × y / (x + y).`,
+       `Bẫy: lấy trung bình (${fmtNum((x+y)/2,1)} giờ). Làm cùng phải nhanh hơn người nhanh nhất làm một mình.`]);
+  }
+  for (;;){
+    const k=rnd(2,8), N=rnd(3,12), T=rnd(2,10), H=k*T/N;           // k = worker-hours per task
+    if (H%1 || H<2 || H>24) continue;
+    if (kind==='time'){
+      const N2=rnd(2,12), T2=rnd(2,12), c=T2*k/N2;
+      if (N2===N || T2===T || (c*2)%1 || c<1 || c>40) continue;
+      const f=v=>fmtNum(v, v%1?1:0)+' hours';
+      const vi=`<b>${N} người</b> hoàn thành <b>${T} công việc</b> trong <b>${H} giờ</b>. Với cùng năng suất, <b>${N2} người</b> cần bao nhiêu giờ để hoàn thành <b>${T2} công việc</b>?`;
+      return mk(vi, `<b>${N} workers</b> complete <b>${T} tasks</b> in <b>${H} hours</b>. Working at the same rate, how many hours will <b>${N2} workers</b> need to complete <b>${T2} tasks</b>?`, '',
+        numOptions(c,[[H*N2/N*T2/T,'nhân thêm khi số người tăng: nhiều người hơn phải xong <i>nhanh hơn</i>, nên số người nằm ở mẫu số'],[H*T2/T,`chỉ tính theo số việc, quên đổi số người (${N} → ${N2})`],[H*N/N2,`chỉ tính theo số người, quên đổi số việc (${T} → ${T2})`]],f),
+        [`Quy về <b>giờ công</b> (worker-hours): ${N} người × ${H} giờ = ${N*H} giờ công cho ${T} việc.`,
+         `Mỗi việc cần ${N*H} / ${T} = <b>${k} giờ công</b>.`,
+         `${T2} việc cần ${T2} × ${k} = ${T2*k} giờ công.`,
+         `Chia cho ${N2} người: ${T2*k} / ${N2} = <b>${f(c)}</b>.`]);
+    } else {
+      const T2=rnd(4,20), H2=rnd(2,10), c=T2*k/H2;
+      if (c%1 || c<2 || c>60 || (T2===T && H2===H)) continue;
+      const f=v=>fmtNum(v)+' workers';
+      const vi=`<b>${N} người</b> hoàn thành <b>${T} công việc</b> trong <b>${H} giờ</b>. Cần bao nhiêu người để hoàn thành <b>${T2} công việc</b> trong <b>${H2} giờ</b>, với cùng năng suất?`;
+      return mk(vi, `<b>${N} workers</b> complete <b>${T} tasks</b> in <b>${H} hours</b>. How many workers are needed to complete <b>${T2} tasks</b> in <b>${H2} hours</b> at the same rate?`, '',
+        numOptions(c,[[N*T2/T,`chỉ tính theo số việc, quên đổi thời gian (${H} → ${H2} giờ)`],[N*H/H2,`chỉ tính theo thời gian, quên đổi số việc (${T} → ${T2})`],[N*T2/T*H2/H,'nhân thêm theo thời gian: ít giờ hơn thì cần <i>nhiều</i> người hơn, nên giờ nằm ở mẫu số']].map(([v,w])=>[Math.round(v*10)/10,w]),f),
+        [`Quy về giờ công: ${N} × ${H} = ${N*H} giờ công cho ${T} việc ⇒ <b>${k} giờ công mỗi việc</b>.`,
+         `${T2} việc cần ${T2} × ${k} = ${T2*k} giờ công.`,
+         `Làm trong ${H2} giờ: ${T2*k} / ${H2} = <b>${f(c)}</b>.`]);
+    }
+  }
+}
+function genNumerical(){
+  // the real test: data tables and charts, a table with a missing number, work-rate problems
+  const pool=[nPctChange,nShare,nAverage,nProjection,nExchange,nPP,nProfit,nMargin,nChartBar,nChartLine];
+  return shuffle([nTablePattern,nTablePattern,nTablePattern,nWorkRate,nWorkRate,nWorkRate,...shuffle(pool).slice(0,6)]).map(g=>g());
+}
+
+/* ---------- Verbal passages: True / False / Cannot be determined (bank: 40 statements in 10 passages) ---------- */
+/* item: [statement, answer T/F/C, the passage sentence(s) that decide it, reasoning] */
+const PASSAGES=[
+ {text:`Digital wallets have grown rapidly across Southeast Asia over the past decade, driven largely by smartphone adoption and the spread of QR-code payments at small merchants. In several markets, more adults now hold a mobile wallet than a credit card. However, cash remains the most common payment method for low-value purchases in rural areas, where merchant acceptance of digital payments is still limited. Regulators in the region have generally encouraged the growth of e-wallets while tightening rules on customer identity verification.`,
+  items:[
+   [`In some Southeast Asian markets, more adults hold a mobile wallet than a credit card.`,'T',`"In several markets, more adults now hold a mobile wallet than a credit card."`,`Statement nói "some markets", đoạn văn nói "several markets". Hai cách nói cùng nghĩa: ở một vài thị trường, số người có ví nhiều hơn số người có thẻ.`],
+   [`Cash is no longer the most common payment method for low-value purchases in rural areas.`,'F',`"However, cash remains the most common payment method for low-value purchases in rural areas."`,`"remains" = vẫn còn là. Statement nói "no longer" (không còn nữa), ngược hẳn với đoạn văn.`],
+   [`Regulators have made identity verification rules for e-wallet customers stricter.`,'T',`"…while tightening rules on customer identity verification."`,`"tightening rules" = siết chặt quy định = "made stricter". Hai cách diễn đạt có cùng nghĩa.`],
+   [`Credit card usage in Southeast Asia has fallen over the past decade.`,'C',`Credit card chỉ xuất hiện ở một câu: "more adults now hold a mobile wallet than a credit card."`,`Câu này so sánh <i>số người có</i> ví với số người có thẻ ở thời điểm hiện tại, không nói việc dùng thẻ tăng hay giảm theo thời gian. Ví có thể vượt thẻ đơn giản vì ví tăng nhanh hơn, trong khi thẻ vẫn tăng.`]]},
+ {text:`A technology company has introduced a hybrid policy requiring employees to work in the office on Tuesdays and Thursdays. Teams may choose a third office day, but it must be the same day for every member of the team. Employees who live more than 50 kilometres from the office are exempt from the Thursday requirement. Managers must approve any exception to these rules in writing.`,
+  items:[
+   [`An employee who lives 60 km from the office must still work in the office on Tuesdays.`,'T',`"…requiring employees to work in the office on Tuesdays and Thursdays." và "Employees who live more than 50 kilometres from the office are exempt from the Thursday requirement."`,`60 km > 50 km nên người này được miễn, nhưng điều khoản miễn chỉ áp dụng cho <i>thứ Năm</i>. Thứ Ba vẫn bắt buộc như với mọi nhân viên.`],
+   [`Members of the same team may choose different third office days.`,'F',`"Teams may choose a third office day, but it must be the same day for every member of the team."`,`"must be the same day for every member" nghĩa là cả team bắt buộc chọn cùng một ngày. Statement nói các thành viên được chọn ngày khác nhau, trái với quy định.`],
+   [`Most employees at the company prefer working from home.`,'C',`Đoạn văn chỉ mô tả quy định: ngày nào lên văn phòng, ai được miễn, ai duyệt ngoại lệ.`,`Không có câu nào nói về mong muốn hay sở thích của nhân viên. Việc công ty có chính sách hybrid không cho biết nhân viên thích điều gì.`],
+   [`A manager can approve an exception to the policy verbally.`,'F',`"Managers must approve any exception to these rules in writing."`,`"in writing" = bằng văn bản. Duyệt bằng lời (verbally) không thoả yêu cầu "must … in writing".`]]},
+ {text:`Lithium-ion batteries lose capacity over time, mainly because of repeated charging cycles and exposure to high temperatures. Studies show that keeping a battery between 20% and 80% charge can significantly slow this degradation. Fast charging generates more heat than standard charging, but modern phones use software to reduce charging speed once the battery passes a certain level. Despite these measures, most smartphone batteries retain only about 80% of their original capacity after two to three years of daily use.`,
+  items:[
+   [`High temperatures contribute to the loss of battery capacity.`,'T',`"Lithium-ion batteries lose capacity over time, mainly because of repeated charging cycles and exposure to high temperatures."`,`High temperatures được nêu là một trong hai nguyên nhân chính khiến pin giảm dung lượng, tức là có góp phần (contribute).`],
+   [`Fast charging produces less heat than standard charging.`,'F',`"Fast charging generates more heat than standard charging…"`,`Đoạn văn nói "more heat", statement nói "less heat": hai câu ngược nhau.`],
+   [`Keeping the charge between 20% and 80% has no effect on battery degradation.`,'F',`"keeping a battery between 20% and 80% charge can significantly slow this degradation."`,`"significantly slow" = làm chậm đáng kể, tức là có tác dụng. Statement nói "no effect" (không có tác dụng), trái với đoạn văn.`],
+   [`Phones used mainly for gaming lose battery capacity faster than other phones.`,'C',`Đoạn văn nói về charging cycles, nhiệt độ, fast charging và mức 20–80%; không nhắc tới gaming.`,`Ngoài đời có thể đoán rằng chơi game làm máy nóng, nhưng đề yêu cầu chỉ dựa vào đoạn văn. Không có dữ kiện nào về gaming nên không kết luận được.`]]},
+ {text:`The city's bike-share scheme, launched in 2023, now operates 300 docking stations. Annual members pay a flat fee and can take unlimited rides of up to 45 minutes each; longer rides incur an extra charge. Casual users pay per ride. All of the scheme's revenue comes from membership fees and ride charges. Last year, annual members accounted for 70% of all rides but only 40% of revenue. The city council plans to add 100 stations next year, funded partly by advertising on the bikes.`,
+  items:[
+   [`Casual users generated most of the scheme's revenue last year.`,'T',`"All of the scheme's revenue comes from membership fees and ride charges." và "annual members accounted for … only 40% of revenue."`,`Khách chỉ có hai nhóm: annual members và casual users. Member chiếm 40% doanh thu ⇒ casual chiếm 100% − 40% = 60% > 50%, nên "most" là đúng.`],
+   [`An annual member pays extra for a 30-minute ride.`,'F',`"…can take unlimited rides of up to 45 minutes each; longer rides incur an extra charge."`,`30 phút ≤ 45 phút nên nằm trong phần miễn phí. Chỉ chuyến dài hơn 45 phút mới bị tính thêm.`],
+   [`The scheme will have 400 docking stations next year.`,'C',`"…now operates 300 docking stations." và "The city council plans to add 100 stations next year."`,`300 + 100 = 400 chỉ đúng nếu kế hoạch được thực hiện đầy đủ và đúng hạn. "plans to" là ý định, chưa phải sự thật chắc chắn. Cũng không có câu nào nói kế hoạch sẽ thất bại, nên không phải False.`],
+   [`Advertising on the bikes currently brings in part of the scheme's revenue.`,'F',`"All of the scheme's revenue comes from membership fees and ride charges." và "…funded partly by advertising on the bikes."`,`Hiện tại <b>toàn bộ</b> (all) doanh thu đến từ phí thành viên và phí chuyến, nên quảng cáo chưa mang lại đồng nào. Quảng cáo chỉ là nguồn tài trợ dự kiến cho việc mở rộng năm sau.`]]},
+ {text:`A coffee chain tested a mobile ordering app in 12 of its 80 stores for six months. In the test stores, the average waiting time fell from 7 minutes to 4 minutes, and sales rose by 9%. Sales in the other stores rose by 3% over the same period. The company has not yet decided whether to roll the app out to all stores, citing the cost of updating its kitchen equipment.`,
+  items:[
+   [`The app was tested in fewer than one in five of the chain's stores.`,'T',`"…tested a mobile ordering app in 12 of its 80 stores."`,`Một phần năm của 80 là 16 cửa hàng. 12 < 16, tức 12/80 = 15% < 20% ⇒ ít hơn 1/5. Một phép tính từ số liệu đề cho vẫn được tính là "đoạn văn nói".`],
+   [`Sales growth in the test stores was three times the growth in the other stores.`,'T',`"…sales rose by 9%. Sales in the other stores rose by 3% over the same period."`,`9% ÷ 3% = 3, tức đúng gấp 3 lần, và hai số đo trong cùng một khoảng thời gian.`],
+   [`The app will be rolled out to all 80 stores.`,'C',`"The company has not yet decided whether to roll the app out to all stores…"`,`Công ty chưa quyết định, nên có thể triển khai hoặc không. Statement khẳng định "will" ⇒ không đủ thông tin để nói True. Cũng không có câu nào nói sẽ không triển khai ⇒ không phải False.`],
+   [`Waiting times rose in the stores that did not use the app.`,'C',`"In the test stores, the average waiting time fell from 7 minutes to 4 minutes…"`,`Số liệu thời gian chờ chỉ có cho 12 cửa hàng test. Với 68 cửa hàng còn lại, đoạn văn chỉ nói doanh số (+3%), không nói gì về thời gian chờ.`]]},
+];
+const TFC=['True','False','Cannot be determined'];
+const TFC_WHY={
+  T:{F:'đoạn văn không nói điều ngược lại; câu trích ở bước 1 còn khẳng định điều này.', C:'thông tin đã có trong câu trích ở bước 1, nên không thiếu dữ kiện.'},
+  F:{T:'statement trái với câu trích ở bước 1.', C:'đoạn văn có thông tin mâu thuẫn trực tiếp với statement, nên đây không phải trường hợp thiếu thông tin.'},
+  C:{T:'không có câu nào khẳng định điều này.', F:'cũng không có câu nào nói điều ngược lại. Không biết thì không có nghĩa là sai.'},
+};
+const PASSAGE_VI=[
+ `Ví điện tử đã phát triển nhanh khắp Đông Nam Á trong thập kỷ qua, chủ yếu nhờ smartphone phổ biến và thanh toán QR lan rộng ở các cửa hàng nhỏ. Ở một số thị trường, số người trưởng thành có ví điện tử hiện đã nhiều hơn số người có thẻ tín dụng. Tuy nhiên, tiền mặt vẫn là phương thức phổ biến nhất cho các giao dịch giá trị nhỏ ở nông thôn, nơi việc chấp nhận thanh toán số của các cửa hàng còn hạn chế. Các cơ quan quản lý trong khu vực nhìn chung khuyến khích ví điện tử phát triển, đồng thời siết chặt quy định xác minh danh tính khách hàng.`,
+ `Một công ty công nghệ áp dụng chính sách hybrid, yêu cầu nhân viên làm việc tại văn phòng vào thứ Ba và thứ Năm. Mỗi team có thể chọn thêm một ngày lên văn phòng thứ ba, nhưng đó phải là cùng một ngày cho mọi thành viên trong team. Nhân viên sống cách văn phòng hơn 50 km được miễn yêu cầu ngày thứ Năm. Mọi ngoại lệ đối với các quy định này phải được quản lý phê duyệt bằng văn bản.`,
+ `Pin lithium-ion giảm dung lượng theo thời gian, chủ yếu do các chu kỳ sạc lặp lại và việc tiếp xúc với nhiệt độ cao. Các nghiên cứu cho thấy giữ mức pin trong khoảng 20% đến 80% có thể làm chậm đáng kể quá trình chai pin này. Sạc nhanh sinh nhiều nhiệt hơn sạc thường, nhưng điện thoại hiện đại dùng phần mềm để giảm tốc độ sạc khi pin vượt quá một mức nhất định. Dù có những biện pháp này, phần lớn pin điện thoại chỉ còn giữ khoảng 80% dung lượng ban đầu sau hai đến ba năm sử dụng hằng ngày.`,
+ `Dịch vụ xe đạp công cộng của thành phố, ra mắt năm 2023, hiện vận hành 300 trạm. Thành viên năm trả một khoản phí cố định và được đi không giới hạn số chuyến, mỗi chuyến tối đa 45 phút; chuyến dài hơn bị tính thêm phí. Người dùng vãng lai trả tiền theo từng chuyến. Toàn bộ doanh thu của dịch vụ đến từ phí thành viên và phí chuyến đi. Năm ngoái, thành viên năm chiếm 70% tổng số chuyến nhưng chỉ chiếm 40% doanh thu. Hội đồng thành phố dự định thêm 100 trạm vào năm sau, được tài trợ một phần bằng quảng cáo trên xe.`,
+ `Một chuỗi cà phê đã thử nghiệm app đặt món trên điện thoại tại 12 trong số 80 cửa hàng trong sáu tháng. Ở các cửa hàng thử nghiệm, thời gian chờ trung bình giảm từ 7 phút xuống 4 phút, và doanh số tăng 9%. Doanh số ở các cửa hàng còn lại tăng 3% trong cùng giai đoạn. Công ty vẫn chưa quyết định có triển khai app cho tất cả cửa hàng hay không, với lý do chi phí nâng cấp thiết bị bếp.`,
+];
+const STATEMENT_VI=new Map([
+ [`In some Southeast Asian markets, more adults hold a mobile wallet than a credit card.`,`Ở một số thị trường Đông Nam Á, số người trưởng thành có ví điện tử nhiều hơn số người có thẻ tín dụng.`],
+ [`Cash is no longer the most common payment method for low-value purchases in rural areas.`,`Tiền mặt không còn là phương thức thanh toán phổ biến nhất cho các giao dịch giá trị nhỏ ở nông thôn.`],
+ [`Regulators have made identity verification rules for e-wallet customers stricter.`,`Các cơ quan quản lý đã làm cho quy định xác minh danh tính khách hàng ví điện tử chặt chẽ hơn.`],
+ [`Credit card usage in Southeast Asia has fallen over the past decade.`,`Việc sử dụng thẻ tín dụng ở Đông Nam Á đã giảm trong thập kỷ qua.`],
+ [`An employee who lives 60 km from the office must still work in the office on Tuesdays.`,`Một nhân viên sống cách văn phòng 60 km vẫn phải lên văn phòng vào thứ Ba.`],
+ [`Members of the same team may choose different third office days.`,`Các thành viên trong cùng một team có thể chọn những ngày lên văn phòng thứ ba khác nhau.`],
+ [`Most employees at the company prefer working from home.`,`Phần lớn nhân viên của công ty thích làm việc tại nhà hơn.`],
+ [`A manager can approve an exception to the policy verbally.`,`Quản lý có thể phê duyệt một ngoại lệ bằng lời nói.`],
+ [`High temperatures contribute to the loss of battery capacity.`,`Nhiệt độ cao góp phần làm pin giảm dung lượng.`],
+ [`Fast charging produces less heat than standard charging.`,`Sạc nhanh sinh ít nhiệt hơn sạc thường.`],
+ [`Keeping the charge between 20% and 80% has no effect on battery degradation.`,`Giữ mức pin trong khoảng 20% đến 80% không ảnh hưởng gì tới quá trình chai pin.`],
+ [`Phones used mainly for gaming lose battery capacity faster than other phones.`,`Điện thoại dùng chủ yếu để chơi game giảm dung lượng pin nhanh hơn các điện thoại khác.`],
+ [`Casual users generated most of the scheme's revenue last year.`,`Năm ngoái, người dùng vãng lai tạo ra phần lớn doanh thu của dịch vụ.`],
+ [`An annual member pays extra for a 30-minute ride.`,`Thành viên năm phải trả thêm tiền cho một chuyến đi 30 phút.`],
+ [`The scheme will have 400 docking stations next year.`,`Năm sau dịch vụ sẽ có 400 trạm.`],
+ [`Advertising on the bikes currently brings in part of the scheme's revenue.`,`Hiện tại quảng cáo trên xe đang mang lại một phần doanh thu cho dịch vụ.`],
+ [`The app was tested in fewer than one in five of the chain's stores.`,`App được thử nghiệm ở ít hơn 1/5 số cửa hàng của chuỗi.`],
+ [`Sales growth in the test stores was three times the growth in the other stores.`,`Mức tăng doanh số ở các cửa hàng thử nghiệm gấp ba lần mức tăng ở các cửa hàng còn lại.`],
+ [`The app will be rolled out to all 80 stores.`,`App sẽ được triển khai cho cả 80 cửa hàng.`],
+ [`Waiting times rose in the stores that did not use the app.`,`Thời gian chờ đã tăng ở các cửa hàng không dùng app.`],
+]);
+const TFC_VI='Đúng (True), Sai (False) hay Không xác định được (Cannot be determined), chỉ dựa vào đoạn văn?';
+const MORE_PASSAGES=[
+ {text:`A music streaming service offers three plans. The Basic plan is free but plays adverts between songs and limits skips to six per hour. The Premium plan costs 59,000 VND a month and removes adverts. The Family plan costs 89,000 VND a month and covers up to six accounts living at the same address. Students can get Premium at half price for up to four years, provided they re-verify their enrolment every twelve months.`,
+  vi:`Một dịch vụ nghe nhạc trực tuyến có ba gói. Gói Basic miễn phí nhưng phát quảng cáo giữa các bài và giới hạn 6 lần chuyển bài mỗi giờ. Gói Premium giá 59,000 VND/tháng và không có quảng cáo. Gói Family giá 89,000 VND/tháng, dùng được cho tối đa 6 tài khoản sống cùng một địa chỉ. Sinh viên được dùng Premium với nửa giá trong tối đa 4 năm, với điều kiện xác minh lại việc đang đi học mỗi 12 tháng.`,
+  items:[
+   [`A family of four living at the same address pays less per account on the Family plan than on four separate Premium plans.`,'T',`"The Family plan costs 89,000 VND a month and covers up to six accounts living at the same address." và "The Premium plan costs 59,000 VND a month"`,`4 người ≤ 6 tài khoản và cùng địa chỉ ⇒ dùng được gói Family. Mỗi tài khoản: 89,000 / 4 = 22,250 VND, thấp hơn 59,000 VND của một gói Premium. Một phép tính từ số liệu trong đoạn văn vẫn là "đoạn văn nói".`,`Một gia đình 4 người sống cùng địa chỉ trả ít tiền hơn cho mỗi tài khoản khi dùng gói Family so với dùng 4 gói Premium riêng.`],
+   [`Users on the Basic plan can skip as many songs as they like.`,'F',`"The Basic plan … limits skips to six per hour."`,`Gói Basic giới hạn 6 lần chuyển bài mỗi giờ. Statement nói chuyển bao nhiêu cũng được, trái với đoạn văn.`,`User gói Basic có thể chuyển bài bao nhiêu lần tuỳ thích.`],
+   [`Most of the service's users are on the free plan.`,'C',`Đoạn văn chỉ mô tả giá và điều kiện của ba gói.`,`Không có số liệu nào về số user của từng gói. Ngoài đời gói miễn phí thường đông nhất, nhưng không được dùng kiến thức bên ngoài.`,`Phần lớn user của dịch vụ dùng gói miễn phí.`],
+   [`A student who has used the student discount for five years still pays half price.`,'F',`"Students can get Premium at half price for up to four years…"`,`Ưu đãi chỉ kéo dài tối đa 4 năm. Sang năm thứ 5 thì không còn nửa giá nữa, nên statement trái với đoạn văn.`,`Một sinh viên đã dùng ưu đãi sinh viên 5 năm vẫn được trả nửa giá.`]]},
+ {text:`On 3 March, a payment gateway was unavailable for 42 minutes. The outage began when a configuration change was deployed without passing through the usual staging environment. Transactions attempted during the outage were declined rather than queued, and customers were not charged for them. The engineering team has since made staging checks mandatory for all configuration changes, and will publish a full review within 30 days.`,
+  vi:`Ngày 3/3, một cổng thanh toán ngừng hoạt động trong 42 phút. Sự cố bắt đầu khi một thay đổi cấu hình được deploy mà không đi qua môi trường staging như thường lệ. Các giao dịch thực hiện trong lúc sự cố bị từ chối chứ không được đưa vào hàng đợi, và khách hàng không bị trừ tiền cho các giao dịch đó. Từ đó đội kỹ thuật đã bắt buộc mọi thay đổi cấu hình phải qua kiểm tra ở staging, và sẽ công bố báo cáo đầy đủ trong vòng 30 ngày.`,
+  items:[
+   [`Customers were charged for transactions that were declined during the outage.`,'F',`"Transactions attempted during the outage were declined rather than queued, and customers were not charged for them."`,`Đoạn văn nói rõ khách hàng <b>không</b> bị trừ tiền cho các giao dịch bị từ chối. Statement nói ngược lại.`,`Khách hàng bị trừ tiền cho các giao dịch bị từ chối trong lúc sự cố.`],
+   [`The configuration change did not go through the staging environment.`,'T',`"…a configuration change was deployed without passing through the usual staging environment."`,`"without passing through" = không đi qua. Hai câu cùng nghĩa.`,`Thay đổi cấu hình không đi qua môi trường staging.`],
+   [`This was the first outage in the gateway's history.`,'C',`Đoạn văn chỉ mô tả sự cố ngày 3/3.`,`Không có câu nào nói về các sự cố trước đó, có hay không. Không biết thì chọn Cannot be determined.`,`Đây là sự cố đầu tiên trong lịch sử của cổng thanh toán.`],
+   [`The gateway was unavailable for less than an hour.`,'T',`"…a payment gateway was unavailable for 42 minutes."`,`42 phút < 60 phút ⇒ ít hơn một giờ.`,`Cổng thanh toán ngừng hoạt động chưa tới một giờ.`]]},
+ {text:`Electric motorbikes made up 12% of new two-wheeler registrations in the city last year, up from 5% two years earlier. The city waives the registration fee for electric models until the end of 2027. Charging stations remain concentrated in the central districts, and a survey of riders found that limited access to charging was the most commonly cited reason for not switching to an electric model. Petrol motorbikes still make up the large majority of two-wheelers on the city's roads.`,
+  vi:`Năm ngoái, xe máy điện chiếm 12% số xe hai bánh đăng ký mới trong thành phố, tăng từ 5% của hai năm trước đó. Thành phố miễn lệ phí đăng ký cho xe điện đến hết năm 2027. Trạm sạc vẫn tập trung ở các quận trung tâm, và một khảo sát người đi xe cho thấy khó tiếp cận trạm sạc là lý do được nhắc tới nhiều nhất cho việc không chuyển sang xe điện. Xe máy chạy xăng vẫn chiếm phần lớn số xe hai bánh trên đường phố.`,
+  items:[
+   [`The share of electric models in new two-wheeler registrations more than doubled over two years.`,'T',`"Electric motorbikes made up 12% of new two-wheeler registrations … last year, up from 5% two years earlier."`,`Gấp đôi 5% là 10%. 12% > 10% ⇒ tăng hơn gấp đôi.`,`Tỷ lệ xe điện trong số xe hai bánh đăng ký mới đã tăng hơn gấp đôi trong hai năm.`],
+   [`Buyers of electric motorbikes in the city will pay a registration fee in 2026.`,'F',`"The city waives the registration fee for electric models until the end of 2027."`,`Lệ phí được miễn đến hết 2027, nên năm 2026 vẫn nằm trong thời gian miễn. Statement trái với đoạn văn.`,`Người mua xe máy điện trong thành phố sẽ phải trả lệ phí đăng ký trong năm 2026.`],
+   [`Most riders in the survey said they would switch to an electric model if more charging stations were built.`,'C',`"…limited access to charging was the most commonly cited reason for not switching…"`,`"Lý do được nhắc nhiều nhất" không cho biết <i>bao nhiêu</i> người nhắc tới, càng không cho biết họ sẽ chuyển nếu có thêm trạm. Có thể chỉ 20% người nhắc tới lý do này mà nó vẫn đứng đầu.`,`Phần lớn người được khảo sát nói họ sẽ chuyển sang xe điện nếu có thêm trạm sạc.`],
+   [`Charging stations are spread evenly across the city's districts.`,'F',`"Charging stations remain concentrated in the central districts…"`,`"concentrated in the central districts" = tập trung ở trung tâm, tức là không phân bố đều.`,`Trạm sạc được phân bố đều ở các quận của thành phố.`]]},
+ {text:`Applicants to the graduate programme complete an online assessment before any interview. Only applicants who score in the top 30% are invited to a video interview, and those who pass the video interview attend an assessment day at the company's office. Offers are made within two weeks of the assessment day. Applicants who are not invited to interview may reapply after six months.`,
+  vi:`Ứng viên chương trình graduate làm một bài đánh giá online trước mọi vòng phỏng vấn. Chỉ ứng viên có điểm thuộc top 30% mới được mời phỏng vấn qua video, và người vượt qua vòng video sẽ tham dự một ngày đánh giá tại văn phòng công ty. Thư mời làm việc được gửi trong vòng hai tuần sau ngày đánh giá. Ứng viên không được mời phỏng vấn có thể nộp lại sau sáu tháng.`,
+  items:[
+   [`Everyone who attends the assessment day scored in the top 30% of the online assessment.`,'T',`"Only applicants who score in the top 30% are invited to a video interview, and those who pass the video interview attend an assessment day…"`,`Muốn tới ngày đánh giá phải qua vòng video; muốn vào vòng video phải thuộc top 30% ("only"). ⇒ Ai tới ngày đánh giá cũng thuộc top 30%.`,`Mọi người tham dự ngày đánh giá đều có điểm bài online thuộc top 30%.`],
+   [`An applicant who scores in the top 10% will definitely receive an offer.`,'C',`"Only applicants who score in the top 30% are invited to a video interview…"`,`Top 10% nằm trong top 30% nên chắc chắn được mời phỏng vấn video. Nhưng sau đó còn phải qua vòng video và ngày đánh giá, đoạn văn không nói ai qua được. "Definitely" không xác nhận được, nhưng cũng không có câu nào nói người này sẽ trượt.`,`Một ứng viên có điểm thuộc top 10% chắc chắn sẽ nhận được thư mời làm việc.`],
+   [`An applicant who was not invited to interview in January may reapply in March of the same year.`,'F',`"Applicants who are not invited to interview may reapply after six months."`,`Tháng 1 đến tháng 3 chỉ là 2 tháng, chưa đủ 6 tháng. Statement trái với quy định.`,`Một ứng viên không được mời phỏng vấn vào tháng 1 có thể nộp lại vào tháng 3 cùng năm.`],
+   [`Most applicants are invited to a video interview.`,'F',`"Only applicants who score in the top 30% are invited to a video interview…"`,`Chỉ top 30% được mời ⇒ 70% không được mời. 30% < 50% nên không phải "most".`,`Phần lớn ứng viên được mời phỏng vấn qua video.`]]},
+ {text:`In its first year on a public cloud, a start-up's infrastructure bill was 40% higher than its old data-centre costs. Over the following year, after the team switched off unused servers and moved batch jobs to cheaper night-time capacity, the bill fell by a quarter. The company's chief technology officer says the cloud's main benefit has been the speed of launching new features rather than cost.`,
+  vi:`Trong năm đầu chạy trên public cloud, chi phí hạ tầng của một start-up cao hơn 40% so với chi phí data center cũ. Sang năm tiếp theo, sau khi team tắt các server không dùng và chuyển các batch job sang khung giờ ban đêm rẻ hơn, chi phí giảm một phần tư. CTO của công ty nói lợi ích chính của cloud là tốc độ ra mắt tính năng mới, chứ không phải chi phí.`,
+  items:[
+   [`In its second year, the start-up's cloud bill was still higher than its old data-centre costs.`,'T',`"…bill was 40% higher than its old data-centre costs." và "…the bill fell by a quarter."`,`Gọi chi phí cũ là 100. Năm 1: 140. Năm 2 giảm 1/4: 140 × 0.75 = 105 > 100 ⇒ vẫn cao hơn. Bẫy: lấy 40% − 25% = 15% thì cũng ra "cao hơn" nhưng sai cách tính; % phải nhân, không trừ.`,`Trong năm thứ hai, chi phí cloud của start-up vẫn cao hơn chi phí data center cũ.`],
+   [`Switching off unused servers was the only step the team took to cut costs.`,'F',`"…after the team switched off unused servers and moved batch jobs to cheaper night-time capacity…"`,`Team làm hai việc: tắt server và chuyển batch job. Statement nói "only" (duy nhất), trái với đoạn văn.`,`Tắt các server không dùng là bước duy nhất team làm để giảm chi phí.`],
+   [`The start-up launched more new features after moving to the cloud than before.`,'C',`"…the cloud's main benefit has been the speed of launching new features…"`,`"Tốc độ ra mắt" là ra mắt nhanh hơn, không cho biết ra mắt <i>nhiều</i> tính năng hơn. Đoạn văn không có số tính năng trước và sau.`,`Start-up ra mắt nhiều tính năng mới hơn sau khi chuyển lên cloud so với trước đó.`],
+   [`The CTO believes the cloud's main benefit has been lower costs.`,'F',`"…the cloud's main benefit has been the speed of launching new features rather than cost."`,`"rather than cost" = không phải chi phí. Statement nói lợi ích chính là chi phí thấp hơn, trái với lời CTO.`,`CTO cho rằng lợi ích chính của cloud là chi phí thấp hơn.`]]},
+];
+MORE_PASSAGES.forEach(p=>{ PASSAGES.push({text:p.text, items:p.items.map(it=>it.slice(0,4))}); PASSAGE_VI.push(p.vi); p.items.forEach(it=>STATEMENT_VI.set(it[0], it[4])); });
+
+
+const TFC_INSTRUCTION='Read the following text and determine if the statement that follows it is true, false, or if it cannot be determined based on the information given in the text alone.';
+function passageQuestion({p, pi, it}){
+  const [st,a,quote,reason]=it, ans={T:0,F:1,C:2}[a];
+  const others=['T','F','C'].filter(x=>x!==a).map(x=>({label:`${KEYS[{T:0,F:1,C:2}[x]]}. ${TFC[{T:0,F:1,C:2}[x]]}`, why:TFC_WHY[a][x]}));
+  return {kind:'text', vi:`<p>${PASSAGE_VI[pi]}</p><p>Nhận định: <b>${STATEMENT_VI.get(st)}</b></p><p class="muted small">${TFC_VI}</p>`,
+    extra:`<p class="small muted"><i>${TFC_INSTRUCTION}</i></p><blockquote class="passage"><b>Text:</b> ${p}</blockquote>`,
+    stem:`<b>Statement:</b> ${st}`, options:TFC, answer:ans,
+    explain:solution([`Câu quyết định trong đoạn văn: <i>${quote}</i>`, reason, `Kết luận: <b>${TFC[ans]}</b>.`], others)};
+}
+/* ---------- Verbal: word-pair analogies first, then passages, as in the real test (pairs in REL, further down) ---------- */
+function genVerbal(){
+  const seen=new Set(), words=[];
+  while (words.length<8){ const q=vocabQuestion(pick(REL)), k=q.p1[0]+'|'+q.p1[1]; if (seen.has(k)) continue; seen.add(k); words.push(analogyTestQuestion(q)); }
+  const statements=shuffle(PASSAGES.flatMap((p,pi)=>p.items.map(it=>({p:p.text, pi, it})))).slice(0,7).map(passageQuestion);
+  return [...shuffle(words), ...statements];
+}
+/* ---------- Critical thinking: two statements; options always A contradicts, B supports, C restates, D irrelevant ---------- */
+const genCritical = () => genStmt(16);
+
+/* ---------- Two statements: what does statement 2 do to statement 1? ---------- */
+/* item: [statement 1, statement 2, answer S/R/C/U, why (vi), statement 1 (vi), statement 2 (vi)] */
+/* fixed order, as in the real test: A contradicts, B supports, C restates, D irrelevant */
+const STMT_OPTS=['Statement 2 contradicts Statement 1.','Statement 2 supports Statement 1.','Statement 2 restates Statement 1.','Statement 2 is irrelevant to Statement 1.'];
+const STMT_OPTS_VI=['Mệnh đề 2 mâu thuẫn (contradicts) với mệnh đề 1.','Mệnh đề 2 củng cố (supports) mệnh đề 1.','Mệnh đề 2 nói lại (restates) mệnh đề 1 bằng cách khác.','Mệnh đề 2 không liên quan (irrelevant) tới mệnh đề 1.'];
+const STMT_KEY={C:0,S:1,R:2,U:3};
+const STMT_WHY={
+  S:{R:'mệnh đề 2 đưa thêm bằng chứng mới (số liệu, sự việc), không chỉ nói lại cùng một ý.', C:'mệnh đề 2 làm mệnh đề 1 đáng tin hơn, không trái với nó.', U:'mệnh đề 2 có ảnh hưởng: nó là bằng chứng cho mệnh đề 1.'},
+  R:{S:'mệnh đề 2 không thêm thông tin mới nào, chỉ diễn đạt lại cùng một ý. Support cần bằng chứng mới.', C:'hai câu cùng nghĩa, không trái nhau.', U:'hai câu nói cùng một điều, nên không thể là không liên quan.'},
+  C:{S:'nếu mệnh đề 2 đúng thì mệnh đề 1 sai, nên không thể là củng cố.', R:'hai câu nói hai điều trái ngược, không phải cùng một ý.', U:'hai câu không thể cùng đúng, nên chúng có liên quan trực tiếp.'},
+  U:{S:'mệnh đề 2 đúng hay sai thì mệnh đề 1 vẫn vậy, nên không củng cố được gì.', R:'hai câu nói hai chuyện khác nhau.', C:'hai câu có thể cùng đúng, không trái nhau.'},
+};
+const STMT=[
+ ['The new checkout flow has made buying easier for users.','Since the new checkout flow launched, the share of abandoned carts has fallen from 30% to 18%.','S','Ít người bỏ giỏ hàng hơn là bằng chứng (số liệu) cho thấy mua hàng dễ hơn.','Quy trình thanh toán mới đã giúp user mua hàng dễ hơn.','Từ khi có quy trình thanh toán mới, tỷ lệ bỏ giỏ hàng giảm từ 30% xuống 18%.'],
+ ['Remote work has not reduced the team’s productivity.','The team closed more tickets in the six months after going remote than in the six months before.','S','Số ticket đóng được tăng sau khi làm từ xa là bằng chứng cho thấy năng suất không giảm.','Làm việc từ xa không làm giảm năng suất của team.','Team đóng nhiều ticket hơn trong sáu tháng sau khi chuyển sang làm từ xa so với sáu tháng trước đó.'],
+ ['Customers trust the app with their payments.','Over 80% of users have linked a bank card and use it at least once a week.','S','Liên kết thẻ và dùng hằng tuần là hành vi thể hiện sự tin tưởng, tức là bằng chứng cho mệnh đề 1.','Khách hàng tin tưởng dùng app để thanh toán.','Hơn 80% user đã liên kết thẻ ngân hàng và dùng nó ít nhất mỗi tuần một lần.'],
+ ['The city’s air quality has improved.','The number of days above the safe pollution limit fell from 90 to 40 this year.','S','Số ngày ô nhiễm vượt ngưỡng giảm mạnh là số liệu chứng minh chất lượng không khí tốt lên.','Chất lượng không khí của thành phố đã được cải thiện.','Số ngày ô nhiễm vượt ngưỡng an toàn giảm từ 90 xuống 40 trong năm nay.'],
+ ['Lan is well prepared for the exam.','Lan has completed every practice test in the course and scored above 85% on each one.','S','Làm hết đề luyện và đều trên 85% là bằng chứng cụ thể cho việc chuẩn bị tốt.','Lan đã chuẩn bị tốt cho kỳ thi.','Lan đã làm hết các đề luyện của khoá học và bài nào cũng trên 85%.'],
+ ['The server is likely to run out of storage soon.','Disk usage has grown by 5% every week and is now at 92%.','S','Đang ở 92% và tăng 5% mỗi tuần thì khoảng hai tuần nữa sẽ đầy: bằng chứng cho mệnh đề 1.','Server có khả năng sớm hết dung lượng lưu trữ.','Dung lượng ổ đĩa đã dùng tăng 5% mỗi tuần và hiện ở mức 92%.'],
+ ['The marketing campaign attracted new customers.','Sign-ups using the campaign’s promo code made up 40% of all new accounts last month.','S','Mã khuyến mãi của chiến dịch được dùng trong 40% tài khoản mới, tức là có khách mới đến từ chiến dịch.','Chiến dịch marketing đã thu hút được khách hàng mới.','Tài khoản đăng ký bằng mã khuyến mãi của chiến dịch chiếm 40% số tài khoản mới tháng trước.'],
+ ['The bridge is no longer safe for heavy trucks.','Inspectors found deep cracks in two of the bridge’s main supports last week.','S','Vết nứt sâu ở trụ chính là bằng chứng kỹ thuật cho việc cầu không còn an toàn.','Cây cầu không còn an toàn cho xe tải nặng.','Tuần trước, đoàn kiểm tra phát hiện vết nứt sâu ở hai trụ chính của cầu.'],
+ ['The restaurant is popular with office workers.','Every weekday between 12:00 and 13:00, office workers queue outside its door.','S','Dân văn phòng xếp hàng mỗi trưa là bằng chứng quan sát được cho việc quán được họ ưa chuộng.','Nhà hàng được dân văn phòng ưa chuộng.','Mỗi ngày làm việc, từ 12:00 đến 13:00, dân văn phòng xếp hàng trước cửa quán.'],
+ ['Minh is an experienced Flutter developer.','Minh has shipped six Flutter apps to the App Store and Google Play over five years.','S','Sáu app Flutter đã phát hành trong năm năm là bằng chứng về kinh nghiệm.','Minh là một developer Flutter có kinh nghiệm.','Trong năm năm, Minh đã phát hành sáu app Flutter lên App Store và Google Play.'],
+
+ ['Fewer than half of the employees attended the training.','Most employees did not attend the training.','R','Dưới một nửa tham dự ⇔ hơn một nửa không tham dự. Cùng một sự thật, chỉ nhìn từ phía ngược lại. Bẫy: tưởng là contradict vì một câu nói "attended", câu kia nói "did not attend".','Chưa tới một nửa nhân viên tham dự buổi đào tạo.','Phần lớn nhân viên đã không tham dự buổi đào tạo.'],
+ ['The project was finished ahead of schedule.','The project was completed before its deadline.','R','"Finished ahead of schedule" và "completed before its deadline" cùng nghĩa: xong trước hạn.','Dự án đã hoàn thành sớm hơn kế hoạch.','Dự án đã được hoàn thành trước hạn chót.'],
+ ['Prices rose by 10% this year.','This year, things cost a tenth more than they did a year earlier.','R','Tăng 10% = đắt hơn một phần mười. Cùng một con số, viết theo cách khác.','Giá cả tăng 10% trong năm nay.','Năm nay mọi thứ đắt hơn một phần mười so với một năm trước.'],
+ ['No employee may enter the server room without a badge.','Every employee who enters the server room must have a badge.','R','"Không ai được vào nếu không có thẻ" ⇔ "ai vào cũng phải có thẻ". Hai cách viết của cùng một quy định.','Không nhân viên nào được vào phòng server nếu không có thẻ.','Mọi nhân viên vào phòng server đều phải có thẻ.'],
+ ['The app is free to download but charges for premium features.','Downloading the app costs nothing, while its premium features must be paid for.','R','Cả hai câu cùng nói: tải miễn phí, tính năng premium mất phí.','App tải về miễn phí nhưng tính phí các tính năng premium.','Tải app không mất tiền, còn các tính năng premium thì phải trả phí.'],
+ ['Sales doubled between 2024 and 2025.','Sales in 2025 were twice as high as in 2024.','R','"Doubled" = "twice as high". Cùng một thông tin.','Doanh số tăng gấp đôi từ 2024 đến 2025.','Doanh số năm 2025 cao gấp hai lần năm 2024.'],
+ ['Hoa rarely misses a deadline.','Hoa almost always delivers her work on time.','R','"Hiếm khi trễ hạn" ⇔ "gần như luôn đúng hạn". Bẫy: chọn support vì câu 2 nghe như bằng chứng, nhưng nó không thêm dữ kiện mới nào.','Hoa hiếm khi trễ hạn.','Hoa gần như luôn nộp việc đúng hạn.'],
+ ['The meeting has been moved from Monday to Wednesday.','The meeting will now take place on Wednesday instead of Monday.','R','Cùng một thay đổi lịch, chỉ viết lại.','Cuộc họp đã được dời từ thứ Hai sang thứ Tư.','Cuộc họp giờ sẽ diễn ra vào thứ Tư thay vì thứ Hai.'],
+ ['Only managers can approve refunds above 5 million VND.','A refund above 5 million VND needs a manager’s approval.','R','"Chỉ manager mới duyệt được" ⇔ "cần manager duyệt". Cùng một quy định.','Chỉ manager mới được duyệt hoàn tiền trên 5 triệu VND.','Khoản hoàn tiền trên 5 triệu VND cần manager duyệt.'],
+ ['The two teams have the same number of members.','Neither team is larger than the other.','R','Bằng nhau ⇔ không đội nào đông hơn đội nào. Cùng nghĩa, nói theo dạng phủ định.','Hai đội có số thành viên bằng nhau.','Không đội nào đông hơn đội kia.'],
+
+ ['All customer data is stored in Vietnam.','Backups of customer data are kept on servers in Singapore.','C','Bản sao lưu cũng là dữ liệu khách hàng. Có bản lưu ở Singapore thì "toàn bộ ở Việt Nam" là sai.','Toàn bộ dữ liệu khách hàng được lưu ở Việt Nam.','Bản sao lưu dữ liệu khách hàng được đặt trên server ở Singapore.'],
+ ['The store is open every day of the week.','The store is closed on Sundays.','C','Đóng cửa Chủ nhật thì không thể mở cửa mọi ngày trong tuần.','Cửa hàng mở cửa tất cả các ngày trong tuần.','Cửa hàng đóng cửa vào Chủ nhật.'],
+ ['The update fixed every known bug.','Two bugs reported before the update still occur after it.','C','Còn hai bug đã biết từ trước thì "sửa hết mọi bug đã biết" là sai.','Bản cập nhật đã sửa mọi bug đã biết.','Hai bug được báo cáo trước bản cập nhật vẫn còn xảy ra sau đó.'],
+ ['Nam has never travelled abroad.','Nam spent a week in Japan last year.','C','Một tuần ở Nhật là đã ra nước ngoài, trái với "chưa bao giờ".','Nam chưa bao giờ đi nước ngoài.','Năm ngoái Nam đã ở Nhật một tuần.'],
+ ['The company’s profit rose last quarter.','Last quarter, the company’s costs exceeded its revenue for the first time.','C','Chi phí vượt doanh thu lần đầu tiên ⇒ quý trước đó còn lãi, quý này lỗ ⇒ lợi nhuận giảm, không thể tăng.','Lợi nhuận của công ty tăng trong quý trước.','Quý trước, lần đầu tiên chi phí của công ty vượt doanh thu.'],
+ ['The new policy applies to all staff.','Part-time staff are exempt from the new policy.','C','Có nhóm được miễn thì chính sách không áp dụng cho tất cả.','Chính sách mới áp dụng cho toàn bộ nhân viên.','Nhân viên bán thời gian được miễn chính sách mới.'],
+ ['The flight landed on time.','The flight arrived 45 minutes after its scheduled time.','C','Trễ 45 phút thì không phải đúng giờ.','Chuyến bay hạ cánh đúng giờ.','Chuyến bay đến muộn 45 phút so với lịch.'],
+ ['Every room in the hotel has a sea view.','Rooms on the north side of the hotel face the mountains and have no view of the sea.','C','Có phòng không nhìn ra biển thì "mọi phòng đều nhìn ra biển" là sai.','Mọi phòng trong khách sạn đều nhìn ra biển.','Các phòng phía bắc khách sạn hướng ra núi và không nhìn thấy biển.'],
+ ['The library’s collection has grown every year since 2015.','In 2020, the library removed more books than it added.','C','Bỏ ra nhiều hơn thêm vào ⇒ năm 2020 số sách giảm, trái với "tăng mỗi năm từ 2015".','Số sách của thư viện tăng mỗi năm kể từ 2015.','Năm 2020, thư viện loại bỏ nhiều sách hơn số sách thêm vào.'],
+ ['Linh is the only person with access to the payroll system.','Both Linh and her manager log in to the payroll system every month.','C','Manager cũng đăng nhập được ⇒ Linh không phải người duy nhất có quyền.','Linh là người duy nhất có quyền truy cập hệ thống tính lương.','Cả Linh và quản lý của cô đều đăng nhập vào hệ thống tính lương hằng tháng.'],
+
+ ['The office will be closed for renovation in March.','Many employees prefer to work from cafés.','U','Việc nhân viên thích ngồi quán cà phê không làm văn phòng đóng hay mở. Bẫy: hai câu cùng nói về chỗ làm việc nên tưởng liên quan.','Văn phòng sẽ đóng cửa để sửa chữa vào tháng 3.','Nhiều nhân viên thích làm việc ở quán cà phê.'],
+ ['The app’s crash rate fell after the last update.','The app’s icon was redesigned by an external agency.','U','Icon mới không ảnh hưởng tới tỷ lệ crash. Cùng một app không có nghĩa là liên quan.','Tỷ lệ crash của app giảm sau bản cập nhật gần nhất.','Icon của app được một agency bên ngoài thiết kế lại.'],
+ ['Hanoi had heavy rain on Monday.','Ho Chi Minh City’s metro opened a new line this year.','U','Hai sự việc ở hai thành phố, hai chủ đề khác nhau.','Hà Nội mưa to vào thứ Hai.','Metro TP.HCM khai trương một tuyến mới trong năm nay.'],
+ ['The company hired 50 engineers this year.','The company’s logo has been blue since 2010.','U','Màu logo không nói gì về việc tuyển dụng.','Năm nay công ty tuyển 50 kỹ sư.','Logo của công ty có màu xanh từ năm 2010.'],
+ ['Tuan speaks fluent Japanese.','Tuan’s sister works as a nurse.','U','Nghề của chị gái không ảnh hưởng tới việc Tuấn nói tiếng Nhật.','Tuấn nói tiếng Nhật trôi chảy.','Chị gái của Tuấn làm y tá.'],
+ ['Coffee prices rose sharply this year.','Tea is more popular than coffee in some countries.','U','Trà được ưa chuộng ở vài nước không cho biết gì về giá cà phê năm nay. Bẫy: cùng chủ đề đồ uống.','Giá cà phê tăng mạnh trong năm nay.','Ở một số nước, trà được ưa chuộng hơn cà phê.'],
+ ['The new laptop has a 14-inch screen.','Most laptops are sold online.','U','Kênh bán hàng không liên quan tới kích thước màn hình.','Chiếc laptop mới có màn hình 14 inch.','Phần lớn laptop được bán online.'],
+ ['The bank cut its interest rate on savings accounts.','The bank’s headquarters is in District 1.','U','Địa chỉ trụ sở không ảnh hưởng tới lãi suất.','Ngân hàng đã giảm lãi suất tiết kiệm.','Trụ sở của ngân hàng nằm ở Quận 1.'],
+ ['The marathon was won in a record time.','More than 10,000 people watched the marathon on television.','U','Số người xem truyền hình không làm thời gian về đích nhanh hay chậm hơn.','Cuộc thi marathon có thành tích vô địch kỷ lục.','Hơn 10,000 người đã xem cuộc thi marathon trên truyền hình.'],
+ ['The team missed the release deadline.','The team’s daily stand-up meeting starts at 9:30.','U','Giờ họp stand-up không giải thích hay phủ nhận việc trễ hạn. Bẫy: cùng nói về team.','Team đã trễ hạn phát hành.','Buổi stand-up hằng ngày của team bắt đầu lúc 9:30.'],
+];
+const STMT_HOW=['Contradicts: hai câu <b>không thể cùng đúng</b>. Thử: nếu câu 2 đúng thì câu 1 có sai không?','Supports: mệnh đề 2 đưa <b>bằng chứng mới</b> (số liệu, sự việc) làm mệnh đề 1 đáng tin hơn. Thử: "Câu 1, <i>và đúng là</i> câu 2".','Restates: mệnh đề 2 nói <b>cùng một ý</b> bằng từ khác, không thêm dữ kiện. Thử: "Câu 1, <i>tức là</i> câu 2".','Irrelevant: câu 2 đúng hay sai thì câu 1 <b>vẫn vậy</b>. Cùng chủ đề chưa phải là liên quan.'];
+function stmtQuestion(it){
+  const [s1,s2,a,why,v1,v2]=it, ans=STMT_KEY[a];
+  const others=STMT_OPTS.map((o,j)=>j===ans?null:{label:`${KEYS[j]}. ${o}`, why:STMT_WHY[a][Object.keys(STMT_KEY)[j]]}).filter(Boolean);
+  return {kind:'text', extra:`<div class="stmts"><p><b>Statement 1:</b> ${s1}</p><p><b>Statement 2:</b> ${s2}</p></div>`,
+    stem:'What is the relationship between the two statements?',
+    vi:`<p>Mệnh đề 1: ${v1}</p><p>Mệnh đề 2: ${v2}</p><p>Hai mệnh đề có quan hệ gì?</p><p class="muted small">${STMT_OPTS_VI.map((o,j)=>`(${KEYS[j]}) ${o}`).join('<br>')}</p>`,
+    options:STMT_OPTS, answer:ans,
+    explain:solution([why, `Phép thử cho đáp án đúng: ${STMT_HOW[ans]}`, `Kết luận: <b>${KEYS[ans]}. ${STMT_OPTS[ans]}</b>`], others)};
+}
+const genStmt = n => shuffle(STMT).slice(0,n).map(stmtQuestion);
+
+/* ---------- Abstract ---------- */
+function poly(pts,cx,cy,attrs){ return `<polygon points="${pts.map(([x,y])=>(cx+x).toFixed(1)+','+(cy+y).toFixed(1)).join(' ')}" ${attrs}/>`; }
+/* ---------- Abstract in the real test's style: 5 frames, pick the 6th from 5 options, 3–4 things change at once ---------- */
+const ARROW_GLYPH=['↑','↗','→','↘','↓','↙','←','↖'];
+const glyph = ang => ARROW_GLYPH[mod(ang,360)/45];
+const turnDesc = step => `xoay ${Math.abs(step)}° ${step>0?'theo':'ngược'} chiều kim đồng hồ mỗi bước`;
+const DOT_KINDS=['solid','dots','stripes'];
+const DOT_VI={solid:'đen',dots:'chấm bi',stripes:'sọc'};
+const svgWrap = body => `<svg class="fig" viewBox="0 0 100 100" aria-hidden="true">${body}</svg>`;
+const realFrame = svg => `<div class="frame">${svg}</div>`;
+function dotSvg(x,y,kind){
+  const r=7;
+  if (kind==='solid') return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="currentColor"/>`;
+  const ring=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" style="fill:var(--surface)" stroke="currentColor" stroke-width="1.6"/>`;
+  if (kind==='stripes') return ring+[-3.5,0,3.5].map(d=>{ const h=Math.sqrt(r*r-d*d)-0.8; return `<line x1="${(x-h).toFixed(1)}" x2="${(x+h).toFixed(1)}" y1="${(y+d).toFixed(1)}" y2="${(y+d).toFixed(1)}" stroke="currentColor" stroke-width="1.5"/>`; }).join('');
+  return ring+[[-2.8,-2.6],[2.8,-2.6],[0,0.3],[-2.8,3.1],[2.8,3.1]].map(([dx,dy])=>`<circle cx="${(x+dx).toFixed(1)}" cy="${(y+dy).toFixed(1)}" r="1.1" fill="currentColor"/>`).join('');
+}
+/* s = {ang, black, dot, at:'tip'|'tail'} */
+function arrowDotFig(s){
+  const R=25, a=`stroke="currentColor" stroke-width="3" stroke-linejoin="round" style="fill:${s.black?'currentColor':'var(--surface)'}"`;
+  const body=`<g transform="rotate(${s.ang} 50 50)">${poly([[0,-R],[0.72*R,-0.08*R],[0.26*R,-0.08*R],[0.26*R,R],[-0.26*R,R],[-0.26*R,-0.08*R],[-0.72*R,-0.08*R]],50,50,a)}</g>`;
+  const t=(s.at==='tip'?s.ang:s.ang+180)*Math.PI/180, D=37;
+  return svgWrap(body+dotSvg(50+D*Math.sin(t),50-D*Math.cos(t),s.dot));
+}
+const sameFig = (x,y) => JSON.stringify(x)===JSON.stringify(y);
+function realQuestion(frames, answer, wrongs, figFn, steps){
+  // wrongs: [[state, why]], each differing from the answer in exactly one thing
+  const picked=[]; for (const w of shuffle(wrongs)){ if (picked.length===4) break; if (!sameFig(w[0],answer) && !picked.some(p=>sameFig(p[0],w[0]))) picked.push(w); }
+  const all=shuffle([[answer,''],...picked]), ans=all.findIndex(x=>x[0]===answer);
+  const others=all.map((x,j)=>j===ans?null:{label:KEYS[j], why:x[1]}).filter(Boolean);
+  return {kind:'abstract', layout:'figs5', stem:'Which figure comes next in the series?',
+    extra:`<div class="series series6">${frames.map(f=>realFrame(figFn(f))).join('')}<div class="frame q">?</div></div>`,
+    options:all.map(x=>figFn(x[0])), answer:ans, explain:solution([...steps, `⇒ Đáp án <b>${KEYS[ans]}</b>.`], others)};
+}
+/* arrow turns by a fixed step, its fill alternates, a small circle rides at its tip (or tail) and cycles its pattern */
+function absArrowDot(){
+  const step=pick([45,-45,90,-90,135]), a0=rnd(0,7)*45, fillAlt=Math.random()<0.8, b0=rnd(0,1);
+  const cyc=Math.random()<0.7 ? shuffle(DOT_KINDS) : shuffle(DOT_KINDS).slice(0,2), at=Math.random()<0.75?'tip':'tail';
+  const st=i=>({ang:mod(a0+step*i,360), black:fillAlt?(b0+i)%2===0:!!b0, dot:cyc[i%cyc.length], at});
+  const frames=[0,1,2,3,4].map(st), S=st(5);
+  const otherDot = cyc.length===3 ? cyc[(5+1)%3] : DOT_KINDS.find(k=>!cyc.includes(k));
+  const wrongs=[
+    [{...S, ang:mod(S.ang+step,360)}, `mũi tên ${glyph(S.ang+step)}: xoay thêm một bước quá đà, đúng phải là ${glyph(S.ang)}.`],
+    [{...S, ang:mod(S.ang+180,360)}, `mũi tên ${glyph(S.ang+180)}: ngược hướng, đúng phải là ${glyph(S.ang)}.`],
+    [{...S, black:!S.black}, `sai màu mũi tên: phải là ${S.black?'đen':'trắng'}.`],
+    [{...S, dot:otherDot}, `sai kiểu chấm tròn: phải là ${DOT_VI[S.dot]}.`],
+    [{...S, at:S.at==='tip'?'tail':'tip'}, `chấm tròn nằm ở ${S.at==='tip'?'đuôi':'đầu'} mũi tên; trong dãy nó luôn ở ${S.at==='tip'?'đầu':'đuôi'}.`],
+  ];
+  const steps=[
+    `<b>Hướng mũi tên</b>: ${frames.map(f=>glyph(f.ang)).join(' → ')} ⇒ ${turnDesc(step)} ⇒ hình 6: <b>${glyph(S.ang)}</b>.`,
+    fillAlt ? `<b>Màu mũi tên</b>: ${frames.map(f=>f.black?'đen':'trắng').join(', ')} ⇒ xen kẽ ⇒ hình 6: <b>${S.black?'đen':'trắng'}</b>.` : `<b>Màu mũi tên</b>: luôn ${S.black?'đen':'trắng'}.`,
+    `<b>Chấm tròn</b>: luôn nằm ở <b>${at==='tip'?'đầu':'đuôi'}</b> mũi tên, nên đi theo hướng mũi tên.`,
+    `<b>Kiểu chấm</b>: ${frames.map(f=>DOT_VI[f.dot]).join(' → ')} ⇒ lặp theo chu kỳ ${cyc.length} ⇒ hình 6: <b>${DOT_VI[S.dot]}</b>.`];
+  return realQuestion(frames, S, wrongs, arrowDotFig, steps);
+}
+/* a shape in the centre cycles, a line through it alternates, a small arrow walks round the frame edge */
+const EDGE_ORDER={cw:['left','top','right','bottom'], ccw:['left','bottom','right','top']};
+const EDGE_VI={left:'cạnh trái',top:'cạnh trên',right:'cạnh phải',bottom:'cạnh dưới'};
+const EDGE_PATH={cw:{left:[[11,74],[11,26]], top:[[26,11],[74,11]], right:[[89,26],[89,74]], bottom:[[74,89],[26,89]]}};
+EDGE_PATH.ccw=Object.fromEntries(Object.entries(EDGE_PATH.cw).map(([k,[a,b]])=>[k,[b,a]]));
+const SHAPE3=['triangle','circle','square'], SHAPE3_VI={triangle:'tam giác',circle:'tròn',square:'vuông'};
+/* s = {shape, line:'h'|'v', edge, dir:'cw'|'ccw'} */
+function frameArrowFig(s){
+  const st='fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"';
+  const R=19, shape = s.shape==='circle' ? `<circle cx="50" cy="50" r="${R}" ${st}/>` : s.shape==='square' ? `<rect x="${50-R*0.85}" y="${50-R*0.85}" width="${R*1.7}" height="${R*1.7}" ${st}/>` : poly([[0,-R],[R*0.95,R*0.75],[-R*0.95,R*0.75]],50,50,st);
+  const line = s.line==='h' ? `<line x1="4" x2="96" y1="50" y2="50" stroke="currentColor" stroke-width="1.6"/>` : `<line x1="50" x2="50" y1="4" y2="96" stroke="currentColor" stroke-width="1.6"/>`;
+  const [[x1,y1],[x2,y2]]=EDGE_PATH[s.dir][s.edge], ux=Math.sign(x2-x1), uy=Math.sign(y2-y1);
+  const head=poly([[0,0],[-ux*7-uy*4,-uy*7-ux*4],[-ux*7+uy*4,-uy*7+ux*4]],x2,y2,'fill="currentColor"');
+  return svgWrap(`${line}${shape}<line x1="${x1}" y1="${y1}" x2="${x2-ux*5}" y2="${y2-uy*5}" stroke="currentColor" stroke-width="2.2"/>${head}`);
+}
+function absFrameArrow(){
+  const cyc=Math.random()<0.75 ? shuffle(SHAPE3) : shuffle(SHAPE3).slice(0,2), l0=rnd(0,1), dir=pick(['cw','ccw']), e0=rnd(0,3), order=EDGE_ORDER[dir];
+  const st=i=>({shape:cyc[i%cyc.length], line:(l0+i)%2?'v':'h', edge:order[(e0+i)%4], dir});
+  const frames=[0,1,2,3,4].map(st), S=st(5);
+  const otherShape = cyc.length===3 ? cyc[(5+1)%3] : SHAPE3.find(k=>!cyc.includes(k));
+  const wrongs=[
+    [{...S, shape:otherShape}, `sai hình ở giữa: phải là ${SHAPE3_VI[S.shape]}.`],
+    [{...S, line:S.line==='h'?'v':'h'}, `sai đường kẻ: phải là đường ${S.line==='h'?'ngang':'dọc'}.`],
+    [{...S, edge:order[(e0+6)%4]}, `mũi tên nhỏ ở ${EDGE_VI[order[(e0+6)%4]]}: đi quá một bước, đúng phải ở ${EDGE_VI[S.edge]}.`],
+    [{...S, dir:dir==='cw'?'ccw':'cw'}, `mũi tên nhỏ đúng cạnh nhưng chỉ ngược chiều di chuyển.`],
+    [{...S, edge:order[(e0+4)%4]}, `mũi tên nhỏ vẫn ở ${EDGE_VI[order[(e0+4)%4]]} như hình 5: quên di chuyển.`],
+  ];
+  const steps=[
+    `<b>Hình ở giữa</b>: ${frames.map(f=>SHAPE3_VI[f.shape]).join(' → ')} ⇒ lặp chu kỳ ${cyc.length} ⇒ hình 6: <b>${SHAPE3_VI[S.shape]}</b>.`,
+    `<b>Đường kẻ qua tâm</b>: ${frames.map(f=>f.line==='h'?'ngang':'dọc').join(', ')} ⇒ xen kẽ ⇒ hình 6: <b>${S.line==='h'?'ngang':'dọc'}</b>.`,
+    `<b>Mũi tên nhỏ</b>: ${frames.map(f=>EDGE_VI[f.edge]).join(' → ')} ⇒ đi vòng quanh khung ${dir==='cw'?'theo':'ngược'} chiều kim đồng hồ, mũi luôn chỉ theo hướng đi ⇒ hình 6: <b>${EDGE_VI[S.edge]}</b>.`];
+  return realQuestion(frames, S, wrongs, frameArrowFig, steps);
+}
+function genAbstract(){
+  // the real test: 5 frames, pick the 6th from 5 options, 3–4 things changing at once
+  return shuffle([...Array(25).fill(absArrowDot), ...Array(25).fill(absFrameArrow)]).map(g=>g()).map(q=>({...q, vi:ABS_VI[q.stem]}));
+}
+
+/* ---------- Vietnamese translations of the questions (shown folded, under each question) ---------- */
+const transBox = vi => vi ? `<details class="trans"><summary>Dịch câu hỏi sang tiếng Việt</summary><div class="trans-body">${vi}</div></details>` : '';
+const TABLE_VI = {
+  quarter:'Bảng: số giao dịch theo dịch vụ năm 2026 (đơn vị: nghìn).',
+  rates:'Bảng: tỷ giá, tính theo số VND cho 1 đơn vị ngoại tệ.',
+  qr:'Bảng: user của app thanh toán bằng QR, gồm năm, số user (triệu) và tỷ lệ thanh toán bằng QR.',
+  store:'Bảng: cửa hàng online, tháng 3, gồm sản phẩm, số lượng bán, giá bán (nghìn VND) và giá vốn mỗi sản phẩm (nghìn VND).',
+  pricing:'Bảng: giá sản phẩm, gồm giá bán và giá vốn mỗi sản phẩm (nghìn VND).',
+};
+const withTable = (q, key) => `${q}<br><span class="muted small">${TABLE_VI[key]}</span>`;
+const ABS_VI={ 'Which figure comes next in the series?':'Hình nào là hình tiếp theo của dãy?' };
+
+/* ---------- sections ---------- */
+const SECTIONS={
+  numerical:{name:'Numerical Reasoning', n:12, min:10, gen:genNumerical, tips:[
+    'Ba dạng như bài thật: bảng/biểu đồ số liệu, bảng tìm ô ?, và toán năng suất (người × giờ × việc). Đọc tiêu đề, đơn vị và chú thích trước khi tính.',
+    '% change = (mới − cũ) / cũ × 100: mẫu số luôn là giá trị cũ.',
+    'Năng suất: quy về giờ công (số người × số giờ) cho mỗi việc, rồi chia lại.',
+    'Kẹt quá 60 giây thì đoán và đi tiếp.']},
+  verbal:{name:'Verbal Reasoning', n:15, min:10, gen:genVerbal, tips:[
+    'Như bài thật: analogy trước (8 câu), sau đó đoạn văn True / False / Cannot be determined (7 câu).',
+    'Analogy: đặt cặp đề thành một câu, thử từng đáp án vào đúng câu đó, giữ đúng thứ tự hai từ.',
+    'Đoạn văn: True khi đoạn văn nói rõ hoặc suy ra chắc chắn; False khi nói điều ngược lại; Cannot be determined khi không đủ thông tin.',
+    'Chỉ dựa vào đoạn văn, không dùng kiến thức bên ngoài. Cẩn thận với all, only, never, will, most; "plans to" vẫn chỉ là kế hoạch.']},
+  abstract:{name:'Abstract Reasoning', n:50, min:10, gen:genAbstract, tips:[
+    'Giống bài thật: dãy 5 hình, chọn hình thứ 6 trong 5 đáp án; 3–4 yếu tố đổi cùng lúc (mũi tên xoay, màu xen kẽ, chấm tròn đổi kiểu, vật chạy quanh khung).',
+    '~12 giây/câu. Gần như không ai làm hết 50 câu, nên ưu tiên nhanh và chắc.',
+    'Tách từng yếu tố: xoay, vị trí chấm màu, số chấm, tô đặc/rỗng, hình dạng, kích thước.',
+    'Không thấy quy luật sau 10 giây thì đoán và bấm tiếp.']},
+  critical:{name:'Critical Thinking', n:16, min:12, gen:genCritical, tips:[
+    'Như bài thật: hai mệnh đề, đáp án cố định A contradicts, B supports, C restates, D irrelevant.',
+    'Contradicts: phủ nhận hoặc ngụ ý điều ngược lại. Supports: xác nhận hoặc làm chắc chắn hơn.',
+    'Restates: nói lại cùng ý. Irrelevant: không ảnh hưởng tới mệnh đề 1.',
+    'Bẫy: cùng chủ đề chưa chắc liên quan; nghe như bằng chứng nhưng không thêm dữ kiện mới là restate.']},
+  relation:{name:'Statement relationship', n:20, min:15, gen:()=>genStmt(20), tips:[
+    'Mỗi câu cho hai mệnh đề; chọn mệnh đề 2 làm gì với mệnh đề 1: A contradicts, B supports, C restates, D irrelevant (thứ tự cố định).',
+    'Supports: bằng chứng mới. Restates: cùng ý, khác chữ. Contradicts: không thể cùng đúng. Irrelevant: câu 2 không đổi được gì ở câu 1.',
+    'Bẫy hay gặp: cùng chủ đề chưa chắc liên quan; nghe như bằng chứng nhưng không thêm dữ kiện mới là restate.',
+    'Thời gian không rõ; ở đây đặt ~45 giây/câu như phần Critical.']},
+};
+const ORDER=['numerical','verbal','abstract','critical'];
+
+/* ---------- guide: context + one card per question ----------
+   A card: index and type at the top, the question in English, then two folded boxes:
+   the Vietnamese translation, and the solution (type, steps, how to solve). */
+const solBox=t=>`<details class="sol"><summary>Xem lời giải</summary><div class="sol-body"><p class="sol-desc"><b>Dạng bài:</b> ${t.desc}</p>${(({main,traps})=>stepsHtml(main)+trapsHtml(traps))(splitTraps(t.sol))}<p class="how"><b>Cách làm:</b> ${t.how}</p></div></details>`;
+const T=(name, desc, ex, vi, sol, how, visual='')=>({name, desc, ex, vi, sol, how, visual});
+const opts=list=>`<br>${list.map((o,i)=>`(${KEYS[i]}) ${o}`).join('<br>')}`;
+const PP_DESC=`Khi bản thân con số đã là một tỷ lệ % (tỷ lệ user dùng QR, lãi suất, thị phần), câu "tăng bao nhiêu" có hai cách hiểu cho ra hai con số khác nhau: <b>percentage points</b> (điểm %, viết tắt pp) là tỷ lệ mới <i>trừ</i> tỷ lệ cũ; <b>percent</b> (% tương đối) là phần tăng <i>chia cho</i> tỷ lệ cũ, giống công thức % change.`;
+const PP_HOW=`Đề hỏi "percentage points" hoặc "pp" thì trừ hai tỷ lệ. Đề hỏi "by what percent" thì lấy phần tăng chia cho tỷ lệ cũ. Đề hỏi <i>số người</i> hay <i>số tiền</i> thì đổi từng năm ra số tuyệt đối (tổng × tỷ lệ) rồi mới trừ.`;
+
+const GUIDE={
+  numerical:{
+    what:'Ba dạng đã gặp trong bài thật: <b>bảng / biểu đồ số liệu</b> (%, tỷ trọng, dự báo, quy đổi tiền tệ), <b>bảng tìm ô ?</b> (mọi hàng theo cùng một quy luật), và <b>toán năng suất</b> (người × giờ × việc). Đề không hỏi toán khó, nhưng có nhiều bẫy ở mẫu số và đơn vị.',
+    types:[
+      T('Data interpretation','Đề cho một bảng hoặc biểu đồ (bar, line, pie) và hỏi một con số lấy ra hoặc tính từ đó.',
+        `A table titled <i>"Transactions by service (thousands)"</i> shows <b>350</b> for Bill payment in Q2. How many Bill payment transactions were there in Q2?`,
+        'Một bảng có tiêu đề "Số giao dịch theo dịch vụ (đơn vị: nghìn)" ghi <b>350</b> cho Bill payment ở Q2. Quý 2 có bao nhiêu giao dịch Bill payment?',
+        [`Đọc tiêu đề bảng trước: đơn vị là <i>thousands</i> (nghìn).`,`Ô Bill payment × Q2 = 350, tức 350 nghìn.`,`Đổi ra số thật: 350 × 1,000 = <b>350,000 giao dịch</b>.`,`Bẫy: chọn đáp án "350" vì quên đơn vị của bảng.`],
+        'Đọc tiêu đề, đơn vị, năm/quý <b>trước</b> khi đọc câu hỏi; dò đúng hàng và cột.'),
+      T('Percentage change','Tăng hoặc giảm bao nhiêu % giữa hai thời điểm.',
+        `Revenue rises from 200 to 250, then falls from 250 back to 200. What is the percentage change each time?`,
+        'Doanh thu tăng từ 200 lên 250, rồi giảm từ 250 về lại 200. Mỗi lần thay đổi bao nhiêu phần trăm?',
+        [`Lần tăng: (250 − 200) / 200 = 50 / 200 = 0.25 = <b>+25%</b>.`,`Lần giảm: (200 − 250) / 250 = −50 / 250 = −0.2 = <b>−20%</b>.`,`Cùng chênh lệch 50, nhưng mẫu số là giá trị <i>cũ</i> của từng lần (200 rồi 250), nên hai kết quả khác nhau.`,`Bẫy: trả lời −25% cho lần giảm, tức là chia nhầm cho 200.`],
+        '(mới − cũ) / <b>cũ</b> × 100. Mẫu số luôn là giá trị cũ.'),
+      T('Percentage of total (share)','Một phần chiếm bao nhiêu % của tổng.',
+        `In Q1, four services recorded 120, 150, 90 and 120 transactions. What percentage of all Q1 transactions came from the first service (120)?`,
+        'Trong Q1, bốn dịch vụ ghi nhận lần lượt 120, 150, 90 và 120 giao dịch. Dịch vụ đầu tiên (120) chiếm bao nhiêu phần trăm tổng số giao dịch Q1?',
+        [`Cộng tổng cả cột: 120 + 150 + 90 + 120 = 480.`,`Tỷ trọng = 120 / 480 = 0.25.`,`× 100 = <b>25%</b>.`,`Bẫy: chia cho tổng các dịch vụ <i>khác</i> (120 / 360 ≈ 33.3%).`],
+        'Phần / tổng × 100. Đề hay để bạn tự cộng tổng của cả cột.'),
+      T('Percentage points vs percent', PP_DESC,
+        `The share of users paying by QR rose from 30% to 36%. By how many percentage points did it rise, and by what percent?`,
+        'Tỷ lệ user thanh toán bằng QR tăng từ 30% lên 36%. Tăng bao nhiêu điểm phần trăm, và bao nhiêu phần trăm?',
+        [`Percentage points = 36% − 30% = <b>6 pp</b>.`,`Percent = (36 − 30) / 30 = 6 / 30 = 0.2 = <b>20%</b>.`,`Cả hai câu "tăng 6 percentage points" và "tăng 20%" đều đúng nhưng nói về hai thứ khác nhau; đáp án bẫy thường đổi chỗ hai con số này.`],
+        PP_HOW),
+      T('Percentage points vs percent', PP_DESC,
+        `In 2025 the app had 2.0 million users, 30% of whom paid by QR. In 2026 it had 2.5 million users, 36% of whom paid by QR. By how many users did QR payers increase?`,
+        'Năm 2025 app có 2.0 triệu user, 30% trong số đó thanh toán bằng QR. Năm 2026 app có 2.5 triệu user, 36% thanh toán bằng QR. Số user thanh toán bằng QR tăng thêm bao nhiêu người?',
+        [`Đổi năm 2025 ra số người: 2.0 triệu × 30% = 600 nghìn.`,`Đổi năm 2026 ra số người: 2.5 triệu × 36% = 900 nghìn.`,`Tăng 900 − 600 = <b>300 nghìn người</b>, tức là tăng 300 / 600 = 50%.`,`Bẫy: lấy 6 pp × 2.5 triệu = 150 nghìn là sai. Cách này bỏ sót 0.5 triệu user mới, mà trong số đó có 0.5 triệu × 30% = 150 nghìn người dùng QR. Cộng lại 150 + 150 = 300 nghìn, khớp với cách tính đúng.`],
+        PP_HOW),
+      T('Currency / unit conversion','Đổi tiền qua đồng trung gian, hoặc đổi đơn vị (giây, phút, nghìn, triệu).',
+        `1 USD = 25,000 VND and 1 SGD = 19,000 VND. How many SGD would you receive for 100 USD, converting through VND?`,
+        '1 USD = 25,000 VND và 1 SGD = 19,000 VND. Đổi 100 USD (quy đổi qua VND) thì nhận được bao nhiêu SGD?',
+        [`USD → VND (nhân): 100 × 25,000 = 2,500,000 VND.`,`VND → SGD (chia): 2,500,000 / 19,000 ≈ <b>131.58 SGD</b>.`,`Kiểm tra độ lớn: 1 USD đắt hơn 1 SGD nên số SGD nhận được phải lớn hơn 100 ✔.`,`Bẫy: 100 × 19,000 / 25,000 = 76 là đảo ngược tỷ giá; kết quả nhỏ hơn 100 là biết sai.`],
+        'Viết rõ đơn vị ở mỗi bước, đơn vị phải triệt tiêu đúng.'),
+      T('Trend / projection','Dự đoán giá trị kỳ sau "if the trend continues".',
+        `Q3 = 400 and Q4 = 500. What will Q5 be if the value grows (a) at the same percentage rate, (b) by the same amount?`,
+        'Q3 = 400 và Q4 = 500. Q5 sẽ là bao nhiêu nếu giá trị tăng (a) cùng tỷ lệ phần trăm, (b) cùng một lượng?',
+        [`Hệ số Q3 → Q4 = 500 / 400 = 1.25, tức +25%.`,`(a) Cùng %: Q5 = 500 × 1.25 = <b>625</b>.`,`(b) Cùng số lượng: mỗi quý tăng 500 − 400 = 100 ⇒ Q5 = 500 + 100 = <b>600</b>.`,`Đề viết "same rate / same percentage" thì dùng (a); "same amount / same increase" thì dùng (b).`],
+        'Đọc kỹ đề hỏi "same rate / percentage" hay "same amount".'),
+      T('Profit, margin, fee','Doanh thu, chi phí, lợi nhuận, phí %.',
+        `Product X sells for 200 and costs 150. Product Y sells for 400 and costs 320. Which product has the higher profit margin?`,
+        'Sản phẩm X bán giá 200, giá vốn 150. Sản phẩm Y bán giá 400, giá vốn 320. Sản phẩm nào có biên lợi nhuận (profit margin) cao hơn?',
+        [`Lãi mỗi sản phẩm: X = 200 − 150 = 50; Y = 400 − 320 = 80.`,`Margin = lãi / giá bán: X = 50 / 200 = <b>25%</b>; Y = 80 / 400 = <b>20%</b>.`,`⇒ <b>X</b> có margin cao hơn, dù Y lãi tuyệt đối nhiều hơn (80 so với 50).`,`Bẫy: chia cho cost (50 / 150 = 33.3%) ra markup, không phải margin.`],
+        'Margin chia cho giá bán (revenue), không chia cho cost. Lãi tuyệt đối cao nhất chưa chắc margin cao nhất.'),
+      T('Chart: biggest change','Đọc bar chart hoặc line chart, so sánh mức thay đổi giữa các kỳ.',
+        `In which month did new wallet sign-ups increase the most compared with the previous month?`,
+        'Ở tháng nào, số user ví mới đăng ký tăng nhiều nhất so với tháng liền trước?',
+        [`Đọc từng cột: Jan 120, Feb 150, Mar 210, Apr 240, May 260, Jun 250.`,`Trừ tháng liền trước: Feb +30, Mar +60, Apr +30, May +20, Jun −10.`,`Tăng nhiều nhất: <b>Mar</b> (+60).`,`Bẫy: chọn May vì cột May cao nhất. Cột cao nhất không phải là tháng tăng nhiều nhất.`],
+        'Viết nhanh hiệu từng cặp cột cạnh nhau ra giấy. Đề hỏi "increase" (số tăng thêm) thì so hiệu, hỏi "percentage increase" thì chia cho tháng trước.',
+        barChart('New wallet sign-ups per month (thousands)', MONTHS, [120,150,210,240,260,250])),
+      T('Table: missing number','Bảng số, ô cuối là "?". Mọi hàng theo cùng một quy luật; tìm quy luật rồi tính ô còn thiếu. Dạng này đã gặp trong bài thật.',
+        `Each row of the table follows the same rule. Which number replaces the <b>?</b>`,
+        'Mỗi hàng của bảng theo cùng một quy luật. Số nào thay cho dấu <b>?</b>?',
+        [`Hàng 1: 4, 3, 13. Thử cộng: 4 + 3 = 7 ✘. Thử nhân: 4 × 3 = 12 ✘. Thử nhân rồi cộng: 4 × 3 + 1 = 13? Cần kiểm tra hàng 2.`,`Hàng 2: 5, 2 → 11. 5 × 2 + 1 = 11 ✔. Hàng 3: 6, 4 → 25. 6 × 4 + 1 = 25 ✔.`,`Quy luật: C = A × B + 1. Hàng 4: 7 × 3 + 1 = <b>22</b>.`,`Bẫy: dừng ở hàng 1. Nhiều quy luật cùng khớp một hàng; phải kiểm tra đủ các hàng.`],
+        'Thử theo thứ tự: cộng → nhân → nhân rồi cộng/trừ → bình phương → (A ± B) × hằng số. Một quy luật phải khớp <b>mọi</b> hàng đã cho.',
+        table('Find the missing number',['Row','A','B','C'],[['1','4','3','13'],['2','5','2','11'],['3','6','4','25'],['4','7','3','<b>?</b>']])),
+      T('Work rate (people × hours × tasks)','Bao nhiêu người, bao nhiêu giờ, bao nhiêu việc. Dạng này đã gặp trong bài thật.',
+        `<b>10 workers</b> complete <b>5 tasks</b> in <b>10 hours</b>. Working at the same rate, how many hours will <b>4 workers</b> need to complete <b>8 tasks</b>?`,
+        '<b>10 người</b> hoàn thành <b>5 công việc</b> trong <b>10 giờ</b>. Với cùng năng suất, <b>4 người</b> cần bao nhiêu giờ để hoàn thành <b>8 công việc</b>?',
+        [`Quy về giờ công: 10 người × 10 giờ = 100 giờ công cho 5 việc ⇒ <b>20 giờ công mỗi việc</b>.`,`8 việc cần 8 × 20 = 160 giờ công.`,`Chia cho 4 người: 160 / 4 = <b>40 giờ</b>.`,`Bẫy: nhân thêm khi số người giảm theo kiểu tỷ lệ thuận. Ít người hơn thì lâu hơn, nên số người luôn nằm ở mẫu số.`],
+        'Giờ công mỗi việc = số người × số giờ / số việc. Hỏi thời gian: (số việc × giờ công) / số người. Hỏi số người: (số việc × giờ công) / số giờ. Hai người làm cùng: x × y / (x + y).'),
+    ],
+    strategy:['Ước lượng trước khi bấm máy: các đáp án thường cách nhau đủ xa để loại nhanh.','Loại các đáp án sai độ lớn (sai đơn vị thường lệch ×10, ×60, ×1000).','Câu nào cần từ 3 phép tính trở lên thì để sau, vì không quay lại được, nên chỉ đoán khi đã quá 60 giây.']
+  },
+  verbal:{
+    what:'Phần Verbal của bài thật có hai dạng, theo thứ tự: <b>analogy</b> (cho một cặp từ, chọn cặp có cùng mối quan hệ), rồi <b>đoạn văn ngắn</b> với một nhận định để chọn True, False hoặc Cannot be determined, chỉ dựa vào đoạn văn. Từ vựng quyết định phần analogy, nên học trước ở mục "150 cặp từ analogy".',
+    types:[
+      T('Analogy: same relationship','Cho một cặp từ, chọn cặp có cùng mối quan hệ, cùng thứ tự.',
+        `<b>pilot : cockpit</b><br>Which pair of words has the same relationship?${opts(['chef : knife','librarian : library','hospital : doctor','author : novel'])}`,
+        '<b>pilot : cockpit</b> (phi công : buồng lái). Cặp từ nào có cùng mối quan hệ?<br>(A) đầu bếp : dao<br>(B) thủ thư : thư viện<br>(C) bệnh viện : bác sĩ<br>(D) tác giả : tiểu thuyết',
+        [`Đặt cặp đề thành câu: "The workplace of a pilot is a cockpit": người ↔ nơi làm việc.`,`(B) "The workplace of a librarian is a library" ✔, cùng thứ tự người : nơi làm.`,`(A) người ↔ dụng cụ; (D) người ↔ tác phẩm; (C) đúng quan hệ nhưng ngược thứ tự (nơi làm : người).`,`⇒ <b>B</b>.`],
+        'Đặt cặp đề thành một câu ngắn, rồi thử từng đáp án vào đúng câu đó. Nếu nhiều đáp án cùng hợp, làm câu cụ thể hơn.'),
+      T('Analogy: reversed order trap','Đề viết từ B trước (dụng cụ : người). Đáp án phải theo đúng thứ tự đó.',
+        `<b>scalpel : surgeon</b><br>Which pair of words has the same relationship?${opts(['carpenter : saw','kitchen : chef','brush : painter','petal : flower'])}`,
+        '<b>scalpel : surgeon</b> (dao mổ : bác sĩ phẫu thuật). Cặp từ nào có cùng mối quan hệ?<br>(A) thợ mộc : cái cưa<br>(B) nhà bếp : đầu bếp<br>(C) cọ vẽ : hoạ sĩ<br>(D) cánh hoa : bông hoa',
+        [`Câu: "A surgeon uses a scalpel", nhưng đề viết <i>dụng cụ : người</i>.`,`(C) brush : painter: dụng cụ : người ✔.`,`(A) đúng quan hệ nhưng ngược thứ tự (người : dụng cụ). (B) nơi làm : người. (D) bộ phận : tổng thể.`,`⇒ <b>C</b>.`],
+        'Đánh dấu thứ tự của cặp đề (A : B hay B : A) trước khi đọc đáp án. Bẫy ngược thứ tự xuất hiện rất thường xuyên.'),
+      T('Analogy: degree (weaker → stronger)','Hai từ cùng nghĩa nhưng khác mức độ.',
+        `<b>warm : hot</b><br>Which pair of words has the same relationship?${opts(['damp : soaked','cold : cool','concise : brief','accept : reject'])}`,
+        '<b>warm : hot</b> (ấm : nóng). Cặp từ nào có cùng mối quan hệ?<br>(A) ẩm : ướt sũng<br>(B) lạnh : mát<br>(C) súc tích : ngắn gọn<br>(D) chấp nhận : từ chối',
+        [`Câu: "Hot is a stronger form of warm": nhẹ → mạnh.`,`(A) damp → soaked: ẩm → ướt sũng, nhẹ → mạnh ✔.`,`(B) mạnh → nhẹ (ngược). (C) đồng nghĩa, không khác mức độ. (D) trái nghĩa.`,`⇒ <b>A</b>.`],
+        'Phân biệt mức độ với đồng nghĩa: đồng nghĩa thì hai từ thay được cho nhau; mức độ thì một từ mạnh hơn hẳn.'),
+      T('Text: True / False / Cannot be determined','Đọc đoạn văn ngắn, rồi quyết định nhận định là True, False, hay Cannot be determined, chỉ dựa vào đoạn văn.',
+        `<blockquote class="passage"><b>Text:</b> The city’s bike-share scheme now operates 300 docking stations. All of the scheme’s revenue comes from membership fees and ride charges. Last year, annual members accounted for 70% of all rides but only 40% of revenue. The city council plans to add 100 stations next year.</blockquote><b>Statement:</b> The scheme will have 400 docking stations next year.${opts(TFC)}`,
+        'Đoạn văn: Dịch vụ xe đạp công cộng hiện có 300 trạm. Toàn bộ doanh thu đến từ phí thành viên và phí chuyến. Năm ngoái, thành viên năm chiếm 70% số chuyến nhưng chỉ 40% doanh thu. Hội đồng thành phố dự định thêm 100 trạm vào năm sau.<br>Nhận định: Năm sau dịch vụ sẽ có 400 trạm.',
+        [`Câu quyết định: "plans to add 100 stations next year".`,`"Plans to" là kế hoạch, chưa phải sự thật: 300 + 100 = 400 chỉ đúng nếu kế hoạch được làm đủ và đúng hạn.`,`Cũng không có câu nào nói kế hoạch thất bại, nên không phải False ⇒ <b>Cannot be determined</b>.`,`Bẫy: thấy 300 + 100 = 400 rồi chọn True.`],
+        'Tìm đúng câu trong đoạn văn nói về chủ đề của nhận định. Nói rõ hoặc suy ra chắc chắn ⇒ True; nói ngược lại ⇒ False; không có hoặc chỉ là kế hoạch, khả năng ⇒ Cannot be determined. Một phép tính từ số liệu đề cho vẫn tính là "đoạn văn nói".'),
+    ],
+    strategy:['Đặt cặp đề thành một câu, thử từng đáp án vào đúng câu đó.','Giữ đúng thứ tự hai từ.','Có chung một từ với cặp đề chưa chắc là cùng quan hệ (portrait : painter khác brush : painter).','Không biết nghĩa một từ: loại các đáp án có quan hệ rõ ràng là khác, rồi đoán trong số còn lại.']
+  },
+  abstract:{
+    what:'Bài thật: dãy 5 hình, chọn hình thứ 6 trong 5 đáp án; 3–4 yếu tố đổi cùng lúc. 50 câu trong 10 phút (khoảng 12 giây/câu), gần như không ai làm hết. Thứ được đo là <b>tốc độ</b> nhận ra quy luật.',
+    types:[
+      T('Arrow and circle','Mũi tên xoay, đổi màu; chấm tròn đi theo mũi tên và đổi kiểu. Mỗi đáp án sai chỉ sai đúng một yếu tố.',
+        'Which figure comes next in the series?', 'Hình nào là hình tiếp theo của dãy?',
+        [`<b>Hướng mũi tên</b>: ↓ → ↙ → ← → ↖ → ↑ ⇒ xoay 45° theo chiều kim đồng hồ ⇒ hình 6: <b>↗</b>.`,`<b>Màu</b>: đen, trắng, đen, trắng, đen ⇒ hình 6: <b>trắng</b>.`,`<b>Chấm tròn</b>: luôn ở đầu mũi tên; kiểu đen → chấm bi → sọc → đen → chấm bi ⇒ hình 6: <b>sọc</b>.`,`Đáp án: ${arrowDotFig({ang:45,black:false,dot:'stripes',at:'tip'})}`],
+        'Loại đáp án theo yếu tố dễ thấy nhất trước (màu), rồi đến hướng, cuối cùng là kiểu chấm. Thường 2–3 yếu tố là còn một đáp án.',
+        `<div class="mini"><div class="mini-row">${[180,225,270,315,0].map((a,i)=>`<div class="frame">${arrowDotFig({ang:a,black:i%2===0,dot:DOT_KINDS[i%3],at:'tip'})}</div>`).join('')}<span class="mini-arrow">→</span><div class="frame q">?</div></div></div>`),
+      T('Shape, line and an arrow round the frame','Hình ở giữa lặp theo chu kỳ, đường kẻ qua tâm xen kẽ ngang/dọc, mũi tên nhỏ chạy quanh khung.',
+        'Which figure comes next in the series?', 'Hình nào là hình tiếp theo của dãy?',
+        [`<b>Hình giữa</b>: tam giác → tròn → vuông → tam giác → tròn ⇒ hình 6: <b>vuông</b>.`,`<b>Mũi tên nhỏ</b>: cạnh trái → trên → phải → dưới → trái, theo chiều kim đồng hồ ⇒ hình 6: <b>cạnh trên, chỉ sang phải</b>.`,`<b>Đường kẻ</b>: ngang, dọc, ngang, dọc, ngang ⇒ hình 6: <b>dọc</b>.`,`Đáp án: ${frameArrowFig({shape:'square',line:'v',edge:'top',dir:'cw'})}`],
+        'Đếm chu kỳ của từng yếu tố (hình: 3, đường kẻ: 2, mũi tên: 4), rồi lấy vị trí thứ 6 trong mỗi chu kỳ.',
+        `<div class="mini"><div class="mini-row">${['triangle','circle','square','triangle','circle'].map((sh,i)=>`<div class="frame">${frameArrowFig({shape:sh,line:i%2?'v':'h',edge:EDGE_ORDER.cw[i%4],dir:'cw'})}</div>`).join('')}<span class="mini-arrow">→</span><div class="frame q">?</div></div></div>`),
+    ],
+    rules:[['Rotation','Xoay 45°, 90° hoặc 135°, theo hoặc ngược chiều kim đồng hồ'],['Movement','Một vật đi vòng quanh khung, mỗi bước một cạnh hoặc một góc'],['Shading','Đen / trắng xen kẽ'],['Pattern cycle','Kiểu tô đổi theo chu kỳ 3 (đen → chấm bi → sọc)'],['Shape cycle','Hình lặp theo chu kỳ 2 hoặc 3'],['Line','Đường kẻ ngang / dọc xen kẽ'],['Attached','Một vật luôn đi theo vật khác (chấm ở đầu mũi tên)']],
+    strategy:['Không thấy quy luật sau khoảng 15 giây thì đoán rồi bấm tiếp. Không bỏ trống câu nào.','Loại đáp án theo từng yếu tố, dễ thấy nhất trước.','Bẫy hay gặp: xoay quá một bước, quên di chuyển, sai đúng một kiểu tô.']
+  },
+  critical:{
+    what:'Phần Critical của bài thật: mỗi câu cho <b>hai mệnh đề</b>, chọn mệnh đề 2 làm gì với mệnh đề 1. Đáp án luôn theo thứ tự <b>A contradicts, B supports, C restates, D irrelevant</b>, nên không cần đọc lại đáp án.',
+    types:[
+      T('A. Contradicts','Phủ nhận, hoặc ngụ ý điều ngược lại (denies or implies the opposite).',
+        `<div class="stmts"><p><b>Statement 1:</b> The company’s profit rose last quarter.</p><p><b>Statement 2:</b> Last quarter, the company’s costs exceeded its revenue for the first time.</p></div>What is the relationship between the two statements?${opts(STMT_OPTS)}`,
+        'Mệnh đề 1: Lợi nhuận của công ty tăng trong quý trước. Mệnh đề 2: Quý trước, lần đầu tiên chi phí vượt doanh thu.',
+        [`Chi phí vượt doanh thu lần đầu tiên ⇒ quý này lỗ, quý trước còn lãi ⇒ lợi nhuận giảm.`,`Câu 2 không nói thẳng "profit fell" nhưng <b>ngụ ý</b> điều ngược với câu 1 ⇒ <b>A</b>.`,`Bẫy: chọn irrelevant vì câu 2 không nhắc chữ "profit".`],
+        'Hỏi: nếu câu 2 đúng thì câu 1 có thể đúng không? Không ⇒ A.'),
+      T('B. Supports','Xác nhận, hoặc làm cho chắc chắn hơn (verifies or makes more certain).',
+        `<div class="stmts"><p><b>Statement 1:</b> The new checkout flow has made buying easier for users.</p><p><b>Statement 2:</b> Since the new checkout flow launched, the share of abandoned carts has fallen from 30% to 18%.</p></div>What is the relationship between the two statements?${opts(STMT_OPTS)}`,
+        'Mệnh đề 1: Quy trình thanh toán mới giúp user mua hàng dễ hơn. Mệnh đề 2: Từ khi có quy trình mới, tỷ lệ bỏ giỏ hàng giảm từ 30% xuống 18%.',
+        [`Câu 2 là <b>bằng chứng mới</b> (số liệu) cho câu 1.`,`Không nói lại cùng ý ⇒ không phải restate ⇒ <b>B</b>.`],
+        'Thử: "Câu 1, và đúng là câu 2". Có dữ kiện mới làm câu 1 đáng tin hơn ⇒ B.'),
+      T('C. Restates','Nói lại cùng ý, hoặc theo cách rất giống (says again or in a very similar way).',
+        `<div class="stmts"><p><b>Statement 1:</b> Fewer than half of the employees attended the training.</p><p><b>Statement 2:</b> Most employees did not attend the training.</p></div>What is the relationship between the two statements?${opts(STMT_OPTS)}`,
+        'Mệnh đề 1: Chưa tới một nửa nhân viên tham dự buổi đào tạo. Mệnh đề 2: Phần lớn nhân viên đã không tham dự.',
+        [`Dưới một nửa tham dự ⇔ hơn một nửa không tham dự: cùng một sự thật.`,`Không thêm dữ kiện mới ⇒ không phải supports ⇒ <b>C</b>.`,`Bẫy: thấy "attended" và "did not attend" rồi chọn contradicts.`],
+        'Thử: "Câu 1, tức là câu 2". Hợp nghĩa và không thêm gì mới ⇒ C.'),
+      T('D. Irrelevant','Không ảnh hưởng, không áp dụng được (does not affect or apply).',
+        `<div class="stmts"><p><b>Statement 1:</b> Coffee prices rose sharply this year.</p><p><b>Statement 2:</b> Tea is more popular than coffee in some countries.</p></div>What is the relationship between the two statements?${opts(STMT_OPTS)}`,
+        'Mệnh đề 1: Giá cà phê tăng mạnh trong năm nay. Mệnh đề 2: Ở một số nước, trà được ưa chuộng hơn cà phê.',
+        [`Câu 2 đúng hay sai thì giá cà phê năm nay vẫn vậy ⇒ <b>D</b>.`,`Bẫy: cùng chủ đề đồ uống nên tưởng có liên quan.`],
+        'Thử: bỏ câu 2 đi, câu 1 có đáng tin hơn hay kém hơn không? Không đổi ⇒ D.'),
+    ],
+    strategy:['Đọc câu 1, tóm thành một ý ngắn; đọc câu 2, hỏi nó làm gì với ý đó.','Thứ tự cố định: A trái, B đỡ, C nhắc lại, D không liên quan. Chọn ngay, không cần đọc lại đáp án.','Contradicts gồm cả trường hợp chỉ <i>ngụ ý</i> điều ngược lại.','Cùng chủ đề chưa chắc là liên quan; nghe như bằng chứng nhưng không thêm dữ kiện mới là restate.']
+  },
+};
+
+
+/* ---------- Analogy vocabulary: 150 pairs in 10 relations (study list + self-test) ---------- */
+/* pair: [A, B, A in Vietnamese, B in Vietnamese]; t: the sentence that states the relation, [a] and [b] filled in */
+const REL=[
+ {id:'tool', name:'Worker ↔ tool', vi:'Người ↔ dụng cụ họ dùng', t:'{A} uses {B}.', pairs:[
+  ['surgeon','scalpel','bác sĩ phẫu thuật','dao mổ'],['carpenter','saw','thợ mộc','cái cưa'],['painter','brush','hoạ sĩ','cọ vẽ'],['writer','pen','nhà văn','bút'],['chef','knife','đầu bếp','dao'],
+  ['photographer','camera','nhiếp ảnh gia','máy ảnh'],['farmer','plough','nông dân','cái cày'],['tailor','needle','thợ may','kim khâu'],['astronomer','telescope','nhà thiên văn','kính thiên văn'],['barber','razor','thợ cắt tóc','dao cạo'],
+  ['sculptor','chisel','nhà điêu khắc','cái đục'],['plumber','wrench','thợ sửa ống nước','cờ lê'],['fisherman','net','ngư dân','lưới'],['archer','bow','cung thủ','cây cung'],['dentist','drill','nha sĩ','máy khoan']]},
+ {id:'place', name:'Worker ↔ workplace', vi:'Người ↔ nơi làm việc', t:'The workplace of {A} is {B}.', pairs:[
+  ['doctor','hospital','bác sĩ','bệnh viện'],['teacher','school','giáo viên','trường học'],['chef','kitchen','đầu bếp','nhà bếp'],['pilot','cockpit','phi công','buồng lái'],['judge','courtroom','thẩm phán','phòng xử án'],
+  ['actor','stage','diễn viên','sân khấu'],['scientist','laboratory','nhà khoa học','phòng thí nghiệm'],['librarian','library','thủ thư','thư viện'],['sailor','ship','thuỷ thủ','con tàu'],['miner','mine','thợ mỏ','hầm mỏ'],
+  ['farmer','farm','nông dân','nông trại'],['monk','monastery','nhà sư','tu viện'],['banker','bank','nhân viên ngân hàng','ngân hàng'],['mechanic','garage','thợ máy','xưởng sửa xe'],['soldier','barracks','người lính','doanh trại']]},
+ {id:'make', name:'Creator ↔ creation', vi:'Người / vật ↔ thứ nó tạo ra', t:'{A} creates {B}.', pairs:[
+  ['author','novel','tác giả','tiểu thuyết'],['composer','symphony','nhà soạn nhạc','bản giao hưởng'],['architect','blueprint','kiến trúc sư','bản thiết kế'],['poet','poem','nhà thơ','bài thơ'],['sculptor','statue','nhà điêu khắc','bức tượng'],
+  ['painter','portrait','hoạ sĩ','bức chân dung'],['baker','bread','thợ làm bánh','bánh mì'],['potter','vase','thợ gốm','bình gốm'],['playwright','play','nhà soạn kịch','vở kịch'],['bee','honey','con ong','mật ong'],
+  ['spider','web','con nhện','mạng nhện'],['developer','software','lập trình viên','phần mềm'],['choreographer','dance','biên đạo múa','điệu múa'],['cartographer','map','người vẽ bản đồ','bản đồ'],['journalist','article','nhà báo','bài báo']]},
+ {id:'part', name:'Part ↔ whole', vi:'Bộ phận ↔ tổng thể', t:'{A} is part of {B}.', pairs:[
+  ['page','book','trang','cuốn sách'],['wheel','car','bánh xe','ô tô'],['petal','flower','cánh hoa','bông hoa'],['branch','tree','cành','cây'],['finger','hand','ngón tay','bàn tay'],
+  ['key','keyboard','phím','bàn phím'],['chapter','novel','chương','tiểu thuyết'],['room','house','phòng','ngôi nhà'],['brick','wall','viên gạch','bức tường'],['player','team','cầu thủ','đội'],
+  ['star','galaxy','ngôi sao','thiên hà'],['verse','song','đoạn lời','bài hát'],['scene','play','cảnh','vở kịch'],['spoke','wheel','nan hoa','bánh xe'],['island','archipelago','hòn đảo','quần đảo']]},
+ {id:'measure', name:'Instrument ↔ what it measures', vi:'Dụng cụ ↔ thứ nó đo', t:'{A} measures [b].', pairs:[
+  ['thermometer','temperature','nhiệt kế','nhiệt độ'],['speedometer','speed','đồng hồ tốc độ','tốc độ'],['barometer','air pressure','khí áp kế','áp suất khí quyển'],['odometer','mileage','đồng hồ đo quãng đường','số km đã đi'],['clock','time','đồng hồ','thời gian'],
+  ['scale','weight','cái cân','cân nặng'],['ruler','length','thước kẻ','chiều dài'],['compass','direction','la bàn','phương hướng'],['seismograph','earthquakes','máy đo địa chấn','động đất'],['anemometer','wind speed','máy đo gió','tốc độ gió'],
+  ['hygrometer','humidity','ẩm kế','độ ẩm'],['altimeter','altitude','cao độ kế','độ cao'],['voltmeter','voltage','vôn kế','điện áp'],['protractor','angles','thước đo góc','góc'],['pedometer','steps','máy đếm bước','số bước chân']]},
+ {id:'cause', name:'Cause ↔ effect', vi:'Nguyên nhân ↔ kết quả', t:'[a] leads to [b].', pairs:[
+  ['fire','smoke','lửa','khói'],['virus','illness','virus','bệnh'],['rain','flood','mưa','lũ lụt'],['exercise','fitness','tập thể dục','sức khoẻ tốt'],['drought','famine','hạn hán','nạn đói'],
+  ['practice','improvement','luyện tập','sự tiến bộ'],['spark','explosion','tia lửa','vụ nổ'],['heat','expansion','nhiệt','sự giãn nở'],['bug','crash','lỗi phần mềm','sập ứng dụng'],['study','knowledge','học tập','kiến thức'],
+  ['earthquake','tsunami','động đất','sóng thần'],['overwork','exhaustion','làm việc quá sức','sự kiệt sức'],['inflation','higher prices','lạm phát','giá cả tăng'],['joke','laughter','câu đùa','tiếng cười'],['negligence','accidents','sự sơ suất','tai nạn']]},
+ {id:'degree', name:'Degree (weaker → stronger)', vi:'Mức độ (nhẹ → mạnh)', t:'[b] is a stronger form of [a].', pairs:[
+  ['warm','hot','ấm','nóng'],['cool','cold','mát','lạnh'],['happy','ecstatic','vui','vui sướng tột độ'],['unhappy','miserable','không vui','khốn khổ'],['tired','exhausted','mệt','kiệt sức'],
+  ['hungry','starving','đói','đói lả'],['annoyed','furious','bực mình','giận dữ'],['like','adore','thích','say mê'],['small','tiny','nhỏ','tí hon'],['big','enormous','to','khổng lồ'],
+  ['damp','soaked','ẩm','ướt sũng'],['breeze','gale','gió nhẹ','gió mạnh'],['drizzle','downpour','mưa phùn','mưa như trút'],['scared','terrified','sợ','khiếp sợ'],['good','excellent','tốt','xuất sắc']]},
+ {id:'syn', name:'Synonyms', vi:'Đồng nghĩa', t:'[a] means almost the same as [b].', pairs:[
+  ['mitigate','reduce','giảm nhẹ','giảm'],['concise','brief','súc tích','ngắn gọn'],['candid','frank','thẳng thắn','bộc trực'],['deteriorate','worsen','xấu đi','tệ hơn'],['feasible','achievable','khả thi','làm được'],
+  ['abundant','plentiful','dồi dào','nhiều'],['obsolete','outdated','lỗi thời','cũ, hết thời'],['diligent','hardworking','siêng năng','chăm chỉ'],['ambiguous','unclear','mơ hồ, nước đôi','không rõ'],['verify','confirm','xác minh','xác nhận'],
+  ['accelerate','speed up','tăng tốc','làm nhanh lên'],['reluctant','unwilling','miễn cưỡng','không muốn'],['robust','sturdy','chắc chắn, bền','vững chãi'],['enhance','improve','nâng cao','cải thiện'],['scarce','rare','khan hiếm','hiếm']]},
+ {id:'ant', name:'Antonyms', vi:'Trái nghĩa', t:'[a] is the opposite of [b].', pairs:[
+  ['scarce','abundant','khan hiếm','dồi dào'],['transparent','opaque','trong suốt, minh bạch','mờ đục'],['temporary','permanent','tạm thời','lâu dài'],['reluctant','eager','miễn cưỡng','háo hức'],['expand','contract','mở rộng','co lại'],
+  ['accept','reject','chấp nhận','từ chối'],['increase','decrease','tăng','giảm'],['ancient','modern','cổ xưa','hiện đại'],['generous','stingy','hào phóng','keo kiệt'],['optimistic','pessimistic','lạc quan','bi quan'],
+  ['include','exclude','bao gồm','loại trừ'],['rigid','flexible','cứng nhắc','linh hoạt'],['vague','precise','mơ hồ','chính xác'],['profit','loss','lãi','lỗ'],['artificial','natural','nhân tạo','tự nhiên']]},
+ {id:'type', name:'Item ↔ category', vi:'Một loại ↔ nhóm chứa nó', t:'{A} is a type of [b].', pairs:[
+  ['rose','flower','hoa hồng','hoa'],['eagle','bird','đại bàng','chim'],['salmon','fish','cá hồi','cá'],['oak','tree','cây sồi','cây'],['Python','programming language','Python','ngôn ngữ lập trình'],
+  ['Linux','operating system','Linux','hệ điều hành'],['euro','currency','đồng euro','tiền tệ'],['hammer','tool','búa','dụng cụ'],['violin','string instrument','vĩ cầm','nhạc cụ dây'],['diamond','gemstone','kim cương','đá quý'],
+  ['sedan','car','xe sedan','ô tô'],['whale','mammal','cá voi','động vật có vú'],['sonnet','poem','thơ sonnet','bài thơ'],['Mars','planet','sao Hoả','hành tinh'],['copper','metal','đồng (kim loại)','kim loại']]},
+];
+const VKEY='cognitive-practice-vocab';
+const pairId=(r,p)=>`${r.id}|${p[0]}|${p[1]}`;
+function loadLearned(){ try{ return new Set(JSON.parse(localStorage.getItem(VKEY)||'[]')); }catch(e){ return new Set(); } }
+function saveLearned(s){ try{ localStorage.setItem(VKEY, JSON.stringify([...s])); }catch(e){} }
+/* {A}/{B}: the word with a/an (none for a name or an uncountable noun); [a]/[b]: the bare word */
+const UNCOUNTABLE=new Set(['honey','bread','software','copper']);
+const article=w=>/^[A-Z]/.test(w)||UNCOUNTABLE.has(w) ? '' : w==='euro' ? 'a ' : /^[aeiou]/i.test(w) ? 'an ' : 'a ';
+const relSentence=(r,p)=>r.t.replace('{A}',`${article(p[0])}<b>${p[0]}</b>`).replace('{B}',`${article(p[1])}<b>${p[1]}</b>`)
+  .replace('[a]',`<b>${p[0]}</b>`).replace('[b]',`<b>${p[1]}</b>`).replace(/^(<b>)?([a-z])/,(m,t,c)=>(t||'')+c.toUpperCase());
+/* every partner a word has in any relation: never offered as a wrong option for that word */
+const PARTNERS=(()=>{ const m=new Map(); const add=(a,b)=>{ if(!m.has(a)) m.set(a,new Set()); m.get(a).add(b); };
+  REL.forEach(r=>r.pairs.forEach(p=>{ add(p[0],p[1]); add(p[1],p[0]); })); return m; })();
+let V={mode:'learn', rel:'all', quiz:null};
+/* reversing a synonym or antonym pair keeps the relation, so those never get the "reversed" trap */
+const SYMMETRIC=new Set(['syn','ant']);
+/* relations close enough that a pair of one can be read as the other (fire "creates" smoke): never offered against each other */
+const CLOSE={make:'cause', cause:'make'};
+const showPair=(p,flip)=>flip?`${p[1]} : ${p[0]}`:`${p[0]} : ${p[1]}`;
+const viPair=(p,flip)=>flip?`${p[3]} : ${p[2]}`:`${p[2]} : ${p[3]}`;
+/* the test's format: one pair, then "which pair has the same relationship?" */
+function vocabQuestion(r){
+  const flip=!SYMMETRIC.has(r.id) && Math.random()<0.5;          // the test also writes B : A (aircraft : pilot)
+  const [p1,p2,p3]=shuffle(r.pairs).slice(0,3);
+  const opts=[{p:p2, r, flip, kind:'ok'}];
+  if (!SYMMETRIC.has(r.id)) opts.push({p:p3, r, flip:!flip, kind:'rev'});
+  const words=new Set([...p1.slice(0,2),...p2.slice(0,2)]);
+  const others=REL.filter(x=>x!==r&&x.id!==CLOSE[r.id]);
+  const near=shuffle(others.flatMap(x=>x.pairs.filter(q=>q.slice(0,2).some(w=>words.has(w))).map(q=>({p:q, r:x, flip, kind:'other'}))));
+  const rest=shuffle(others.flatMap(x=>x.pairs.map(q=>({p:q, r:x, flip, kind:'other'}))));
+  for (const o of [...near,...rest]){
+    if (opts.length===4) break;
+    if (opts.some(x=>showPair(x.p,x.flip)===showPair(o.p,o.flip)||x.r===o.r)) continue;   // one pair per relation: no two options both "right"
+    opts.push(o);
+  }
+  const sh=shuffle(opts);
+  return {r, p1, flip, opts:sh, answer:sh.findIndex(o=>o.kind==='ok')};
+}
+const analogyWhy = o => o.kind==='rev'
+  ? `đúng kiểu quan hệ nhưng <b>ngược thứ tự</b>. ${relSentence(o.r,o.p).replace(/\.$/,'')}, mà đáp án lại viết ${showPair(o.p,o.flip)}`
+  : `quan hệ khác (${o.r.vi.toLowerCase()}): ${relSentence(o.r,o.p).replace(/\.$/,'')}`;
+const analogySteps = q => [
+  `Đặt cặp đề thành câu: ${relSentence(q.r,q.p1)} Quan hệ <b>${q.r.name}</b> (${q.r.vi.toLowerCase()}).${q.flip?' Đề viết ngược (từ B đứng trước), nên đáp án cũng phải theo thứ tự B : A.':''}`,
+  `Thử đáp án đúng vào cùng câu: ${relSentence(q.r,q.opts[q.answer].p)} Cùng quan hệ, cùng thứ tự ⇒ <b>${showPair(q.opts[q.answer].p,q.flip)}</b>.`];
+function analogyTestQuestion(q){
+  const others=q.opts.map((o,j)=>j===q.answer?null:{label:`${KEYS[j]}. ${showPair(o.p,o.flip)}`, why:analogyWhy(o)+` (${viPair(o.p,o.flip)})`}).filter(Boolean);
+  return {kind:'text', extra:'', stem:`<b>${showPair(q.p1,q.flip)}</b><br>Which pair of words has the same relationship?`,
+    vi:`<b>${showPair(q.p1,q.flip)}</b> (${viPair(q.p1,q.flip)}). Cặp từ nào có cùng mối quan hệ?<br>${q.opts.map((o,j)=>`(${KEYS[j]}) ${viPair(o.p,o.flip)}`).join('<br>')}`,
+    options:q.opts.map(o=>showPair(o.p,o.flip)), answer:q.answer, explain:solution(analogySteps(q), others)};
+}
+function startVocabQuiz(){
+  const rels=V.rel==='all'?REL:REL.filter(r=>r.id===V.rel);
+  V.quiz={qs:Array.from({length:20},()=>vocabQuestion(pick(rels))), i:0, score:0, picked:null, wrong:[]};
+}
+const viOf=(w)=>{ for(const r of REL) for(const p of r.pairs){ if(p[0]===w) return p[2]; if(p[1]===w) return p[3]; } return ''; };
+function renderVocab(){
+  S=null; clearInterval(ticker); setHeader(false);
+  const learned=loadLearned(), total=REL.reduce((n,r)=>n+r.pairs.length,0);
+  const chips=(act,cur,list)=>list.map(([v,l])=>`<button class="chip" data-act="${act}" data-v="${v}" aria-pressed="${v===cur}">${l}</button>`).join('');
+  const head=`
+    <p class="eyebrow">Verbal · Analogy</p>
+    <h1>${total} cặp từ analogy</h1>
+    <p class="lead">Đề analogy lặp lại khoảng 10 kiểu quan hệ. Đề cho một cặp (ví dụ <b>aircraft : pilot</b>) và hỏi cặp nào có <i>cùng mối quan hệ</i>. Cách làm: đặt cặp đề thành một câu ("A pilot <i>flies</i> an aircraft"), thử từng đáp án vào đúng câu đó, <b>giữ đúng thứ tự</b> hai từ. Học theo cặp, đừng học từ đơn lẻ.</p>
+    <p class="small muted">Đã thuộc: <b id="vcount">${learned.size}</b> / ${total} cặp (lưu trong trình duyệt này)</p>
+    <div class="filter">${chips('vmode',V.mode,[['learn','Học'],['quiz','Tự kiểm tra (20 câu)']])}</div>
+    <div class="filter">${chips('vrel',V.rel,[['all','Tất cả'],...REL.map(r=>[r.id,r.name])])}</div>`;
+  let body='';
+  if (V.mode==='learn'){
+    const rels=V.rel==='all'?REL:REL.filter(r=>r.id===V.rel);
+    body=rels.map(r=>`<section class="card vrel">
+      <h2>${r.name} <span class="muted small">· ${r.vi}</span></h2>
+      <p class="small muted">Câu mẫu: ${relSentence(r,r.pairs[0])}</p>
+      <div class="tbl-wrap"><table class="data vtable"><thead><tr><th>Thuộc</th><th>A</th><th>B</th><th>Nghĩa</th></tr></thead><tbody>${r.pairs.map(p=>`<tr><td><input type="checkbox" data-vl="${pairId(r,p)}" aria-label="Đã thuộc ${p[0]} – ${p[1]}" ${learned.has(pairId(r,p))?'checked':''}></td><td><b>${p[0]}</b></td><td><b>${p[1]}</b></td><td class="muted">${p[2]} → ${p[3]}</td></tr>`).join('')}</tbody></table></div>
+    </section>`).join('');
+  } else {
+    if (!V.quiz) startVocabQuiz();
+    const z=V.quiz;
+    if (z.i>=z.qs.length){
+      body=`<section class="card"><div class="score"><b>${z.score}/${z.qs.length}</b><span class="muted">${Math.round(z.score/z.qs.length*100)}% · analogy</span></div>
+        ${z.wrong.length?`<p class="sub trap-h">Các cặp cần ôn lại</p><ul class="why">${z.wrong.map(q=>{ const ok=q.opts[q.answer]; return `<li><b>${showPair(q.p1,q.flip)}</b> → <b>${showPair(ok.p,ok.flip)}</b> <span class="muted">(${q.r.vi.toLowerCase()}: ${viPair(q.p1,q.flip)} → ${viPair(ok.p,ok.flip)})</span></li>`; }).join('')}</ul>`:'<p>Đúng hết.</p>'}
+        <div class="actions"><button class="btn primary" data-act="vagain">Làm 20 câu mới</button><button class="btn" data-act="vmode" data-v="learn">Về danh sách</button></div></section>`;
+    } else {
+      const q=z.qs[z.i], done=z.picked!==null;
+      body=`<section class="card">
+        <div class="qhead"><span><span class="qidx">Câu ${z.i+1}</span> / ${z.qs.length}</span><span>Đúng: ${z.score}</span></div>
+        <div class="stem"><b>${showPair(q.p1,q.flip)}</b><br>Which pair of words has the same relationship?</div>
+        <details class="trans"><summary>Dịch câu hỏi sang tiếng Việt</summary><div class="trans-body"><b>${showPair(q.p1,q.flip)}</b> (${viPair(q.p1,q.flip)}). Cặp từ nào có cùng mối quan hệ?</div></details>
+        <div class="opts">${q.opts.map((o,j)=>`<button class="opt ${done&&j===q.answer?'v-ok':''} ${done&&j===z.picked&&j!==q.answer?'v-bad':''}" data-act="vpick" data-i="${j}" ${done?'disabled':''}><span class="key">${KEYS[j]}</span><span class="otext">${showPair(o.p,o.flip)}${done?` <span class="muted small">(${viPair(o.p,o.flip)})</span>`:''}</span></button>`).join('')}</div>
+        ${done?`<div class="explain"><p class="explain-h">${z.picked===q.answer?'Đúng':'Sai'}: lời giải</p><ol class="steps">
+          ${analogySteps(q).map(x=>`<li>${x}</li>`).join('')}</ol>
+          <hr class="sol-hr"><p class="sub trap-h">Vì sao các đáp án khác sai</p><ul class="why">${q.opts.map((o,j)=>j===q.answer?'':`<li><b>${KEYS[j]}. ${showPair(o.p,o.flip)}</b>: ${analogyWhy(o)}.</li>`).join('')}</ul>
+          <div class="actions"><button class="btn primary" data-act="vnext">${z.i===z.qs.length-1?'Xem kết quả':'Tiếp →'}</button></div></div>`:''}
+      </section>`;
+    }
+  }
+  app.innerHTML=head+body+`<div class="actions"><button class="btn" data-act="home">Về trang chủ</button></div>`;
+}
+
+/* ---------- study resources: ebooks and free PDFs, checked 26/11/2026; links only, no content copied ---------- */
+const RESOURCES=[
+ {group:'Ebook (mua hoặc mượn qua thư viện)', items:[
+  {name:'Ultimate Psychometric Tests (Mike Bryon, Kogan Page, bản 5)', cost:'Khoảng 17 GBP (ePub); có trên Perlego và OverDrive / Libby của thư viện', use:'Nếu chỉ mua một cuốn: hơn 1,000 câu verbal (có analogy), numerical và dạng hình, kèm đáp án', for:['Verbal','Numerical','Abstract'], url:'https://www.koganpage.com/skills-careers-employability/ultimate-psychometric-tests-9781398602380'},
+  {name:'Ultimate Psychometric Tests trên Perlego', cost:'Gói thuê bao đọc sách', use:'Đọc cùng cuốn trên mà không mua lẻ', for:['Verbal','Numerical','Abstract'], url:'https://perlego.com/book/2704378/ultimate-psychometric-tests-1000-questions-and-answers-for-verbal-numerical-and-personality-tests-pdf'},
+  {name:'How to Pass Numerical Reasoning Tests (Heidi Smith, Kogan Page, bản 3)', cost:'Ebook / sách in; có trên Perlego', use:'Hơn 550 câu: %, tỷ lệ, bảng và biểu đồ, từ cơ bản tới khó', for:['Numerical'], url:'https://www.koganpage.com/skills-careers-employability/how-to-pass-numerical-reasoning-tests-9780749480196'},
+ ]},
+ {group:'PDF miễn phí, hợp pháp', items:[
+  {name:'AssessmentDay: Numerical Reasoning Free Test 1 (lời giải)', cost:'Miễn phí', use:'12 câu / 12 phút, bảng nhiều cột, lời giải từng bước', for:['Numerical'], url:'https://www.assessmentday.co.uk/numerical/Free/NumericalTest1/Numerical-Reasoning-Test1-Solutions.pdf'},
+  {name:'AssessmentDay: Numerical Reasoning Test Guide', cost:'Miễn phí', use:'Công thức và mẹo cho bảng số liệu', for:['Numerical'], url:'https://www.assessmentday.co.uk/Numerical-Reasoning-Test-Guide.pdf'},
+  {name:'AssessmentDay: trang Numerical (các bài miễn phí khác)', cost:'Miễn phí, một phần trả phí', use:'Thêm đề numerical kèm PDF lời giải', for:['Numerical'], url:'https://www.assessmentday.co.uk/aptitudetests_numerical.htm'},
+  {name:'AssessmentDay: Critical Thinking Test (lời giải)', cost:'Miễn phí', use:'Suy luận, giả định, đánh giá lập luận', for:['Critical'], url:'https://www.assessmentday.co.uk/CriticalThinkingTest-Solutions.pdf'},
+  {name:'AU Press: Critical Thinking, Logic, and Argument (đáp án)', cost:'Miễn phí (sách giáo khoa mở)', use:'Quan hệ giữa các mệnh đề: hỗ trợ, mâu thuẫn, không liên quan', for:['Critical'], url:'https://www.aupress.ca/app/uploads/OER-202403_Dayton_Rodier_2024-Critical-Thinking-Logic-and-Argument-Answer-Key.pdf'},
+ ]},
+ {group:'Luyện online đúng kiểu TestGorilla', items:[
+  {name:'Practice Aptitude Tests: Abstract Reasoning', cost:'10 câu miễn phí', use:'Dãy hình có lời giải: xoay, lật, tô màu', for:['Abstract'], url:'https://www.practiceaptitudetests.com/abstract-reasoning-tests/'},
+  {name:'CogniPrep: TestGorilla', cost:'Numerical, Critical miễn phí; Abstract trả phí', use:'Abstract đúng nhịp 50 câu / 10 phút', for:['Abstract','Numerical'], url:'https://cogniprep.app/games/testgorilla'},
+  {name:'iPrep: TestGorilla Practice Test', cost:'Khoảng 20 USD, dùng 30 ngày', use:'Làm 1–2 bài đúng format trước ngày thi', for:['Numerical','Verbal','Abstract','Critical'], url:'https://www.iprep.online/courses/testgorilla-practice-test/'},
+ ]},
+];
+function renderResources(){
+  S=null; clearInterval(ticker); setHeader(false);
+  app.innerHTML=`
+    <button class="linkbtn" data-act="home">← Trang chủ</button>
+    <p class="eyebrow">Tài liệu ôn</p>
+    <h1>Ebook và PDF để luyện thêm</h1>
+    <p class="lead">Đề do người khác soạn, để đo độ khó thật thay vì chỉ luyện đề trong file này. Làm trực tiếp trên sách hoặc PDF; câu nào sai thì chụp ảnh gửi Claude để giải. Không tải sách lậu: vừa vi phạm bản quyền vừa dễ dính file độc.</p>
+    ${RESOURCES.map(g=>`<h2>${g.group}</h2><div class="tbl-wrap"><table class="data res"><thead><tr><th>Tài liệu</th><th>Dùng cho</th><th>Giá</th></tr></thead><tbody>${g.items.map(r=>`<tr><td><a href="${r.url}" target="_blank" rel="noopener">${r.name}</a><span class="muted small res-use">${r.use}</span></td><td>${r.for.join(', ')}</td><td class="muted small">${r.cost}</td></tr>`).join('')}</tbody></table></div>`).join('')}
+    <p class="small muted">Giá và phiên bản kiểm tra ngày 26/11/2026; xem lại trên trang bán trước khi mua.</p>
+    <div class="actions"><button class="btn" data-act="home">Về trang chủ</button></div>`;
+  window.scrollTo(0,0);
+}
+
+/* ---------- history (per-viewer, optional) ---------- */
+const HKEY='cognitive-practice-history';
+const DETAIL_RUNS=20;   // full questions + answers are kept for the latest runs; older ones keep the score only
+function loadHist(){ try{ const h=JSON.parse(localStorage.getItem(HKEY)||'[]'); return Array.isArray(h)?h:[]; }catch(e){ return []; } }
+const runOf = x => x.run || x.at;
+function saveHist(h){
+  h=h.slice(-120);
+  const runs=[...new Set(h.map(runOf))];
+  let keep=new Set(runs.slice(-DETAIL_RUNS));
+  for (;;){
+    const out=h.map(x=>keep.has(runOf(x))?x:(({qs,ans,times,...rest})=>rest)(x));
+    try{ localStorage.setItem(HKEY, JSON.stringify(out)); return true; }
+    catch(e){
+      if (!keep.size) return false;
+      keep=new Set([...keep].slice(1));   // storage full: drop the oldest run's questions and retry
+    }
+  }
+}
+/* only what the review screen draws */
+const slimQ = q => ({stem:q.stem, extra:q.extra||'', vi:q.vi||'', options:q.options, answer:q.answer, explain:q.explain, layout:q.layout||''});
+/* history entries grouped into runs (a full test is one run of 4 sections), newest first */
+function histRuns(h){
+  const m=new Map();
+  for (const x of h){ const k=runOf(x); if(!m.has(k)) m.set(k,{run:k, at:x.at, timed:x.timed!==false, items:[]}); const r=m.get(k); r.items.push(x); r.at=Math.max(r.at,x.at); }
+  return [...m.values()].sort((a,b)=>b.at-a.at);
+}
+const fmtWhen = t => new Date(t).toLocaleString('vi-VN',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
+function histTable(runs){
+  return `<div class="card hist-wrap"><table class="hist"><thead><tr><th>Lúc</th><th>Bài</th><th>Điểm</th><th>Sai / bỏ trống</th><th>Thời gian</th><th></th></tr></thead><tbody>${runs.map(r=>{
+    const c=sum(r.items.map(x=>x.correct)), t=sum(r.items.map(x=>x.total)), secs=sum(r.items.map(x=>x.secs));
+    const detail=r.items.every(x=>x.qs);
+    const name = r.items.length>1 ? `Full test<span class="hsec">${r.items.map(x=>`${SECTIONS[x.sid].name} ${x.correct}/${x.total}`).join(' · ')}</span>` : SECTIONS[r.items[0].sid].name;
+    return `<tr class="hrow${detail?'':' nodetail'}" ${detail?`data-act="hopen" data-run="${r.run}" tabindex="0" role="button" aria-label="Xem lại bài lúc ${fmtWhen(r.at)}"`:''}><td>${fmtWhen(r.at)}</td><td>${name}</td><td>${c}/${t} (${Math.round(c/t*100)}%)</td><td>${t-c}</td><td>${mmss(secs)}</td><td class="go">${detail?'Xem lại →':'Chỉ có điểm'}</td></tr>`;
+  }).join('')}</tbody></table></div>`;
+}
+function renderHistory(){
+  S=null; clearInterval(ticker); setHeader(false);
+  const runs=histRuns(loadHist());
+  app.innerHTML=`
+    <p class="eyebrow">Lịch sử</p>
+    <h1>Các bài đã làm</h1>
+    <p class="lead">Bấm vào một bài để mở lại màn hình kết quả: đề, đáp án bạn chọn, lời giải chi tiết và bộ lọc câu sai. ${DETAIL_RUNS} bài gần nhất được lưu đầy đủ; bài cũ hơn chỉ còn điểm. Lịch sử chỉ lưu trong trình duyệt này.</p>
+    ${runs.length?histTable(runs):'<div class="card muted">Chưa có bài nào. Làm xong một phần là bài được lưu ở đây.</div>'}
+    <div class="actions"><button class="btn" data-act="home">Về trang chủ</button>${runs.length?'<button class="btn" data-act="hclear">Xoá lịch sử</button>':''}</div>`;
+  window.scrollTo(0,0);
+}
+
+/* ---------- state ---------- */
+let S=null, ticker=null;
+function setHeader(inTest){
+  $('#timer').hidden=!inTest; $('#exit').hidden=!inTest;
+  $('#brand').textContent = inTest && S && S.cur ? SECTIONS[S.cur.id].name : 'Cognitive Test Practice';
+}
+
+function renderHome(){
+  S=null; clearInterval(ticker); setHeader(false);
+  const h=loadHist();
+  const best=id=>{ const r=h.filter(x=>x.sid===id); if(!r.length) return ''; const b=Math.max(...r.map(x=>x.correct/x.total)); return `<span class="sec-best">Tốt nhất: ${Math.round(b*100)}% · ${r.length} lần</span>`; };
+  const runs=histRuns(h);
+  app.innerHTML=`
+    <p class="eyebrow">TestGorilla · 4 sections</p>
+    <h1>Cognitive Test: luyện tập</h1>
+    <p class="lead">Đề mô phỏng đúng số câu và thời gian của bài thật. Chỉ gồm các dạng đã gặp trong bài thật: Numerical (bảng/biểu đồ, bảng tìm ô ?, toán năng suất), Verbal (analogy), Abstract (dãy 5 hình, nhiều yếu tố), Critical (hai mệnh đề). Mỗi câu đều có lời giải chi tiết ở màn hình kết quả. Giống bài thật, đã bấm Tiếp thì không quay lại được.</p>
+    <ul class="facts">
+      <li><b>Hạn bài thật:</b> 23:00 thứ Năm, 20/11/2026</li>
+      <li>Được dùng giấy, bút, máy tính; không dùng AI; bật webcam và mic</li>
+      <li>Thường chấm theo số câu đúng, câu sai không bị trừ điểm, nên đừng bỏ trống câu nào</li>
+    </ul>
+    <button class="card guide-link" data-act="guide"><span class="sec-name">Giới thiệu &amp; các dạng bài →</span><span class="sec-meta">Bối cảnh bài test, cách chấm, giám sát, các dạng câu hỏi của từng section kèm ví dụ và cách làm</span></button>
+    <button class="card guide-link" data-act="resources"><span class="sec-name">Tài liệu ôn (ebook, PDF) →</span><span class="sec-meta">Ultimate Psychometric Tests, How to Pass Numerical Reasoning Tests, PDF miễn phí của AssessmentDay, luyện online kiểu TestGorilla</span></button>
+    <button class="card guide-link vocab-link" data-act="vocab"><span class="sec-name">150 cặp từ analogy →</span><span class="sec-meta">10 kiểu quan hệ (dụng cụ, nơi làm, bộ phận, mức độ, đồng nghĩa, trái nghĩa…), có nghĩa tiếng Việt, đánh dấu đã thuộc và tự kiểm tra 20 câu</span></button>
+    <label class="switch"><input type="checkbox" id="timed" checked> Bấm giờ như bài thật</label>
+    <button class="btn primary big" data-act="full">Làm full test · 4 phần · 42 phút</button>
+    <div class="grid">${ORDER.map(id=>{const s=SECTIONS[id];return `<button class="card sec" data-act="one" data-sec="${id}"><span class="sec-name">${s.name}</span><span class="sec-meta">${s.n} câu · ${s.min} phút</span><span class="sec-pace">~${Math.round(s.min*60/s.n)} giây/câu</span>${best(id)}</button>`;}).join('')}</div>
+    ${runs.length?`<div class="hhead"><h2>Lịch sử</h2><button class="linkbtn" data-act="history">Xem tất cả ${runs.length} bài →</button></div>${histTable(runs.slice(0,5))}`:''}`;
+}
+
+function renderGuide(focus){
+  S=null; clearInterval(ticker); setHeader(false);
+  let qn=0;
+  const typeCard=t=>`<article class="type"><div class="card-h"><span class="qidx">Question ${++qn}</span><span class="type-name">${t.name}</span></div><div class="ex">${t.ex}${t.visual}</div>${transBox(t.vi)}${solBox(t)}</article>`;
+  const secBlock=id=>{ const s=SECTIONS[id], g=GUIDE[id];
+    return `<section class="gsec" id="g-${id}">
+      <div class="gsec-head"><h2>${s.name}</h2><span class="sec-pace">${s.n} câu · ${s.min} phút · ~${Math.round(s.min*60/s.n)} giây/câu</span></div>
+      <p class="lead">${g.what}</p>
+      <h3>Các câu hỏi mẫu</h3>
+      ${g.types.map(typeCard).join('')}
+      ${g.rules?`<h3>Các quy luật hay gặp</h3><div class="tbl-wrap"><table class="data rules"><tbody>${g.rules.map(r=>`<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>`:''}
+      <h3>Chiến thuật</h3><ul class="tips">${g.strategy.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <button class="btn primary" data-act="one" data-sec="${id}">Luyện ${s.name} →</button>
+    </section>`; };
+  app.innerHTML=`
+    <button class="linkbtn" data-act="home">← Trang chủ</button>
+    <p class="eyebrow">Giới thiệu</p>
+    <h1>Bài Cognitive Test của MoMo</h1>
+    <nav class="filter gnav">${[['context','Bối cảnh'],['pace','Phân bổ thời gian'],...ORDER.map(id=>[id,SECTIONS[id].name])].map(([id,l])=>`<button class="chip" data-act="goto" data-to="g-${id}">${l}</button>`).join('')}</nav>
+
+    <section class="gsec" id="g-context">
+      <h2>Bối cảnh</h2>
+      <div class="tbl-wrap"><table class="data rules"><tbody>
+        <tr><th scope="row">Bài này đo gì</th><td><b>Cognitive ability</b>: tốc độ xử lý thông tin và khả năng suy luận. Bài không hỏi kiến thức chuyên môn (Flutter, iOS, system design) và dùng chung cho mọi vị trí.</td></tr>
+        <tr><th scope="row">Vì sao doanh nghiệp dùng</th><td>Để dự báo khả năng học nhanh và giải quyết vấn đề mới, đồng thời có một thước đo chung để so sánh các ứng viên đã qua phỏng vấn.</td></tr>
+        <tr><th scope="row">Vị trí của bạn</th><td>Bạn được mời <b>sau</b> vòng phỏng vấn, tức là vẫn đang trong quy trình. Đây là bước sàng lọc chứ chưa phải offer. Điểm thường được so với benchmark của vị trí và với các ứng viên khác.</td></tr>
+        <tr><th scope="row">Nền tảng</th><td><b>TestGorilla</b>. Mỗi section là một bài riêng với đồng hồ riêng; đồng hồ chỉ chạy sau khi bạn setup xong. Được nghỉ <i>giữa</i> các section, không nghỉ được giữa chừng một section.</td></tr>
+        <tr><th scope="row">Ngôn ngữ</th><td>Email mời viết bằng tiếng Anh, nên đề rất có thể cũng bằng tiếng Anh. Điều này ảnh hưởng nhiều nhất tới Verbal và Critical.</td></tr>
+        <tr><th scope="row">Cách chấm</th><td>Thường tính theo % câu đúng của từng bài; nhà tuyển dụng thấy điểm của bạn đặt cạnh các ứng viên khác. Việc có trừ điểm câu sai hay không chưa được công bố cho bài này, nhưng thông thường là không, nên <b>đừng bỏ trống câu nào</b>.</td></tr>
+        <tr><th scope="row">Không quay lại</th><td>Thường đã bấm Next thì không quay lại câu trước được. File luyện tập này cũng làm như vậy.</td></tr>
+        <tr><th scope="row">Giám sát</th><td>Email nói rõ có <b>chụp ảnh webcam định kỳ</b>. TestGorilla thường còn ghi nhận việc thoát full-screen hoặc chuyển tab, và chặn copy-paste. Vì vậy hãy giữ nguyên một tab từ đầu tới cuối.</td></tr>
+        <tr><th scope="row">Câu trả lời video</th><td>Email nhắc "some questions may require video responses", nên có thể có câu custom như giới thiệu bản thân hoặc lý do ứng tuyển. Hãy chuẩn bị sẵn 1–2 phút nói bằng tiếng Anh.</td></tr>
+        <tr><th scope="row">Được và không được</th><td>Được dùng giấy, bút, máy tính bỏ túi. <b>Không</b> dùng AI hay công cụ hỗ trợ khác.</td></tr>
+      </tbody></table></div>
+      <p class="note">Đề thật không được công khai. Các dạng bài bên dưới là những dạng phổ biến của từng loại bài, nên đề của MoMo có thể khác ở chi tiết.</p>
+      <h3>Checklist trước khi làm</h3>
+      <ul class="tips">
+        <li>Hạn: <b>23:00 thứ Năm, 20/11/2026</b>. Nên làm lúc đầu óc tỉnh táo, đừng để tối cuối cùng.</li>
+        <li>Laptop đã sạc, Chrome bản mới, mạng ổn định; kiểm tra webcam và mic trước.</li>
+        <li>Giấy nháp, bút, máy tính bỏ túi (nhanh hơn máy tính trên màn hình).</li>
+        <li>Phòng yên tĩnh, tắt thông báo điện thoại và laptop, đóng các tab khác.</li>
+        <li>Chừa khoảng 60 phút: 42 phút làm bài, cộng setup và nghỉ giữa các section.</li>
+      </ul>
+    </section>
+
+    <section class="gsec" id="g-pace">
+      <h2>Phân bổ thời gian</h2>
+      <div class="tbl-wrap"><table class="data"><thead><tr><th>Section</th><th>Câu</th><th>Phút</th><th>Giây/câu</th><th>Bỏ câu khi quá</th></tr></thead><tbody>
+        ${ORDER.map(id=>{const s=SECTIONS[id], p=Math.round(s.min*60/s.n);return `<tr><th scope="row">${s.name}</th><td>${s.n}</td><td>${s.min}</td><td>~${p}s</td><td>~${{numerical:60,verbal:50,abstract:10,critical:90}[id]}s</td></tr>`;}).join('')}
+      </tbody></table></div>
+      <p class="note">Abstract có khoảng 12 giây/câu nên gần như không ai làm hết 50 câu; đây là phần quyết định bởi tốc độ. Các phần còn lại quyết định bởi độ chính xác.</p>
+    </section>
+
+    ${ORDER.map(secBlock).join('')}
+    <div class="actions"><button class="btn primary" data-act="full">Làm full test →</button><button class="btn" data-act="home">Về trang chủ</button></div>`;
+  window.scrollTo(0,0);
+  if (focus) requestAnimationFrame(()=>{ const el=document.getElementById('g-'+focus); if(el) el.scrollIntoView(); });
+}
+
+function startSession(ids){
+  S={ids, si:0, results:[], timed: $('#timed') ? $('#timed').checked : true, run:Date.now()};
+  renderIntro();
+}
+function renderIntro(){
+  clearInterval(ticker); setHeader(false);
+  const id=S.ids[S.si], s=SECTIONS[id], full=S.ids.length>1;
+  app.innerHTML=`
+    <p class="eyebrow">${full?`Phần ${S.si+1}/${S.ids.length}`:'Một phần'}</p>
+    <h1>${s.name}</h1>
+    <p class="lead">${s.n} câu · ${S.timed?`${s.min} phút`:'không giới hạn thời gian'} · mục tiêu ~${Math.round(s.min*60/s.n)} giây/câu${full&&S.si>0?'. Bạn có thể nghỉ, bấm Bắt đầu khi đã sẵn sàng':''}.</p>
+    <ul class="tips">${s.tips.map(t=>`<li>${t}</li>`).join('')}</ul>
+    ${GUIDE[id]?`<p class="small muted">Các dạng bài trong phần này: ${[...new Set(GUIDE[id].types.map(t=>t.name.replace(/ \(.*\)$/,'').replace(/:.*$/,'')))].join(' · ')}</p>`:''}
+    <div class="actions"><button class="btn primary" data-act="begin">Bắt đầu</button><button class="btn" data-act="guide" data-sec="${GUIDE[id]?id:'critical'}">Xem các dạng bài</button><button class="btn" data-act="home">Về trang chủ</button></div>`;
+}
+function beginSection(){
+  const id=S.ids[S.si], s=SECTIONS[id], qs=s.gen();
+  S.cur={id, qs, qi:0, ans:Array(qs.length).fill(null), times:Array(qs.length).fill(0), sel:null, start:Date.now(), end:S.timed?Date.now()+s.min*60000:null};
+  setHeader(true); tick(); ticker=setInterval(tick,250); renderQ();
+}
+function tick(){
+  const c=S&&S.cur; if(!c) return;
+  const el=$('#timer');
+  if (c.end){
+    const left=(c.end-Date.now())/1000;
+    el.textContent=mmss(left); el.classList.toggle('low', left<60);
+    if (left<=0) finishSection();
+  } else { el.textContent=mmss((Date.now()-c.start)/1000); el.classList.remove('low'); }
+}
+function renderQ(){
+  const c=S.cur, q=c.qs[c.qi]; c.sel=null; c.qStart=Date.now();
+  const last=c.qi===c.qs.length-1;
+  app.innerHTML=`
+    <div class="qhead"><span><span class="qidx">Câu ${c.qi+1}</span> / ${c.qs.length}</span><span>${SECTIONS[c.id].name}</span></div>
+    <div class="bar"><i style="width:${c.qi/c.qs.length*100}%"></i></div>
+    ${q.extra?`<div class="extra">${q.extra}</div>`:''}
+    <div class="stem">${q.stem}</div>
+    ${transBox(q.vi)}
+    <div class="opts ${q.layout||''}" role="radiogroup">${q.options.map((o,j)=>`<button class="opt" role="radio" aria-checked="false" data-act="pick" data-i="${j}"><span class="key">${KEYS[j]}</span><span class="otext">${o}</span></button>`).join('')}</div>
+    <div class="qfoot"><span class="muted small">Phím 1–${q.options.length} để chọn · Enter để tiếp</span><button class="btn primary" data-act="next">${last?'Nộp phần này':'Tiếp →'}</button></div>`;
+}
+function pickOpt(i){
+  const c=S.cur; if(!c || i>=c.qs[c.qi].options.length) return;
+  c.sel=i; document.querySelectorAll('.opt').forEach((b,j)=>b.setAttribute('aria-checked', j===i?'true':'false'));
+}
+function next(){
+  const c=S.cur; if(!c) return;
+  c.ans[c.qi]=c.sel; c.times[c.qi]+=(Date.now()-c.qStart)/1000;
+  if (c.qi===c.qs.length-1) return finishSection();
+  c.qi++; renderQ(); window.scrollTo(0,0);
+}
+function finishSection(){
+  const c=S.cur; if(!c) return;
+  clearInterval(ticker);
+  if (c.qi<c.qs.length && c.ans[c.qi]===null && c.qStart){ c.ans[c.qi]=c.sel; c.times[c.qi]+=(Date.now()-c.qStart)/1000; }
+  const secs=Math.min((Date.now()-c.start)/1000, c.end?SECTIONS[c.id].min*60:Infinity);
+  const correct=c.qs.filter((q,i)=>c.ans[i]===q.answer).length;
+  const reached=c.qs.filter((q,i)=>c.times[i]>0).length;
+  S.results.push({id:c.id, qs:c.qs, ans:c.ans, times:c.times, correct, total:c.qs.length, secs, reached, timedOut:!!c.end && Date.now()>=c.end});
+  const h=loadHist(); h.push({at:Date.now(), run:S.run, timed:S.timed, sid:c.id, correct, total:c.qs.length, secs, reached, timedOut:!!c.end && Date.now()>=c.end, qs:c.qs.map(slimQ), ans:c.ans, times:c.times}); saveHist(h);
+  S.cur=null;
+  if (S.si<S.ids.length-1){ S.si++; renderIntro(); } else renderResults();
+  window.scrollTo(0,0);
+}
+function reviewItem(q,i,a,t){
+  const ok=a===q.answer, tag=ok?['ok','Đúng']:a===null?['skip','Bỏ trống']:['bad','Sai'];
+  const opts=q.options.map((o,j)=>`<div class="ropt ${j===q.answer?'is-correct':''} ${j===a&&!ok?'is-wrong':''}"><span class="key">${KEYS[j]}</span><div>${o}</div></div>`).join('');
+  return `<details class="review" data-ok="${ok?1:0}"><summary><span class="badge ${tag[0]}">${tag[1]}</span><span class="qidx">Câu ${i+1}</span><span class="muted small">· ${t>0?Math.round(t)+'s':'chưa tới'}${a!==null&&!ok?` · bạn chọn ${KEYS[a]}, đáp án ${KEYS[q.answer]}`:''}</span></summary><div class="rbody">${q.extra?`<div class="extra">${q.extra}</div>`:''}<div class="stem">${q.stem}</div>${transBox(q.vi)}<div class="ropts ${q.layout||''}">${opts}</div><div class="explain"><p class="explain-h">Lời giải chi tiết</p>${q.explain}</div></div></details>`;
+}
+function renderResults(past){
+  setHeader(false);
+  const tc=sum(S.results.map(r=>r.correct)), tt=sum(S.results.map(r=>r.total));
+  app.innerHTML=`
+    <p class="eyebrow">${past?`Lịch sử · ${fmtWhen(past)}`:'Kết quả'}</p>
+    <h1>${S.results.length>1?`Full test: ${tc}/${tt} (${Math.round(tc/tt*100)}%)`:SECTIONS[S.results[0].id].name}</h1>
+    <p class="lead">Bấm vào từng câu để xem lời giải chi tiết và lý do các đáp án khác sai.</p>
+    ${S.results.map((r,ri)=>{
+      const s=SECTIONS[r.id], target=s.min*60/s.n, avg=r.reached?sum(r.times)/r.reached:0;
+      return `<section class="card" style="margin-top:14px">
+        <div class="score"><b>${r.correct}/${r.total}</b><span class="muted">${Math.round(r.correct/r.total*100)}% · ${s.name}</span></div>
+        <div class="stats">
+          <div class="stat"><span>Thời gian dùng</span><strong>${mmss(r.secs)} / ${mmss(s.min*60)}</strong></div>
+          <div class="stat ${avg>target*1.15?'slow':'fast'}"><span>Trung bình / câu đã làm</span><strong>${Math.round(avg)}s (mục tiêu ${Math.round(target)}s)</strong></div>
+          <div class="stat"><span>Đã làm tới</span><strong>${r.reached}/${r.total} câu${r.timedOut?' · hết giờ':''}</strong></div>
+        </div>
+        <div class="filter" data-ri="${ri}"><button class="chip" aria-pressed="true" data-act="filter" data-f="all">Tất cả</button><button class="chip" aria-pressed="false" data-act="filter" data-f="wrong">Chỉ câu sai / bỏ trống</button></div>
+        <div class="rlist" id="rlist-${ri}">${r.qs.map((q,i)=>reviewItem(q,i,r.ans[i],r.times[i])).join('')}</div>
+      </section>`;}).join('')}
+    <div class="actions"><button class="btn primary" data-act="again">Làm lại (đề mới)</button>${past?'<button class="btn" data-act="history">Về lịch sử</button>':''}<button class="btn" data-act="home">Về trang chủ</button></div>`;
+}
+function openRun(run){
+  const r=histRuns(loadHist()).find(x=>String(x.run)===String(run));
+  if (!r || !r.items.every(x=>x.qs)) return renderHistory();
+  const items=[...r.items].sort((a,b)=>a.at-b.at);
+  clearInterval(ticker);
+  S={ids:items.map(x=>x.sid), si:0, timed:r.timed, run:r.run,
+     results:items.map(x=>({id:x.sid, qs:x.qs, ans:x.ans, times:x.times, correct:x.correct, total:x.total, secs:x.secs, reached:x.reached ?? x.times.filter(t=>t>0).length, timedOut:!!x.timedOut}))};
+  renderResults(r.at); window.scrollTo(0,0);
+}
+
+/* ---------- events ---------- */
+app.addEventListener('click', e=>{
+  const t=e.target.closest('[data-act]'); if(!t) return;
+  const act=t.dataset.act;
+  if (act==='full') startSession([...ORDER]);
+  else if (act==='one') startSession([t.dataset.sec]);
+  else if (act==='begin') beginSection();
+  else if (act==='home') renderHome();
+  else if (act==='history') renderHistory();
+  else if (act==='resources') renderResources();
+  else if (act==='vocab') { V.quiz=null; renderVocab(); window.scrollTo(0,0); }
+  else if (act==='vmode') { V.mode=t.dataset.v; V.quiz=null; renderVocab(); }
+  else if (act==='vrel') { V.rel=t.dataset.v; V.quiz=null; renderVocab(); }
+  else if (act==='vagain') { V.quiz=null; renderVocab(); window.scrollTo(0,0); }
+  else if (act==='vpick') { const z=V.quiz; if (z && z.picked===null){ z.picked=+t.dataset.i; const q=z.qs[z.i]; if (z.picked===q.answer) z.score++; else z.wrong.push(q); renderVocab(); } }
+  else if (act==='vnext') { const z=V.quiz; z.i++; z.picked=null; renderVocab(); }
+  else if (act==='hopen') openRun(t.dataset.run);
+  else if (act==='hclear'){ if (confirm('Xoá toàn bộ lịch sử làm bài? Không khôi phục được.')) { try{ localStorage.removeItem(HKEY); }catch(e){} renderHistory(); } }
+  else if (act==='guide') renderGuide(t.dataset.sec);
+  else if (act==='goto') { const el=document.getElementById(t.dataset.to); if (el) el.scrollIntoView({behavior:'smooth'}); }
+  else if (act==='pick') pickOpt(+t.dataset.i);
+  else if (act==='next') next();
+  else if (act==='again'){ const ids=S.ids, timed=S.timed; S={ids, si:0, results:[], timed, run:Date.now()}; renderIntro(); }
+  else if (act==='filter'){
+    const box=t.parentElement, ri=box.dataset.ri, onlyWrong=t.dataset.f==='wrong';
+    box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', c===t?'true':'false'));
+    document.querySelectorAll(`#rlist-${ri} .review`).forEach(d=>{ d.hidden = onlyWrong && d.dataset.ok==='1'; });
+  }
+});
+app.addEventListener('change', e=>{
+  const id=e.target.dataset && e.target.dataset.vl; if (!id) return;
+  const s=loadLearned(); e.target.checked ? s.add(id) : s.delete(id); saveLearned(s);
+  const n=app.querySelector('#vcount'); if (n) n.textContent=s.size;
+});
+$('#exit').addEventListener('click',()=>{ if (confirm('Thoát bài đang làm? Kết quả phần này sẽ không được lưu.')) renderHome(); });
+document.addEventListener('keydown', e=>{
+  if ((e.key==='Enter'||e.key===' ') && e.target.classList && e.target.classList.contains('hrow') && e.target.dataset.run){ e.preventDefault(); openRun(e.target.dataset.run); return; }
+  if (!S || !S.cur || e.metaKey || e.ctrlKey || e.altKey) return;
+  const k=e.key.toLowerCase();
+  if (/^[1-5]$/.test(k)) { pickOpt(+k-1); e.preventDefault(); }
+  else if ('abcde'.includes(k) && k.length===1) { pickOpt('abcde'.indexOf(k)); e.preventDefault(); }
+  else if (k==='enter') { e.preventDefault(); next(); }
+});
+renderHome();
+</script>
+</body>
+</html>
