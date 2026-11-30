@@ -21,7 +21,7 @@
   "lastUpdated": "2026-10-11",
   "intro": [
     "A path for complete beginners: six pages, one per part, read in order. Every video is free on YouTube and in Vietnamese, with F8 first.",
-    "This page is the map. Each page after it goes step by step, from setup to project, with tools current as of 11 October 2026."
+    "This page is the map. Each page after it goes step by step, from setup to project, with tools current as of 11/10/2026."
   ],
   "sections": [
     {
@@ -280,7 +280,7 @@
                   "detail": "Install a terminal, VS Code, Node.js and Git; learn how the web works",
                   "explain": [
                     "Windows uses WSL to run Ubuntu inside the machine; macOS uses its own Terminal. From then on every command in the path is the same on both.",
-                    "Node.js goes in through nvm, so switching versions is one command. On 11 October 2026 the LTS release is Node 24.",
+                    "Node.js goes in through nvm, so switching versions is one command. On 11/10/2026 the LTS release is Node 24.",
                     "Git keeps the history of your code and GitHub keeps a copy online. Your first repo is pushed in this very part."
                   ]
                 }
@@ -422,7 +422,7 @@
     },
     {
       "id": "updates",
-      "title": "Current as of 11 October 2026",
+      "title": "Current as of 11/10/2026",
       "summary": "Videos from 2020–2022 still teach the right ideas; the tools are what moved.",
       "blocks": [
         {
