@@ -2,6 +2,10 @@
 
 Content lives in JSON under `src/data/`, never in markup.
 
+| Rule | Reason | Example |
+|---|---|---|
+| A date is stored ISO (`yyyy-mm-dd`) and printed `dd/mm/yyyy`, everywhere, only through `formatDate` in [format.ts](../../src/lib/format.ts) | One way to read a date; ISO sorts and compares as text; `formatDate` throws on anything else | `"2026-11-10"` prints `10/11/2026` |
+
 ## Site — `src/data/site.json`
 
 | Field | Used for |
@@ -49,13 +53,14 @@ Markdown kept in another repo, published as guide series. Enforced by [synced-do
 | Rule | Reason | Example |
 |---|---|---|
 | Written by `npm run docs:sync`; never hand-edited | The Markdown is the source; the next sync overwrites any edit | — |
-| A series in `src/data/synced-docs.json` lists its `repos` and its parts, each one file or one folder of Markdown from the repo it names (`repo`); a file an earlier part took is skipped in a later folder | One entry in the index, the rest reached from it; an app and its backend read as one series | `sitelog`: repos `sitelog` (iOS) and `sitelogbe` (backend); the iOS then backend base docs, then each repo's `feature-guide` |
-| A part names its `panel`: the block of the series navigation it sits in, under that heading; a page shows only its own panel, with links into the others | The index card opens the base docs, which lead into the guides; the card also jumps straight to them | `Base docs` (groups `iOS app`, `Backend`) → `iOS sprint guides` → `BE sprint guides` |
+| A series in `src/data/synced-docs.json` lists its `repos` and its parts, each one file or one folder of Markdown from the repo it names (`repo`); a file an earlier part took is skipped in a later folder | One entry in the index, the rest reached from it; an app and its backend read as one series | `sitelog`: repos `sitelogbe` (backend), `sitelogandroid` (Android), `sitelog` (iOS) |
+| A part names its `panel`: the block of the series navigation it sits in, under that heading; a page shows only its own panel, with links into the others | One panel per repo reads as one place to work in | `Overview` (the three READMEs) → `Backend` → `Android` → `iOS`, each its base pages, loose, then its sprints |
+| A series may name a `hub`: a page written by the sync as part 0, the parent of every panel and in none of them, drawn as one card per panel (`SeriesHub`) at full width, with no contents column, panel tabs or pager; each of its sections holds a card's description | Parent → child: the index card opens a choice of parts, each part its own pages; breadcrumbs read `SiteLog / Backend / S0 / F00` | `sitelog` hub: Overview, Backend, Android, iOS; topic and tag `SiteLog` |
 | A folder part has one `group` heading for all its pages, or `groupBy: "folder"`: each subfolder a group headed by its README (`opensGroup`) | A sprint reads as its overview with its features under it | `S0-foundation-access/` → S0 README, then F00, F01 |
-| Folders in a repo's `host` are copied whole to `public/synced-docs/<repo id>/<repo path>`, and links into them point at the copy instead of GitHub | A page with its own assets (a mockup) opens on the site, its relative links intact; test-checked | `docs/design/mockups`, `docs/design/app-icon` |
-| The first part is part 0 and the only page the index lists; a search reaches every page | A 40-page series stays one card | `isListed` in `doc-listing.ts`; `sitelog-overview` |
-| The sync reads a local clone (`localPath`); the build never touches the other repo | Static export, reproducible CI | `../../SwiftUI/site-log-ios` |
-| One page per Markdown file; every slug starts with `<repo id>-`, which is how stale pages are found, so no repo id starts with another's followed by `-` | Order: root, then each folder: its README, its files sorted, then its subfolders the same way | `sitelog-overview`, `sitelog-guide-f05-capture`; the backend is `sitelogbe`, never `sitelog-be` |
+| Folders in a repo's `host` are copied whole to `public/synced-docs/<repo id>/<repo path>`, and links into them point at the copy instead of GitHub | A page with its own assets (a mockup) opens on the site, its relative links intact; test-checked | `docs/design/html`, `docs/design/app-icon` |
+| The first part is part 0 and the only page the index lists; a search reaches every page | A 40-page series stays one card | `isListed` in `doc-listing.ts`; the `sitelog` hub |
+| The sync reads a local clone (`localPath`); the build never touches the other repo | Static export, reproducible CI | `../../site-log-work-space/site-log-ios` |
+| One page per Markdown file; every slug starts with `<repo id>-`, which is how stale pages are found, so no repo id starts with another's followed by `-` | Order: root, then each folder: its README, its files sorted, then its subfolders the same way, numbers compared as numbers (S10 after S9) | `sitelog-overview`, `sitelog-guide-f05-capture`; the backend is `sitelogbe`, never `sitelog-be` |
 | A folder's README is named after its folder (the part's own README after the prefix alone), any other file by its name only, lower-cased; two files with one slug fail the sync | A slug does not grow with the folders above it; a link to a folder opens its README | `S0-foundation-access/README.md` → `sitelog-guide-s0-foundation-access` |
 | A folder page's title gets its file's number when it lacks it | The series list reads in order | `01-field-work.md` → `01 — Field work`; `F01 — …` is left alone |
 | English only (`languages: ["en"]`), titles keep their own numbers (`numbered: false`) | The Markdown is English and numbered; no switch, no second number | `0. Entry point (done)` |
@@ -67,6 +72,20 @@ Markdown kept in another repo, published as guide series. Enforced by [synced-do
 | A task's parts become lettered steps — a. File [Edit], b. Explain, c. Think (with its hints), d. Code (folded, "Show code"), e. Try — restarting at each File line, and at a task's first step when it has no File (a Try-only task); the path under File is a yellow tag (`md-file`, `AppColors.MARKDOWN_FILE`) | A task reads as a sequence, and the file to open at a glance; test-checked | `stepTasks` and `markFilePaths` in the sync |
 | Only a task's Code folds, closed ("Show code", `md-code-fold`); every other `<details>` becomes a framed block that is always shown (`md-panel`) | Hints and groups are read in passing; the Code holds the answer, checked after trying; test-checked | `unfoldDetails` in the sync |
 | A `## Contents` section is dropped | The page draws its own | — |
+
+## Interview history — `src/data/interviews/<slug>.json`
+
+Enforced by [interviews.test.ts](../../src/lib/interviews/interviews.test.ts).
+
+| Rule | Reason | Example |
+|---|---|---|
+| One file per interview; the filename is the URL slug | The loader reads the directory; nothing to register | `momo.json` → `/interview-history/momo/` |
+| Its material is plain files in `public/interview-history/<slug>/`, each a card that opens the file in a new tab (`HubCard file`) | A question bank or practice test is a self-contained HTML page of its own; the router never sees it | `interview-questions.html`, `cognitive-practice.html`, `cv.pdf` |
+| Every material file exists | Static export has no server to notice a 404 | — |
+| `accent` is the company's colour; the home card takes `AppColors.INTERVIEWS` | Same split as an app's accent | MoMo `#a50064` |
+| Dated: `appliedOn`, `interviewedOn` once known, a `date` on every material; updated is the newest of them, computed | Each card says when it applied, was interviewed and was prepared | `Applied 10/11/2026 · 3 materials`; a material `Interactive page · 11/11/2026` |
+| Both pages are `noindex` and out of the sitemap | Personal preparation notes: reachable by link, not by search | — |
+| Latest `appliedOn` first | The latest application leads | — |
 
 ## Project details — `src/data/project-details.json`
 

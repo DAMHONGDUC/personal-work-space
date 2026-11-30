@@ -3,7 +3,8 @@
 import Link from "next/link";
 import type { MouseEvent } from "react";
 import { useStandalonePage } from "@/hooks/layout/useStandalonePage";
-import { routes } from "@/lib/routes/routes";
+import { usePathname } from "next/navigation";
+import { isDocPage, routes } from "@/lib/routes/routes";
 
 /**
  * The publisher's initial and name at the left of the header.
@@ -12,9 +13,15 @@ import { routes } from "@/lib/routes/routes";
  * stays on the page and scrolls back to its top, so that page never leads out
  * to the rest of the site. The href is still the page's own path, so it does
  * the same without JavaScript, by reloading it.
+ *
+ * A guide's own page has the detail header: no name, only the page's controls
+ * (`HeaderSlot`), so the width goes to reading.
  */
 export function HeaderBrand({ publisher }: { publisher: string }) {
   const standalone = useStandalonePage();
+  const path = usePathname();
+
+  if (isDocPage(path)) return null;
 
   function backToTop(event: MouseEvent<HTMLAnchorElement>) {
     event.preventDefault();

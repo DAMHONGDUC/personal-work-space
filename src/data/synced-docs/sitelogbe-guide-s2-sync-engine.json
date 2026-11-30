@@ -2,7 +2,7 @@
   "title": "S2 — Sync engine",
   "tagline": "the delta sync every later table joins by adding one registry entry.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 55,
-    "name": "SiteLog: an iOS app and its API, built",
-    "panel": "BE sprint guides",
+    "part": 20,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S2-sync-engine",
     "opensGroup": true
   },
@@ -27,8 +27,8 @@
   ],
   "sections": [
     {
-      "id": "overview",
-      "title": "Overview",
+      "id": "a-overview",
+      "title": "A. Overview",
       "blocks": [
         {
           "type": "html",
@@ -38,19 +38,19 @@
       ]
     },
     {
-      "id": "tasks",
-      "title": "Tasks",
+      "id": "b-tasks",
+      "title": "B. Tasks",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>What</th><th>Guide</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>F04.1</td><td><code>0002_sync_state.sql</code></td><td><a href=\"../sitelogbe-guide-f04-sync/#1-revision-counter\">F04 §1</a></td><td>0.5</td><td>not start</td></tr><tr><td>F04.2</td><td>Pull</td><td><a href=\"../sitelogbe-guide-f04-sync/#2-pull\">F04 §2</a></td><td>2</td><td>not start</td></tr><tr><td>F04.3</td><td>Push (split: SQL builders · upsert/delete · batch + fallback)</td><td><a href=\"../sitelogbe-guide-f04-sync/#3-push\">F04 §3</a></td><td>3.5</td><td>not start</td></tr><tr><td>F04.4</td><td>Routes, curl demo</td><td><a href=\"../sitelogbe-guide-f04-sync/#4-routes\">F04 §4</a></td><td>1</td><td>not start</td></tr><tr><td>F04.5</td><td>Tests</td><td><a href=\"../sitelogbe-guide-f04-sync/#tests\">F04 Tests</a></td><td>1</td><td>not start</td></tr></tbody></table></div>\n</dd></dl>",
-          "text": "Task What Guide Hours StatusF04.1 0002_sync_state.sql F04 §1 0.5 not start F04.2 Pull F04 §2 2 not start F04.3 Push (split: SQL builders · upsert/delete · batch + fallback) F04 §3 3.5 not start F04.4 Routes, curl demo F04 §4 1 not start F04.5 Tests F04 Tests 1 not start"
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>What</th><th>Guide</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>F04.1</td><td><code>0002_sync_state.sql</code></td><td><a href=\"../sitelogbe-guide-f04-sync/#b-revision-counter\">F04 §B</a></td><td>0.5</td><td>not start</td></tr><tr><td>F04.2</td><td>Pull</td><td><a href=\"../sitelogbe-guide-f04-sync/#c-pull\">F04 §C</a></td><td>2</td><td>not start</td></tr><tr><td>F04.3</td><td>Push (split: SQL builders · upsert/delete · batch + fallback)</td><td><a href=\"../sitelogbe-guide-f04-sync/#d-push\">F04 §D</a></td><td>3.5</td><td>not start</td></tr><tr><td>F04.4</td><td>Routes, curl demo</td><td><a href=\"../sitelogbe-guide-f04-sync/#e-routes\">F04 §E</a></td><td>1</td><td>not start</td></tr><tr><td>F04.5</td><td>Tests</td><td><a href=\"../sitelogbe-guide-f04-sync/#f-tests\">F04 Tests</a></td><td>1</td><td>not start</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Task What Guide Hours StatusF04.1 0002_sync_state.sql F04 §B 0.5 not start F04.2 Pull F04 §C 2 not start F04.3 Push (split: SQL builders · upsert/delete · batch + fallback) F04 §D 3.5 not start F04.4 Routes, curl demo F04 §E 1 not start F04.5 Tests F04 Tests 1 not start"
         }
       ]
     },
     {
-      "id": "done",
-      "title": "Done",
+      "id": "c-done",
+      "title": "C. Done",
       "blocks": [
         {
           "type": "html",
@@ -60,8 +60,8 @@
       ]
     },
     {
-      "id": "self-check",
-      "title": "Self-check",
+      "id": "d-self-check",
+      "title": "D. Self-check",
       "blocks": [
         {
           "type": "html",
@@ -72,5 +72,5 @@
     }
   ],
   "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-11-26"
 }

@@ -2,7 +2,7 @@
   "title": "S7 — Checklists, DeviceLink, diagnostics · TestFlight #2",
   "tagline": "checklist runs that turn a Fail into an issue; laser readings over Bluetooth, tested with a second iPhone as the meter; integrity checks, cleanup and crash reports; TestFlight #2.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 38,
-    "name": "SiteLog: an iOS app and its API, built",
-    "panel": "iOS sprint guides",
+    "part": 113,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S7-checklists-devices-diagnostics",
     "opensGroup": true
   },
@@ -26,8 +26,8 @@
   ],
   "sections": [
     {
-      "id": "overview",
-      "title": "Overview",
+      "id": "a-overview",
+      "title": "A. Overview",
       "blocks": [
         {
           "type": "html",
@@ -37,8 +37,8 @@
       ]
     },
     {
-      "id": "tasks",
-      "title": "Tasks",
+      "id": "b-tasks",
+      "title": "B. Tasks",
       "blocks": [
         {
           "type": "html",
@@ -48,8 +48,8 @@
       ]
     },
     {
-      "id": "done",
-      "title": "Done",
+      "id": "c-done",
+      "title": "C. Done",
       "blocks": [
         {
           "type": "html",
@@ -59,8 +59,8 @@
       ]
     },
     {
-      "id": "self-check",
-      "title": "Self-check",
+      "id": "d-self-check",
+      "title": "D. Self-check",
       "blocks": [
         {
           "type": "html",
@@ -71,5 +71,5 @@
     }
   ],
   "effectiveDate": "2026-11-02",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-11-26"
 }

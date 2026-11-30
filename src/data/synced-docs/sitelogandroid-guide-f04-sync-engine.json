@@ -1,0 +1,152 @@
+{
+  "title": "F04 — Sync engine",
+  "tagline": "one engine that moves every synced table between devices (Android and iOS); projects, sessions and locations go first.",
+  "icon": "🛠️",
+  "topic": "sitelog",
+  "tags": [
+    "Jetpack Compose",
+    "Android",
+    "Step by step"
+  ],
+  "readingTime": "3 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 59,
+    "name": "SiteLog",
+    "panel": "Android",
+    "group": "S2-sync-engine"
+  },
+  "intro": [
+    "Sprint S2 · 37h · skeleton guide — full code is added when this feature starts.",
+    "iOS twin: iOS F04."
+  ],
+  "sections": [
+    {
+      "id": "a-overview",
+      "title": "A. Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> one engine that moves every synced table between devices (Android and iOS); projects, sessions and locations go first.</li>\n<li><strong>Demo — offline:</strong> edits queue in the outbox; the Sync tab says how many are waiting; process death keeps them.</li>\n<li><strong>Demo — signed in:</strong> an Android phone and an iPhone on one account converge within one interval; deletes propagate; an exported session never reopens.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-02-upload-sync/#ii-protocol-1\">08.2</a>, <a href=\"../sitelogandroid-specs-02-upload-sync/#iii-client-engine\">08.3</a>, <a href=\"../sitelogandroid-specs-03-backend/#f-sync\">03-backend §F</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#c-contract--pull-and-push-dtos\">1</a></td><td>Contract</td><td>2h</td><td>not start</td><td><code>/sync/pull</code>, <code>/sync/push</code> DTOs</td></tr><tr><td><a href=\"#d-domain--sync-status-and-use-cases\">2</a></td><td>Domain</td><td>1h</td><td>not start</td><td><code>SyncStatus</code>, <code>SyncRepository</code>, use cases</td></tr><tr><td><a href=\"#e-fake-data--engine-over-in-memory-data-sources\">3</a></td><td>Fake data</td><td>18h</td><td>not start</td><td>Real engine over an in-memory outbox and server</td></tr><tr><td><a href=\"#f-view-models--sync-status-and-account\">4</a></td><td>View models</td><td>3h</td><td>not start</td><td>Sync tab status, account</td></tr><tr><td><a href=\"#g-local--outbox-and-cursor-in-room\">5</a></td><td>Local</td><td>6h</td><td>not start</td><td>Outbox and cursor tables; F03 data sources write outbox rows</td></tr><tr><td><a href=\"#h-backend--shared\">6</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared <code>/sync/*</code></td></tr><tr><td><a href=\"#i-sync--real-server-triggers-two-devices\">7</a></td><td>Sync</td><td>7h</td><td>not start</td><td><code>HttpClient</code>, triggers, periodic work, convergence</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-caf52ab49bc5-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-caf52ab49bc5-light.svg\" alt=\"Diagram: any feature write → feature LocalDataSourceImpl, row + outbox row, one transaction → foreground · network back · every 300 s · 15-min worker → SyncRepositoryImpl, the engine → SyncLocalDataSourceImpl, outbox · cursor → SyncRemoteDataSourceImpl, memory → HttpClient → /sync/pull · /sync/push → pulled rows → SyncableLocalDataSource, per table\" width=\"934\" height=\"342\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: one engine that moves every synced table between devices (Android and iOS); projects, sessions and locations go first. Demo — offline: edits queue in the outbox; the Sync tab says how many are waiting; process death keeps them. Demo — signed in: an Android phone and an iPhone on one account converge within one interval; deletes propagate; an exported session never reopens. Spec: 08.2, 08.3, 03-backend §F. Step Layer Hours Status What1 Contract 2h not start /sync/pull, /sync/push DTOs 2 Domain 1h not start SyncStatus, SyncRepository, use cases 3 Fake data 18h not start Real engine over an in-memory outbox and server 4 View models 3h not start Sync tab status, account 5 Local 6h not start Outbox and cursor tables; F03 data sources write outbox rows 6 Backend 0h not start Shared /sync/* 7 Sync 7h not start HttpClient, triggers, periodic work, convergence Diagram: any feature write → feature LocalDataSourceImpl, row + outbox row, one transaction → foreground · network back · every 300 s · 15-min worker → SyncRepositoryImpl, the engine → SyncLocalDataSourceImpl, outbox · cursor → SyncRemoteDataSourceImpl, memory → HttpClient → /sync/pull · /sync/push → pulled rows → SyncableLocalDataSource, per table"
+        }
+      ]
+    },
+    {
+      "id": "b-target-structure",
+      "title": "B. Target structure",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<div class=\"md-code\"><div class=\"md-code-bar\"><span class=\"md-code-lang\"></span><button type=\"button\" class=\"md-copy\" aria-label=\"Copy code\"><svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg><span class=\"md-copy-label\">Copy</span></button></div><pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" tabindex=\"0\"><code class=\"language-text\"><span class=\"line\"><span>domain/…/entities/sync/  repositories/SyncRepository.kt  usecases/sync/         # 2</span></span>\n<span class=\"line\"><span>data/…/models/remote/SyncPullRequestDTO.kt, SyncPullResponseDTO.kt, …          # 1</span></span>\n<span class=\"line\"><span>data/…/datasources/local/persistence/SyncLocalDataSource.kt + Impl             # 3 · 5</span></span>\n<span class=\"line\"><span>data/…/datasources/local/persistence/SyncableLocalDataSource.kt                # 3: interface every synced table implements</span></span>\n<span class=\"line\"><span>data/…/datasources/remote/sync/SyncRemoteDataSource.kt + Impl                  # 3: memory server · 7: HttpClient</span></span>\n<span class=\"line\"><span>data/…/repositories/SyncRepositoryImpl.kt                                      # 3: the engine</span></span>\n<span class=\"line\"><span>data/…/models/local/OutboxModel.kt, SyncCursorModel.kt                         # 5</span></span>\n<span class=\"line\"><span>app/…/di/SyncTablesModule.kt                                                   # 3: map table name → data source</span></span>\n<span class=\"line\"><span>app/…/sync/SyncWorker.kt, SyncTriggers.kt                                      # 7</span></span></code></pre></div>\n</dd></dl>",
+          "text": "domain/…/entities/sync/ repositories/SyncRepository.kt usecases/sync/ # 2 data/…/models/remote/SyncPullRequestDTO.kt, SyncPullResponseDTO.kt, … # 1 data/…/datasources/local/persistence/SyncLocalDataSource.kt + Impl # 3 · 5 data/…/datasources/local/persistence/SyncableLocalDataSource.kt # 3: interface every synced table implements data/…/datasources/remote/sync/SyncRemoteDataSource.kt + Impl # 3: memory server · 7: HttpClient data/…/repositories/SyncRepositoryImpl.kt # 3: the engine data/…/models/local/OutboxModel.kt, SyncCursorModel.kt # 5 app/…/di/SyncTablesModule.kt # 3: map table name → data source app/…/sync/SyncWorker.kt, SyncTriggers.kt # 7"
+        }
+      ]
+    },
+    {
+      "id": "c-contract--pull-and-push-dtos",
+      "title": "C. Contract — pull and push DTOs",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>DTO</th><th>Fields</th></tr></thead><tbody><tr><td><code>SyncPullRequestDTO</code></td><td><code>since</code>, <code>limit</code></td></tr><tr><td><code>SyncPullResponseDTO</code></td><td><code>changes: Map&#x3C;String, List&#x3C;JsonObject>></code>, <code>nextRev</code>, <code>hasMore</code>, <code>resyncRequired?</code></td></tr><tr><td><code>SyncMutationDTO</code></td><td><code>table</code>, <code>id</code>, <code>op</code> (<code>upsert</code>/<code>delete</code>), <code>clientUpdatedAt</code>, <code>fields: JsonObject</code></td></tr><tr><td><code>SyncPushResponseDTO</code></td><td><code>results[] {id, status, serverRow?, reason?}</code>, <code>serverRev</code></td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "DTO FieldsSyncPullRequestDTO since, limit SyncPullResponseDTO changes: Map<String, List<JsonObject>>, nextRev, hasMore, resyncRequired? SyncMutationDTO table, id, op (upsert/delete), clientUpdatedAt, fields: JsonObject SyncPushResponseDTO results[] {id, status, serverRow?, reason?}, serverRev"
+        }
+      ]
+    },
+    {
+      "id": "d-domain--sync-status-and-use-cases",
+      "title": "D. Domain — sync status and use cases",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><code>entities/sync/SyncStatus.kt</code></td><td><code>waitingCount</code>, <code>lastSyncedAt?</code>, <code>state</code> (<code>IDLE/SYNCING/OFFLINE/FAILED</code>)</td></tr><tr><td><code>entities/sync/SyncError.kt</code></td><td><code>Offline</code>, <code>Unauthorized</code>, <code>Server</code>, <code>ResyncRequired</code></td></tr><tr><td><code>usecases/sync/</code></td><td><code>SyncNowUseCase</code>, <code>ObserveSyncStatusUseCase</code>, <code>FullResyncUseCase</code></td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "File Holdsentities/sync/SyncStatus.kt waitingCount, lastSyncedAt?, state (IDLE/SYNCING/OFFLINE/FAILED) entities/sync/SyncError.kt Offline, Unauthorized, Server, ResyncRequired usecases/sync/ SyncNowUseCase, ObserveSyncStatusUseCase, FullResyncUseCase"
+        }
+      ]
+    },
+    {
+      "id": "e-fake-data--engine-over-in-memory-data-sources",
+      "title": "E. Fake data — engine over in-memory data sources",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<h4 id=\"1-overview\">1. Overview</h4>\n<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the whole engine — ordering, batching, LWW adoption, tombstones, monotonic session state — written and debugged against an in-memory server, before any network.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Piece</th><th>Holds</th></tr></thead><tbody><tr><td><code>SyncableLocalDataSource</code></td><td><code>tableName</code>, <code>applyPulled(rows: List&#x3C;JsonObject>)</code>, <code>rowFor(id): JsonObject?</code>, <code>adoptServerRow(row)</code></td></tr><tr><td><code>SyncLocalDataSourceImpl</code> (memory)</td><td>Outbox list ordered by table dependency then <code>clientUpdatedAt</code>; cursor</td></tr><tr><td><code>SyncRemoteDataSourceImpl</code> (memory)</td><td>A fake server: <code>rev</code> counter, LWW, tombstones, monotonic <code>sessions.state</code></td></tr><tr><td><code>SyncRepositoryImpl</code></td><td><code>Mutex</code>; pull → push → pull again if <code>serverRev</code> advanced; logs every cycle</td></tr></tbody></table></div>\n</dd></dl>\n<h4 id=\"2-steps-split-into-tasks\">2. Steps (split into tasks)</h4>\n<dl><dd>\n<ol>\n<li>Queue: dependency order <code>projects → locations → plan_sheets → sessions → captures → issues → issue_captures → annotations → checklist_*</code>.</li>\n<li>Push: batches of 200; <code>applied</code> removes outbox rows; <code>superseded</code> adopts <code>serverRow</code>; <code>rejected</code> drops and logs.</li>\n<li>Pull: pages of 500; apply each page and save <code>nextRev</code> in one transaction; <code>hasMore</code> → pull again.</li>\n<li>Conflicts: LWW on <code>clientUpdatedAt</code>, tie by <code>id</code>; <code>sessions.state</code> never goes back.</li>\n<li>Deletes: tombstones delete locally; <code>resyncRequired</code> → wipe synced rows, pull from 0.</li>\n</ol>\n</dd></dl>\n</dd></dl>",
+          "text": "1. Overview Goal: the whole engine — ordering, batching, LWW adoption, tombstones, monotonic session state — written and debugged against an in-memory server, before any network. Piece HoldsSyncableLocalDataSource tableName, applyPulled(rows: List<JsonObject>), rowFor(id): JsonObject?, adoptServerRow(row) SyncLocalDataSourceImpl (memory) Outbox list ordered by table dependency then clientUpdatedAt; cursor SyncRemoteDataSourceImpl (memory) A fake server: rev counter, LWW, tombstones, monotonic sessions.state SyncRepositoryImpl Mutex; pull → push → pull again if serverRev advanced; logs every cycle 2. Steps (split into tasks) Queue: dependency order projects → locations → plan_sheets → sessions → captures → issues → issue_captures → annotations → checklist_*. Push: batches of 200; applied removes outbox rows; superseded adopts serverRow; rejected drops and logs. Pull: pages of 500; apply each page and save nextRev in one transaction; hasMore → pull again. Conflicts: LWW on clientUpdatedAt, tie by id; sessions.state never goes back. Deletes: tombstones delete locally; resyncRequired → wipe synced rows, pull from 0."
+        }
+      ]
+    },
+    {
+      "id": "f-view-models--sync-status-and-account",
+      "title": "F. View models — sync status and account",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Sync tab header: “12 changes waiting”, last sync time as a sentence; a <strong>Sync now</strong> button; offline is grey, never red.</li>\n<li>Account: “Signed in as …”, last sync, Full resync (debug only).</li>\n</ul>\n</dd></dl>",
+          "text": "Sync tab header: “12 changes waiting”, last sync time as a sentence; a Sync now button; offline is grey, never red. Account: “Signed in as …”, last sync, Full resync (debug only)."
+        }
+      ]
+    },
+    {
+      "id": "g-local--outbox-and-cursor-in-room",
+      "title": "G. Local — outbox and cursor in Room",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-new\">New</b></td><td><code>models/local/OutboxModel.kt</code></td><td><code>id</code>, <code>table</code>, <code>rowId</code>, <code>op</code>, <code>clientUpdatedAt</code>, <code>order</code></td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>models/local/SyncCursorModel.kt</code></td><td><code>nextRev</code> (one row)</td></tr><tr><td><b class=\"tag-edit\">Edit</b></td><td><code>SiteLogDatabase</code></td><td>Version 2 + <code>AutoMigration(from = 1, to = 2)</code>; migration test</td></tr><tr><td><b class=\"tag-edit\">Edit</b></td><td>F03 data source <code>Impl</code>s</td><td>Implement <code>SyncableLocalDataSource</code>; every write adds an outbox row in the same <code>withTransaction</code></td></tr></tbody></table></div>\n<ul>\n<li><strong>Check:</strong> outbox survives <code>adb shell am kill</code> and a reboot.</li>\n</ul>\n</dd></dl>",
+          "text": "Action File HoldsNew models/local/OutboxModel.kt id, table, rowId, op, clientUpdatedAt, order New models/local/SyncCursorModel.kt nextRev (one row) Edit SiteLogDatabase Version 2 + AutoMigration(from = 1, to = 2); migration test Edit F03 data source Impls Implement SyncableLocalDataSource; every write adds an outbox row in the same withTransaction Check: outbox survives adb shell am kill and a reboot."
+        }
+      ]
+    },
+    {
+      "id": "h-backend--shared",
+      "title": "H. Backend — shared",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Backend piece</th><th>Check from Android</th></tr></thead><tbody><tr><td><code>sync_state</code>, <code>/sync/pull</code>, <code>/sync/push</code> (<a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S2-sync-engine/F04-sync.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F04</a>)</td><td><code>MockWebServer</code> replay of real responses; staging pull returns <code>nextRev</code></td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Backend piece Check from Androidsync_state, /sync/pull, /sync/push (site-log-be F04) MockWebServer replay of real responses; staging pull returns nextRev"
+        }
+      ]
+    },
+    {
+      "id": "i-sync--real-server-triggers-two-devices",
+      "title": "I. Sync — real server, triggers, two devices",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-replace\">Replace</b></td><td><code>SyncRemoteDataSourceImpl</code></td><td><code>HttpClient.post(\"/sync/pull\")</code>, <code>post(\"/sync/push\")</code></td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>app/…/sync/SyncTriggers.kt</code></td><td><code>ProcessLifecycleOwner</code> <code>ON_START</code>, <code>ConnectivityManager.NetworkCallback</code>, a 300 s ticker while started, outbox ≥ 200</td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>app/…/sync/SyncWorker.kt</code></td><td><code>PeriodicWorkRequest</code> every 15 min, <code>CONNECTED</code>, unique <code>sync-periodic</code></td></tr></tbody></table></div>\n<ul>\n<li>Never per write; a running cycle makes extra triggers no-ops (<code>Mutex.tryLock</code>).</li>\n<li><strong>Check:</strong> create a project offline on Android → appears on the iPhone within one interval; delete on iPhone → gone on Android.</li>\n</ul>\n</dd></dl>",
+          "text": "Action File HoldsReplace SyncRemoteDataSourceImpl HttpClient.post(\"/sync/pull\"), post(\"/sync/push\") New app/…/sync/SyncTriggers.kt ProcessLifecycleOwner ON_START, ConnectivityManager.NetworkCallback, a 300 s ticker while started, outbox ≥ 200 New app/…/sync/SyncWorker.kt PeriodicWorkRequest every 15 min, CONNECTED, unique sync-periodic Never per write; a running cycle makes extra triggers no-ops (Mutex.tryLock). Check: create a project offline on Android → appears on the iPhone within one interval; delete on iPhone → gone on Android."
+        }
+      ]
+    },
+    {
+      "id": "j-tests-after-the-feature-works",
+      "title": "J. Tests (after the feature works)",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Monotonic state across 16 pairs; LWW tie-break; tombstones never resurrect</li>\n<li>Stale cursor → resync; outbox order survives a new database instance</li>\n<li><code>superseded</code> adoption; 200 mutations = one request; 201 = two</li>\n<li><code>SyncRepositoryImpl</code> against the in-memory server and against <code>MockWebServer</code></li>\n</ul>\n</dd></dl>",
+          "text": "Monotonic state across 16 pairs; LWW tie-break; tombstones never resurrect Stale cursor → resync; outbox order survives a new database instance superseded adoption; 200 mutations = one request; 201 = two SyncRepositoryImpl against the in-memory server and against MockWebServer"
+        }
+      ]
+    },
+    {
+      "id": "k-feature-done",
+      "title": "K. Feature done",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Check</th><th>How</th></tr></thead><tbody><tr><td>Demo</td><td>Android ↔ iOS convergence; delete propagation; exported session stays exported</td></tr><tr><td>Tests</td><td><code>./gradlew testDebugUnitTest</code> green; coverage of the engine ≥ 85%</td></tr><tr><td>Roadmap</td><td>F04 steps ticked</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Check HowDemo Android ↔ iOS convergence; delete propagation; exported session stays exported Tests ./gradlew testDebugUnitTest green; coverage of the engine ≥ 85% Roadmap F04 steps ticked"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}

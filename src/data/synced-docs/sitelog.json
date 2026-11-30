@@ -1,0 +1,92 @@
+{
+  "title": "SiteLog",
+  "tagline": "An offline-first construction site log: one backend, an Android app and an iOS app, built step by step.",
+  "icon": "🏗️",
+  "topic": "sitelog",
+  "tags": [
+    "SiteLog"
+  ],
+  "readingTime": "1 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 0,
+    "name": "SiteLog"
+  },
+  "hub": [
+    {
+      "panel": "Overview",
+      "icon": "🧭",
+      "description": "What each repo is: the backend, the Android app and the iOS app, side by side."
+    },
+    {
+      "panel": "Backend",
+      "icon": "🖥️",
+      "description": "Node.js and TypeScript API on AWS: specs, local development and the sprint guides."
+    },
+    {
+      "panel": "Android",
+      "icon": "🤖",
+      "description": "Jetpack Compose app: roadmap, specs, Compose rules and the sprint guides."
+    },
+    {
+      "panel": "iOS",
+      "icon": "📱",
+      "description": "SwiftUI app: roadmap, specs, design plan, SwiftUI rules and the sprint guides."
+    }
+  ],
+  "intro": [
+    "Start with the Overview, then open the part you are building."
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p>What each repo is: the backend, the Android app and the iOS app, side by side.</p>",
+          "text": "What each repo is: the backend, the Android app and the iOS app, side by side."
+        }
+      ]
+    },
+    {
+      "id": "backend",
+      "title": "Backend",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p>Node.js and TypeScript API on AWS: specs, local development and the sprint guides.</p>",
+          "text": "Node.js and TypeScript API on AWS: specs, local development and the sprint guides."
+        }
+      ]
+    },
+    {
+      "id": "android",
+      "title": "Android",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p>Jetpack Compose app: roadmap, specs, Compose rules and the sprint guides.</p>",
+          "text": "Jetpack Compose app: roadmap, specs, Compose rules and the sprint guides."
+        }
+      ]
+    },
+    {
+      "id": "ios",
+      "title": "iOS",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<p>SwiftUI app: roadmap, specs, design plan, SwiftUI rules and the sprint guides.</p>",
+          "text": "SwiftUI app: roadmap, specs, design plan, SwiftUI rules and the sprint guides."
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-09-09",
+  "lastUpdated": "2026-11-26"
+}

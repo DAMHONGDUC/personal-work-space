@@ -91,7 +91,7 @@
           "type": "note",
           "tone": "warning",
           "body": [
-            "Microsoft retired App Center on 31 March 2025. Existing CodePush setups need the self-hosted CodePush server Microsoft open-sourced, or another OTA service.",
+            "Microsoft retired App Center on 31/03/2025. Existing CodePush setups need the self-hosted CodePush server Microsoft open-sourced, or another OTA service.",
             "The client-side steps below stay the same either way; only the server the CLI talks to changes."
           ]
         }

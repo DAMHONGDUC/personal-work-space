@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { SeriesPage } from "@/lib/docs/doc-model";
-import { groupHolds, seriesPanels, seriesTrail } from "@/lib/docs/series-tree";
+import { groupHolds, hubPanels, seriesPanels, seriesTrail } from "@/lib/docs/series-tree";
 
 function page(slug: string, extra: Partial<SeriesPage> = {}): SeriesPage {
   return { slug, part: 0, title: { en: slug, vi: slug }, ...extra };
@@ -82,5 +82,54 @@ describe("seriesTrail", () => {
 
   it("stays flat for a series without panels", () => {
     expect(seriesTrail([page("a"), page("b")], "b").map((crumb) => crumb.page.slug)).toEqual(["a", "b"]);
+  });
+});
+
+describe("hubPanels", () => {
+  const pages = [
+    page("hub", { hub: true }),
+    page("be-readme", { panel: "Overview" }),
+    page("ios-readme", { panel: "Overview" }),
+    page("be-roadmap", { panel: "Backend", group: "Base docs" }),
+    page("be-s0", { panel: "Backend", group: "S0", opensGroup: true }),
+    page("be-f00", { panel: "Backend", group: "S0" }),
+  ];
+  const card = (panel: string) => ({ panel, icon: "x", description: panel });
+
+  it("opens each card on its panel's first page, past the hub", () => {
+    const [overview, backend] = hubPanels([card("Overview"), card("Backend")], pages, "en");
+
+    expect(overview.start.slug).toBe("be-readme");
+    expect(overview.pages).toBe(2);
+    expect(backend.start.slug).toBe("be-roadmap");
+    expect(backend.pages).toBe(3);
+  });
+
+  it("lists loose pages by title and groups by their own page's title, at their first page", () => {
+    const [, backend] = hubPanels([card("Overview"), card("Backend")], pages, "en");
+
+    expect(backend.entries.map((entry) => [entry.label, entry.page.slug])).toEqual([
+      ["Base docs", "be-roadmap"],
+      ["be-s0", "be-s0"],
+    ]);
+  });
+
+  it("drops a card whose panel has no page", () => {
+    expect(hubPanels([card("Android")], pages, "en")).toEqual([]);
+  });
+
+  it("keeps the hub out of every panel, and names each panel under it", () => {
+    expect(seriesPanels(pages).map((panel) => panel.name)).toEqual(["Overview", "Backend"]);
+    expect(seriesTrail(pages, "be-readme").map((crumb) => crumb.label ?? crumb.page.slug)).toEqual([
+      "hub",
+      "Overview",
+      "be-readme",
+    ]);
+    expect(seriesTrail(pages, "be-f00").map((crumb) => crumb.label ?? crumb.page.slug)).toEqual([
+      "hub",
+      "Backend",
+      "be-s0",
+      "be-f00",
+    ]);
   });
 });

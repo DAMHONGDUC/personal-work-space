@@ -1,0 +1,119 @@
+{
+  "title": "F18 — UI finish and Google Play",
+  "tagline": "take every screen from the ~30% skeleton to Figma, on real logic, then release on Google Play.",
+  "icon": "🛠️",
+  "topic": "sitelog",
+  "tags": [
+    "Jetpack Compose",
+    "Android",
+    "Step by step"
+  ],
+  "readingTime": "2 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 80,
+    "name": "SiteLog",
+    "panel": "Android",
+    "group": "S9-release"
+  },
+  "intro": [
+    "Sprint S9 · 48h · skeleton guide — parts, files, order, tests. Filled in when this feature starts.",
+    "iOS twin: iOS F18."
+  ],
+  "sections": [
+    {
+      "id": "a-overview",
+      "title": "A. Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> take every screen from the ~30% skeleton to Figma, on real logic, then release on Google Play.</li>\n<li><strong>Demo:</strong> every screen matches Figma side by side in light and dark; the release is rolled out to production.</li>\n<li><strong>Specs:</strong> <a href=\"https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/00-design-plan.md\" target=\"_blank\" rel=\"noreferrer\">design plan</a>, <a href=\"https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/design/html/3-android.html\" target=\"_blank\" rel=\"noreferrer\">Android screens</a>, <a href=\"https://www.figma.com/design/uJZcCP6lzw8QTSkcu8uqvV/Site-Log-iOS-Design\" target=\"_blank\" rel=\"noreferrer\">Figma file</a> (page 03 Android), <a href=\"../sitelogandroid-compose-rules/#e-design-system\">compose rules §E</a>.</li>\n<li>F18 changes how screens look, never what they do. Figma board ids (S1–S11) name design boards, not sprints.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#b-components-to-figma\">1</a></td><td>UI</td><td>6h</td><td>not start</td><td>Components to Figma</td></tr><tr><td><a href=\"#c-27-screens-to-figma\">2–7</a></td><td>UI</td><td>31h</td><td>not start</td><td>Figma S1–S11 screens</td></tr><tr><td><a href=\"#d-dark-theme-states-imagery\">8</a></td><td>UI</td><td>5h</td><td>not start</td><td>Dark theme, empty / error / offline states, imagery</td></tr><tr><td><a href=\"#e-accessibility-re-check-and-release\">9</a></td><td>Release</td><td>6h</td><td>not start</td><td>Accessibility re-check, listing, Data safety, rollout</td></tr><tr><td><a href=\"#f-optional--screenshot-tests\">10</a></td><td>Tests</td><td>6h</td><td>optional</td><td>Roborazzi for <code>DSGallery</code> and every screen</td></tr><tr><td><a href=\"#g-backend--shared\">11</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Production already live</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-350a7bd511aa-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-350a7bd511aa-light.svg\" alt=\"Diagram: 1 components → 2–7 screens per Figma board → 8 dark theme, states, imagery → 9 a11y re-check, release\" width=\"744\" height=\"88\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: take every screen from the ~30% skeleton to Figma, on real logic, then release on Google Play. Demo: every screen matches Figma side by side in light and dark; the release is rolled out to production. Specs: design plan, Android screens, Figma file (page 03 Android), compose rules §E. F18 changes how screens look, never what they do. Figma board ids (S1–S11) name design boards, not sprints. Step Layer Hours Status What1 UI 6h not start Components to Figma 2–7 UI 31h not start Figma S1–S11 screens 8 UI 5h not start Dark theme, empty / error / offline states, imagery 9 Release 6h not start Accessibility re-check, listing, Data safety, rollout 10 Tests 6h optional Roborazzi for DSGallery and every screen 11 Backend 0h not start Production already live Diagram: 1 components → 2–7 screens per Figma board → 8 dark theme, states, imagery → 9 a11y re-check, release"
+        }
+      ]
+    },
+    {
+      "id": "b-components-to-figma",
+      "title": "B. Components to Figma",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><code>DSButton</code>, <code>DSListRow</code>, <code>DSChip</code>, <code>DSEmptyState</code>, <code>DSSectionHeader</code>, <code>DSStatusMarker</code>, <code>DSTextField</code>, <code>DSConfirmDialog</code>, top bar, bottom navigation: final look from Figma, built on Material 3 components themed by <code>SiteLogTheme</code>.</li>\n<li>Where Figma shows an iOS-only pattern (large title collapse, swipe actions), use the Material equivalent (<code>LargeTopAppBar</code> with scroll behaviour, <code>SwipeToDismissBox</code>) and note it on the board.</li>\n</ul>\n</dd></dl>",
+          "text": "DSButton, DSListRow, DSChip, DSEmptyState, DSSectionHeader, DSStatusMarker, DSTextField, DSConfirmDialog, top bar, bottom navigation: final look from Figma, built on Material 3 components themed by SiteLogTheme. Where Figma shows an iOS-only pattern (large title collapse, swipe actions), use the Material equivalent (LargeTopAppBar with scroll behaviour, SwipeToDismissBox) and note it on the board."
+        }
+      ]
+    },
+    {
+      "id": "c-27-screens-to-figma",
+      "title": "C. 2–7. Screens to Figma",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Board</th><th>Screens</th><th>Hours</th></tr></thead><tbody><tr><td>2</td><td>S1</td><td>Access: splash, sign in, biometric lock, passcode</td><td>3</td></tr><tr><td>3</td><td>S2–S3</td><td>Projects, sessions, survey, rooms</td><td>6</td></tr><tr><td>4</td><td>S4–S5</td><td>Camera, capture review, issues</td><td>6</td></tr><tr><td>5</td><td>S6–S7</td><td>Markup, stamp, plans</td><td>5</td></tr><tr><td>6</td><td>S8–S9</td><td>Checklists, reports</td><td>6</td></tr><tr><td>7</td><td>S10–S11</td><td>Sync, diagnostics, settings</td><td>5</td></tr></tbody></table></div>\n<ul>\n<li>Android chrome: edge-to-edge with <code>WindowInsets</code> padding, predictive back on (<code>android:enableOnBackInvokedCallback=\"true\"</code>), system bars contrast-checked.</li>\n</ul>\n</dd></dl>",
+          "text": "Step Board Screens Hours2 S1 Access: splash, sign in, biometric lock, passcode 3 3 S2–S3 Projects, sessions, survey, rooms 6 4 S4–S5 Camera, capture review, issues 6 5 S6–S7 Markup, stamp, plans 5 6 S8–S9 Checklists, reports 6 7 S10–S11 Sync, diagnostics, settings 5 Android chrome: edge-to-edge with WindowInsets padding, predictive back on (android:enableOnBackInvokedCallback=\"true\"), system bars contrast-checked."
+        }
+      ]
+    },
+    {
+      "id": "d-dark-theme-states-imagery",
+      "title": "D. Dark theme, states, imagery",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Every screen: loading, empty (<code>DSEmptyState</code>), error, offline; dark palette; adaptive launcher icon (foreground + monochrome layer for themed icons) from <code>docs/design/app-icon/</code>; splash via <code>core-splashscreen</code>.</li>\n</ul>\n</dd></dl>",
+          "text": "Every screen: loading, empty (DSEmptyState), error, offline; dark palette; adaptive launcher icon (foreground + monochrome layer for themed icons) from docs/design/app-icon/; splash via core-splashscreen."
+        }
+      ]
+    },
+    {
+      "id": "e-accessibility-re-check-and-release",
+      "title": "E. Accessibility re-check and release",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>Holds</th></tr></thead><tbody><tr><td>Re-check</td><td>F17 checklist on the finished UI</td></tr><tr><td>Listing</td><td>Title, short and full description (EN + VI), phone screenshots, feature graphic 1024 × 500</td></tr><tr><td>Policy</td><td>Data safety, content rating, target audience, account-deletion URL, privacy policy URL</td></tr><tr><td>Release</td><td>Internal → production rollout (staged 20% → 100%)</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Task HoldsRe-check F17 checklist on the finished UI Listing Title, short and full description (EN + VI), phone screenshots, feature graphic 1024 × 500 Policy Data safety, content rating, target audience, account-deletion URL, privacy policy URL Release Internal → production rollout (staged 20% → 100%)"
+        }
+      ]
+    },
+    {
+      "id": "f-optional--screenshot-tests",
+      "title": "F. Optional — screenshot tests",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Roborazzi on Robolectric: <code>DSGallery</code> and each <code>Content</code> composable in light, dark, <code>fontScale = 2f</code>; references recorded on one pinned Robolectric device config and committed.</li>\n</ul>\n</dd></dl>",
+          "text": "Roborazzi on Robolectric: DSGallery and each Content composable in light, dark, fontScale = 2f; references recorded on one pinned Robolectric device config and committed."
+        }
+      ]
+    },
+    {
+      "id": "g-backend--shared",
+      "title": "G. Backend — shared",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Production backend and operations are done in <a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S9-release/F18-production.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F18</a>.</li>\n</ul>\n</dd></dl>",
+          "text": "Production backend and operations are done in site-log-be F18."
+        }
+      ]
+    },
+    {
+      "id": "h-feature-done",
+      "title": "H. Feature done",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Check</th><th>How</th></tr></thead><tbody><tr><td>Visual</td><td>Every screen next to Figma, light and dark</td></tr><tr><td>Release</td><td>Production rollout at 100%</td></tr><tr><td>Roadmap</td><td>F18 steps ticked</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Check HowVisual Every screen next to Figma, light and dark Release Production rollout at 100% Roadmap F18 steps ticked"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}

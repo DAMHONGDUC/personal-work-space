@@ -2,7 +2,7 @@
   "title": "S6 — Reports and floor plans",
   "tagline": "the paid deliverable — a signed, branded PDF and a CSV from a real session, backed by a tamper-evident audit log — and issues pinned on real floor plans.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,9 +15,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 35,
-    "name": "SiteLog: an iOS app and its API, built",
-    "panel": "iOS sprint guides",
+    "part": 110,
+    "name": "SiteLog",
+    "panel": "iOS",
     "group": "S6-reports-plans",
     "opensGroup": true
   },
@@ -26,8 +26,8 @@
   ],
   "sections": [
     {
-      "id": "overview",
-      "title": "Overview",
+      "id": "a-overview",
+      "title": "A. Overview",
       "blocks": [
         {
           "type": "html",
@@ -37,8 +37,8 @@
       ]
     },
     {
-      "id": "tasks",
-      "title": "Tasks",
+      "id": "b-tasks",
+      "title": "B. Tasks",
       "blocks": [
         {
           "type": "html",
@@ -48,8 +48,8 @@
       ]
     },
     {
-      "id": "done",
-      "title": "Done",
+      "id": "c-done",
+      "title": "C. Done",
       "blocks": [
         {
           "type": "html",
@@ -59,8 +59,8 @@
       ]
     },
     {
-      "id": "self-check",
-      "title": "Self-check",
+      "id": "d-self-check",
+      "title": "D. Self-check",
       "blocks": [
         {
           "type": "html",
@@ -71,5 +71,5 @@
     }
   ],
   "effectiveDate": "2026-11-02",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-11-26"
 }

@@ -1,0 +1,152 @@
+{
+  "title": "F05 — Capture",
+  "tagline": "a photo is captured, written, hashed and linked to a location — offline, before any upload exists.",
+  "icon": "🛠️",
+  "topic": "sitelog",
+  "tags": [
+    "Jetpack Compose",
+    "Android",
+    "Step by step"
+  ],
+  "readingTime": "3 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 61,
+    "name": "SiteLog",
+    "panel": "Android",
+    "group": "S3-capture-upload"
+  },
+  "intro": [
+    "Sprint S3 · 22h · skeleton guide — full code is added when this feature starts.",
+    "iOS twin: iOS F05."
+  ],
+  "sections": [
+    {
+      "id": "a-overview",
+      "title": "A. Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> a photo is captured, written, hashed and linked to a location — offline, before any upload exists.</li>\n<li><strong>Demo — offline:</strong> airplane mode → project → location → photo with its hash; relaunch shows it.</li>\n<li><strong>Demo — signed in:</strong> the capture row (not the bytes) appears on the second device; bytes come with F06.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-01-field-work/#c-capture-pipeline\">02 Capture pipeline</a>.</li>\n<li><strong>Starts from:</strong> F03 (<code>Capture</code> entity, <code>CaptureRepository</code>) and F04.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#c-contract--capture-dto\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td><code>CaptureDTO</code></td></tr><tr><td><a href=\"#d-domain--record-a-capture\">2</a></td><td>Domain</td><td>1h</td><td>not start</td><td><code>CameraRepository</code>, <code>RecordCaptureUseCase</code></td></tr><tr><td><a href=\"#e-fake-data--camera-and-media-in-memory\">3</a></td><td>Fake data</td><td>2h</td><td>not start</td><td>Real <code>CameraRepositoryImpl</code> over a bundled photo</td></tr><tr><td><a href=\"#f-view-models--wire-the-camera\">4</a></td><td>View models</td><td>3h</td><td>not start</td><td>Camera and review screens</td></tr><tr><td><a href=\"#g-local--camerax-disk-sha-256\">5</a></td><td>Local</td><td>14h</td><td>not start</td><td>CameraX, files, streamed SHA-256, location</td></tr><tr><td><a href=\"#h-backend--shared\">6</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared captures table</td></tr><tr><td><a href=\"#i-sync--captures-join-the-engine\">7</a></td><td>Sync</td><td>1h</td><td>not start</td><td>Insert-only syncable table</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-3306af9cf055-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-3306af9cf055-light.svg\" alt=\"Diagram: C1 Camera → RecordCaptureUseCase → CameraRepositoryImpl → CameraLocalDataSourceImpl, bundled photo → CameraX → MediaLocalDataSourceImpl, memory → filesDir + SHA-256 → CaptureRepositoryImpl (F03) → outbox → F04\" width=\"921\" height=\"324\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: a photo is captured, written, hashed and linked to a location — offline, before any upload exists. Demo — offline: airplane mode → project → location → photo with its hash; relaunch shows it. Demo — signed in: the capture row (not the bytes) appears on the second device; bytes come with F06. Spec: 02 Capture pipeline. Starts from: F03 (Capture entity, CaptureRepository) and F04. Step Layer Hours Status What1 Contract 1h not start CaptureDTO 2 Domain 1h not start CameraRepository, RecordCaptureUseCase 3 Fake data 2h not start Real CameraRepositoryImpl over a bundled photo 4 View models 3h not start Camera and review screens 5 Local 14h not start CameraX, files, streamed SHA-256, location 6 Backend 0h not start Shared captures table 7 Sync 1h not start Insert-only syncable table Diagram: C1 Camera → RecordCaptureUseCase → CameraRepositoryImpl → CameraLocalDataSourceImpl, bundled photo → CameraX → MediaLocalDataSourceImpl, memory → filesDir + SHA-256 → CaptureRepositoryImpl (F03) → outbox → F04"
+        }
+      ]
+    },
+    {
+      "id": "b-target-structure",
+      "title": "B. Target structure",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<div class=\"md-code\"><div class=\"md-code-bar\"><span class=\"md-code-lang\"></span><button type=\"button\" class=\"md-copy\" aria-label=\"Copy code\"><svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg><span class=\"md-copy-label\">Copy</span></button></div><pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" tabindex=\"0\"><code class=\"language-text\"><span class=\"line\"><span>domain/…/repositories/CameraRepository.kt, CaptureSource.kt              # 2</span></span>\n<span class=\"line\"><span>domain/…/usecases/capture/RecordCaptureUseCase.kt                        # 2</span></span>\n<span class=\"line\"><span>data/…/datasources/local/camera/CameraLocalDataSource.kt + Impl          # 3 · 5</span></span>\n<span class=\"line\"><span>data/…/datasources/local/filestorage/MediaLocalDataSource.kt + Impl      # 3 · 5</span></span>\n<span class=\"line\"><span>platformkit/…/camera/CameraController.kt, CaptureSessionControlling.kt   # 5</span></span>\n<span class=\"line\"><span>platformkit/…/location/LocationProviding.kt + FusedLocationProvider.kt   # 5</span></span>\n<span class=\"line\"><span>platformkit/…/permissions/PermissionChecking.kt                          # 5</span></span>\n<span class=\"line\"><span>core/…/crypto/FileHasher.kt                                              # 5</span></span>\n<span class=\"line\"><span>app/…/presentation/capture/camera/, capturereview/                       # 4</span></span></code></pre></div>\n</dd></dl>",
+          "text": "domain/…/repositories/CameraRepository.kt, CaptureSource.kt # 2 domain/…/usecases/capture/RecordCaptureUseCase.kt # 2 data/…/datasources/local/camera/CameraLocalDataSource.kt + Impl # 3 · 5 data/…/datasources/local/filestorage/MediaLocalDataSource.kt + Impl # 3 · 5 platformkit/…/camera/CameraController.kt, CaptureSessionControlling.kt # 5 platformkit/…/location/LocationProviding.kt + FusedLocationProvider.kt # 5 platformkit/…/permissions/PermissionChecking.kt # 5 core/…/crypto/FileHasher.kt # 5 app/…/presentation/capture/camera/, capturereview/ # 4"
+        }
+      ]
+    },
+    {
+      "id": "c-contract--capture-dto",
+      "title": "C. Contract — capture DTO",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Fields per <a href=\"../sitelogandroid-specs-03-backend/#iii-synced-tables\">03-backend §F.III</a>: <code>projectId</code>, <code>sessionId</code>, <code>locationId</code>, <code>kind</code>, <code>sha256</code>, <code>byteSize</code>, <code>capturedAt</code>, <code>timeConfidence</code>, <code>latitude?</code>, <code>longitude?</code>, <code>horizontalAccuracy?</code>, <code>deviceModel</code>, <code>durationSeconds?</code>, <code>deviceReading?</code>, <code>remoteKey?</code>, <code>verificationCode?</code>, <code>excludedFromReport</code>, plus <code>id</code>, <code>rev</code>, <code>clientUpdatedAt</code>, <code>deletedAt</code>.</li>\n<li>The mapper converts the domain names: <code>trustedTime</code> → <code>timeConfidence</code>, <code>durationMs</code> → <code>durationSeconds</code>, <code>isExcludedFromReport</code> → <code>excludedFromReport</code>.</li>\n<li>Extensions from Android: <code>.jpg</code>, <code>.mp4</code>, <code>.m4a</code>.</li>\n</ul>\n</dd></dl>",
+          "text": "Fields per 03-backend §F.III: projectId, sessionId, locationId, kind, sha256, byteSize, capturedAt, timeConfidence, latitude?, longitude?, horizontalAccuracy?, deviceModel, durationSeconds?, deviceReading?, remoteKey?, verificationCode?, excludedFromReport, plus id, rev, clientUpdatedAt, deletedAt. The mapper converts the domain names: trustedTime → timeConfidence, durationMs → durationSeconds, isExcludedFromReport → excludedFromReport. Extensions from Android: .jpg, .mp4, .m4a."
+        }
+      ]
+    },
+    {
+      "id": "d-domain--record-a-capture",
+      "title": "D. Domain — record a capture",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><code>repositories/CameraRepository.kt</code></td><td><code>takePhoto(locationId): Outcome&#x3C;CapturedFile, CaptureError></code>, <code>startVideo</code>, <code>stopVideo</code></td></tr><tr><td><code>usecases/capture/RecordCaptureUseCase.kt</code></td><td>Takes the file, builds the <code>Capture</code> (frozen fields), saves through <code>CaptureRepository</code>; rejects a <code>CLOSED</code> session</td></tr><tr><td><code>entities/capture/CaptureError.kt</code></td><td><code>PermissionDenied</code>, <code>DiskFull</code>, <code>CameraUnavailable</code>, <code>WriteFailed</code></td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "File Holdsrepositories/CameraRepository.kt takePhoto(locationId): Outcome<CapturedFile, CaptureError>, startVideo, stopVideo usecases/capture/RecordCaptureUseCase.kt Takes the file, builds the Capture (frozen fields), saves through CaptureRepository; rejects a CLOSED session entities/capture/CaptureError.kt PermissionDenied, DiskFull, CameraUnavailable, WriteFailed"
+        }
+      ]
+    },
+    {
+      "id": "e-fake-data--camera-and-media-in-memory",
+      "title": "E. Fake data — camera and media in memory",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><code>CameraLocalDataSourceImpl</code> copies a bundled <code>res/raw/sample_photo.jpg</code> instead of opening the camera.</li>\n<li><code>MediaLocalDataSourceImpl</code> keeps bytes in a map and returns a fixed hash.</li>\n<li><strong>Check:</strong> the whole flow runs on the emulator with no camera permission.</li>\n</ul>\n</dd></dl>",
+          "text": "CameraLocalDataSourceImpl copies a bundled res/raw/sample_photo.jpg instead of opening the camera. MediaLocalDataSourceImpl keeps bytes in a map and returns a fixed hash. Check: the whole flow runs on the emulator with no camera permission."
+        }
+      ]
+    },
+    {
+      "id": "f-view-models--wire-the-camera",
+      "title": "F. View models — wire the camera",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Screen</th><th>View model</th><th>Job</th></tr></thead><tbody><tr><td>C1 Camera</td><td><code>CameraViewModel</code></td><td>Mode (photo/video/audio), torch, zoom, flip, thumbnail strip, record timer</td></tr><tr><td>Capture review</td><td><code>CaptureReviewViewModel</code></td><td>Full image, metadata, exclude from report</td></tr></tbody></table></div>\n<ul>\n<li>The preview is a composable in <code>presentation/capture/camera/CameraPreview.kt</code> (<code>AndroidView { PreviewView }</code> or <code>CameraXViewfinder</code>); the view model never touches CameraX: it calls use cases, and the data source binds to the lifecycle passed in from the screen.</li>\n</ul>\n</dd></dl>",
+          "text": "Screen View model JobC1 Camera CameraViewModel Mode (photo/video/audio), torch, zoom, flip, thumbnail strip, record timer Capture review CaptureReviewViewModel Full image, metadata, exclude from report The preview is a composable in presentation/capture/camera/CameraPreview.kt (AndroidView { PreviewView } or CameraXViewfinder); the view model never touches CameraX: it calls use cases, and the data source binds to the lifecycle passed in from the screen."
+        }
+      ]
+    },
+    {
+      "id": "g-local--camerax-disk-sha-256",
+      "title": "G. Local — CameraX, disk, SHA-256",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<h4 id=\"1-overview\">1. Overview</h4>\n<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-new\">New</b></td><td><code>platformkit/camera/CameraController.kt</code></td><td>Binds <code>Preview + ImageCapture + VideoCapture&#x3C;Recorder></code> once to a <code>LifecycleOwner</code>; state machine idle → ready → capturing/recording → finalizing</td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>platformkit/location/FusedLocationProvider.kt</code></td><td><code>getCurrentLocation</code> with a timeout; stale → <code>null</code></td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>core/crypto/FileHasher.kt</code></td><td>Streamed SHA-256, 1 MiB chunks</td></tr><tr><td><b class=\"tag-replace\">Replace</b></td><td><code>CameraLocalDataSourceImpl</code></td><td>Writes to <code>filesDir/media/&#x3C;project>/&#x3C;session>/&#x3C;capture>.jpg</code> through <code>ImageCapture.OutputFileOptions</code></td></tr><tr><td><b class=\"tag-replace\">Replace</b></td><td><code>MediaLocalDataSourceImpl</code></td><td>Hashes the closed file on <code>Dispatchers.IO</code>, returns relative path + size + hash</td></tr><tr><td><b class=\"tag-edit\">Edit</b></td><td><code>AndroidManifest.xml</code></td><td><code>CAMERA</code>, <code>RECORD_AUDIO</code>, <code>ACCESS_FINE_LOCATION</code>; <code>&#x3C;uses-feature android:name=\"android.hardware.camera\" android:required=\"false\"/></code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-bb8f223b6e8e-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-bb8f223b6e8e-light.svg\" alt=\"Diagram\" width=\"1112\" height=\"481\" loading=\"lazy\"></picture></figure>\n</dd></dl>\n<h4 id=\"2-steps\">2. Steps</h4>\n<dl><dd>\n<ol>\n<li>Permissions with <code>rememberLauncherForActivityResult(RequestPermission())</code>, one at a time, only when first needed.</li>\n<li>Check free space (<code>StatFs(filesDir).availableBytes</code>) before video.</li>\n<li>Interruption: on <code>ON_STOP</code> while recording, <code>recording.stop()</code> → finalize → hash → save.</li>\n<li>Rotation: <code>OrientationEventListener</code> sets <code>targetRotation</code> on <code>ImageCapture</code> and <code>VideoCapture</code>.</li>\n<li>Pre-record buffer (<a href=\"../sitelogandroid-specs-01-field-work/#iii-pre-record-buffer\">02.3</a>) is off by default: build it last in this step, after photo and video work.</li>\n</ol>\n</dd></dl>\n</dd></dl>",
+          "text": "1. Overview Action File HoldsNew platformkit/camera/CameraController.kt Binds Preview + ImageCapture + VideoCapture<Recorder> once to a LifecycleOwner; state machine idle → ready → capturing/recording → finalizing New platformkit/location/FusedLocationProvider.kt getCurrentLocation with a timeout; stale → null New core/crypto/FileHasher.kt Streamed SHA-256, 1 MiB chunks Replace CameraLocalDataSourceImpl Writes to filesDir/media/<project>/<session>/<capture>.jpg through ImageCapture.OutputFileOptions Replace MediaLocalDataSourceImpl Hashes the closed file on Dispatchers.IO, returns relative path + size + hash Edit AndroidManifest.xml CAMERA, RECORD_AUDIO, ACCESS_FINE_LOCATION; <uses-feature android:name=\"android.hardware.camera\" android:required=\"false\"/> 2. Steps Permissions with rememberLauncherForActivityResult(RequestPermission()), one at a time, only when first needed. Check free space (StatFs(filesDir).availableBytes) before video. Interruption: on ON_STOP while recording, recording.stop() → finalize → hash → save. Rotation: OrientationEventListener sets targetRotation on ImageCapture and VideoCapture. Pre-record buffer (02.3) is off by default: build it last in this step, after photo and video work. Diagram"
+        }
+      ]
+    },
+    {
+      "id": "h-backend--shared",
+      "title": "H. Backend — shared",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><code>captures</code> table: <a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S3-capture-upload/F05-captures.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F05</a>.</li>\n</ul>\n</dd></dl>",
+          "text": "captures table: site-log-be F05."
+        }
+      ]
+    },
+    {
+      "id": "i-sync--captures-join-the-engine",
+      "title": "I. Sync — captures join the engine",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><code>CaptureLocalDataSourceImpl</code> implements <code>SyncableLocalDataSource</code>; insert-only (no <code>upsert</code> after the first push for frozen fields); added to <code>SyncTablesModule</code>.</li>\n</ul>\n</dd></dl>",
+          "text": "CaptureLocalDataSourceImpl implements SyncableLocalDataSource; insert-only (no upsert after the first push for frozen fields); added to SyncTablesModule."
+        }
+      ]
+    },
+    {
+      "id": "j-tests-after-the-feature-works",
+      "title": "J. Tests (after the feature works)",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><code>FileHasher</code> against known vectors and a 200 MB file vs <code>sha256sum</code></li>\n<li>State machine rejects recording during photo; interruption finalizes once</li>\n<li>Stale GPS → <code>null</code>; <code>CLOSED</code> session rejects</li>\n<li>All without a camera via <code>CaptureSessionControlling</code></li>\n</ul>\n</dd></dl>",
+          "text": "FileHasher against known vectors and a 200 MB file vs sha256sum State machine rejects recording during photo; interruption finalizes once Stale GPS → null; CLOSED session rejects All without a camera via CaptureSessionControlling"
+        }
+      ]
+    },
+    {
+      "id": "k-feature-done",
+      "title": "K. Feature done",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Check</th><th>How</th></tr></thead><tbody><tr><td>Demo</td><td>Airplane mode: photo with hash; relaunch shows it; denied location still captures</td></tr><tr><td>Tests</td><td>Green</td></tr><tr><td>Roadmap</td><td>F05 steps ticked</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Check HowDemo Airplane mode: photo with hash; relaunch shows it; denied location still captures Tests Green Roadmap F05 steps ticked"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}

@@ -3,6 +3,7 @@ import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { DocArticle } from "./DocArticle";
+import { HEADER_SLOTS } from "@/lib/layout/header-slots";
 import type { Lang, Doc, SeriesPage } from "@/lib/docs/doc-model";
 
 function version(lang: Lang): Doc {
@@ -100,72 +101,70 @@ describe("DocArticle", () => {
     const longer: Record<Lang, Doc> = { en: long("en"), vi: long("vi") };
     const store = (value: object) =>
       window.localStorage.setItem("docs-position:guide", JSON.stringify(value));
-    const bar = () => document.body.querySelector('[role="status"]');
+    // The header's slot, where Continue reading is drawn.
+    let slot: HTMLDivElement;
+    beforeEach(() => {
+      slot = document.createElement("div");
+      slot.id = HEADER_SLOTS.end;
+      document.body.appendChild(slot);
+    });
+    afterEach(() => slot.remove());
+    const continueButton = () =>
+      [...slot.querySelectorAll("button")].find((button) => button.textContent === "Continue reading");
 
-    it("offers to go back to the section the reader was in", () => {
-      store({ section: "release", offset: 120, done: false });
+    it("offers no bar at the foot of the window, only the header's button", () => {
+      store({ y: 2400 });
       render(longer);
 
-      expect(bar()?.textContent).toContain("English release");
+      expect(document.body.querySelector('[role="status"]')).toBeNull();
+      expect(continueButton()).toBeDefined();
     });
 
-    it("goes back there when asked, and puts the offer away", () => {
-      const scrollIntoView = vi.fn();
-      Element.prototype.scrollIntoView = scrollIntoView as unknown as Element["scrollIntoView"];
-      store({ section: "release", offset: 120, done: false });
-      const page = render(longer);
-
-      const resume = [...bar()!.querySelectorAll("button")].find((button) => button.textContent === "Continue");
-      act(() => resume!.click());
-
-      expect(scrollIntoView.mock.contexts[0]).toBe(page.querySelector("#release"));
-      expect(bar()).toBeNull();
-    });
-
-    it("puts the offer away when dismissed", () => {
-      store({ section: "release", offset: 0, done: false });
+    it("jumps straight back to the exact coordinate, in one instant move", () => {
+      const scrollTo = vi.fn();
+      window.scrollTo = scrollTo as unknown as typeof window.scrollTo;
+      store({ y: 2400 });
       render(longer);
 
-      act(() => bar()!.querySelector<HTMLButtonElement>('button[aria-label="Dismiss"]')!.click());
+      act(() => continueButton()!.click());
 
-      expect(bar()).toBeNull();
+      expect(scrollTo).toHaveBeenCalledTimes(1);
+      expect(scrollTo.mock.calls[0][0]).toEqual({ top: 2400, behavior: "instant" });
     });
 
-    it("offers nothing for the first section or a guide read to the end", () => {
-      store({ section: "setup", offset: 400, done: false });
+    it("goes back anywhere past the very top, and ignores a position saved by section", () => {
+      store({ y: 40 });
       render(longer);
-      expect(bar()).toBeNull();
+      expect(continueButton()).toBeDefined();
       act(() => root.unmount());
       container.remove();
 
-      store({ section: "release", offset: 0, done: true });
+      store({ y: 0 });
       render(longer);
-      expect(bar()).toBeNull();
+      expect(continueButton()).toBeUndefined();
+      act(() => root.unmount());
+      container.remove();
+
+      store({ section: "release", offset: 120, done: false });
+      render(longer);
+      expect(continueButton()).toBeUndefined();
     });
 
-    it("saves where the reader is as they scroll", () => {
+    it("saves the scroll coordinate as the reader scrolls", () => {
       vi.useFakeTimers();
       try {
-        const page = render(longer);
-        // A long page, not scrolled to its end.
-        Object.defineProperty(document.documentElement, "scrollHeight", { configurable: true, value: 5000 });
-        // "signing" has passed under the header line, 300px ago; "release" has not.
-        page.querySelector<HTMLElement>("#setup")!.getBoundingClientRect = () => ({ top: -900 }) as DOMRect;
-        page.querySelector<HTMLElement>("#signing")!.getBoundingClientRect = () => ({ top: -180 }) as DOMRect;
-        page.querySelector<HTMLElement>("#release")!.getBoundingClientRect = () => ({ top: 700 }) as DOMRect;
+        render(longer);
+        Object.defineProperty(window, "scrollY", { configurable: true, value: 1837.4 });
 
         act(() => {
           window.dispatchEvent(new Event("scroll"));
           vi.advanceTimersByTime(400);
         });
 
-        expect(JSON.parse(window.localStorage.getItem("docs-position:guide")!)).toEqual({
-          section: "signing",
-          offset: 300,
-          done: false,
-        });
+        expect(JSON.parse(window.localStorage.getItem("docs-position:guide")!)).toEqual({ y: 1837 });
       } finally {
         vi.useRealTimers();
+        Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
       }
     });
   });
@@ -236,6 +235,29 @@ describe("DocArticle", () => {
 
       expect(page.querySelector("h2")?.textContent).toBe("1. Product");
     });
+  });
+
+  it("folds the side panel away to a toggle, remembers it, and brings it back", () => {
+    // The site header's slot, which the toggle is drawn into.
+    const slot = document.createElement("div");
+    slot.id = HEADER_SLOTS.end;
+    document.body.appendChild(slot);
+    const page = render();
+    const toggle = () => slot.querySelector<HTMLButtonElement>("button[aria-expanded]")!;
+
+    const aside = () => page.querySelector("aside")!;
+    expect(aside().hasAttribute("data-folded")).toBe(false);
+    act(() => toggle().click());
+    // Folded, the panel stays in the page, faded and out of reach, so it can slide back.
+    expect(aside().hasAttribute("data-folded")).toBe(true);
+    expect(aside().hasAttribute("inert")).toBe(true);
+    expect(toggle().getAttribute("aria-label")).toBe("Show menu");
+    expect(window.localStorage.getItem("docs-side-panel")).toBe("collapsed");
+
+    act(() => toggle().click());
+    expect(aside().hasAttribute("data-folded")).toBe(false);
+    expect(window.localStorage.getItem("docs-side-panel")).toBeNull();
+    slot.remove();
   });
 
   describe("as one page of a series", () => {
@@ -314,7 +336,8 @@ describe("DocArticle", () => {
         const block = page.querySelector("aside [data-panel]")!;
         expect(block.hasAttribute("data-scroll-panel")).toBe(true);
         expect(block.classList.contains("h-[45vh]")).toBe(true);
-        expect(block.querySelector("p")?.textContent).toBe("Sprint guides3/5");
+        // Named for its part, and counted within it: page 2 of the panel's 4.
+        expect(block.querySelector("p")?.textContent).toBe("Sprint guides · Pages2/4");
         // The header offers both panels on a sprint page too, this one marked.
         const buttons = [...page.querySelectorAll("header [data-shortcuts] a")];
         expect(buttons.map((button) => button.getAttribute("aria-current"))).toEqual([null, "true"]);

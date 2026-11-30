@@ -458,7 +458,7 @@
         {
           "type": "steps",
           "items": [
-            "Run the nvm installer (first line below). The latest release on 11 October 2026 is v0.40.8.",
+            "Run the nvm installer (first line below). The latest release on 11/10/2026 is v0.40.8.",
             "Close and reopen the terminal, or run source ~/.bashrc on Ubuntu and source ~/.zshrc on macOS.",
             "Install the LTS release: nvm install --lts. It downloads Node 24 and makes it the default.",
             "Check: node -v prints v24 followed by smaller numbers, and npm -v prints npm's version."
@@ -480,7 +480,7 @@
           "type": "note",
           "tone": "info",
           "body": [
-            "On 11 October 2026 the LTS is Node 24 (Krypton), supported until April 2028. Node 26 is due to become LTS in late October 2026; then run nvm install --lts again.",
+            "On 11/10/2026 the LTS is Node 24 (Krypton), supported until April 2028. Node 26 is due to become LTS in late October 2026; then run nvm install --lts again.",
             "Windows: install Node inside Ubuntu as above, not the Windows build, so two different Nodes never get mixed up."
           ]
         }

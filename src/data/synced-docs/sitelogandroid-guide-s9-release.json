@@ -1,0 +1,75 @@
+{
+  "title": "S9 — UI finish and Google Play",
+  "tagline": "every screen goes from the ~30% skeleton to its Figma frame (Material 3 components, SiteLog tokens), on the logic built in S0–S8; the app is released on Google Play.",
+  "icon": "🛠️",
+  "topic": "sitelog",
+  "tags": [
+    "Jetpack Compose",
+    "Android",
+    "Step by step"
+  ],
+  "readingTime": "1 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 79,
+    "name": "SiteLog",
+    "panel": "Android",
+    "group": "S9-release",
+    "opensGroup": true
+  },
+  "intro": [
+    "Sprint 9 · 2 weeks · 48h · all sprints"
+  ],
+  "sections": [
+    {
+      "id": "a-overview",
+      "title": "A. Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> every screen goes from the ~30% skeleton to its Figma frame (Material 3 components, SiteLog tokens), on the logic built in S0–S8; the app is released on Google Play.</li>\n<li><strong>Demo — offline:</strong> every screen next to its Figma frame, light and dark, small and large phone, font scale 200%, with Continue offline.</li>\n<li><strong>Demo — signed in:</strong> the same on the production backend; the release is rolled out from internal → production.</li>\n<li>Figma board ids (S1–S11) name design boards, not sprints.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F18</td><td>UI finish and Google Play</td><td><a href=\"../sitelogandroid-guide-f18-ui-finish/\">F18-ui-finish.md</a></td><td>48</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-7e735360311f-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-7e735360311f-light.svg\" alt=\"Diagram: components → screens per Figma board → dark theme, states, imagery → accessibility re-check → Google Play production\" width=\"936\" height=\"88\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: every screen goes from the ~30% skeleton to its Figma frame (Material 3 components, SiteLog tokens), on the logic built in S0–S8; the app is released on Google Play. Demo — offline: every screen next to its Figma frame, light and dark, small and large phone, font scale 200%, with Continue offline. Demo — signed in: the same on the production backend; the release is rolled out from internal → production. Figma board ids (S1–S11) name design boards, not sprints. F Feature Guide HoursF18 UI finish and Google Play F18-ui-finish.md 48 Diagram: components → screens per Figma board → dark theme, states, imagery → accessibility re-check → Google Play production"
+        }
+      ]
+    },
+    {
+      "id": "b-tasks",
+      "title": "B. Tasks",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>F18.1</td><td>Components to Figma</td><td>UI</td><td>6</td><td>not start</td></tr><tr><td>F18.2</td><td>Figma S1: access screens</td><td>UI</td><td>3</td><td>not start</td></tr><tr><td>F18.3</td><td>Figma S2–S3: projects, sessions, rooms</td><td>UI</td><td>6</td><td>not start</td></tr><tr><td>F18.4</td><td>Figma S4–S5: camera, capture review, issues</td><td>UI</td><td>6</td><td>not start</td></tr><tr><td>F18.5</td><td>Figma S6–S7: markup, stamp, plans</td><td>UI</td><td>5</td><td>not start</td></tr><tr><td>F18.6</td><td>Figma S8–S9: checklists, reports</td><td>UI</td><td>6</td><td>not start</td></tr><tr><td>F18.7</td><td>Figma S10–S11: sync, diagnostics, settings</td><td>UI</td><td>5</td><td>not start</td></tr><tr><td>F18.8</td><td>Dark theme, empty / error / offline states, imagery</td><td>UI</td><td>5</td><td>not start</td></tr><tr><td>F18.9</td><td>Accessibility re-check, store listing, Data safety, rollout</td><td>Release</td><td>6</td><td>not start</td></tr><tr><td>F18.10</td><td>Optional: Roborazzi screenshots (not counted)</td><td>Tests</td><td>6</td><td>optional</td></tr><tr><td>F18.11</td><td>Shared backend: production already live</td><td>Backend</td><td>0</td><td>not start</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Task Step Layer Hours StatusF18.1 Components to Figma UI 6 not start F18.2 Figma S1: access screens UI 3 not start F18.3 Figma S2–S3: projects, sessions, rooms UI 6 not start F18.4 Figma S4–S5: camera, capture review, issues UI 6 not start F18.5 Figma S6–S7: markup, stamp, plans UI 5 not start F18.6 Figma S8–S9: checklists, reports UI 6 not start F18.7 Figma S10–S11: sync, diagnostics, settings UI 5 not start F18.8 Dark theme, empty / error / offline states, imagery UI 5 not start F18.9 Accessibility re-check, store listing, Data safety, rollout Release 6 not start F18.10 Optional: Roborazzi screenshots (not counted) Tests 6 optional F18.11 Shared backend: production already live Backend 0 not start"
+        }
+      ]
+    },
+    {
+      "id": "c-done",
+      "title": "C. Done",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Every screen matches Figma in light and dark</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Accessibility checks pass on the finished UI (TalkBack, Accessibility Scanner)</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Store listing, Data safety form, content rating and target API checks pass in Play Console</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Release rolled out to production</li>\n</ul>\n</dd></dl>",
+          "text": "Every screen matches Figma in light and dark Accessibility checks pass on the finished UI (TalkBack, Accessibility Scanner) Store listing, Data safety form, content rating and target API checks pass in Play Console Release rolled out to production"
+        }
+      ]
+    },
+    {
+      "id": "d-self-check",
+      "title": "D. Self-check",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>F18 changes how screens look. Which kinds of change would mean a step went too far?</li>\n<li>Which Play Console checks block a release that the code alone cannot fix?</li>\n</ul>\n</dd></dl>",
+          "text": "F18 changes how screens look. Which kinds of change would mean a step went too far? Which Play Console checks block a release that the code alone cannot fix?"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}

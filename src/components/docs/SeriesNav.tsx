@@ -10,7 +10,7 @@ import { AppTextStyles } from "@/lib/design/app-text-styles";
 import { PanelButton } from "@/components/docs/PanelButton";
 import { PanelHeading } from "@/components/shared/PanelHeading";
 import { SlidingMarker } from "@/components/shared/SlidingMarker";
-import { groupHolds, panelStart, seriesPanels, type SeriesItem } from "@/lib/docs/series-tree";
+import { groupHolds, panelPages, panelStart, seriesPanels, type SeriesItem } from "@/lib/docs/series-tree";
 
 /** The few words the series navigation prints, in the language of the guide. */
 const LABELS = {
@@ -19,6 +19,7 @@ const LABELS = {
   next: { en: "Next", vi: "Trang tiếp" },
   of: { en: "of", vi: "/" },
   overview: { en: "Overview", vi: "Tổng quan" },
+  pages: { en: "Pages", vi: "Trang" },
 } satisfies Record<string, Record<Lang, string>>;
 
 /**
@@ -65,7 +66,6 @@ export function SeriesContents({
   lang: Lang;
   variant?: "card" | "sidebar";
 }) {
-  const index = pages.findIndex((page) => page.slug === current);
   const name = seriesName(pages, lang);
   const panels = seriesPanels(pages);
   const sidebar = variant === "sidebar";
@@ -125,11 +125,12 @@ export function SeriesContents({
           sidebar
             ? `relative -ml-px block rounded-r-md border-l-2 border-transparent py-1 pr-2 text-[0.9375rem] leading-6 transition-colors duration-200 ${
                 nested ? "pl-7" : "pl-4"
-              } ${here ? "font-semibold" : "text-muted hover:border-foreground/25 hover:text-foreground"}`
+              } ${here ? "" : "text-muted hover:border-foreground/25 hover:text-foreground"}`
             : `relative block rounded-lg px-3 py-1.5 text-sm transition-colors ${
-                here ? "font-medium" : "text-muted hover:bg-muted-surface hover:text-foreground"
+                here ? "" : "text-muted hover:bg-muted-surface hover:text-foreground"
               }`
         }
+        // Selected by colour only, never weight, so the text keeps its width.
         // The tint and bar are the list's SlidingMarker, which slides here from the last page's link.
         style={here ? { color: AppColors.DOCS } : undefined}
       >
@@ -178,7 +179,7 @@ export function SeriesContents({
               : "rounded-lg px-3 py-1.5 text-sm"
           } ${
             holds
-              ? "font-semibold text-white"
+              ? "text-white"
               : `text-muted hover:text-foreground ${sidebar ? "border-transparent hover:border-foreground/25" : "hover:bg-muted-surface"}`
           }`}
           // The sprint the reader is in is filled with the accent, so it reads
@@ -225,13 +226,17 @@ export function SeriesContents({
     >
       {shown.map((panel) => {
         const position = panels.indexOf(panel);
-        const count = position === countedPanel && (
+        // A named panel counts its own pages, so "1/43" reads as a place in Android, not in the series.
+        const counted = panel.name ? panelPages(panel) : pages;
+        const at = counted.findIndex((page) => page.slug === current);
+        const count = position === countedPanel && at >= 0 && (
           <span className="shrink-0 tabular-nums normal-case tracking-normal">
             {sidebar
-              ? `${index + 1}/${pages.length}`
-              : `${LABELS.page[lang]} ${index + 1} ${LABELS.of[lang]} ${pages.length}`}
+              ? `${at + 1}/${counted.length}`
+              : `${LABELS.page[lang]} ${at + 1} ${LABELS.of[lang]} ${counted.length}`}
           </span>
         );
+        const heading = panel.name ? `${panel.name} · ${LABELS.pages[lang]}` : name;
         const list = (
           <ol className={`relative flex flex-col ${sidebar ? "gap-0.5" : "gap-1"}`}>
             <SlidingMarker
@@ -251,12 +256,13 @@ export function SeriesContents({
               data-panel={panel.name}
               data-scroll-panel
               // A named panel keeps one height whatever is folded; a lone list is capped instead.
-              className={`flex shrink-0 flex-col gap-3 overflow-y-auto border-l border-border-soft [scrollbar-width:thin] ${
+              className={`flex shrink-0 flex-col gap-3 overflow-y-auto rounded-xl border border-border-soft pb-2 [scrollbar-width:thin] ${
                 panel.name ? "h-[45vh]" : "max-h-[40vh]"
               }`}
             >
-              <PanelHeading accent={AppColors.DOCS}>
-                <span>{panel.name ?? name}</span>
+              {/* Same highlight as "On this page" below, so the two blocks read alike. */}
+              <PanelHeading accent={AppColors.DOCS} strong>
+                <span>{heading}</span>
                 {count}
               </PanelHeading>
               {list}
@@ -274,7 +280,7 @@ export function SeriesContents({
               className={`${AppTextStyles.EYEBROW} flex items-baseline justify-between gap-2`}
               style={panel.name ? { color: AppColors.DOCS } : undefined}
             >
-              <span>{panel.name ?? name}</span>
+              <span>{heading}</span>
               {count}
             </p>
             {panel.name ? (

@@ -33,6 +33,12 @@ export class AppColors {
   static readonly CV = "#0ea5e9";
 
   /**
+   * The interview history on the home page. Each interview's own card takes
+   * the company's colour, kept in its JSON like an app's accent.
+   */
+  static readonly INTERVIEWS = "#8b5cf6";
+
+  /**
    * The published brand colour of each tool whose mark the site draws, taken
    * from the maker's own logo — never picked to match the page. A tool whose
    * mark is monochrome (Next.js) has no entry and is drawn in the text colour.

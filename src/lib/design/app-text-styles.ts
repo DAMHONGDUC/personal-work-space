@@ -45,6 +45,8 @@ export class AppTextStyles {
 
   /** The uppercase label above a group: "Jump to a section", a shelf name. */
   static readonly EYEBROW = "text-[0.8125rem] font-medium uppercase tracking-wider text-muted";
+  /** The same label, highlighted: a heading inside a sidebar panel ("Base docs", "On this page"). */
+  static readonly EYEBROW_STRONG = "text-[0.8125rem] font-bold uppercase tracking-wider text-foreground";
   /** A code-like label: an error code, a project's index number. */
   static readonly MONO_LABEL = "font-mono text-sm text-muted";
 

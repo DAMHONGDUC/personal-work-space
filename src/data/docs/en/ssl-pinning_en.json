@@ -425,7 +425,7 @@
                     "One command prints it: openssl s_client -connect api.example.com:443 | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64",
                     "Run it from a network you trust. A pin read over café Wi-Fi may be the attacker's key, and you would be compiling their key into your app.",
                     "The output is pin_A: 44 base64 characters ending in '=', for example sha256/AAAA1111BBBB2222CCCC3333DDDD4444EEEE5555FF=.",
-                    "Where it goes depends on the platform: NSPinnedDomains in Info.plist on iOS, network_security_config.xml on Android, or a CertificatePinner if you use OkHttp.",
+                    "Where it goes depends on the platform: identity pinning (NSPinnedDomains in Info.plist) on iOS, a <pin-set> in the Network Security Configuration (network_security_config.xml) on Android, or a CertificatePinner if you use OkHttp.",
                     "A pin is not a secret — it is the hash of a public key. Publishing it costs nothing, which is why the web once sent pins in an HPKP response header."
                   ]
                 },

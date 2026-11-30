@@ -1,0 +1,131 @@
+{
+  "title": "05 — Team and roles",
+  "tagline": "SiteLog is one company's internal tool: one company, many members, four roles, and projects shared between the members who work on them.",
+  "icon": "📐",
+  "topic": "sitelog",
+  "tags": [
+    "Node.js",
+    "TypeScript",
+    "AWS",
+    "Architecture",
+    "Specs"
+  ],
+  "readingTime": "4 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 10,
+    "name": "SiteLog",
+    "panel": "Backend"
+  },
+  "intro": [
+    "SiteLog is one company's internal tool: one company, many members, four roles, and projects shared between the members who work on them.",
+    "This page is the source for who can see and do what. API shapes: 01-api §M; tables: 02-database; sync scope: 03-sync-uploads-realtime §A."
+  ],
+  "sections": [
+    {
+      "id": "a-model",
+      "title": "A. Model",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-13e327f3a246-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-13e327f3a246-light.svg\" alt=\"Diagram: works on → has → sends → starts (created_by)\" width=\"524\" height=\"307\" loading=\"lazy\"></picture></figure>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Thing</th><th>Meaning</th></tr></thead><tbody><tr><td>Company</td><td>Implicit: the whole deployment is one company, so there is no company table</td></tr><tr><td>Member</td><td>A Firebase user the company let in, with one role</td></tr><tr><td>Project member</td><td>A member added to a project; Admins and Managers see every project without being added</td></tr><tr><td>Invitation</td><td>An email, a role and the projects to join, waiting for that person to sign in</td></tr><tr><td>Issue assignee</td><td>A member (<code>assignee_uid</code>) or, for a subcontractor without the app, a typed name (<code>assignee_name</code>); the apps show the member's photo or initials</td></tr></tbody></table></div>\n<ul>\n<li>Every synced row keeps who made it (<code>created_by</code>, a member uid) and which project it belongs to (<code>project_id</code>); the row belongs to the company, not to the person.</li>\n</ul>\n</dd></dl>",
+          "text": "Thing MeaningCompany Implicit: the whole deployment is one company, so there is no company table Member A Firebase user the company let in, with one role Project member A member added to a project; Admins and Managers see every project without being added Invitation An email, a role and the projects to join, waiting for that person to sign in Issue assignee A member (assignee_uid) or, for a subcontractor without the app, a typed name (assignee_name); the apps show the member's photo or initials Every synced row keeps who made it (created_by, a member uid) and which project it belongs to (project_id); the row belongs to the company, not to the person. Diagram: works on → has → sends → starts (created_by)"
+        }
+      ]
+    },
+    {
+      "id": "b-roles",
+      "title": "B. Roles",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Role</th><th>Who</th><th>In short</th></tr></thead><tbody><tr><td><strong>Admin</strong></td><td>Head of site supervision, IT</td><td>Everything, plus members and roles</td></tr><tr><td><strong>Manager</strong></td><td>Project / site manager</td><td>Runs projects: creates them, sets up rooms and plans, closes issues, signs reports</td></tr><tr><td><strong>Inspector</strong></td><td>Site supervisor in the field</td><td>Walks the site: sessions, photos, issues, checklists, re-checks, reports</td></tr><tr><td><strong>Viewer</strong></td><td>Client representative, subcontractor lead</td><td>Reads the projects they are added to: photos, issues, plans, reports</td></tr></tbody></table></div>\n<ul>\n<li>A member has exactly one role, set by an Admin. There is always at least one Admin.</li>\n</ul>\n</dd></dl>",
+          "text": "Role Who In shortAdmin Head of site supervision, IT Everything, plus members and roles Manager Project / site manager Runs projects: creates them, sets up rooms and plans, closes issues, signs reports Inspector Site supervisor in the field Walks the site: sessions, photos, issues, checklists, re-checks, reports Viewer Client representative, subcontractor lead Reads the projects they are added to: photos, issues, plans, reports A member has exactly one role, set by an Admin. There is always at least one Admin."
+        }
+      ]
+    },
+    {
+      "id": "c-permissions",
+      "title": "C. Permissions",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th align=\"center\">Admin</th><th align=\"center\">Manager</th><th align=\"center\">Inspector</th><th align=\"center\">Viewer</th></tr></thead><tbody><tr><td>See projects</td><td align=\"center\">All</td><td align=\"center\">All</td><td align=\"center\">Added to</td><td align=\"center\">Added to</td></tr><tr><td>Create, edit, archive a project</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">–</td><td align=\"center\">–</td></tr><tr><td>Delete a project</td><td align=\"center\">✓</td><td align=\"center\">–</td><td align=\"center\">–</td><td align=\"center\">–</td></tr><tr><td>Add or remove project members</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">–</td><td align=\"center\">–</td></tr><tr><td>Edit rooms (locations), bulk generate</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">–</td><td align=\"center\">–</td></tr><tr><td>Upload, rename, remove plans</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">–</td><td align=\"center\">–</td></tr><tr><td>Start and end a session, capture, measure</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">–</td></tr><tr><td>Log an issue, mark up, pin on a plan</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">–</td></tr><tr><td>Re-check an issue, close it</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">–</td></tr><tr><td>Delete an issue or a capture</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">Own, same day</td><td align=\"center\">–</td></tr><tr><td>Run a checklist</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">–</td></tr><tr><td>Edit checklist templates</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">–</td><td align=\"center\">–</td></tr><tr><td>Make a report, sign it</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">–</td></tr><tr><td>Read photos, issues, plans, reports</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">✓</td></tr><tr><td>Edit report branding</td><td align=\"center\">✓</td><td align=\"center\">✓</td><td align=\"center\">–</td><td align=\"center\">–</td></tr><tr><td>Invite members, change roles, remove members</td><td align=\"center\">✓</td><td align=\"center\">–</td><td align=\"center\">–</td><td align=\"center\">–</td></tr></tbody></table></div>\n<ul>\n<li>The server enforces every row of this table; the apps hide what a role cannot do, but never rely on that.</li>\n<li>\"Own, same day\": the Inspector who created the row (<code>created_by</code>), before 23:59 of the day it was made (site time zone); after that only Managers delete, so evidence stays.</li>\n</ul>\n</dd></dl>",
+          "text": "Action Admin Manager Inspector ViewerSee projects All All Added to Added to Create, edit, archive a project ✓ ✓ – – Delete a project ✓ – – – Add or remove project members ✓ ✓ – – Edit rooms (locations), bulk generate ✓ ✓ – – Upload, rename, remove plans ✓ ✓ – – Start and end a session, capture, measure ✓ ✓ ✓ – Log an issue, mark up, pin on a plan ✓ ✓ ✓ – Re-check an issue, close it ✓ ✓ ✓ – Delete an issue or a capture ✓ ✓ Own, same day – Run a checklist ✓ ✓ ✓ – Edit checklist templates ✓ ✓ – – Make a report, sign it ✓ ✓ ✓ – Read photos, issues, plans, reports ✓ ✓ ✓ ✓ Edit report branding ✓ ✓ – – Invite members, change roles, remove members ✓ – – – The server enforces every row of this table; the apps hide what a role cannot do, but never rely on that. \"Own, same day\": the Inspector who created the row (created_by), before 23:59 of the day it was made (site time zone); after that only Managers delete, so evidence stays."
+        }
+      ]
+    },
+    {
+      "id": "d-project-access",
+      "title": "D. Project access",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Role</th><th>Projects reachable</th></tr></thead><tbody><tr><td>Admin, Manager</td><td>Every project of the company</td></tr><tr><td>Inspector, Viewer</td><td>Rows in <code>project_members</code> for their uid</td></tr></tbody></table></div>\n<ul>\n<li><code>reachable(uid)</code> is the one function every route, the sync pull, the upload signer, the WebSocket and push use. Nothing else decides access.</li>\n</ul>\n</dd></dl>",
+          "text": "Role Projects reachableAdmin, Manager Every project of the company Inspector, Viewer Rows in project_members for their uid reachable(uid) is the one function every route, the sync pull, the upload signer, the WebSocket and push use. Nothing else decides access."
+        }
+      ]
+    },
+    {
+      "id": "e-invitations-and-sign-in",
+      "title": "E. Invitations and sign-in",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-b713a26fe63b-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-b713a26fe63b-light.svg\" alt=\"Diagram\" width=\"1183\" height=\"511\" loading=\"lazy\"></picture></figure>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Rule</th><th>Detail</th></tr></thead><tbody><tr><td>Who may sign in</td><td>Only members and people holding a valid invite; anyone else gets <code>403 not_invited</code></td></tr><tr><td>First Admin</td><td>Created once at setup: <code>npm run seed:admin -- &#x3C;email></code> on the server, never through the app</td></tr><tr><td>Invite link</td><td>Single use, 7 days, token stored only as a SHA-256 hash; the email must match the signed-in account's email</td></tr><tr><td>Preview</td><td><code>GET /invitations/preview/:token</code> shows who invited, the role and the projects before sign-in (T5); masked email, rate limited, never consumes the invite</td></tr><tr><td>Resend, cancel</td><td>Admin: <code>POST /invitations/:id/resend</code> makes a new token and voids the old one; <code>DELETE /invitations/:id</code> cancels</td></tr><tr><td>Change a member</td><td>Admin: <code>PATCH /members/:uid</code> with a role and / or project ids (T3); Admins and Managers also set a project's people with <code>PUT /projects/:id/members</code> (T4)</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Rule DetailWho may sign in Only members and people holding a valid invite; anyone else gets 403 not_invited First Admin Created once at setup: npm run seed:admin -- <email> on the server, never through the app Invite link Single use, 7 days, token stored only as a SHA-256 hash; the email must match the signed-in account's email Preview GET /invitations/preview/:token shows who invited, the role and the projects before sign-in (T5); masked email, rate limited, never consumes the invite Resend, cancel Admin: POST /invitations/:id/resend makes a new token and voids the old one; DELETE /invitations/:id cancels Change a member Admin: PATCH /members/:uid with a role and / or project ids (T3); Admins and Managers also set a project's people with PUT /projects/:id/members (T4) Diagram"
+        }
+      ]
+    },
+    {
+      "id": "f-sync-with-shared-projects",
+      "title": "F. Sync with shared projects",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Before (one user)</th><th>Now (one company)</th></tr></thead><tbody><tr><td>A rev counter per user</td><td>One company counter (<code>sync_counter</code>, one row); every write still takes the next rev under a row lock</td></tr><tr><td>Pull: rows with <code>uid = me</code></td><td>Pull: rows with <code>project_id in reachable(me)</code> and <code>rev > since</code></td></tr><tr><td>Rows point only at the same user's rows</td><td>Rows point only at rows of the same project</td></tr><tr><td>Push: any row of mine</td><td>Push: each mutation is checked against §C; a refused one is <code>rejected</code> with reason <code>forbidden:&#x3C;action></code></td></tr></tbody></table></div>\n<ul>\n<li>Phrases stay personal: <code>phrases</code> keep <code>uid</code> and sync only to their owner.</li>\n<li>Report branding becomes company-wide: one row, edited by Admins and Managers.</li>\n<li>When a member is added to a project, removed from it, or changes role, the server sets <code>members.resync_required</code>; their next pull answers <code>resyncRequired</code> and the app rebuilds its store from <code>0</code>. Rows of a project they lost are wiped from the device.</li>\n</ul>\n</dd></dl>",
+          "text": "Before (one user) Now (one company)A rev counter per user One company counter (sync_counter, one row); every write still takes the next rev under a row lock Pull: rows with uid = me Pull: rows with project_id in reachable(me) and rev > since Rows point only at the same user's rows Rows point only at rows of the same project Push: any row of mine Push: each mutation is checked against §C; a refused one is rejected with reason forbidden:<action> Phrases stay personal: phrases keep uid and sync only to their owner. Report branding becomes company-wide: one row, edited by Admins and Managers. When a member is added to a project, removed from it, or changes role, the server sets members.resync_required; their next pull answers resyncRequired and the app rebuilds its store from 0. Rows of a project they lost are wiped from the device."
+        }
+      ]
+    },
+    {
+      "id": "g-files",
+      "title": "G. Files",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>File</th><th>Key (was <code>{uid}/…</code>)</th></tr></thead><tbody><tr><td>Capture</td><td><code>projects/{projectId}/{sessionId}/{captureId}.{ext}</code></td></tr><tr><td>Plan sheet</td><td><code>projects/{projectId}/plans/{sheetId}.{ext}</code></td></tr><tr><td>Branding logo</td><td><code>company/branding/{logoId}.{png·jpg}</code></td></tr></tbody></table></div>\n<ul>\n<li>Begin upload: the caller must be allowed to write that project (§C). Media URLs: the caller must reach the project. Otherwise <code>403 forbidden</code>.</li>\n</ul>\n</dd></dl>",
+          "text": "File Key (was {uid}/…)Capture projects/{projectId}/{sessionId}/{captureId}.{ext} Plan sheet projects/{projectId}/plans/{sheetId}.{ext} Branding logo company/branding/{logoId}.{png·jpg} Begin upload: the caller must be allowed to write that project (§C). Media URLs: the caller must reach the project. Otherwise 403 forbidden."
+        }
+      ]
+    },
+    {
+      "id": "h-removing-a-member-deleting-an-account",
+      "title": "H. Removing a member, deleting an account",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Event</th><th>What happens</th></tr></thead><tbody><tr><td>Admin removes a member</td><td>Firebase tokens revoked, devices deleted, project memberships removed; everything they made stays, shown as made by \"former member\"</td></tr><tr><td>A member deletes their account (App Store / Google Play rule)</td><td>Same as above, plus the Firebase user and their phrases are deleted; company records stay, because they are the company's evidence</td></tr><tr><td>The last Admin</td><td>Cannot be removed, demoted or deleted (<code>409 last_admin</code>)</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Event What happensAdmin removes a member Firebase tokens revoked, devices deleted, project memberships removed; everything they made stays, shown as made by \"former member\" A member deletes their account (App Store / Google Play rule) Same as above, plus the Firebase user and their phrases are deleted; company records stay, because they are the company's evidence The last Admin Cannot be removed, demoted or deleted (409 last_admin)"
+        }
+      ]
+    },
+    {
+      "id": "i-audit",
+      "title": "I. Audit",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><code>member_events</code> records every invite, accept, role change, project add / remove and removal: who, whom, what, when. Admins read it in the app (Team → Activity, T9) through <code>GET /member-events</code>, newest first, 50 a page; it is never edited or deleted.</li>\n</ul>\n</dd></dl>",
+          "text": "member_events records every invite, accept, role change, project add / remove and removal: who, whom, what, when. Admins read it in the app (Team → Activity, T9) through GET /member-events, newest first, 50 a page; it is never edited or deleted."
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}

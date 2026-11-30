@@ -2,7 +2,7 @@
   "title": "S1 — Auth and projects",
   "tagline": "the backend knows the caller; the project tables exist for F04.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 52,
-    "name": "SiteLog: an iOS app and its API, built",
-    "panel": "BE sprint guides",
+    "part": 17,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S1-auth-projects",
     "opensGroup": true
   },
@@ -27,8 +27,8 @@
   ],
   "sections": [
     {
-      "id": "overview",
-      "title": "Overview",
+      "id": "a-overview",
+      "title": "A. Overview",
       "blocks": [
         {
           "type": "html",
@@ -38,19 +38,19 @@
       ]
     },
     {
-      "id": "tasks",
-      "title": "Tasks",
+      "id": "b-tasks",
+      "title": "B. Tasks",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>What</th><th>Guide</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>F02.1</td><td><code>requireUser</code></td><td><a href=\"../sitelogbe-guide-f02-auth/#1-token-check\">F02 §1</a></td><td>1</td><td>not start</td></tr><tr><td>F02.2</td><td>S3 storage</td><td><a href=\"../sitelogbe-guide-f02-auth/#2-s3-storage\">F02 §2</a></td><td>1</td><td>not start</td></tr><tr><td>F02.3</td><td><code>DELETE /account</code></td><td><a href=\"../sitelogbe-guide-f02-auth/#3-account-deletion\">F02 §3</a></td><td>1</td><td>not start</td></tr><tr><td>F02.4</td><td>Real Firebase, token script, tests</td><td><a href=\"../sitelogbe-guide-f02-auth/#4-run-it-with-real-firebase\">F02 §4</a></td><td>1</td><td>not start</td></tr><tr><td>F03.1</td><td><code>0001_projects.sql</code></td><td><a href=\"../sitelogbe-guide-f03-projects/#1-migration\">F03 §1</a></td><td>2</td><td>not start</td></tr><tr><td>F03.2</td><td>Registry entries, tests</td><td><a href=\"../sitelogbe-guide-f03-projects/#2-registry\">F03 §2</a></td><td>1</td><td>not start</td></tr></tbody></table></div>\n</dd></dl>",
-          "text": "Task What Guide Hours StatusF02.1 requireUser F02 §1 1 not start F02.2 S3 storage F02 §2 1 not start F02.3 DELETE /account F02 §3 1 not start F02.4 Real Firebase, token script, tests F02 §4 1 not start F03.1 0001_projects.sql F03 §1 2 not start F03.2 Registry entries, tests F03 §2 1 not start"
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>What</th><th>Guide</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>F02.1</td><td><code>requireUser</code></td><td><a href=\"../sitelogbe-guide-f02-auth/#b-token-check\">F02 §B</a></td><td>1</td><td>not start</td></tr><tr><td>F02.2</td><td>S3 storage</td><td><a href=\"../sitelogbe-guide-f02-auth/#c-s3-storage\">F02 §C</a></td><td>1</td><td>not start</td></tr><tr><td>F02.3</td><td><code>DELETE /account</code></td><td><a href=\"../sitelogbe-guide-f02-auth/#d-account-deletion\">F02 §D</a></td><td>1</td><td>not start</td></tr><tr><td>F02.4</td><td>Real Firebase, token script, tests</td><td><a href=\"../sitelogbe-guide-f02-auth/#e-run-it-with-real-firebase\">F02 §E</a></td><td>1</td><td>not start</td></tr><tr><td>F03.1</td><td><code>0001_projects.sql</code></td><td><a href=\"../sitelogbe-guide-f03-projects/#b-migration\">F03 §B</a></td><td>2</td><td>not start</td></tr><tr><td>F03.2</td><td>Registry entries, tests</td><td><a href=\"../sitelogbe-guide-f03-projects/#c-registry\">F03 §C</a></td><td>1</td><td>not start</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Task What Guide Hours StatusF02.1 requireUser F02 §B 1 not start F02.2 S3 storage F02 §C 1 not start F02.3 DELETE /account F02 §D 1 not start F02.4 Real Firebase, token script, tests F02 §E 1 not start F03.1 0001_projects.sql F03 §B 2 not start F03.2 Registry entries, tests F03 §C 1 not start"
         }
       ]
     },
     {
-      "id": "done",
-      "title": "Done",
+      "id": "c-done",
+      "title": "C. Done",
       "blocks": [
         {
           "type": "html",
@@ -60,8 +60,8 @@
       ]
     },
     {
-      "id": "self-check",
-      "title": "Self-check",
+      "id": "d-self-check",
+      "title": "D. Self-check",
       "blocks": [
         {
           "type": "html",
@@ -72,5 +72,5 @@
     }
   ],
   "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-11-26"
 }

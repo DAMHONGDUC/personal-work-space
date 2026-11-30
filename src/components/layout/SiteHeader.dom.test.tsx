@@ -92,6 +92,16 @@ describe("SiteHeader", () => {
     expect(brand?.getAttribute("href")).toBe(routes.home);
   });
 
+  it("drops the publisher's name on a guide's page, keeping the slots for its title and controls", () => {
+    location.path = `${routes.doc("sitelog")}/`;
+    const header = render();
+
+    expect(header.textContent).not.toContain("Acme");
+    expect(header.querySelector("#site-header-start")).not.toBeNull();
+    expect(header.querySelector("#site-header-end")).not.toBeNull();
+    expect(header.querySelector('nav a[href="/"]')).not.toBeNull();
+  });
+
   it("keeps the publisher's name on the portfolio, never linking home", () => {
     // The portfolio stands on its own: no link in its header leads out of it.
     location.path = `${routes.portfolio}/`;

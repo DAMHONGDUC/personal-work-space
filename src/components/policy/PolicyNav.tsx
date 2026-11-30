@@ -27,10 +27,13 @@ export function PolicyNav({
   items,
   accent,
   numbered = true,
+  animated = false,
 }: {
   items: NavItem[];
   accent: string;
   numbered?: boolean;
+  /** The entries slide in one after another when the list mounts (a guide's page opening). */
+  animated?: boolean;
 }) {
   const reached = useActiveSection(items.map((item) => item.id));
   const [clicked, setClicked] = useState<string | null>(null);
@@ -43,7 +46,11 @@ export function PolicyNav({
         const isActive = item.id === active;
 
         return (
-          <li key={item.id}>
+          <li
+            key={item.id}
+            className={animated ? "toc-item-in" : undefined}
+            style={animated ? ({ "--toc-index": index } as React.CSSProperties) : undefined}
+          >
             <a
               href={`#${item.id}`}
               onClick={(event) => {
@@ -57,7 +64,8 @@ export function PolicyNav({
               }}
               aria-current={isActive ? "location" : undefined}
               className={`relative -ml-px flex gap-1 rounded-r-md border-l-2 border-transparent py-1 pr-2 pl-4 text-sm leading-6 transition-colors ${
-                isActive ? "font-semibold" : "text-muted hover:border-foreground/25 hover:text-foreground"
+                // Selected by colour only, never weight, so the text keeps its width.
+                isActive ? "" : "text-muted hover:border-foreground/25 hover:text-foreground"
               }`}
               style={isActive ? { color: accent } : undefined}
             >

@@ -1,0 +1,152 @@
+{
+  "title": "F12 — Checklists",
+  "tagline": "pick a template, answer one tap per item, and every Fail opens one prefilled issue.",
+  "icon": "🛠️",
+  "topic": "sitelog",
+  "tags": [
+    "Jetpack Compose",
+    "Android",
+    "Step by step"
+  ],
+  "readingTime": "2 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 72,
+    "name": "SiteLog",
+    "panel": "Android",
+    "group": "S7-checklists-devices-diagnostics"
+  },
+  "intro": [
+    "Sprint S7 · 12h · skeleton guide — full code is added when this feature starts.",
+    "iOS twin: iOS F12."
+  ],
+  "sections": [
+    {
+      "id": "a-overview",
+      "title": "A. Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> pick a template, answer one tap per item, and every Fail opens one prefilled issue.</li>\n<li><strong>Demo — offline:</strong> “Finishing handover” in a room → “14 of 22” → a Fail creates one issue → done sentence.</li>\n<li><strong>Demo — signed in:</strong> the run and its results appear on the second device.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-01-field-work/#h-checklist-templates\">13</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#c-contract--checklist-dtos\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td>Template, item, run, result DTOs</td></tr><tr><td><a href=\"#d-domain--checklist-types\">2</a></td><td>Domain</td><td>1h</td><td>not start</td><td>Types; <code>AnswerItemUseCase</code> (Fail → issue)</td></tr><tr><td><a href=\"#e-fake-data--data-sources-in-memory\">3</a></td><td>Fake data</td><td>1h</td><td>not start</td><td>Real <code>ChecklistRepositoryImpl</code></td></tr><tr><td><a href=\"#f-view-models--the-checklists-screens\">4</a></td><td>View models</td><td>4h</td><td>not start</td><td>Picker, run, done</td></tr><tr><td><a href=\"#g-local--templates-and-results\">5</a></td><td>Local</td><td>4h</td><td>not start</td><td>Built-ins seeded in Room; results</td></tr><tr><td><a href=\"#h-backend--shared\">6</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared checklist tables</td></tr><tr><td><a href=\"#i-sync--checklists-join-the-engine\">7</a></td><td>Sync</td><td>1h</td><td>not start</td><td>Four tables syncable</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-4608441070e0-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-4608441070e0-light.svg\" alt=\"Diagram: K1 picker → K2 run → K4 done → Fail → AnswerItemUseCase → LogIssueUseCase (F08) → ChecklistRepositoryImpl → Checklist…LocalDataSourceImpl\" width=\"1233\" height=\"202\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: pick a template, answer one tap per item, and every Fail opens one prefilled issue. Demo — offline: “Finishing handover” in a room → “14 of 22” → a Fail creates one issue → done sentence. Demo — signed in: the run and its results appear on the second device. Spec: 13. Step Layer Hours Status What1 Contract 1h not start Template, item, run, result DTOs 2 Domain 1h not start Types; AnswerItemUseCase (Fail → issue) 3 Fake data 1h not start Real ChecklistRepositoryImpl 4 View models 4h not start Picker, run, done 5 Local 4h not start Built-ins seeded in Room; results 6 Backend 0h not start Shared checklist tables 7 Sync 1h not start Four tables syncable Diagram: K1 picker → K2 run → K4 done → Fail → AnswerItemUseCase → LogIssueUseCase (F08) → ChecklistRepositoryImpl → Checklist…LocalDataSourceImpl"
+        }
+      ]
+    },
+    {
+      "id": "b-target-structure",
+      "title": "B. Target structure",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<div class=\"md-code\"><div class=\"md-code-bar\"><span class=\"md-code-lang\"></span><button type=\"button\" class=\"md-copy\" aria-label=\"Copy code\"><svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg><span class=\"md-copy-label\">Copy</span></button></div><pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" tabindex=\"0\"><code class=\"language-text\"><span class=\"line\"><span>domain/…/entities/checklists/  usecases/checklists/  AnswerItemUseCase, StartRunUseCase, ForkTemplateUseCase, ImportTemplateUseCase</span></span>\n<span class=\"line\"><span>data/…/datasources/local/persistence/ChecklistTemplateLocalDataSource.kt + Impl, ChecklistRunLocalDataSource.kt + Impl</span></span>\n<span class=\"line\"><span>app/src/main/assets/checklists/builtin-*.json                 # built-in templates (same JSON as iOS)</span></span>\n<span class=\"line\"><span>app/…/presentation/checklists/ picker/ run/ done/ templateeditor/</span></span></code></pre></div>\n</dd></dl>",
+          "text": "domain/…/entities/checklists/ usecases/checklists/ AnswerItemUseCase, StartRunUseCase, ForkTemplateUseCase, ImportTemplateUseCase data/…/datasources/local/persistence/ChecklistTemplateLocalDataSource.kt + Impl, ChecklistRunLocalDataSource.kt + Impl app/src/main/assets/checklists/builtin-*.json # built-in templates (same JSON as iOS) app/…/presentation/checklists/ picker/ run/ done/ templateeditor/"
+        }
+      ]
+    },
+    {
+      "id": "c-contract--checklist-dtos",
+      "title": "C. Contract — checklist DTOs",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Four tables per <a href=\"../sitelogandroid-specs-03-backend/#iii-synced-tables\">03-backend §F.III</a>; one live result per <code>(runId, templateItemId)</code>.</li>\n</ul>\n</dd></dl>",
+          "text": "Four tables per 03-backend §F.III; one live result per (runId, templateItemId)."
+        }
+      ]
+    },
+    {
+      "id": "d-domain--checklist-types",
+      "title": "D. Domain — checklist types",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><code>AnswerItemUseCase</code>: Pass/Fail/N/A; Fail creates one issue (item text, default severity) through <code>LogIssueUseCase</code>; Fail → Pass resolves that issue.</li>\n</ul>\n</dd></dl>",
+          "text": "AnswerItemUseCase: Pass/Fail/N/A; Fail creates one issue (item text, default severity) through LogIssueUseCase; Fail → Pass resolves that issue."
+        }
+      ]
+    },
+    {
+      "id": "e-fake-data--data-sources-in-memory",
+      "title": "E. Fake data — data sources in memory",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Built-in templates loaded from the bundled JSON into memory.</li>\n</ul>\n</dd></dl>",
+          "text": "Built-in templates loaded from the bundled JSON into memory."
+        }
+      ]
+    },
+    {
+      "id": "f-view-models--the-checklists-screens",
+      "title": "F. View models — the checklists screens",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Screen</th><th>Job</th></tr></thead><tbody><tr><td>K1 Picker</td><td>Recent first, then built-ins; applies-to filter</td></tr><tr><td>K2 Run</td><td>One row per item with segmented <code>[✓ Pass] [✕ Fail] [– N/A]</code>; progress “14/22” in the top bar; Fail opens camera if required, then the issue sheet</td></tr><tr><td>K4 Done</td><td>A sentence summary; finish only at 100% answered</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Screen JobK1 Picker Recent first, then built-ins; applies-to filter K2 Run One row per item with segmented [✓ Pass] [✕ Fail] [– N/A]; progress “14/22” in the top bar; Fail opens camera if required, then the issue sheet K4 Done A sentence summary; finish only at 100% answered"
+        }
+      ]
+    },
+    {
+      "id": "g-local--templates-and-results",
+      "title": "G. Local — templates and results",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Room tables from <a href=\"../sitelogandroid-specs-01-field-work/#h-checklist-templates\">13</a>; built-ins copied from <code>assets/</code> on first database open (a <code>RoomDatabase.Callback</code>), flagged <code>isBuiltIn</code>; editing a built-in forks a copy.</li>\n</ul>\n</dd></dl>",
+          "text": "Room tables from 13; built-ins copied from assets/ on first database open (a RoomDatabase.Callback), flagged isBuiltIn; editing a built-in forks a copy."
+        }
+      ]
+    },
+    {
+      "id": "h-backend--shared",
+      "title": "H. Backend — shared",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S7-checklists/F12-checklists.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F12</a>.</li>\n</ul>\n</dd></dl>",
+          "text": "site-log-be F12."
+        }
+      ]
+    },
+    {
+      "id": "i-sync--checklists-join-the-engine",
+      "title": "I. Sync — checklists join the engine",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Four data sources implement <code>SyncableLocalDataSource</code>, in dependency order.</li>\n</ul>\n</dd></dl>",
+          "text": "Four data sources implement SyncableLocalDataSource, in dependency order."
+        }
+      ]
+    },
+    {
+      "id": "j-tests-after-the-feature-works",
+      "title": "J. Tests (after the feature works)",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Fail creates one issue with item text and severity; Fail → Pass resolves it</li>\n<li>Template edit does not alter runs; completion percentage</li>\n<li>JSON import validation; built-ins fork on edit</li>\n</ul>\n</dd></dl>",
+          "text": "Fail creates one issue with item text and severity; Fail → Pass resolves it Template edit does not alter runs; completion percentage JSON import validation; built-ins fork on edit"
+        }
+      ]
+    },
+    {
+      "id": "k-feature-done",
+      "title": "K. Feature done",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Check</th><th>How</th></tr></thead><tbody><tr><td>Demo</td><td>22-item run offline, two fails → two issues; kill mid-run resumes</td></tr><tr><td>Roadmap</td><td>F12 steps ticked</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Check HowDemo 22-item run offline, two fails → two issues; kill mid-run resumes Roadmap F12 steps ticked"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}

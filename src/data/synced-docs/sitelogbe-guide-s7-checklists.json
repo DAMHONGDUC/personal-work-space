@@ -2,7 +2,7 @@
   "title": "S7 — Checklists · TestFlight #2",
   "tagline": "checklists sync; every table of the app is now on the server. F13 DeviceLink and F14 Diagnostics have no backend work.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 68,
-    "name": "SiteLog: an iOS app and its API, built",
-    "panel": "BE sprint guides",
+    "part": 33,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S7-checklists",
     "opensGroup": true
   },
@@ -27,8 +27,8 @@
   ],
   "sections": [
     {
-      "id": "overview",
-      "title": "Overview",
+      "id": "a-overview",
+      "title": "A. Overview",
       "blocks": [
         {
           "type": "html",
@@ -38,8 +38,8 @@
       ]
     },
     {
-      "id": "tasks",
-      "title": "Tasks",
+      "id": "b-tasks",
+      "title": "B. Tasks",
       "blocks": [
         {
           "type": "html",
@@ -49,8 +49,8 @@
       ]
     },
     {
-      "id": "done",
-      "title": "Done",
+      "id": "c-done",
+      "title": "C. Done",
       "blocks": [
         {
           "type": "html",
@@ -60,8 +60,8 @@
       ]
     },
     {
-      "id": "self-check",
-      "title": "Self-check",
+      "id": "d-self-check",
+      "title": "D. Self-check",
       "blocks": [
         {
           "type": "html",
@@ -72,5 +72,5 @@
     }
   ],
   "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-11-26"
 }

@@ -1,0 +1,152 @@
+{
+  "title": "F11 — Floor plans and pins",
+  "tagline": "import PDF or image plans, view them tiled, pin each issue at one 0…1 point.",
+  "icon": "🛠️",
+  "topic": "sitelog",
+  "tags": [
+    "Jetpack Compose",
+    "Android",
+    "Step by step"
+  ],
+  "readingTime": "2 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 70,
+    "name": "SiteLog",
+    "panel": "Android",
+    "group": "S6-reports-plans"
+  },
+  "intro": [
+    "Sprint S6 · 19h · skeleton guide — full code is added when this feature starts.",
+    "iOS twin: iOS F11."
+  ],
+  "sections": [
+    {
+      "id": "a-overview",
+      "title": "A. Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> import PDF or image plans, view them tiled, pin each issue at one 0…1 point.</li>\n<li><strong>Demo — offline:</strong> import a real PDF plan from Files, long-press to pin issues; pins survive relaunch.</li>\n<li><strong>Demo — signed in:</strong> the sheet and its pins appear on the second device; the plan file uploads through F06.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-01-field-work/#f-floor-plans-and-issue-pins\">11</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#c-contract--plan-sheet-dto\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td><code>PlanSheetDTO</code>, plan file key</td></tr><tr><td><a href=\"#d-domain--plan-types-and-pins\">2</a></td><td>Domain</td><td>1h</td><td>not start</td><td><code>PlanSheet</code>, <code>Pin</code>, import / pin / move use cases</td></tr><tr><td><a href=\"#e-fake-data--data-sources-in-memory\">3</a></td><td>Fake data</td><td>1h</td><td>not start</td><td>Real <code>PlanRepositoryImpl</code></td></tr><tr><td><a href=\"#f-view-models--the-plans-screens\">4</a></td><td>View models</td><td>5h</td><td>not start</td><td>List, viewer, pin preview, import</td></tr><tr><td><a href=\"#g-local--import-tiles-pins\">5</a></td><td>Local</td><td>9h</td><td>not start</td><td>SAF import, hashed files, <code>PdfRenderer</code> tiles, pins</td></tr><tr><td><a href=\"#h-backend--shared\">6</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared plan sheets table</td></tr><tr><td><a href=\"#i-sync--plan-sheets-and-plan-files\">7</a></td><td>Sync</td><td>2h</td><td>not start</td><td>Sheets syncable; files through the upload queue</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-012fbfc99a5f-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-012fbfc99a5f-light.svg\" alt=\"Diagram: M3–M5, import → Plan use cases → PlanRepositoryImpl → PlanSheetLocalDataSourceImpl → PlanFileLocalDataSourceImpl, bundled PDF → hashed files → IssueLocalDataSourceImpl (F08), pin columns\" width=\"862\" height=\"312\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: import PDF or image plans, view them tiled, pin each issue at one 0…1 point. Demo — offline: import a real PDF plan from Files, long-press to pin issues; pins survive relaunch. Demo — signed in: the sheet and its pins appear on the second device; the plan file uploads through F06. Spec: 11. Step Layer Hours Status What1 Contract 1h not start PlanSheetDTO, plan file key 2 Domain 1h not start PlanSheet, Pin, import / pin / move use cases 3 Fake data 1h not start Real PlanRepositoryImpl 4 View models 5h not start List, viewer, pin preview, import 5 Local 9h not start SAF import, hashed files, PdfRenderer tiles, pins 6 Backend 0h not start Shared plan sheets table 7 Sync 2h not start Sheets syncable; files through the upload queue Diagram: M3–M5, import → Plan use cases → PlanRepositoryImpl → PlanSheetLocalDataSourceImpl → PlanFileLocalDataSourceImpl, bundled PDF → hashed files → IssueLocalDataSourceImpl (F08), pin columns"
+        }
+      ]
+    },
+    {
+      "id": "b-target-structure",
+      "title": "B. Target structure",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<div class=\"md-code\"><div class=\"md-code-bar\"><span class=\"md-code-lang\"></span><button type=\"button\" class=\"md-copy\" aria-label=\"Copy code\"><svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg><span class=\"md-copy-label\">Copy</span></button></div><pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" tabindex=\"0\"><code class=\"language-text\"><span class=\"line\"><span>domain/…/entities/plans/  PlanSheet.kt, Pin.kt</span></span>\n<span class=\"line\"><span>domain/…/usecases/plans/  ImportPlanUseCase, PinIssueUseCase, MovePinUseCase, MigratePinsUseCase</span></span>\n<span class=\"line\"><span>data/…/datasources/local/persistence/PlanSheetLocalDataSource.kt + Impl</span></span>\n<span class=\"line\"><span>data/…/datasources/local/filestorage/PlanFileLocalDataSource.kt + Impl</span></span>\n<span class=\"line\"><span>platformkit/…/rendering/tiles/PlanTileRenderer.kt, TileCache.kt</span></span>\n<span class=\"line\"><span>app/…/presentation/plans/ planlist/ planviewer/ pinpreview/ planimport/</span></span></code></pre></div>\n</dd></dl>",
+          "text": "domain/…/entities/plans/ PlanSheet.kt, Pin.kt domain/…/usecases/plans/ ImportPlanUseCase, PinIssueUseCase, MovePinUseCase, MigratePinsUseCase data/…/datasources/local/persistence/PlanSheetLocalDataSource.kt + Impl data/…/datasources/local/filestorage/PlanFileLocalDataSource.kt + Impl platformkit/…/rendering/tiles/PlanTileRenderer.kt, TileCache.kt app/…/presentation/plans/ planlist/ planviewer/ pinpreview/ planimport/"
+        }
+      ]
+    },
+    {
+      "id": "c-contract--plan-sheet-dto",
+      "title": "C. Contract — plan sheet DTO",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Fields per <a href=\"../sitelogandroid-specs-03-backend/#iii-synced-tables\">03-backend §F.III</a>; key <code>{uid}/{projectId}/plans/{sheetId}.{pdf·jpg·png}</code>.</li>\n</ul>\n</dd></dl>",
+          "text": "Fields per 03-backend §F.III; key {uid}/{projectId}/plans/{sheetId}.{pdf·jpg·png}."
+        }
+      ]
+    },
+    {
+      "id": "d-domain--plan-types-and-pins",
+      "title": "D. Domain — plan types and pins",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Pins live on the issue (<code>planSheetId</code>, <code>pinX</code>, <code>pinY</code> in 0…1); <code>MovePinUseCase</code> writes an audit entry; deleting a sheet with pins is rejected.</li>\n</ul>\n</dd></dl>",
+          "text": "Pins live on the issue (planSheetId, pinX, pinY in 0…1); MovePinUseCase writes an audit entry; deleting a sheet with pins is rejected."
+        }
+      ]
+    },
+    {
+      "id": "e-fake-data--data-sources-in-memory",
+      "title": "E. Fake data — data sources in memory",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>A bundled <code>sample-plan.pdf</code> is “imported” on seed; pins in memory.</li>\n</ul>\n</dd></dl>",
+          "text": "A bundled sample-plan.pdf is “imported” on seed; pins in memory."
+        }
+      ]
+    },
+    {
+      "id": "f-view-models--the-plans-screens",
+      "title": "F. View models — the plans screens",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Screen</th><th>Job</th></tr></thead><tbody><tr><td>M3 Plan list</td><td>Sheets per project, thumbnail, pin count</td></tr><tr><td>M4 Viewer</td><td>Pan/zoom, pins by severity, clusters below 2×, long-press to drop, tap to open</td></tr><tr><td>M5 Pin preview</td><td>Issue summary, move pin</td></tr><tr><td>Import</td><td>Pick file, choose PDF pages, name sheets</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Screen JobM3 Plan list Sheets per project, thumbnail, pin count M4 Viewer Pan/zoom, pins by severity, clusters below 2×, long-press to drop, tap to open M5 Pin preview Issue summary, move pin Import Pick file, choose PDF pages, name sheets"
+        }
+      ]
+    },
+    {
+      "id": "g-local--import-tiles-pins",
+      "title": "G. Local — import, tiles, pins",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>Holds</th></tr></thead><tbody><tr><td>Import</td><td><code>ActivityResultContracts.OpenDocument(arrayOf(\"application/pdf\", \"image/*\"))</code> → copy the stream into <code>filesDir/plans/</code> → hash → size cap 100 MB → <code>PdfRenderer</code> opens it (rejects encrypted with the reason)</td></tr><tr><td>Tiles</td><td><code>PlanTileRenderer</code> renders a 512 px tile for (page, zoom level, x, y) with <code>Page.render(bitmap, null, matrix, RENDER_MODE_FOR_DISPLAY)</code>; <code>BitmapRegionDecoder</code> for images; <code>TileCache</code> in <code>cacheDir/plans/&#x3C;sheet>/tiles/</code>, LRU in memory</td></tr><tr><td>Viewer</td><td>Compose <code>Canvas</code> draws the visible tiles for the current zoom; <code>transformable</code>/<code>detectTransformGestures</code> for pan/zoom; pins in an overlay <code>Layout</code> positioned from 0…1</td></tr><tr><td>Pins</td><td><code>pointerInput { detectTapGestures(onLongPress = …) }</code> → normalized point → <code>PinIssueUseCase</code></td></tr></tbody></table></div>\n<ul>\n<li><code>PdfRenderer</code> allows one open page at a time: tile rendering runs on one single-thread dispatcher.</li>\n<li><strong>Check:</strong> A0 PDF peak memory under 150 MB; 50 pins scroll smoothly.</li>\n</ul>\n</dd></dl>",
+          "text": "Task HoldsImport ActivityResultContracts.OpenDocument(arrayOf(\"application/pdf\", \"image/*\")) → copy the stream into filesDir/plans/ → hash → size cap 100 MB → PdfRenderer opens it (rejects encrypted with the reason) Tiles PlanTileRenderer renders a 512 px tile for (page, zoom level, x, y) with Page.render(bitmap, null, matrix, RENDER_MODE_FOR_DISPLAY); BitmapRegionDecoder for images; TileCache in cacheDir/plans/<sheet>/tiles/, LRU in memory Viewer Compose Canvas draws the visible tiles for the current zoom; transformable/detectTransformGestures for pan/zoom; pins in an overlay Layout positioned from 0…1 Pins pointerInput { detectTapGestures(onLongPress = …) } → normalized point → PinIssueUseCase PdfRenderer allows one open page at a time: tile rendering runs on one single-thread dispatcher. Check: A0 PDF peak memory under 150 MB; 50 pins scroll smoothly."
+        }
+      ]
+    },
+    {
+      "id": "h-backend--shared",
+      "title": "H. Backend — shared",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S6-reports-plans/F11-plans.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F11</a>.</li>\n</ul>\n</dd></dl>",
+          "text": "site-log-be F11."
+        }
+      ]
+    },
+    {
+      "id": "i-sync--plan-sheets-and-plan-files",
+      "title": "I. Sync — plan sheets and plan files",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Sheets syncable; plan files enqueued in the upload queue at priority 1; a second device fetches the file through <code>POST /media/urls</code> and caches it in <code>filesDir/plans/</code>.</li>\n</ul>\n</dd></dl>",
+          "text": "Sheets syncable; plan files enqueued in the upload queue at priority 1; a second device fetches the file through POST /media/urls and caches it in filesDir/plans/."
+        }
+      ]
+    },
+    {
+      "id": "j-tests-after-the-feature-works",
+      "title": "J. Tests (after the feature works)",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Normalized point round-trip through zoom and pan; same point at two scales</li>\n<li>Clustering; oversized and encrypted imports rejected</li>\n<li>Pin migration; sheet delete blocked while pins exist</li>\n</ul>\n</dd></dl>",
+          "text": "Normalized point round-trip through zoom and pan; same point at two scales Clustering; oversized and encrypted imports rejected Pin migration; sheet delete blocked while pins exist"
+        }
+      ]
+    },
+    {
+      "id": "k-feature-done",
+      "title": "K. Feature done",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Check</th><th>How</th></tr></thead><tbody><tr><td>Demo</td><td>Real PDF plan, pins survive relaunch, second device sees them</td></tr><tr><td>Roadmap</td><td>F11 steps ticked</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Check HowDemo Real PDF plan, pins survive relaunch, second device sees them Roadmap F11 steps ticked"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}

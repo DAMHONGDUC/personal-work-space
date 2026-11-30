@@ -1,0 +1,75 @@
+{
+  "title": "S8 — Realtime, push, accessibility and performance",
+  "tagline": "the Sync tab shows server-confirmed state as it happens; FCM pushes and sitelog:// links open the right screen; every screen passes TalkBack and every profiling budget.",
+  "icon": "🛠️",
+  "topic": "sitelog",
+  "tags": [
+    "Jetpack Compose",
+    "Android",
+    "Step by step"
+  ],
+  "readingTime": "2 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 75,
+    "name": "SiteLog",
+    "panel": "Android",
+    "group": "S8-realtime-push-quality",
+    "opensGroup": true
+  },
+  "intro": [
+    "Sprint 8 · 2 weeks · 38h · all sprints"
+  ],
+  "sections": [
+    {
+      "id": "a-overview",
+      "title": "A. Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the Sync tab shows server-confirmed state as it happens; FCM pushes and <code>sitelog://</code> links open the right screen; every screen passes TalkBack and every profiling budget.</li>\n<li><strong>Demo — offline:</strong> no channel, no push — the app is only slower, never red; TalkBack walk unlock → projects → capture → report.</li>\n<li><strong>Demo — signed in:</strong> an upload turns “verified” live; a push opens its session; a Chrome link opens after a cold start.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F15</td><td>Realtime progress and verification</td><td><a href=\"../sitelogandroid-guide-f15-realtime/\">F15-realtime.md</a></td><td>13</td></tr><tr><td>F16</td><td>Push and deep links</td><td><a href=\"../sitelogandroid-guide-f16-push-deeplinks/\">F16-push-deeplinks.md</a></td><td>11</td></tr><tr><td>F17</td><td>Accessibility and performance</td><td><a href=\"../sitelogandroid-guide-f17-accessibility-performance/\">F17-accessibility-performance.md</a></td><td>14</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-97f5c95c1f9a-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-97f5c95c1f9a-light.svg\" alt=\"Diagram: verify worker → verified / mismatch → WebSocket /ws → Sync tab → FCM data message → SiteLogMessagingService → DeepLinkRouter → target screen → sitelog:// link → TalkBack + profiling → every screen\" width=\"991\" height=\"264\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: the Sync tab shows server-confirmed state as it happens; FCM pushes and sitelog:// links open the right screen; every screen passes TalkBack and every profiling budget. Demo — offline: no channel, no push — the app is only slower, never red; TalkBack walk unlock → projects → capture → report. Demo — signed in: an upload turns “verified” live; a push opens its session; a Chrome link opens after a cold start. F Feature Guide HoursF15 Realtime progress and verification F15-realtime.md 13 F16 Push and deep links F16-push-deeplinks.md 11 F17 Accessibility and performance F17-accessibility-performance.md 14 Diagram: verify worker → verified / mismatch → WebSocket /ws → Sync tab → FCM data message → SiteLogMessagingService → DeepLinkRouter → target screen → sitelog:// link → TalkBack + profiling → every screen"
+        }
+      ]
+    },
+    {
+      "id": "b-tasks",
+      "title": "B. Tasks",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>F15.1</td><td>WebSocket messages</td><td>Contract</td><td>1</td><td>not start</td></tr><tr><td>F15.2</td><td>Upload events, realtime repository</td><td>Domain</td><td>1</td><td>not start</td></tr><tr><td>F15.3</td><td>Repository + data source on a timer</td><td>Fake data</td><td>1</td><td>not start</td></tr><tr><td>F15.4</td><td>Live state on the Sync tab</td><td>View models</td><td>2</td><td>not start</td></tr><tr><td>F15.5</td><td>Shared backend: <code>/ws</code>, verify worker</td><td>Backend</td><td>0</td><td>not start</td></tr><tr><td>F15.6</td><td>OkHttp WebSocket inside the data source (split: client · reconnect)</td><td>Sync</td><td>8</td><td>not start</td></tr><tr><td>F16.1</td><td>FCM payload, <code>POST /devices</code> with <code>platform</code></td><td>Contract</td><td>1</td><td>not start</td></tr><tr><td>F16.2</td><td>Deep link parser</td><td>Domain</td><td>1</td><td>not start</td></tr><tr><td>F16.3</td><td>Repository + token data source in memory</td><td>Fake data</td><td>1</td><td>not start</td></tr><tr><td>F16.4</td><td>Permission moment, notification settings</td><td>View models</td><td>2</td><td>not start</td></tr><tr><td>F16.5</td><td>FCM service, channels, intent filter, router</td><td>Local</td><td>4</td><td>not start</td></tr><tr><td>F16.6</td><td>Shared backend: FCM sender</td><td>Backend</td><td>0</td><td>not start</td></tr><tr><td>F16.7</td><td>Token sent through <code>HttpClient</code></td><td>Sync</td><td>2</td><td>not start</td></tr><tr><td>F17.1</td><td>Accessibility pass (split: access + projects · capture + issues · reports + settings)</td><td>Polish</td><td>8</td><td>not start</td></tr><tr><td>F17.2</td><td>Budgets with traces, Baseline Profile, Data safety draft, feedback</td><td>Release</td><td>6</td><td>not start</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Task Step Layer Hours StatusF15.1 WebSocket messages Contract 1 not start F15.2 Upload events, realtime repository Domain 1 not start F15.3 Repository + data source on a timer Fake data 1 not start F15.4 Live state on the Sync tab View models 2 not start F15.5 Shared backend: /ws, verify worker Backend 0 not start F15.6 OkHttp WebSocket inside the data source (split: client · reconnect) Sync 8 not start F16.1 FCM payload, POST /devices with platform Contract 1 not start F16.2 Deep link parser Domain 1 not start F16.3 Repository + token data source in memory Fake data 1 not start F16.4 Permission moment, notification settings View models 2 not start F16.5 FCM service, channels, intent filter, router Local 4 not start F16.6 Shared backend: FCM sender Backend 0 not start F16.7 Token sent through HttpClient Sync 2 not start F17.1 Accessibility pass (split: access + projects · capture + issues · reports + settings) Polish 8 not start F17.2 Budgets with traces, Baseline Profile, Data safety draft, feedback Release 6 not start"
+        }
+      ]
+    },
+    {
+      "id": "c-done",
+      "title": "C. Done",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Offline: no red anywhere when the channel is closed or notifications are denied</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Signed in: live “verified”; mismatch flagged; push and cold-start link open their target</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> TalkBack walk passes; every budget met with a saved trace</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> F15, F16 and F17 tests written and green</li>\n</ul>\n</dd></dl>",
+          "text": "Offline: no red anywhere when the channel is closed or notifications are denied Signed in: live “verified”; mismatch flagged; push and cold-start link open their target TalkBack walk passes; every budget met with a saved trace F15, F16 and F17 tests written and green"
+        }
+      ]
+    },
+    {
+      "id": "d-self-check",
+      "title": "D. Self-check",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Why is the auth token sent in the first WebSocket message, never in the URL?</li>\n<li>Why does the server send an FCM <strong>data</strong> message, not a notification message?</li>\n<li>What does a push carry, and what must it never carry?</li>\n</ul>\n</dd></dl>",
+          "text": "Why is the auth token sent in the first WebSocket message, never in the URL? Why does the server send an FCM data message, not a notification message? What does a push carry, and what must it never carry?"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}

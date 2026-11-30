@@ -1,0 +1,152 @@
+{
+  "title": "F13 — DeviceLink (BLE meters)",
+  "tagline": "scan → connect → read a laser or moisture meter → attach the reading to a capture; never block the camera.",
+  "icon": "🛠️",
+  "topic": "sitelog",
+  "tags": [
+    "Jetpack Compose",
+    "Android",
+    "Step by step"
+  ],
+  "readingTime": "2 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 73,
+    "name": "SiteLog",
+    "panel": "Android",
+    "group": "S7-checklists-devices-diagnostics"
+  },
+  "intro": [
+    "Sprint S7 · 18h · skeleton guide — full code is added when this feature starts.",
+    "iOS twin: iOS F13."
+  ],
+  "sections": [
+    {
+      "id": "a-overview",
+      "title": "A. Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> scan → connect → read a laser or moisture meter → attach the reading to a capture; never block the camera.</li>\n<li><strong>Demo — offline:</strong> phone B runs the debug mock meter; phone A pairs in Settings › Devices; B sends 3.42 m → A's camera shows it → the next photo carries it.</li>\n<li><strong>Demo — signed in:</strong> the reading travels with the capture row; nothing else syncs.</li>\n<li><strong>Test hardware:</strong> two Android phones with BLE peripheral support (<code>BluetoothAdapter.isMultipleAdvertisementSupported</code>). An iPhone running the iOS mock works as phone B too: the profile is the same.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-01-field-work/#e-devicelink-ble-measuring-tools\">06</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#c-contract--mock-meter-profile\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td>Service, characteristic, byte layout (same as iOS)</td></tr><tr><td><a href=\"#d-domain--devicelink-types\">2</a></td><td>Domain</td><td>1h</td><td>not start</td><td><code>DeviceReading</code>, <code>DeviceLinkRepository</code></td></tr><tr><td><a href=\"#e-fake-data--scripted-readings\">3</a></td><td>Fake data</td><td>1h</td><td>not start</td><td>Real repository over a scripted data source</td></tr><tr><td><a href=\"#f-view-models--pairing-and-overlay\">4</a></td><td>View models</td><td>3h</td><td>not start</td><td>Settings › Devices, camera overlay</td></tr><tr><td><a href=\"#g-local--ble-central-inside-the-data-source\">5</a></td><td>Local</td><td>8h</td><td>not start</td><td><code>DeviceLinkManager</code>, profiles, data source</td></tr><tr><td><a href=\"#h-mock--the-second-phone-as-a-meter\">6</a></td><td>Mock</td><td>3h</td><td>not start</td><td>Debug-only GATT server screen</td></tr><tr><td><a href=\"#i-release--feature-flag\">7</a></td><td>Release</td><td>1h</td><td>not start</td><td>Off for users until a real meter passes</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-82b2cd6ac48e-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-82b2cd6ac48e-light.svg\" alt=\"Diagram: phone B, MockMeterScreen · BluetoothGattServer + advertiser → BLE notify → phone A, DeviceLinkManager → DeviceLinkLocalDataSourceImpl, scripted → BLE → DeviceLinkRepositoryImpl → camera overlay → FeatureFlags.deviceLink → off in release\" width=\"1272\" height=\"200\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: scan → connect → read a laser or moisture meter → attach the reading to a capture; never block the camera. Demo — offline: phone B runs the debug mock meter; phone A pairs in Settings › Devices; B sends 3.42 m → A's camera shows it → the next photo carries it. Demo — signed in: the reading travels with the capture row; nothing else syncs. Test hardware: two Android phones with BLE peripheral support (BluetoothAdapter.isMultipleAdvertisementSupported). An iPhone running the iOS mock works as phone B too: the profile is the same. Spec: 06. Step Layer Hours Status What1 Contract 1h not start Service, characteristic, byte layout (same as iOS) 2 Domain 1h not start DeviceReading, DeviceLinkRepository 3 Fake data 1h not start Real repository over a scripted data source 4 View models 3h not start Settings › Devices, camera overlay 5 Local 8h not start DeviceLinkManager, profiles, data source 6 Mock 3h not start Debug-only GATT server screen 7 Release 1h not start Off for users until a real meter passes Diagram: phone B, MockMeterScreen · BluetoothGattServer + advertiser → BLE notify → phone A, DeviceLinkManager → DeviceLinkLocalDataSourceImpl, scripted → BLE → DeviceLinkRepositoryImpl → camera overlay → FeatureFlags.deviceLink → off in release"
+        }
+      ]
+    },
+    {
+      "id": "b-target-structure",
+      "title": "B. Target structure",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<div class=\"md-code\"><div class=\"md-code-bar\"><span class=\"md-code-lang\"></span><button type=\"button\" class=\"md-copy\" aria-label=\"Copy code\"><svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg><span class=\"md-copy-label\">Copy</span></button></div><pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" tabindex=\"0\"><code class=\"language-text\"><span class=\"line\"><span>domain/…/entities/devicelink/  repositories/DeviceLinkRepository.kt  usecases/devicelink/</span></span>\n<span class=\"line\"><span>data/…/datasources/local/devicelink/DeviceLinkLocalDataSource.kt + Impl</span></span>\n<span class=\"line\"><span>platformkit/…/bluetooth/DeviceLinkManager.kt, DeviceProfile.kt, profiles/MockMeterProfile.kt, GenericRawProfile.kt</span></span>\n<span class=\"line\"><span>app/…/presentation/settings/devices/, capture/camera/ReadingOverlay.kt</span></span>\n<span class=\"line\"><span>app/src/debug/…/mockmeter/MockMeterScreen.kt</span></span></code></pre></div>\n</dd></dl>",
+          "text": "domain/…/entities/devicelink/ repositories/DeviceLinkRepository.kt usecases/devicelink/ data/…/datasources/local/devicelink/DeviceLinkLocalDataSource.kt + Impl platformkit/…/bluetooth/DeviceLinkManager.kt, DeviceProfile.kt, profiles/MockMeterProfile.kt, GenericRawProfile.kt app/…/presentation/settings/devices/, capture/camera/ReadingOverlay.kt app/src/debug/…/mockmeter/MockMeterScreen.kt"
+        }
+      ]
+    },
+    {
+      "id": "c-contract--mock-meter-profile",
+      "title": "C. Contract — mock meter profile",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Reuse the iOS mock's service UUID, characteristic UUID and byte layout exactly (<a href=\"https://github.com/DAMHONGDUC/site_log_swift_ui/blob/main/docs/feature-guide/S7-checklists-devices-diagnostics/F13-devicelink.md#1-contract--mock-meter-profile\" target=\"_blank\" rel=\"noreferrer\">iOS F13 step 1</a>).</li>\n</ul>\n</dd></dl>",
+          "text": "Reuse the iOS mock's service UUID, characteristic UUID and byte layout exactly (iOS F13 step 1)."
+        }
+      ]
+    },
+    {
+      "id": "d-domain--devicelink-types",
+      "title": "D. Domain — DeviceLink types",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><code>DeviceReading</code> (value, unit, kind, measuredAt, deviceName); <code>DeviceLinkState</code> (off, scanning, connecting, ready, disconnected); <code>AttachReadingUseCase</code> refuses readings older than 30 s.</li>\n</ul>\n</dd></dl>",
+          "text": "DeviceReading (value, unit, kind, measuredAt, deviceName); DeviceLinkState (off, scanning, connecting, ready, disconnected); AttachReadingUseCase refuses readings older than 30 s."
+        }
+      ]
+    },
+    {
+      "id": "e-fake-data--scripted-readings",
+      "title": "E. Fake data — scripted readings",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>The data source emits 3.42 m every 5 s as a <code>Flow</code>; disconnects every 30 s.</li>\n</ul>\n</dd></dl>",
+          "text": "The data source emits 3.42 m every 5 s as a Flow; disconnects every 30 s."
+        }
+      ]
+    },
+    {
+      "id": "f-view-models--pairing-and-overlay",
+      "title": "F. View models — pairing and overlay",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Screen</th><th>Job</th></tr></thead><tbody><tr><td>Settings › Devices</td><td>Scan list (name, RSSI ≥ −85), connect, forget</td></tr><tr><td>Camera overlay</td><td>Latest reading + coloured dot; never a dialog</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Screen JobSettings › Devices Scan list (name, RSSI ≥ −85), connect, forget Camera overlay Latest reading + coloured dot; never a dialog"
+        }
+      ]
+    },
+    {
+      "id": "g-local--ble-central-inside-the-data-source",
+      "title": "G. Local — BLE central inside the data source",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Piece</th><th>Holds</th></tr></thead><tbody><tr><td>Permissions</td><td><code>BLUETOOTH_SCAN</code> (<code>usesPermissionFlags=\"neverForLocation\"</code>), <code>BLUETOOTH_CONNECT</code> (API 31+); <code>ACCESS_FINE_LOCATION</code> with <code>maxSdkVersion=\"30\"</code></td></tr><tr><td><code>DeviceLinkManager</code></td><td>One single-thread dispatcher; GATT operations queued, each waits for its callback; scan with <code>ScanFilter(serviceUuid)</code> and a 15 s timeout</td></tr><tr><td>Connect</td><td><code>connectGatt(context, false, callback, TRANSPORT_LE)</code> → <code>discoverServices</code> → enable notify (write CCCD <code>0x2902</code>)</td></tr><tr><td>Reconnect</td><td>Known address, backoff 2 s → 60 s; <code>close()</code> the old <code>BluetoothGatt</code> first</td></tr><tr><td>Profiles</td><td><code>MockMeterProfile</code>, <code>GenericRawProfile</code>; <code>parse(bytes)</code> pure</td></tr></tbody></table></div>\n<ul>\n<li>Background: disconnect after 5 minutes in the background; never scan in the background.</li>\n</ul>\n</dd></dl>",
+          "text": "Piece HoldsPermissions BLUETOOTH_SCAN (usesPermissionFlags=\"neverForLocation\"), BLUETOOTH_CONNECT (API 31+); ACCESS_FINE_LOCATION with maxSdkVersion=\"30\" DeviceLinkManager One single-thread dispatcher; GATT operations queued, each waits for its callback; scan with ScanFilter(serviceUuid) and a 15 s timeout Connect connectGatt(context, false, callback, TRANSPORT_LE) → discoverServices → enable notify (write CCCD 0x2902) Reconnect Known address, backoff 2 s → 60 s; close() the old BluetoothGatt first Profiles MockMeterProfile, GenericRawProfile; parse(bytes) pure Background: disconnect after 5 minutes in the background; never scan in the background."
+        }
+      ]
+    },
+    {
+      "id": "h-mock--the-second-phone-as-a-meter",
+      "title": "H. Mock — the second phone as a meter",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Debug screen: <code>BluetoothLeAdvertiser.startAdvertising</code> with the service UUID; <code>BluetoothGattServer</code> with the notify characteristic; buttons “Send 3.42 m”, “Send garbage”, “Disconnect”.</li>\n</ul>\n</dd></dl>",
+          "text": "Debug screen: BluetoothLeAdvertiser.startAdvertising with the service UUID; BluetoothGattServer with the notify characteristic; buttons “Send 3.42 m”, “Send garbage”, “Disconnect”."
+        }
+      ]
+    },
+    {
+      "id": "i-release--feature-flag",
+      "title": "I. Release — feature flag",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><code>FeatureFlags.deviceLink = BuildConfig.DEBUG</code> until one real meter (Bosch GLM, Leica DISTO) passes; the Settings row and overlay are hidden when off.</li>\n</ul>\n</dd></dl>",
+          "text": "FeatureFlags.deviceLink = BuildConfig.DEBUG until one real meter (Bosch GLM, Leica DISTO) passes; the Settings row and overlay are hidden when off."
+        }
+      ]
+    },
+    {
+      "id": "j-tests-after-the-feature-works",
+      "title": "J. Tests (after the feature works)",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Profile <code>parse</code> on captured bytes; truncated and bad-checksum payloads throw</li>\n<li>Unit conversion; stale reading not attached</li>\n<li>Reconnect backoff capped</li>\n<li>Manager GATT queue: second operation waits for the first callback</li>\n</ul>\n</dd></dl>",
+          "text": "Profile parse on captured bytes; truncated and bad-checksum payloads throw Unit conversion; stale reading not attached Reconnect backoff capped Manager GATT queue: second operation waits for the first callback"
+        }
+      ]
+    },
+    {
+      "id": "k-feature-done",
+      "title": "K. Feature done",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Check</th><th>How</th></tr></thead><tbody><tr><td>Demo</td><td>Phone B → phone A reading on the camera; killing B greys the dot; relaunch reconnects within 10 s</td></tr><tr><td>Roadmap</td><td>F13 steps ticked</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Check HowDemo Phone B → phone A reading on the camera; killing B greys the dot; relaunch reconnects within 10 s Roadmap F13 steps ticked"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}

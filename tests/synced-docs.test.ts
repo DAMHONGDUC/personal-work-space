@@ -52,9 +52,9 @@ describe("synced guides", () => {
     }
   });
 
-  it("puts every page of a series in a panel once any page names one", () => {
+  it("puts every page of a series but its hub in a panel once any page names one", () => {
     for (const series of config.series) {
-      const pages = docs.filter((doc) => doc.series?.id === series.id);
+      const pages = docs.filter((doc) => doc.series?.id === series.id && !doc.hub);
       if (!pages.some((doc) => doc.series!.panel)) continue;
 
       expect(pages.filter((doc) => !doc.series!.panel).map((doc) => doc.slug)).toEqual([]);

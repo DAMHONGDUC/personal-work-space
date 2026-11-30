@@ -1,4 +1,4 @@
-import type { SeriesPage } from "@/lib/docs/doc-model";
+import type { HubCard, Lang, SeriesPage } from "@/lib/docs/doc-model";
 
 /** Pages under one heading. `head` is the group's own overview, when it has one. */
 export type SeriesGroup = { name: string; head?: SeriesPage; pages: SeriesPage[] };
@@ -10,11 +10,13 @@ export type SeriesPanel = { name?: string; items: SeriesItem[] };
  * A series' pages, in reading order, as its navigation draws them: split into
  * panels, and within a panel into loose pages and groups. A run of pages with
  * the same panel or group is one block; the page that opens a group heads it.
+ * A hub is the panels' parent, not a page of any of them, and is left out.
  */
 export function seriesPanels(pages: SeriesPage[]): SeriesPanel[] {
   const panels: SeriesPanel[] = [];
 
   for (const page of pages) {
+    if (page.hub) continue;
     let panel = panels.at(-1);
     if (!panel || panel.name !== page.panel) {
       panel = { name: page.panel, items: [] };
@@ -43,6 +45,13 @@ export function groupHolds(group: SeriesGroup, slug: string): boolean {
   return group.head?.slug === slug || group.pages.some((page) => page.slug === slug);
 }
 
+/** Every page of a panel in reading order, each group's own page first. */
+export function panelPages(panel: SeriesPanel): SeriesPage[] {
+  return panel.items.flatMap((item) =>
+    "page" in item ? [item.page] : [...(item.group.head ? [item.group.head] : []), ...item.group.pages],
+  );
+}
+
 /** The page a link to a panel opens: its first page, or its first group's. */
 export function panelStart(panel: SeriesPanel): SeriesPage {
   const first = panel.items[0];
@@ -69,7 +78,8 @@ export function seriesTrail(pages: SeriesPage[], current: string): SeriesCrumb[]
   const position = panels.findIndex((panel) =>
     panel.items.some((item) => ("page" in item ? item.page.slug === current : groupHolds(item.group, current))),
   );
-  if (position > 0 && panels[position].name) {
+  // Under a hub every panel is named, the first too: the hub is in none.
+  if ((position > 0 || pages[0].hub) && panels[position]?.name) {
     trail.push({ page: panelStart(panels[position]), label: panels[position].name });
   }
 
@@ -79,4 +89,26 @@ export function seriesTrail(pages: SeriesPage[], current: string): SeriesCrumb[]
   if (group?.head && group.head.slug !== current) trail.push({ page: group.head });
 
   return [...trail, { page }];
+}
+
+/** One entry a hub card lists: a loose page, or a group (named by its own page) opening at its first page. */
+export type HubEntry = { label: string; page: SeriesPage };
+/** A hub card with what it opens: its panel's first page, page count and entries. */
+export type HubPanel = { card: HubCard; start: SeriesPage; pages: number; entries: HubEntry[] };
+
+/** The cards of a hub page, each matched to its panel; a card with no panel is dropped. */
+export function hubPanels(cards: HubCard[], pages: SeriesPage[], lang: Lang): HubPanel[] {
+  const panels = seriesPanels(pages);
+
+  return cards.flatMap((card) => {
+    const panel = panels.find((entry) => entry.name === card.panel);
+    if (!panel) return [];
+
+    const entries = panel.items.map((item): HubEntry =>
+      "page" in item
+        ? { label: item.page.title[lang], page: item.page }
+        : { label: item.group.head?.title[lang] ?? item.group.name, page: item.group.head ?? item.group.pages[0] },
+    );
+    return [{ card, start: panelStart(panel), pages: panelPages(panel).length, entries }];
+  });
 }

@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Remotion films, with their own dependencies; rendered by hand.
     "video/**",
+    // Files copied as they are from another repo by `npm run docs:sync`.
+    "public/synced-docs/**",
   ]),
 ]);
 

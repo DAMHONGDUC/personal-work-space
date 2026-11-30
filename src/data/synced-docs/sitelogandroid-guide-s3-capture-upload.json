@@ -1,0 +1,75 @@
+{
+  "title": "S3 — Capture and upload",
+  "tagline": "photos are captured with CameraX and hashed offline; small files reach S3 through a WorkManager upload that survives process death.",
+  "icon": "🛠️",
+  "topic": "sitelog",
+  "tags": [
+    "Jetpack Compose",
+    "Android",
+    "Step by step"
+  ],
+  "readingTime": "2 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 60,
+    "name": "SiteLog",
+    "panel": "Android",
+    "group": "S3-capture-upload",
+    "opensGroup": true
+  },
+  "intro": [
+    "Sprint 3 · 2 weeks · 50h · all sprints"
+  ],
+  "sections": [
+    {
+      "id": "a-overview",
+      "title": "A. Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> photos are captured with CameraX and hashed offline; small files reach S3 through a WorkManager upload that survives process death.</li>\n<li><strong>Demo — offline:</strong> airplane mode → capture → photo linked to a location, kept after relaunch; the Sync tab shows it waiting.</li>\n<li><strong>Demo — signed in:</strong> network back → the photo uploads (notification shows progress); the server confirms its hash; the capture row reaches the second device.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F05</td><td>Capture</td><td><a href=\"../sitelogandroid-guide-f05-capture/\">F05-capture.md</a></td><td>22</td></tr><tr><td>F06</td><td>Upload (single PUT)</td><td><a href=\"../sitelogandroid-guide-f06-upload/\">F06-upload.md</a></td><td>28</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-36afb7c9367c-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-36afb7c9367c-light.svg\" alt=\"Diagram: CameraX → CaptureRepositoryImpl → filesDir + SHA-256 → UploadStoreImpl (Room) → UploadWorker, WorkManager + OkHttp → POST /uploads · complete → Backend → PUT bytes → S3\" width=\"1214\" height=\"302\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: photos are captured with CameraX and hashed offline; small files reach S3 through a WorkManager upload that survives process death. Demo — offline: airplane mode → capture → photo linked to a location, kept after relaunch; the Sync tab shows it waiting. Demo — signed in: network back → the photo uploads (notification shows progress); the server confirms its hash; the capture row reaches the second device. F Feature Guide HoursF05 Capture F05-capture.md 22 F06 Upload (single PUT) F06-upload.md 28 Diagram: CameraX → CaptureRepositoryImpl → filesDir + SHA-256 → UploadStoreImpl (Room) → UploadWorker, WorkManager + OkHttp → POST /uploads · complete → Backend → PUT bytes → S3"
+        }
+      ]
+    },
+    {
+      "id": "b-tasks",
+      "title": "B. Tasks",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>F05.1</td><td>Capture DTO</td><td>Contract</td><td>1</td><td>not start</td></tr><tr><td>F05.2</td><td>Record a capture</td><td>Domain</td><td>1</td><td>not start</td></tr><tr><td>F05.3</td><td>Repository + capture data source on a bundled photo</td><td>Fake data</td><td>2</td><td>not start</td></tr><tr><td>F05.4</td><td>Camera view models</td><td>View models</td><td>3</td><td>not start</td></tr><tr><td>F05.5</td><td>CameraX, disk, SHA-256, location (split: camera · files · hash)</td><td>Local</td><td>14</td><td>not start</td></tr><tr><td>F05.6</td><td>Shared backend: captures table</td><td>Backend</td><td>0</td><td>not start</td></tr><tr><td>F05.7</td><td>Captures join sync</td><td>Sync</td><td>1</td><td>not start</td></tr><tr><td>F06.1</td><td>Begin / complete DTOs</td><td>Contract</td><td>1</td><td>not start</td></tr><tr><td>F06.2</td><td><code>uploadkit</code> API and job types</td><td>Domain</td><td>1</td><td>not start</td></tr><tr><td>F06.3</td><td><code>UploadStoreImpl</code> in memory</td><td>Fake data</td><td>2</td><td>not start</td></tr><tr><td>F06.4</td><td>Sync tab view models</td><td>View models</td><td>6</td><td>not start</td></tr><tr><td>F06.5</td><td>Upload store on Room</td><td>Local</td><td>4</td><td>not start</td></tr><tr><td>F06.6</td><td>Shared backend: uploads endpoints</td><td>Backend</td><td>0</td><td>not start</td></tr><tr><td>F06.7</td><td>Worker, foreground info, single PUT, state machine, backoff (split: 3 tasks)</td><td>Sync</td><td>14</td><td>not start</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Task Step Layer Hours StatusF05.1 Capture DTO Contract 1 not start F05.2 Record a capture Domain 1 not start F05.3 Repository + capture data source on a bundled photo Fake data 2 not start F05.4 Camera view models View models 3 not start F05.5 CameraX, disk, SHA-256, location (split: camera · files · hash) Local 14 not start F05.6 Shared backend: captures table Backend 0 not start F05.7 Captures join sync Sync 1 not start F06.1 Begin / complete DTOs Contract 1 not start F06.2 uploadkit API and job types Domain 1 not start F06.3 UploadStoreImpl in memory Fake data 2 not start F06.4 Sync tab view models View models 6 not start F06.5 Upload store on Room Local 4 not start F06.6 Shared backend: uploads endpoints Backend 0 not start F06.7 Worker, foreground info, single PUT, state machine, backoff (split: 3 tasks) Sync 14 not start"
+        }
+      ]
+    },
+    {
+      "id": "c-done",
+      "title": "C. Done",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Offline: capture in airplane mode, kept after relaunch; \"waiting\" never red</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Signed in: a photo uploads after <code>adb shell am kill</code>; server hash matches</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> F05 and F06 tests written and green</li>\n</ul>\n</dd></dl>",
+          "text": "Offline: capture in airplane mode, kept after relaunch; \"waiting\" never red Signed in: a photo uploads after adb shell am kill; server hash matches F05 and F06 tests written and green"
+        }
+      ]
+    },
+    {
+      "id": "d-self-check",
+      "title": "D. Self-check",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Why is the SHA-256 computed at capture time, not at upload time?</li>\n<li>iOS keeps uploading after the app is killed; Android does not. What does WorkManager do instead?</li>\n<li>What should happen when <code>complete</code> is called twice?</li>\n</ul>\n</dd></dl>",
+          "text": "Why is the SHA-256 computed at capture time, not at upload time? iOS keeps uploading after the app is killed; Android does not. What does WorkManager do instead? What should happen when complete is called twice?"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}

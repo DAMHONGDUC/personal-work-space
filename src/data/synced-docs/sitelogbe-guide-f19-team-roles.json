@@ -1,0 +1,132 @@
+{
+  "title": "F19 — Team and roles (backend)",
+  "tagline": "one company, four roles, shared projects. Every route, the sync pull and push, the upload signer, the WebSocket and push ask one function who can reach what.",
+  "icon": "🛠️",
+  "topic": "sitelog",
+  "tags": [
+    "Node.js",
+    "TypeScript",
+    "AWS",
+    "Step by step"
+  ],
+  "readingTime": "5 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 41,
+    "name": "SiteLog",
+    "panel": "Backend",
+    "group": "S10-team-roles"
+  },
+  "intro": [
+    "Sprint S10 · 26h · built: the code is in the repository (files below), checked by test/team.test.ts and the updated S1–S8 tests. This guide lists the parts, files and order; read the files for the code.",
+    "Rules: 05-team-and-roles · contract: 01-api §M · tables: 02-database · why: B10.",
+    "App side: iOS F19 · Android F19."
+  ],
+  "sections": [
+    {
+      "id": "a-overview",
+      "title": "A. Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> one company, four roles, shared projects. Every route, the sync pull and push, the upload signer, the WebSocket and push ask one function who can reach what.</li>\n<li><strong>Demo:</strong> the Admin invites an Inspector to Riverside Tower B; the Inspector signs in from the email, sees only that project, logs an issue the Admin then sees; a Viewer's push of an issue is <code>rejected</code> with <code>forbidden:issue.write</code>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Hours</th><th>Files</th></tr></thead><tbody><tr><td><a href=\"#b-migration\">1</a></td><td>3</td><td><code>migrations/0012_team.sql</code></td></tr><tr><td><a href=\"#c-access\">2</a></td><td>2</td><td><code>src/constants/domain/roles.ts</code>, <code>src/modules/team/access/permissions.ts</code>, <code>src/modules/team/members/member.ts</code>, <code>src/modules/team/access/access-service.ts</code>, <code>src/core/auth.ts</code>, <code>src/core/http/guards.ts</code>, <code>scripts/seed-admin.ts</code></td></tr><tr><td><a href=\"#d-sync-scope\">3</a></td><td>3</td><td><code>src/modules/sync/tables.ts</code>, <code>src/modules/sync/pull.ts</code>, <code>src/modules/sync/push/</code> (<code>sql</code>, <code>placement</code>, <code>authorization</code>, <code>apply</code>)</td></tr><tr><td><a href=\"#e-files\">4</a></td><td>2</td><td><code>src/modules/uploads/keys/object-keys.ts</code>, <code>src/modules/uploads/media/file-access-service.ts</code>, <code>src/modules/uploads/transfer/upload-service.ts</code>, <code>src/modules/uploads/keys/key-migration-service.ts</code>, <code>scripts/move-keys.ts</code></td></tr><tr><td><a href=\"#f-team-api-and-invites\">5</a></td><td>5</td><td><code>src/modules/team/members/members-routes.ts</code>, <code>src/modules/team/invitations/invitations-routes.ts</code>, <code>src/modules/team/members/team-service.ts</code>, <code>src/modules/team/invitations/invitation-service.ts</code>, <code>src/modules/account/account-service.ts</code>, <code>src/modules/team/*/*-repository.ts</code>, <code>src/integrations/mailer.ts</code>, <code>src/modules/team/invitations/invitation-mail.ts</code></td></tr><tr><td><a href=\"#g-realtime-and-push\">6</a></td><td>5</td><td><code>src/constants/domain/push.ts</code>, <code>src/modules/notifications/push-templates.ts</code>, <code>src/modules/notifications/notification-service.ts</code>, <code>src/modules/notifications/issue-notifier.ts</code>, <code>src/modules/notifications/due-soon-service.ts</code>, <code>src/modules/realtime/websocket-routes.ts</code>, <code>src/workers/verify.ts</code></td></tr><tr><td><a href=\"#h-tests\">Tests</a></td><td>6</td><td><code>test/team.test.ts</code>; S1–S8 tests updated to the project keys, roles and <code>ApiRoutes</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-32180b6b1399-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-32180b6b1399-light.svg\" alt=\"Diagram: ID token → member? → 403 not_invited → reachable(uid), can(role, action) → routes → sync pull: project_id in reachable → sync push: rejected forbidden:action → upload / media: project check → WebSocket · push\" width=\"853\" height=\"584\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: one company, four roles, shared projects. Every route, the sync pull and push, the upload signer, the WebSocket and push ask one function who can reach what. Demo: the Admin invites an Inspector to Riverside Tower B; the Inspector signs in from the email, sees only that project, logs an issue the Admin then sees; a Viewer's push of an issue is rejected with forbidden:issue.write. Step Hours Files1 3 migrations/0012_team.sql 2 2 src/constants/domain/roles.ts, src/modules/team/access/permissions.ts, src/modules/team/members/member.ts, src/modules/team/access/access-service.ts, src/core/auth.ts, src/core/http/guards.ts, scripts/seed-admin.ts 3 3 src/modules/sync/tables.ts, src/modules/sync/pull.ts, src/modules/sync/push/ (sql, placement, authorization, apply) 4 2 src/modules/uploads/keys/object-keys.ts, src/modules/uploads/media/file-access-service.ts, src/modules/uploads/transfer/upload-service.ts, src/modules/uploads/keys/key-migration-service.ts, scripts/move-keys.ts 5 5 src/modules/team/members/members-routes.ts, src/modules/team/invitations/invitations-routes.ts, src/modules/team/members/team-service.ts, src/modules/team/invitations/invitation-service.ts, src/modules/account/account-service.ts, src/modules/team/*/*-repository.ts, src/integrations/mailer.ts, src/modules/team/invitations/invitation-mail.ts 6 5 src/constants/domain/push.ts, src/modules/notifications/push-templates.ts, src/modules/notifications/notification-service.ts, src/modules/notifications/issue-notifier.ts, src/modules/notifications/due-soon-service.ts, src/modules/realtime/websocket-routes.ts, src/workers/verify.ts Tests 6 test/team.test.ts; S1–S8 tests updated to the project keys, roles and ApiRoutes Diagram: ID token → member? → 403 not_invited → reachable(uid), can(role, action) → routes → sync pull: project_id in reachable → sync push: rejected forbidden:action → upload / media: project check → WebSocket · push"
+        }
+      ]
+    },
+    {
+      "id": "b-migration",
+      "title": "B. Migration",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> rows belong to a project and keep who made them; the company has one rev counter.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Change</th><th>Detail</th></tr></thead><tbody><tr><td>New</td><td><code>member_role</code> enum; <code>members</code>, <code>invitations</code>, <code>project_members</code>, <code>member_events</code></td></tr><tr><td>Every synced table</td><td>Add <code>project_id</code> (fill child tables from their parent: captures → session, annotations → capture, issue_captures → issue, checklist rows → run / session); rename <code>uid</code> → <code>created_by</code>; index <code>(project_id, rev)</code></td></tr><tr><td><code>issues</code></td><td>Add <code>assignee_uid text null</code> (a member); keep <code>assignee_name</code> for subcontractors without the app</td></tr><tr><td><code>devices</code></td><td>Add <code>kinds text[]</code> (null = every kind), set by <code>POST /devices</code></td></tr><tr><td><code>phrases</code></td><td>Keep <code>uid</code>: personal</td></tr><tr><td><code>report_branding</code></td><td>Keep one row, the company's</td></tr><tr><td><code>sync_state</code> → <code>sync_counter</code></td><td>One row; every old row gets a new, company-unique rev (old per-user revs overlapped); every member starts with <code>resync_required = true</code></td></tr><tr><td>Foreign keys</td><td><code>(project_id, …)</code> instead of <code>(uid, …)</code></td></tr></tbody></table></div>\n<ul>\n<li><strong>Check:</strong> the migration runs on a copy of staging; row counts per table are unchanged; every row has a <code>project_id</code>.</li>\n</ul>\n</dd></dl>",
+          "text": "Goal: rows belong to a project and keep who made them; the company has one rev counter. Change DetailNew member_role enum; members, invitations, project_members, member_events Every synced table Add project_id (fill child tables from their parent: captures → session, annotations → capture, issue_captures → issue, checklist rows → run / session); rename uid → created_by; index (project_id, rev) issues Add assignee_uid text null (a member); keep assignee_name for subcontractors without the app devices Add kinds text[] (null = every kind), set by POST /devices phrases Keep uid: personal report_branding Keep one row, the company's sync_state → sync_counter One row; every old row gets a new, company-unique rev (old per-user revs overlapped); every member starts with resync_required = true Foreign keys (project_id, …) instead of (uid, …) Check: the migration runs on a copy of staging; row counts per table are unchanged; every row has a project_id."
+        }
+      ]
+    },
+    {
+      "id": "c-access",
+      "title": "C. Access",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> one place decides membership, reach and permission.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><code>src/modules/team/access/access-service.ts</code></td><td><code>lookup(uid)</code>, <code>reach(member)</code> (all for <code>ROLES_REACHING_ALL</code>, <code>project_members</code> otherwise), <code>membersReaching(projectId)</code></td></tr><tr><td><code>src/constants/domain/roles.ts</code></td><td>The table of <a href=\"../sitelogbe-specs-05-team-and-roles/#c-permissions\">05 §C</a> as data: <code>ROLE_PERMISSIONS</code>, <code>OWN_SAME_DAY_ONLY</code></td></tr><tr><td><code>src/modules/team/access/permissions.ts</code></td><td><code>can(role, action, { ownSameDay })</code> over that table</td></tr><tr><td><code>src/core/auth.ts</code>, <code>src/core/http/guards.ts</code></td><td>After the token: no member → <code>403 not_invited</code>; removed member → <code>401</code>; <code>requireAction(action)</code> for team routes</td></tr><tr><td><code>scripts/seed-admin.ts</code></td><td><code>npm run seed:admin -- &#x3C;email> &#x3C;firebase-uid></code>: the first Admin, once</td></tr></tbody></table></div>\n<ul>\n<li><strong>Check:</strong> a token of a stranger gets <code>403 not_invited</code>; the seeded Admin gets <code>200</code> on <code>GET /me</code>.</li>\n</ul>\n</dd></dl>",
+          "text": "Goal: one place decides membership, reach and permission. File Holdssrc/modules/team/access/access-service.ts lookup(uid), reach(member) (all for ROLES_REACHING_ALL, project_members otherwise), membersReaching(projectId) src/constants/domain/roles.ts The table of 05 §C as data: ROLE_PERMISSIONS, OWN_SAME_DAY_ONLY src/modules/team/access/permissions.ts can(role, action, { ownSameDay }) over that table src/core/auth.ts, src/core/http/guards.ts After the token: no member → 403 not_invited; removed member → 401; requireAction(action) for team routes scripts/seed-admin.ts npm run seed:admin -- <email> <firebase-uid>: the first Admin, once Check: a token of a stranger gets 403 not_invited; the seeded Admin gets 200 on GET /me."
+        }
+      ]
+    },
+    {
+      "id": "d-sync-scope",
+      "title": "D. Sync scope",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> pull returns reachable projects only; push refuses what the role may not do.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Part</th><th>Rule</th></tr></thead><tbody><tr><td>Pull</td><td>Every table query adds <code>project_id = any($reachable)</code>; <code>phrases</code> keep <code>uid = $me</code></td></tr><tr><td>Push</td><td>Before applying a mutation: <code>can(role, action, existing row)</code>; refused → <code>rejected</code> with <code>forbidden:&#x3C;action></code> (e.g. <code>forbidden:plan_sheet.upsert</code>)</td></tr><tr><td>Resync</td><td><code>members.resync_required</code> → pull answers <code>resyncRequired</code>, then clears the flag</td></tr><tr><td>Rev</td><td>Lock the single <code>sync_counter</code> row instead of the user's</td></tr></tbody></table></div>\n<ul>\n<li><strong>Check:</strong> two Inspectors on different projects never see each other's rows; a Viewer's push is rejected row by row, the rest of the batch applies.</li>\n</ul>\n</dd></dl>",
+          "text": "Goal: pull returns reachable projects only; push refuses what the role may not do. Part RulePull Every table query adds project_id = any($reachable); phrases keep uid = $me Push Before applying a mutation: can(role, action, existing row); refused → rejected with forbidden:<action> (e.g. forbidden:plan_sheet.upsert) Resync members.resync_required → pull answers resyncRequired, then clears the flag Rev Lock the single sync_counter row instead of the user's Check: two Inspectors on different projects never see each other's rows; a Viewer's push is rejected row by row, the rest of the batch applies."
+        }
+      ]
+    },
+    {
+      "id": "e-files",
+      "title": "E. Files",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> file keys follow the project, not the person.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Part</th><th>Rule</th></tr></thead><tbody><tr><td>Keys</td><td><code>projects/{projectId}/…</code>, <code>company/branding/…</code> (<a href=\"../sitelogbe-specs-01-api/#i-keys\">01-api §G.I</a>)</td></tr><tr><td>Begin upload</td><td>The caller may write that project, else <code>403 forbidden</code></td></tr><tr><td>Media URLs</td><td>Every key in a reachable project</td></tr><tr><td>Old objects</td><td><code>scripts/move-keys.ts</code>: copy <code>{uid}/{projectId}/…</code> → <code>projects/{projectId}/…</code>, update <code>remote_key</code>, delete the old object after a check; resumable, logs counts</td></tr></tbody></table></div>\n<ul>\n<li><strong>Check:</strong> a Viewer gets GET URLs for their project's photos and <code>403</code> on begin upload.</li>\n</ul>\n</dd></dl>",
+          "text": "Goal: file keys follow the project, not the person. Part RuleKeys projects/{projectId}/…, company/branding/… (01-api §G.I) Begin upload The caller may write that project, else 403 forbidden Media URLs Every key in a reachable project Old objects scripts/move-keys.ts: copy {uid}/{projectId}/… → projects/{projectId}/…, update remote_key, delete the old object after a check; resumable, logs counts Check: a Viewer gets GET URLs for their project's photos and 403 on begin upload."
+        }
+      ]
+    },
+    {
+      "id": "f-team-api-and-invites",
+      "title": "F. Team API and invites",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the ten calls of <a href=\"../sitelogbe-specs-01-api/#m-team\">01-api §M</a> and the invite email.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Part</th><th>Rule</th></tr></thead><tbody><tr><td>Invite</td><td>Random 32-byte token, store its SHA-256, 7 days; email from <code>INVITE_FROM_EMAIL</code> through Amazon SES with <code>INVITE_BASE_URL/invite/&#x3C;token></code></td></tr><tr><td>Preview</td><td><code>GET /invitations/preview/:token</code> without auth: look up by SHA-256 of the token; inviter name, role, project names, masked email; rate limit per IP; nothing written</td></tr><tr><td>Accept</td><td>Token valid, unused, email equals the signed-in email → member row, project rows, <code>member_events</code></td></tr><tr><td>Resend</td><td>New token, old hash replaced, new 7 days, email again; <code>member_events</code> <code>invite_resent</code></td></tr><tr><td>Role change, project change, removal</td><td><code>PATCH /members/:uid</code> (role and / or <code>projectIds</code>) and removal: Admin; <code>PUT /projects/:id/members</code>: Admin, Manager; write <code>member_events</code>; set <code>resync_required</code>; removal revokes Firebase tokens and deletes devices</td></tr><tr><td>Activity</td><td><code>GET /member-events</code>: Admin, newest first, cursor <code>before</code>, <code>limit</code> ≤ 100, names joined from <code>members</code></td></tr><tr><td>Last Admin</td><td><code>409 last_admin</code></td></tr><tr><td><code>DELETE /account</code></td><td>Identity, phrases and devices only; company rows stay</td></tr></tbody></table></div>\n<ul>\n<li>AWS: verify the sender identity in SES (staging: sandbox, verified recipients only).</li>\n<li><strong>Check:</strong> invite → email → accept works on staging with a verified recipient.</li>\n</ul>\n</dd></dl>",
+          "text": "Goal: the ten calls of 01-api §M and the invite email. Part RuleInvite Random 32-byte token, store its SHA-256, 7 days; email from INVITE_FROM_EMAIL through Amazon SES with INVITE_BASE_URL/invite/<token> Preview GET /invitations/preview/:token without auth: look up by SHA-256 of the token; inviter name, role, project names, masked email; rate limit per IP; nothing written Accept Token valid, unused, email equals the signed-in email → member row, project rows, member_events Resend New token, old hash replaced, new 7 days, email again; member_events invite_resent Role change, project change, removal PATCH /members/:uid (role and / or projectIds) and removal: Admin; PUT /projects/:id/members: Admin, Manager; write member_events; set resync_required; removal revokes Firebase tokens and deletes devices Activity GET /member-events: Admin, newest first, cursor before, limit ≤ 100, names joined from members Last Admin 409 last_admin DELETE /account Identity, phrases and devices only; company rows stay AWS: verify the sender identity in SES (staging: sandbox, verified recipients only). Check: invite → email → accept works on staging with a verified recipient."
+        }
+      ]
+    },
+    {
+      "id": "g-realtime-and-push",
+      "title": "G. Realtime and push",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> live events and pushes reach the project's members, nobody else.</li>\n<li>WebSocket <code>subscribe</code>: the session's project must be reachable, else close <code>4003</code>.</li>\n<li>Push \"uploads verified\": every member who reaches the project and has a device; every push now carries <code>kind</code>, skips devices whose <code>kinds</code> leave it out, and uses the titles of <a href=\"../sitelogbe-specs-01-api/#j-devices\">01-api §J</a> (F16 sent \"Uploads verified\").</li>\n<li>New push kinds (<a href=\"../sitelogbe-specs-01-api/#j-devices\">01-api §J</a>), each sent only to devices whose <code>kinds</code> include it, never to the member who caused it:</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Kind</th><th>Sent from</th></tr></thead><tbody><tr><td><code>issueAssigned</code></td><td><code>src/modules/sync/push/index.ts</code> after commit, when an issue row's <code>assignee_uid</code> changed</td></tr><tr><td><code>issueRechecked</code></td><td><code>src/modules/sync/push/index.ts</code> after commit, when a re-check row is inserted</td></tr><tr><td><code>dueSoon</code></td><td><code>src/workers/due-soon.ts</code>: worker job at 8:00 site time, one push per assignee per project</td></tr><tr><td><code>access</code></td><td><code>src/modules/team/members/team-service.ts</code> after a project or role change</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Goal: live events and pushes reach the project's members, nobody else. WebSocket subscribe: the session's project must be reachable, else close 4003. Push \"uploads verified\": every member who reaches the project and has a device; every push now carries kind, skips devices whose kinds leave it out, and uses the titles of 01-api §J (F16 sent \"Uploads verified\"). New push kinds (01-api §J), each sent only to devices whose kinds include it, never to the member who caused it: Kind Sent fromissueAssigned src/modules/sync/push/index.ts after commit, when an issue row's assignee_uid changed issueRechecked src/modules/sync/push/index.ts after commit, when a re-check row is inserted dueSoon src/workers/due-soon.ts: worker job at 8:00 site time, one push per assignee per project access src/modules/team/members/team-service.ts after a project or role change"
+        }
+      ]
+    },
+    {
+      "id": "h-tests",
+      "title": "H. Tests",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Test</th><th>Proves</th></tr></thead><tbody><tr><td><code>team.test.ts</code></td><td>Permission table; <code>/me</code>; invite → preview (masked email) → accept (email must match); Admin-only invites; resend voids the old link, cancel; PATCH role + projects asks for a resync and pushes <code>access</code>; last Admin; removal revokes tokens; project members keep Inspectors apart; Inspector vs Viewer writes; \"own, same day\" deletes; <code>issueAssigned</code>, <code>issueRechecked</code>, per-device <code>kinds</code>, <code>dueSoon</code>; activity paging; move-keys mapping</td></tr><tr><td><code>auth.test.ts</code></td><td><code>403 not_invited</code> for a stranger, <code>401 member_removed</code> for a removed member</td></tr><tr><td><code>sync.test.ts</code>, <code>projects.test.ts</code></td><td>A role that may not edit gets <code>forbidden:&#x3C;action></code>; rows stay when their maker leaves</td></tr><tr><td><code>uploads.test.ts</code>, <code>plans.test.ts</code>, <code>ws.test.ts</code></td><td>Project keys; <code>403 forbidden</code> outside the reach or the role; WebSocket <code>4003</code> on an unreachable session</td></tr><tr><td><code>account.test.ts</code></td><td>Leaving keeps company rows, aborts open uploads, deletes phrases and devices; <code>409 last_admin</code></td></tr></tbody></table></div>\n<ul>\n<li>Test team (<code>test/helpers.ts</code>): alice is Admin; bob and carol are Inspectors on no project until a test adds them.</li>\n</ul>\n</dd></dl>",
+          "text": "Test Provesteam.test.ts Permission table; /me; invite → preview (masked email) → accept (email must match); Admin-only invites; resend voids the old link, cancel; PATCH role + projects asks for a resync and pushes access; last Admin; removal revokes tokens; project members keep Inspectors apart; Inspector vs Viewer writes; \"own, same day\" deletes; issueAssigned, issueRechecked, per-device kinds, dueSoon; activity paging; move-keys mapping auth.test.ts 403 not_invited for a stranger, 401 member_removed for a removed member sync.test.ts, projects.test.ts A role that may not edit gets forbidden:<action>; rows stay when their maker leaves uploads.test.ts, plans.test.ts, ws.test.ts Project keys; 403 forbidden outside the reach or the role; WebSocket 4003 on an unreachable session account.test.ts Leaving keeps company rows, aborts open uploads, deletes phrases and devices; 409 last_admin Test team (test/helpers.ts): alice is Admin; bob and carol are Inspectors on no project until a test adds them."
+        }
+      ]
+    },
+    {
+      "id": "i-feature-done",
+      "title": "I. Feature done",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Check</th><th>How</th></tr></thead><tbody><tr><td>Tests</td><td><code>npm test</code> green</td></tr><tr><td>Staging</td><td>The demo above, with two phones signed in as Admin and Inspector</td></tr><tr><td>Data</td><td>Old objects moved; no key starts with a uid</td></tr><tr><td>Roadmap</td><td>F19 steps ticked</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Check HowTests npm test green Staging The demo above, with two phones signed in as Admin and Inspector Data Old objects moved; no key starts with a uid Roadmap F19 steps ticked"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}

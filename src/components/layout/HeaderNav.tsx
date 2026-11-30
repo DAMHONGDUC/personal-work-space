@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { House } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useStandalonePage, type HeaderSection } from "@/hooks/layout/useStandalonePage";
 import { useActiveSection } from "@/hooks/scroll/useActiveSection";
@@ -46,8 +47,13 @@ export function HeaderNav() {
   if (sections.length === 0) {
     return (
       <nav className={AppTextStyles.SMALL}>
-        <Link href={routes.home} className="transition-colors hover:text-foreground">
-          Home
+        <Link
+          href={routes.home}
+          // A rounded button with a house, in every header, like the guide's controls.
+          className="flex h-8 items-center gap-2 rounded-lg border border-foreground/20 bg-foreground/5 px-2.5 text-sm text-foreground/80 transition-colors duration-200 hover:bg-foreground/10 hover:text-foreground"
+        >
+          <House aria-hidden className="size-4" />
+          <span className="max-sm:sr-only">Home</span>
         </Link>
       </nav>
     );

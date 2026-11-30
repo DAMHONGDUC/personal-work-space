@@ -125,7 +125,8 @@ export function DocIndex({ versions }: { versions: Record<Lang, Doc[]> }) {
                     lang={lang}
                     sections={sections}
                     pages={doc.series && isListed(doc) ? pages.get(doc.series.id) : undefined}
-                    shortcuts={doc.series && isListed(doc) ? shortcuts.get(doc.series.id) : undefined}
+                    // A hub's sections already are its panels; buttons would repeat them.
+                    shortcuts={doc.series && isListed(doc) && !doc.hub ? shortcuts.get(doc.series.id) : undefined}
                   />
                 ))}
               </section>

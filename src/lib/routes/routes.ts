@@ -3,7 +3,8 @@
  *
  * The site is split into top-level sections — `/apps` for the published apps,
  * `/docs` for the written guides, `/effects` for the video-editing library and
- * `/personal` for everything about the publisher — so moving any one of them is
+ * `/personal` for everything about the publisher and `/interview-history` for
+ * the material prepared for each job interview — so moving any one of them is
  * a single edit here plus the matching folder under `src/app`.
  *
  * Paths carry no trailing slash; `trailingSlash: true` in next.config.ts adds it
@@ -30,7 +31,20 @@ export const routes = {
   portfolio: "/personal/portfolio",
   /** The CV: every version, readable online and downloadable. */
   cv: "/personal/cv",
+  /** Every job interview prepared for: one card per company. */
+  interviews: "/interview-history",
+  /** One interview: the material prepared for it, each piece opened as a file. */
+  interview: (slug: string) => `/interview-history/${slug}`,
 } as const;
+
+/**
+ * Whether a path is one guide's page (`/docs/<slug>`), not the guide index:
+ * those pages get the detail header, without the publisher's name.
+ */
+export function isDocPage(path: string): boolean {
+  const prefix = `${routes.docs}/`;
+  return path.startsWith(prefix) && path.slice(prefix.length).replace(/\/$/, "") !== "";
+}
 
 /**
  * The query parameters the guide index keeps its filters in, so a reload or a
@@ -58,7 +72,7 @@ export const CV_QUERY = { tab: "tab", version: "version" } as const;
  * Slugs an app file may not use, because a static segment of the same name
  * already answers that URL and would shadow the app.
  */
-export const RESERVED_SLUGS = ["apps", "docs", "effects", "personal"] as const;
+export const RESERVED_SLUGS = ["apps", "docs", "effects", "personal", "interview-history"] as const;
 
 /**
  * Prefix for plain `<a href>` and `<meta http-equiv="refresh">` targets.

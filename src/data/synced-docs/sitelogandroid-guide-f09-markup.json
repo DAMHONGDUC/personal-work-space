@@ -1,0 +1,152 @@
+{
+  "title": "F09 — Markup and stamps",
+  "tagline": "markup is a vector layer over the original photo; a stamped copy carries trusted time. The original is never touched.",
+  "icon": "🛠️",
+  "topic": "sitelog",
+  "tags": [
+    "Jetpack Compose",
+    "Android",
+    "Step by step"
+  ],
+  "readingTime": "2 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 67,
+    "name": "SiteLog",
+    "panel": "Android",
+    "group": "S5-issues-markup"
+  },
+  "intro": [
+    "Sprint S5 · 21h · skeleton guide — full code is added when this feature starts.",
+    "iOS twin: iOS F09."
+  ],
+  "sections": [
+    {
+      "id": "a-overview",
+      "title": "A. Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> markup is a vector layer over the original photo; a stamped copy carries trusted time. The original is never touched.</li>\n<li><strong>Demo — offline:</strong> mark up a photo; the original hash is unchanged; share a stamped copy with “device time” confidence.</li>\n<li><strong>Demo — signed in:</strong> markup made on an iPhone renders the same on Android (and back); the stamp uses the server clock offset.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-01-field-work/#g-annotation-and-verifiable-stamps\">12</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#c-contract--annotation-dto\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td><code>AnnotationDTO</code></td></tr><tr><td><a href=\"#d-domain--annotation-types\">2</a></td><td>Domain</td><td>1h</td><td>not start</td><td><code>AnnotationShape</code>, <code>NormalizedPoint</code>, <code>TrustedTimestamp</code></td></tr><tr><td><a href=\"#e-fake-data--data-sources-in-memory\">3</a></td><td>Fake data</td><td>1h</td><td>not start</td><td>Real <code>AnnotationRepositoryImpl</code></td></tr><tr><td><a href=\"#f-view-models--markup-and-stamp\">4</a></td><td>View models</td><td>4h</td><td>not start</td><td>Markup editor, stamp preview</td></tr><tr><td><a href=\"#g-local--vector-rendering\">5</a></td><td>Local</td><td>7h</td><td>not start</td><td>Compose canvas layer, stamped derivative</td></tr><tr><td><a href=\"#h-backend--shared\">6</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared annotations table</td></tr><tr><td><a href=\"#i-sync--annotations-and-trusted-time\">7</a></td><td>Sync</td><td>7h</td><td>not start</td><td>Annotations syncable; clock offset</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-cafa5c835942-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-cafa5c835942-light.svg\" alt=\"Diagram: M1 Markup → AnnotationRepositoryImpl → AnnotationLocalDataSourceImpl, memory → Room → ImageRenderLocalDataSourceImpl, pass-through → Canvas render → TrustedTimeRemoteDataSourceImpl, device time → server Date header\" width=\"752\" height=\"312\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: markup is a vector layer over the original photo; a stamped copy carries trusted time. The original is never touched. Demo — offline: mark up a photo; the original hash is unchanged; share a stamped copy with “device time” confidence. Demo — signed in: markup made on an iPhone renders the same on Android (and back); the stamp uses the server clock offset. Spec: 12. Step Layer Hours Status What1 Contract 1h not start AnnotationDTO 2 Domain 1h not start AnnotationShape, NormalizedPoint, TrustedTimestamp 3 Fake data 1h not start Real AnnotationRepositoryImpl 4 View models 4h not start Markup editor, stamp preview 5 Local 7h not start Compose canvas layer, stamped derivative 6 Backend 0h not start Shared annotations table 7 Sync 7h not start Annotations syncable; clock offset Diagram: M1 Markup → AnnotationRepositoryImpl → AnnotationLocalDataSourceImpl, memory → Room → ImageRenderLocalDataSourceImpl, pass-through → Canvas render → TrustedTimeRemoteDataSourceImpl, device time → server Date header"
+        }
+      ]
+    },
+    {
+      "id": "b-target-structure",
+      "title": "B. Target structure",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<div class=\"md-code\"><div class=\"md-code-bar\"><span class=\"md-code-lang\"></span><button type=\"button\" class=\"md-copy\" aria-label=\"Copy code\"><svg aria-hidden=\"true\" xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg><span class=\"md-copy-label\">Copy</span></button></div><pre class=\"shiki shiki-themes github-light github-dark\" style=\"--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e\" tabindex=\"0\"><code class=\"language-text\"><span class=\"line\"><span>domain/…/entities/annotation/  AnnotationShape.kt, NormalizedPoint.kt, AnnotationStyle.kt, TrustedTimestamp.kt</span></span>\n<span class=\"line\"><span>domain/…/usecases/annotation/  SaveAnnotationUseCase, MakeStampedCopyUseCase, ComputeTimeConfidenceUseCase</span></span>\n<span class=\"line\"><span>data/…/models/remote/AnnotationDTO.kt</span></span>\n<span class=\"line\"><span>data/…/datasources/local/persistence/AnnotationLocalDataSource.kt + Impl</span></span>\n<span class=\"line\"><span>data/…/datasources/local/rendering/ImageRenderLocalDataSource.kt + Impl</span></span>\n<span class=\"line\"><span>data/…/datasources/remote/time/TrustedTimeRemoteDataSource.kt + Impl</span></span>\n<span class=\"line\"><span>platformkit/…/rendering/StampRenderer.kt, AnnotationRenderer.kt</span></span>\n<span class=\"line\"><span>app/…/presentation/annotation/markup/, stamp/</span></span></code></pre></div>\n</dd></dl>",
+          "text": "domain/…/entities/annotation/ AnnotationShape.kt, NormalizedPoint.kt, AnnotationStyle.kt, TrustedTimestamp.kt domain/…/usecases/annotation/ SaveAnnotationUseCase, MakeStampedCopyUseCase, ComputeTimeConfidenceUseCase data/…/models/remote/AnnotationDTO.kt data/…/datasources/local/persistence/AnnotationLocalDataSource.kt + Impl data/…/datasources/local/rendering/ImageRenderLocalDataSource.kt + Impl data/…/datasources/remote/time/TrustedTimeRemoteDataSource.kt + Impl platformkit/…/rendering/StampRenderer.kt, AnnotationRenderer.kt app/…/presentation/annotation/markup/, stamp/"
+        }
+      ]
+    },
+    {
+      "id": "c-contract--annotation-dto",
+      "title": "C. Contract — annotation DTO",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><code>id</code> = capture id; <code>shapes</code> = JSON array, the <strong>same JSON as iOS</strong>. Put one sample file (<code>annotation-sample.json</code>) in both repositories' tests.</li>\n</ul>\n</dd></dl>",
+          "text": "id = capture id; shapes = JSON array, the same JSON as iOS. Put one sample file (annotation-sample.json) in both repositories' tests."
+        }
+      ]
+    },
+    {
+      "id": "d-domain--annotation-types",
+      "title": "D. Domain — annotation types",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><code>AnnotationShape</code> as a <code>@Serializable sealed interface</code> with <code>@SerialName</code> discriminators matching the iOS <code>Codable</code> output (<a href=\"../sitelogandroid-specs-01-field-work/#i-annotation-layer\">12.1</a>).</li>\n<li><code>ComputeTimeConfidenceUseCase</code> is pure: offset age, size, clock jump, boot count → <code>TimeConfidence</code>.</li>\n</ul>\n</dd></dl>",
+          "text": "AnnotationShape as a @Serializable sealed interface with @SerialName discriminators matching the iOS Codable output (12.1). ComputeTimeConfidenceUseCase is pure: offset age, size, clock jump, boot count → TimeConfidence."
+        }
+      ]
+    },
+    {
+      "id": "e-fake-data--data-sources-in-memory",
+      "title": "E. Fake data — data sources in memory",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Annotations in a map; the render data source returns the original file path; trusted time returns device time only.</li>\n</ul>\n</dd></dl>",
+          "text": "Annotations in a map; the render data source returns the original file path; trusted time returns device time only."
+        }
+      ]
+    },
+    {
+      "id": "f-view-models--markup-and-stamp",
+      "title": "F. View models — markup and stamp",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Screen</th><th>Job</th></tr></thead><tbody><tr><td>M1 Markup</td><td>Tools Arrow (default), Box, Circle, Pen, Text; colour; undo (max 20); commit on exit</td></tr><tr><td>M2 Stamp preview</td><td>Stamped copy with time, GPS, project, location code, logo; Share</td></tr></tbody></table></div>\n<ul>\n<li>Editor state holds shapes in normalized coordinates; the composable converts with the image's displayed size.</li>\n</ul>\n</dd></dl>",
+          "text": "Screen JobM1 Markup Tools Arrow (default), Box, Circle, Pen, Text; colour; undo (max 20); commit on exit M2 Stamp preview Stamped copy with time, GPS, project, location code, logo; Share Editor state holds shapes in normalized coordinates; the composable converts with the image's displayed size."
+        }
+      ]
+    },
+    {
+      "id": "g-local--vector-rendering",
+      "title": "G. Local — vector rendering",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-new\">New</b></td><td><code>presentation/annotation/markup/MarkupCanvas.kt</code></td><td>Compose <code>Canvas</code> + <code>pointerInput(detectDragGestures)</code>; draws shapes scaled by <code>STROKE_WIDTH_RATIO</code></td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>platformkit/rendering/AnnotationRenderer.kt</code></td><td>Same drawing on <code>android.graphics.Canvas</code> for the stamp and the PDF</td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>platformkit/rendering/StampRenderer.kt</code></td><td>Decodes the original at ≤ 2000 px (<code>ImageDecoder</code>), draws markup + stamp bar, writes JPEG to <code>filesDir/derived/</code></td></tr><tr><td><b class=\"tag-replace\">Replace</b></td><td><code>AnnotationLocalDataSourceImpl</code></td><td>Room <code>annotations</code> table (shapes as JSON text)</td></tr></tbody></table></div>\n<ul>\n<li>One renderer used twice (screen preview through Compose, files through <code>android.graphics</code>) must agree: a test renders both to bitmaps and compares a few pixels.</li>\n</ul>\n</dd></dl>",
+          "text": "Action File HoldsNew presentation/annotation/markup/MarkupCanvas.kt Compose Canvas + pointerInput(detectDragGestures); draws shapes scaled by STROKE_WIDTH_RATIO New platformkit/rendering/AnnotationRenderer.kt Same drawing on android.graphics.Canvas for the stamp and the PDF New platformkit/rendering/StampRenderer.kt Decodes the original at ≤ 2000 px (ImageDecoder), draws markup + stamp bar, writes JPEG to filesDir/derived/ Replace AnnotationLocalDataSourceImpl Room annotations table (shapes as JSON text) One renderer used twice (screen preview through Compose, files through android.graphics) must agree: a test renders both to bitmaps and compares a few pixels."
+        }
+      ]
+    },
+    {
+      "id": "h-backend--shared",
+      "title": "H. Backend — shared",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S5-issues-markup/F09-annotations.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F09</a>.</li>\n</ul>\n</dd></dl>",
+          "text": "site-log-be F09."
+        }
+      ]
+    },
+    {
+      "id": "i-sync--annotations-and-trusted-time",
+      "title": "I. Sync — annotations and trusted time",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Annotations implement <code>SyncableLocalDataSource</code> (LWW).</li>\n<li><code>HttpClient</code> reports each response's <code>Date</code> header; <code>TrustedTimeRemoteDataSourceImpl</code> stores <code>serverOffsetMs</code>, <code>offsetMeasuredAt</code>, <code>elapsedRealtime</code> and <code>Settings.Global.BOOT_COUNT</code> in DataStore.</li>\n</ul>\n</dd></dl>",
+          "text": "Annotations implement SyncableLocalDataSource (LWW). HttpClient reports each response's Date header; TrustedTimeRemoteDataSourceImpl stores serverOffsetMs, offsetMeasuredAt, elapsedRealtime and Settings.Global.BOOT_COUNT in DataStore."
+        }
+      ]
+    },
+    {
+      "id": "j-tests-after-the-feature-works",
+      "title": "J. Tests (after the feature works)",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><code>AnnotationShape</code> JSON round-trip against the shared iOS sample</li>\n<li>Same render at two sizes; original file hash unchanged after markup and stamp</li>\n<li>Undo bounds</li>\n<li>Confidence: fresh/stale offset, clock jump, reboot, oversized offset</li>\n<li>Stamp position in three orientations</li>\n</ul>\n</dd></dl>",
+          "text": "AnnotationShape JSON round-trip against the shared iOS sample Same render at two sizes; original file hash unchanged after markup and stamp Undo bounds Confidence: fresh/stale offset, clock jump, reboot, oversized offset Stamp position in three orientations"
+        }
+      ]
+    },
+    {
+      "id": "k-feature-done",
+      "title": "K. Feature done",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Check</th><th>How</th></tr></thead><tbody><tr><td>Demo</td><td>Markup + stamp offline; iOS markup on Android</td></tr><tr><td>Roadmap</td><td>F09 steps ticked</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Check HowDemo Markup + stamp offline; iOS markup on Android Roadmap F09 steps ticked"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}

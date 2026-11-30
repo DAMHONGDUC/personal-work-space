@@ -2,7 +2,7 @@
   "title": "Roadmap",
   "tagline": "Work runs by sprint: 2 weeks each, 1 developer, ~60h. Inside a sprint, a feature's app and backend work go together; the backend is built in site-log-be and its rows here link to its guides.",
   "icon": "🗺️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "SwiftUI",
     "iOS",
@@ -15,42 +15,41 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 1,
-    "name": "SiteLog: an iOS app and its API, built",
-    "panel": "Base docs",
-    "group": "iOS app"
+    "part": 83,
+    "name": "SiteLog",
+    "panel": "iOS"
   },
   "intro": [
     "Work runs by sprint: 2 weeks each, 1 developer, ~60h. Inside a sprint, a feature's app and backend work go together; the backend is built in site-log-be and its rows here link to its guides.",
-    "Specs: docs/feature-docs; guides: docs/feature-guide, one folder per sprint, one guide per feature.",
+    "Specs: feature-docs; guides: feature-guide, one folder per sprint, one guide per feature.",
     "This file owns the ticks. Each sprint's README.md holds its overview; each guide holds the steps."
   ],
   "sections": [
     {
-      "id": "how-work-is-split",
-      "title": "How work is split",
+      "id": "a-how-work-is-split",
+      "title": "A. How work is split",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-097c119aa132-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-097c119aa132-light.svg\" alt=\"Diagram: Contract → Domain, sync-ready → Fake data, data source in memory → View models, offline works → Local, real storage → Backend → Sync, signed in works → Tests\" width=\"1512\" height=\"112\" loading=\"lazy\"></picture></figure>\n<ul>\n<li>Every feature runs these steps; a step that does not apply is skipped (<a href=\"../sitelog-guide/#how-every-feature-runs\">how every feature runs</a>).</li>\n<li><strong>No fake repository.</strong> Fake data lives only in data source <code>Impl</code>s; the repository is real from the fake-data step. The local and sync steps replace data source insides, never a type or its registration in <code>App/DI/</code>.</li>\n<li><strong>Offline first inside every feature:</strong> Continue offline works before the backend and sync steps start.</li>\n<li>The UI skeleton (~30% of Figma, every screen) is done; a feature's view models replace its <code>FakeData</code> use in <code>App/Fakes/FakeData.swift</code>. The other ~70% of the UI is <code>F18</code>, last.</li>\n<li>Step format: <code>FXX.n - [layer] - [est hours] - description</code>.</li>\n<li>Estimates: dev-hours for one developer new to Swift and SwiftUI, learning included; backend hours are estimates.</li>\n</ul>\n</dd></dl>",
+          "html": "<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-097c119aa132-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-097c119aa132-light.svg\" alt=\"Diagram: Contract → Domain, sync-ready → Fake data, data source in memory → View models, offline works → Local, real storage → Backend → Sync, signed in works → Tests\" width=\"1512\" height=\"112\" loading=\"lazy\"></picture></figure>\n<ul>\n<li>Every feature runs these steps; a step that does not apply is skipped (<a href=\"../sitelog-guide/#b-how-every-feature-runs\">how every feature runs</a>).</li>\n<li><strong>No fake repository.</strong> Fake data lives only in data source <code>Impl</code>s; the repository is real from the fake-data step. The local and sync steps replace data source insides, never a type or its registration in <code>App/DI/</code>.</li>\n<li><strong>Offline first inside every feature:</strong> Continue offline works before the backend and sync steps start.</li>\n<li>The UI skeleton (~30% of Figma, every screen) is done; a feature's view models replace its <code>FakeData</code> use in <code>App/Fakes/FakeData.swift</code>. The other ~70% of the UI is <code>F18</code>, last.</li>\n<li>Step format: <code>FXX.n - [layer] - [est hours] - description</code>.</li>\n<li>Estimates: dev-hours for one developer new to Swift and SwiftUI, learning included; backend hours are estimates.</li>\n</ul>\n</dd></dl>",
           "text": "Every feature runs these steps; a step that does not apply is skipped (how every feature runs). No fake repository. Fake data lives only in data source Impls; the repository is real from the fake-data step. The local and sync steps replace data source insides, never a type or its registration in App/DI/. Offline first inside every feature: Continue offline works before the backend and sync steps start. The UI skeleton (~30% of Figma, every screen) is done; a feature's view models replace its FakeData use in App/Fakes/FakeData.swift. The other ~70% of the UI is F18, last. Step format: FXX.n - [layer] - [est hours] - description. Estimates: dev-hours for one developer new to Swift and SwiftUI, learning included; backend hours are estimates. Diagram: Contract → Domain, sync-ready → Fake data, data source in memory → View models, offline works → Local, real storage → Backend → Sync, signed in works → Tests"
         }
       ]
     },
     {
-      "id": "summary",
-      "title": "Summary",
+      "id": "b-summary",
+      "title": "B. Summary",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-89c356d90da6-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-89c356d90da6-light.svg\" alt=\"Diagram: S0 · F00 Foundation, F01 Access → S1 · F02 Auth, F03 Projects → S2 · F04 Sync engine → S3 · F05 Capture, F06 Upload → S4 · F07 Resumable upload, TestFlight #1 → S5 · F08 Issues, F09 Markup → S6 · F10 Reports, F11 Plans → S7 · F12 Checklists, F13 DeviceLink, F14 Diagnostics, TestFlight #2 → S8 · F15 Realtime, F16 Push, F17 Accessibility → S9 · F18 UI finish, App Store\" width=\"168\" height=\"1360\" loading=\"lazy\"></picture></figure>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Total</td><td>10 sprints, 19 features ≈ 520 hours (<code>F00.0</code>–<code>F00.4</code>, <code>F01.1</code>–<code>F01.2</code> done, 29h)</td></tr><tr><td>Releases</td><td>TestFlight #1 end of S4, TestFlight #2 end of S7, App Store end of S9</td></tr><tr><td>UI skeleton</td><td>Done 2026-10-08: every screen at ~30% of Figma on <code>FakeData</code>, debug dev menu in Settings</td></tr><tr><td>Goal</td><td>App Store release with the full scope; no feature is dropped</td></tr></tbody></table></div>\n</dd></dl>",
-          "text": "Total 10 sprints, 19 features ≈ 520 hours (F00.0–F00.4, F01.1–F01.2 done, 29h) Releases TestFlight #1 end of S4, TestFlight #2 end of S7, App Store end of S9 UI skeleton Done 2026-10-08: every screen at ~30% of Figma on FakeData, debug dev menu in Settings Goal App Store release with the full scope; no feature is dropped Diagram: S0 · F00 Foundation, F01 Access → S1 · F02 Auth, F03 Projects → S2 · F04 Sync engine → S3 · F05 Capture, F06 Upload → S4 · F07 Resumable upload, TestFlight #1 → S5 · F08 Issues, F09 Markup → S6 · F10 Reports, F11 Plans → S7 · F12 Checklists, F13 DeviceLink, F14 Diagnostics, TestFlight #2 → S8 · F15 Realtime, F16 Push, F17 Accessibility → S9 · F18 UI finish, App Store"
+          "html": "<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-459c12db51ae-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-459c12db51ae-light.svg\" alt=\"Diagram: S0 · F00 Foundation, F01 Access → S1 · F02 Auth, F03 Projects → S2 · F04 Sync engine → S3 · F05 Capture, F06 Upload → S4 · F07 Resumable upload, TestFlight #1 → S5 · F08 Issues, F09 Markup → S6 · F10 Reports, F11 Plans → S7 · F12 Checklists, F13 DeviceLink, F14 Diagnostics, TestFlight #2 → S8 · F15 Realtime, F16 Push, F17 Accessibility → S9 · F18 UI finish, App Store → S10 · F19 Team and roles\" width=\"168\" height=\"1472\" loading=\"lazy\"></picture></figure>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Total</td><td>10 sprints, 19 features ≈ 520 hours (<code>F00.0</code>–<code>F00.4</code>, <code>F01.1</code>–<code>F01.2</code> done, 29h)</td></tr><tr><td>Releases</td><td>TestFlight #1 end of S4, TestFlight #2 end of S7, App Store end of S9</td></tr><tr><td>UI skeleton</td><td>Done 2026-10-08: every screen at ~30% of Figma on <code>FakeData</code>, debug dev menu in Settings</td></tr><tr><td>Goal</td><td>App Store release with the full scope; no feature is dropped</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Total 10 sprints, 19 features ≈ 520 hours (F00.0–F00.4, F01.1–F01.2 done, 29h) Releases TestFlight #1 end of S4, TestFlight #2 end of S7, App Store end of S9 UI skeleton Done 2026-10-08: every screen at ~30% of Figma on FakeData, debug dev menu in Settings Goal App Store release with the full scope; no feature is dropped Diagram: S0 · F00 Foundation, F01 Access → S1 · F02 Auth, F03 Projects → S2 · F04 Sync engine → S3 · F05 Capture, F06 Upload → S4 · F07 Resumable upload, TestFlight #1 → S5 · F08 Issues, F09 Markup → S6 · F10 Reports, F11 Plans → S7 · F12 Checklists, F13 DeviceLink, F14 Diagnostics, TestFlight #2 → S8 · F15 Realtime, F16 Push, F17 Accessibility → S9 · F18 UI finish, App Store → S10 · F19 Team and roles"
         }
       ]
     },
     {
-      "id": "s0--foundation-and-access--54h",
-      "title": "S0 — Foundation and access · 54h",
+      "id": "c-s0--foundation-and-access--54h",
+      "title": "C. S0 — Foundation and access · 54h",
       "blocks": [
         {
           "type": "html",
@@ -60,8 +59,8 @@
       ]
     },
     {
-      "id": "s1--auth-and-projects--56h",
-      "title": "S1 — Auth and projects · 56h",
+      "id": "d-s1--auth-and-projects--56h",
+      "title": "D. S1 — Auth and projects · 56h",
       "blocks": [
         {
           "type": "html",
@@ -71,8 +70,8 @@
       ]
     },
     {
-      "id": "s2--sync-engine--45h",
-      "title": "S2 — Sync engine · 45h",
+      "id": "e-s2--sync-engine--45h",
+      "title": "E. S2 — Sync engine · 45h",
       "blocks": [
         {
           "type": "html",
@@ -82,8 +81,8 @@
       ]
     },
     {
-      "id": "s3--capture-and-upload--60h",
-      "title": "S3 — Capture and upload · 60h",
+      "id": "f-s3--capture-and-upload--60h",
+      "title": "F. S3 — Capture and upload · 60h",
       "blocks": [
         {
           "type": "html",
@@ -93,8 +92,8 @@
       ]
     },
     {
-      "id": "s4--resumable-upload--testflight-1--47h",
-      "title": "S4 — Resumable upload · TestFlight #1 · 47h",
+      "id": "g-s4--resumable-upload--testflight-1--47h",
+      "title": "G. S4 — Resumable upload · TestFlight #1 · 47h",
       "blocks": [
         {
           "type": "html",
@@ -104,8 +103,8 @@
       ]
     },
     {
-      "id": "s5--issues-and-markup--48h",
-      "title": "S5 — Issues and markup · 48h",
+      "id": "h-s5--issues-and-markup--48h",
+      "title": "H. S5 — Issues and markup · 48h",
       "blocks": [
         {
           "type": "html",
@@ -115,8 +114,8 @@
       ]
     },
     {
-      "id": "s6--reports-and-floor-plans--58h",
-      "title": "S6 — Reports and floor plans · 58h",
+      "id": "i-s6--reports-and-floor-plans--58h",
+      "title": "I. S6 — Reports and floor plans · 58h",
       "blocks": [
         {
           "type": "html",
@@ -126,8 +125,8 @@
       ]
     },
     {
-      "id": "s7--checklists-devicelink-diagnostics--testflight-2--49h",
-      "title": "S7 — Checklists, DeviceLink, diagnostics · TestFlight #2 · 49h",
+      "id": "j-s7--checklists-devicelink-diagnostics--testflight-2--49h",
+      "title": "J. S7 — Checklists, DeviceLink, diagnostics · TestFlight #2 · 49h",
       "blocks": [
         {
           "type": "html",
@@ -137,19 +136,19 @@
       ]
     },
     {
-      "id": "s8--realtime-push-accessibility--49h",
-      "title": "S8 — Realtime, push, accessibility · 49h",
+      "id": "k-s8--realtime-push-accessibility--49h",
+      "title": "K. S8 — Realtime, push, accessibility · 49h",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li>Demo: live “verified” on the Sync tab; push and cold-launch links open their target; VoiceOver walk; budgets met.</li>\n<li>Overview: <a href=\"../sitelog-guide-s8-realtime-push-quality/\">S8</a></li>\n</ul>\n<p><strong>F15 — Realtime progress and verification · 21h</strong> · <a href=\"../sitelog-guide-f15-realtime/\">guide</a></p>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F15.1</strong> - [Contract] - [1h] - WebSocket messages</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F15.2</strong> - [Domain] - [1h] - <code>UploadEvent</code>, <code>RealtimeRepository</code></li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F15.3</strong> - [Fake data] - [1h] - Real <code>RealtimeRepositoryImpl</code> over a timer data source</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F15.4</strong> - [View models] - [2h] - Live state on U1</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F15.5</strong> - [Backend] - [8h] - <a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S8-realtime-push/F15-realtime.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F15</a>: <code>/ws</code>, verify worker, abandoned uploads</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F15.6</strong> - [Sync] - [8h] - <code>URLSessionWebSocketTask</code> inside the data source</li>\n</ul>\n<p><strong>F16 — Push and deep links · 14h</strong> · <a href=\"../sitelog-guide-f16-push-deeplinks/\">guide</a></p>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F16.1</strong> - [Contract] - [1h] - Push payload with <code>deepLink</code>; <code>POST /devices</code></li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F16.2</strong> - [Domain] - [1h] - Pure <code>DeepLink</code> parser</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F16.3</strong> - [Fake data] - [1h] - Real <code>PushRepositoryImpl</code> over an in-memory token data source</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F16.4</strong> - [View models] - [2h] - Permission moment, notification row</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F16.5</strong> - [Local] - [4h] - Push capability, token, URL scheme, router</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F16.6</strong> - [Backend] - [3h] - <a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S8-realtime-push/F16-push.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F16</a>: <code>0011_devices.sql</code>, <code>POST /devices</code>, APNs</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F16.7</strong> - [Sync] - [2h] - Token registered through <code>HTTPClient</code></li>\n</ul>\n<p><strong>F17 — Accessibility and performance · 14h</strong> · <a href=\"../sitelog-guide-f17-accessibility-performance/\">guide</a></p>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F17.1</strong> - [Polish] - [8h] - Accessibility pass</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F17.2</strong> - [Release] - [6h] - Budgets, privacy manifest, feedback</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Tests written and green (after the features work)</li>\n</ul>\n</dd></dl>",
-          "text": "Demo: live “verified” on the Sync tab; push and cold-launch links open their target; VoiceOver walk; budgets met. Overview: S8 F15 — Realtime progress and verification · 21h · guide F15.1 - [Contract] - [1h] - WebSocket messages F15.2 - [Domain] - [1h] - UploadEvent, RealtimeRepository F15.3 - [Fake data] - [1h] - Real RealtimeRepositoryImpl over a timer data source F15.4 - [View models] - [2h] - Live state on U1 F15.5 - [Backend] - [8h] - site-log-be F15: /ws, verify worker, abandoned uploads F15.6 - [Sync] - [8h] - URLSessionWebSocketTask inside the data source F16 — Push and deep links · 14h · guide F16.1 - [Contract] - [1h] - Push payload with deepLink; POST /devices F16.2 - [Domain] - [1h] - Pure DeepLink parser F16.3 - [Fake data] - [1h] - Real PushRepositoryImpl over an in-memory token data source F16.4 - [View models] - [2h] - Permission moment, notification row F16.5 - [Local] - [4h] - Push capability, token, URL scheme, router F16.6 - [Backend] - [3h] - site-log-be F16: 0011_devices.sql, POST /devices, APNs F16.7 - [Sync] - [2h] - Token registered through HTTPClient F17 — Accessibility and performance · 14h · guide F17.1 - [Polish] - [8h] - Accessibility pass F17.2 - [Release] - [6h] - Budgets, privacy manifest, feedback Tests written and green (after the features work)"
+          "html": "<dl><dd>\n<ul>\n<li>Demo: live “verified” on the Sync tab; push and cold-launch links open their target; VoiceOver walk; budgets met.</li>\n<li>Overview: <a href=\"../sitelog-guide-s8-realtime-push-quality/\">S8</a></li>\n</ul>\n<p><strong>F15 — Realtime progress and verification · 21h</strong> · <a href=\"../sitelog-guide-f15-realtime/\">guide</a></p>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F15.1</strong> - [Contract] - [1h] - WebSocket messages</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F15.2</strong> - [Domain] - [1h] - <code>UploadEvent</code>, <code>RealtimeRepository</code></li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F15.3</strong> - [Fake data] - [1h] - Real <code>RealtimeRepositoryImpl</code> over a timer data source</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F15.4</strong> - [View models] - [2h] - Live state on U1</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F15.5</strong> - [Backend] - [8h] - <a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S8-realtime-push/F15-realtime.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F15</a>: <code>/ws</code>, verify worker, abandoned uploads</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F15.6</strong> - [Sync] - [8h] - <code>URLSessionWebSocketTask</code> inside the data source</li>\n</ul>\n<p><strong>F16 — Push and deep links · 14h</strong> · <a href=\"../sitelog-guide-f16-push-deeplinks/\">guide</a></p>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F16.1</strong> - [Contract] - [1h] - Push payload with <code>deepLink</code>; <code>POST /devices</code> with the FCM token</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F16.2</strong> - [Domain] - [1h] - Pure <code>DeepLink</code> parser</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F16.3</strong> - [Fake data] - [1h] - Real <code>PushRepositoryImpl</code> over an in-memory token data source</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F16.4</strong> - [View models] - [2h] - Permission moment, notification row</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F16.5</strong> - [Local] - [4h] - Push capability, <code>FirebaseMessaging</code> token, URL scheme, router</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F16.6</strong> - [Backend] - [3h] - <a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S8-realtime-push/F16-push.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F16</a>: <code>0011_devices.sql</code>, <code>POST /devices</code>, FCM sender</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F16.7</strong> - [Sync] - [2h] - Token registered through <code>HTTPClient</code></li>\n</ul>\n<p><strong>F17 — Accessibility and performance · 14h</strong> · <a href=\"../sitelog-guide-f17-accessibility-performance/\">guide</a></p>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F17.1</strong> - [Polish] - [8h] - Accessibility pass</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F17.2</strong> - [Release] - [6h] - Budgets, privacy manifest, feedback</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Tests written and green (after the features work)</li>\n</ul>\n</dd></dl>",
+          "text": "Demo: live “verified” on the Sync tab; push and cold-launch links open their target; VoiceOver walk; budgets met. Overview: S8 F15 — Realtime progress and verification · 21h · guide F15.1 - [Contract] - [1h] - WebSocket messages F15.2 - [Domain] - [1h] - UploadEvent, RealtimeRepository F15.3 - [Fake data] - [1h] - Real RealtimeRepositoryImpl over a timer data source F15.4 - [View models] - [2h] - Live state on U1 F15.5 - [Backend] - [8h] - site-log-be F15: /ws, verify worker, abandoned uploads F15.6 - [Sync] - [8h] - URLSessionWebSocketTask inside the data source F16 — Push and deep links · 14h · guide F16.1 - [Contract] - [1h] - Push payload with deepLink; POST /devices with the FCM token F16.2 - [Domain] - [1h] - Pure DeepLink parser F16.3 - [Fake data] - [1h] - Real PushRepositoryImpl over an in-memory token data source F16.4 - [View models] - [2h] - Permission moment, notification row F16.5 - [Local] - [4h] - Push capability, FirebaseMessaging token, URL scheme, router F16.6 - [Backend] - [3h] - site-log-be F16: 0011_devices.sql, POST /devices, FCM sender F16.7 - [Sync] - [2h] - Token registered through HTTPClient F17 — Accessibility and performance · 14h · guide F17.1 - [Polish] - [8h] - Accessibility pass F17.2 - [Release] - [6h] - Budgets, privacy manifest, feedback Tests written and green (after the features work)"
         }
       ]
     },
     {
-      "id": "s9--ui-finish-and-app-store--54h",
-      "title": "S9 — UI finish and App Store · 54h",
+      "id": "l-s9--ui-finish-and-app-store--54h",
+      "title": "L. S9 — UI finish and App Store · 54h",
       "blocks": [
         {
           "type": "html",
@@ -159,8 +158,19 @@
       ]
     },
     {
-      "id": "rules",
-      "title": "Rules",
+      "id": "m-s10--team-and-roles--30h",
+      "title": "M. S10 — Team and roles · 30h",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Demo: an Admin invites an Inspector; the Inspector joins from the link and sees only their projects; a Viewer reads but cannot change anything.</li>\n<li>Overview: <a href=\"../sitelog-guide-s10-team-roles/\">S10</a></li>\n</ul>\n<p><strong>F19 — Team and roles · 30h</strong> · <a href=\"../sitelog-guide-f19-team-roles/\">guide</a></p>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F19.1</strong> - [Contract] - [2h] - <code>/me</code>, members, invitations, <code>createdBy</code></li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F19.2</strong> - [Domain] - [4h] - Roles and permissions</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F19.3</strong> - [Data] - [4h] - Team repository, role cache</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F19.4</strong> - [UI] - [6h] - Gate every screen by role (T7, T8)</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F19.5</strong> - [UI] - [8h] - Team screens T1–T4</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F19.6</strong> - [Platform] - [4h] - Invite universal link, T5 Join, T6 Not a member</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F19.7</strong> - [Data] - [2h] - <code>403 forbidden</code>, rejected <code>forbidden:&#x3C;action></code>, resync</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> <strong>F19.8</strong> - [Backend] - [16h] - <a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S10-team-roles/F19-team-roles.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F19</a>: shared sync, roles, invites</li>\n</ul>\n</dd></dl>",
+          "text": "Demo: an Admin invites an Inspector; the Inspector joins from the link and sees only their projects; a Viewer reads but cannot change anything. Overview: S10 F19 — Team and roles · 30h · guide F19.1 - [Contract] - [2h] - /me, members, invitations, createdBy F19.2 - [Domain] - [4h] - Roles and permissions F19.3 - [Data] - [4h] - Team repository, role cache F19.4 - [UI] - [6h] - Gate every screen by role (T7, T8) F19.5 - [UI] - [8h] - Team screens T1–T4 F19.6 - [Platform] - [4h] - Invite universal link, T5 Join, T6 Not a member F19.7 - [Data] - [2h] - 403 forbidden, rejected forbidden:<action>, resync F19.8 - [Backend] - [16h] - site-log-be F19: shared sync, roles, invites"
+        }
+      ]
+    },
+    {
+      "id": "n-rules",
+      "title": "N. Rules",
       "blocks": [
         {
           "type": "html",
@@ -171,5 +181,5 @@
     }
   ],
   "effectiveDate": "2026-09-30",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-11-26"
 }

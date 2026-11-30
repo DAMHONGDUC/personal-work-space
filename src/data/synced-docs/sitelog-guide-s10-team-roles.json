@@ -1,0 +1,75 @@
+{
+  "title": "S10 — Team and roles",
+  "tagline": "SiteLog becomes a team tool: one company, four roles (Admin, Manager, Inspector, Viewer), projects shared by their members.",
+  "icon": "🛠️",
+  "topic": "sitelog",
+  "tags": [
+    "SwiftUI",
+    "iOS",
+    "Step by step"
+  ],
+  "readingTime": "1 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 123,
+    "name": "SiteLog",
+    "panel": "iOS",
+    "group": "S10-team-roles",
+    "opensGroup": true
+  },
+  "intro": [
+    "Sprint 10 · 2 weeks · 30h app + 16h backend · all sprints · backend: S10 backend"
+  ],
+  "sections": [
+    {
+      "id": "a-overview",
+      "title": "A. Overview",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> SiteLog becomes a team tool: one company, four roles (Admin, Manager, Inspector, Viewer), projects shared by their members.</li>\n<li><strong>Demo:</strong> an Admin invites an Inspector by email; the Inspector joins from the link and sees only the projects they were added to; a Viewer reads but cannot change anything.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F19</td><td>Team and roles</td><td><a href=\"../sitelog-guide-f19-team-roles/\">F19-team-roles.md</a></td><td>30</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelog/diagram-000e94f9c692-dark.svg\"><img src=\"../../synced-docs/sitelog/diagram-000e94f9c692-light.svg\" alt=\"Diagram: roles + permissions → shared sync and files → team screens → invite link, join\" width=\"744\" height=\"88\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "text": "Goal: SiteLog becomes a team tool: one company, four roles (Admin, Manager, Inspector, Viewer), projects shared by their members. Demo: an Admin invites an Inspector by email; the Inspector joins from the link and sees only the projects they were added to; a Viewer reads but cannot change anything. F Feature Guide HoursF19 Team and roles F19-team-roles.md 30 Diagram: roles + permissions → shared sync and files → team screens → invite link, join"
+        }
+      ]
+    },
+    {
+      "id": "b-tasks",
+      "title": "B. Tasks",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>F19.1</td><td>Contract: <code>/me</code>, members, invitations, member events, <code>createdBy</code></td><td>Contract</td><td>2</td><td>not start</td></tr><tr><td>F19.2</td><td>Domain: roles and permissions</td><td>Domain</td><td>4</td><td>not start</td></tr><tr><td>F19.3</td><td>Data: team repository, role cache</td><td>Data</td><td>4</td><td>not start</td></tr><tr><td>F19.4</td><td>Gate every screen by role (T7, T8)</td><td>UI</td><td>6</td><td>not start</td></tr><tr><td>F19.5</td><td>Team screens T1–T4</td><td>UI</td><td>8</td><td>not start</td></tr><tr><td>F19.6</td><td>Invite universal link, T5 Join, T6 Not a member</td><td>Platform + UI</td><td>4</td><td>not start</td></tr><tr><td>F19.7</td><td><code>403 forbidden</code>, rejected <code>forbidden:&#x3C;action></code>, resync</td><td>Data + UI</td><td>2</td><td>not start</td></tr><tr><td>F19.8</td><td>Shared backend: <a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S10-team-roles/F19-team-roles.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F19</a></td><td>Backend</td><td>16</td><td>not start</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Task Step Layer Hours StatusF19.1 Contract: /me, members, invitations, member events, createdBy Contract 2 not start F19.2 Domain: roles and permissions Domain 4 not start F19.3 Data: team repository, role cache Data 4 not start F19.4 Gate every screen by role (T7, T8) UI 6 not start F19.5 Team screens T1–T4 UI 8 not start F19.6 Invite universal link, T5 Join, T6 Not a member Platform + UI 4 not start F19.7 403 forbidden, rejected forbidden:<action>, resync Data + UI 2 not start F19.8 Shared backend: site-log-be F19 Backend 16 not start"
+        }
+      ]
+    },
+    {
+      "id": "c-done",
+      "title": "C. Done",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul class=\"contains-task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Two members on two phones see the same project; a third member on another project sees nothing of it</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> Every role tried on every screen: nothing it may not do is offered, and the server refuses it anyway</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled> An invite email signs a new member in and lands on their project</li>\n</ul>\n</dd></dl>",
+          "text": "Two members on two phones see the same project; a third member on another project sees nothing of it Every role tried on every screen: nothing it may not do is offered, and the server refuses it anyway An invite email signs a new member in and lands on their project"
+        }
+      ]
+    },
+    {
+      "id": "d-self-check",
+      "title": "D. Self-check",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n<ul>\n<li>Why does the server check every permission again when the app already hides the button?</li>\n<li>What happens to a member's photos and issues when they leave the company, and why?</li>\n</ul>\n</dd></dl>",
+          "text": "Why does the server check every permission again when the app already hides the button? What happens to a member's photos and issues when they leave the company, and why?"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-11-21",
+  "lastUpdated": "2026-11-26"
+}

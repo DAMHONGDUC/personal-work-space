@@ -2,7 +2,7 @@
   "title": "S0 — Foundation",
   "tagline": "a backend that builds, tests and deploys itself before any feature needs it.",
   "icon": "🛠️",
-  "topic": "ios",
+  "topic": "sitelog",
   "tags": [
     "Node.js",
     "TypeScript",
@@ -16,9 +16,9 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 48,
-    "name": "SiteLog: an iOS app and its API, built",
-    "panel": "BE sprint guides",
+    "part": 13,
+    "name": "SiteLog",
+    "panel": "Backend",
     "group": "S0-foundation",
     "opensGroup": true
   },
@@ -27,8 +27,8 @@
   ],
   "sections": [
     {
-      "id": "overview",
-      "title": "Overview",
+      "id": "a-overview",
+      "title": "A. Overview",
       "blocks": [
         {
           "type": "html",
@@ -38,19 +38,19 @@
       ]
     },
     {
-      "id": "tasks",
-      "title": "Tasks",
+      "id": "b-tasks",
+      "title": "B. Tasks",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>What</th><th>Guide</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>F00a.1</td><td>Node, Docker, AWS CLI, Session Manager plugin</td><td><a href=\"../sitelogbe-guide-f00a-setup/#1-tools-on-the-mac\">F00a §1</a></td><td>0.5</td><td>not start</td></tr><tr><td>F00a.2</td><td>AWS account, budget, Identity Center, <code>aws configure sso</code></td><td><a href=\"../sitelogbe-guide-f00a-setup/#2-aws-account-and-login\">F00a §2</a></td><td>1</td><td>not start</td></tr><tr><td>F00a.3</td><td>Firebase <code>sitelog-dev</code>, key, domain</td><td><a href=\"../sitelogbe-guide-f00a-setup/#3-firebase-project\">F00a §3–4</a></td><td>0.5</td><td>not start</td></tr><tr><td>F00b.1</td><td>Project files, local Postgres</td><td><a href=\"../sitelogbe-guide-f00b-api-skeleton/#1-project-files\">F00b §1–2</a></td><td>1</td><td>not start</td></tr><tr><td>F00b.2</td><td>Config, logger, database</td><td><a href=\"../sitelogbe-guide-f00b-api-skeleton/#3-config-logger-database\">F00b §3</a></td><td>1</td><td>not start</td></tr><tr><td>F00b.3</td><td>Error contract, app, health, main</td><td><a href=\"../sitelogbe-guide-f00b-api-skeleton/#4-error-contract-app-health\">F00b §4</a></td><td>1</td><td>not start</td></tr><tr><td>F00b.4</td><td>Migration runner, tests</td><td><a href=\"../sitelogbe-guide-f00b-api-skeleton/#5-migration-runner\">F00b §5–6</a></td><td>1.5</td><td>not start</td></tr><tr><td>F00b.5</td><td>Docker image, CI</td><td><a href=\"../sitelogbe-guide-f00b-api-skeleton/#7-docker-image\">F00b §7–8</a></td><td>0.5</td><td>not start</td></tr><tr><td>F00c.1</td><td>CDK project, dev bucket, shared stack</td><td><a href=\"../sitelogbe-guide-f00c-aws-staging/#1-cdk-project\">F00c §1–2</a></td><td>1</td><td>not start</td></tr><tr><td>F00c.2</td><td>Staging stack</td><td><a href=\"../sitelogbe-guide-f00c-aws-staging/#3-staging-stack\">F00c §3</a></td><td>1</td><td>not start</td></tr><tr><td>F00c.3</td><td>Server files, DNS, secrets</td><td><a href=\"../sitelogbe-guide-f00c-aws-staging/#4-server-files\">F00c §4–5</a></td><td>1</td><td>not start</td></tr><tr><td>F00c.4</td><td>Deploy workflow, first deploy</td><td><a href=\"../sitelogbe-guide-f00c-aws-staging/#6-deploy-workflow\">F00c §6</a></td><td>1</td><td>not start</td></tr></tbody></table></div>\n</dd></dl>",
-          "text": "Task What Guide Hours StatusF00a.1 Node, Docker, AWS CLI, Session Manager plugin F00a §1 0.5 not start F00a.2 AWS account, budget, Identity Center, aws configure sso F00a §2 1 not start F00a.3 Firebase sitelog-dev, key, domain F00a §3–4 0.5 not start F00b.1 Project files, local Postgres F00b §1–2 1 not start F00b.2 Config, logger, database F00b §3 1 not start F00b.3 Error contract, app, health, main F00b §4 1 not start F00b.4 Migration runner, tests F00b §5–6 1.5 not start F00b.5 Docker image, CI F00b §7–8 0.5 not start F00c.1 CDK project, dev bucket, shared stack F00c §1–2 1 not start F00c.2 Staging stack F00c §3 1 not start F00c.3 Server files, DNS, secrets F00c §4–5 1 not start F00c.4 Deploy workflow, first deploy F00c §6 1 not start"
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>What</th><th>Guide</th><th>Hours</th><th>Status</th></tr></thead><tbody><tr><td>F00a.1</td><td>Node, Docker, AWS CLI, Session Manager plugin</td><td><a href=\"../sitelogbe-guide-f00a-setup/#b-tools-on-the-mac\">F00a §B</a></td><td>0.5</td><td>not start</td></tr><tr><td>F00a.2</td><td>AWS account, budget, Identity Center, <code>aws configure sso</code></td><td><a href=\"../sitelogbe-guide-f00a-setup/#c-aws-account-and-login\">F00a §C</a></td><td>1</td><td>not start</td></tr><tr><td>F00a.3</td><td>Firebase <code>sitelog-dev</code>, key, domain</td><td><a href=\"../sitelogbe-guide-f00a-setup/#d-firebase-project\">F00a §D–E</a></td><td>0.5</td><td>not start</td></tr><tr><td>F00b.1</td><td>Project files, local Postgres</td><td><a href=\"../sitelogbe-guide-f00b-api-skeleton/#c-project-files\">F00b §C–D</a></td><td>1</td><td>not start</td></tr><tr><td>F00b.2</td><td>Config, logger, database</td><td><a href=\"../sitelogbe-guide-f00b-api-skeleton/#e-config-logger-database\">F00b §E</a></td><td>1</td><td>not start</td></tr><tr><td>F00b.3</td><td>Error contract, app, health, main</td><td><a href=\"../sitelogbe-guide-f00b-api-skeleton/#f-error-contract-app-health\">F00b §F</a></td><td>1</td><td>not start</td></tr><tr><td>F00b.4</td><td>Migration runner, tests</td><td><a href=\"../sitelogbe-guide-f00b-api-skeleton/#g-migration-runner\">F00b §G–H</a></td><td>1.5</td><td>not start</td></tr><tr><td>F00b.5</td><td>Docker image, CI</td><td><a href=\"../sitelogbe-guide-f00b-api-skeleton/#i-docker-image\">F00b §I–J</a></td><td>0.5</td><td>not start</td></tr><tr><td>F00c.1</td><td>CDK project, dev bucket, shared stack</td><td><a href=\"../sitelogbe-guide-f00c-aws-staging/#c-cdk-project\">F00c §C–D</a></td><td>1</td><td>not start</td></tr><tr><td>F00c.2</td><td>Staging stack</td><td><a href=\"../sitelogbe-guide-f00c-aws-staging/#e-staging-stack\">F00c §E</a></td><td>1</td><td>not start</td></tr><tr><td>F00c.3</td><td>Server files, DNS, secrets</td><td><a href=\"../sitelogbe-guide-f00c-aws-staging/#f-server-files\">F00c §F–G</a></td><td>1</td><td>not start</td></tr><tr><td>F00c.4</td><td>Deploy workflow, first deploy</td><td><a href=\"../sitelogbe-guide-f00c-aws-staging/#h-deploy-workflow\">F00c §H</a></td><td>1</td><td>not start</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Task What Guide Hours StatusF00a.1 Node, Docker, AWS CLI, Session Manager plugin F00a §B 0.5 not start F00a.2 AWS account, budget, Identity Center, aws configure sso F00a §C 1 not start F00a.3 Firebase sitelog-dev, key, domain F00a §D–E 0.5 not start F00b.1 Project files, local Postgres F00b §C–D 1 not start F00b.2 Config, logger, database F00b §E 1 not start F00b.3 Error contract, app, health, main F00b §F 1 not start F00b.4 Migration runner, tests F00b §G–H 1.5 not start F00b.5 Docker image, CI F00b §I–J 0.5 not start F00c.1 CDK project, dev bucket, shared stack F00c §C–D 1 not start F00c.2 Staging stack F00c §E 1 not start F00c.3 Server files, DNS, secrets F00c §F–G 1 not start F00c.4 Deploy workflow, first deploy F00c §H 1 not start"
         }
       ]
     },
     {
-      "id": "done",
-      "title": "Done",
+      "id": "c-done",
+      "title": "C. Done",
       "blocks": [
         {
           "type": "html",
@@ -60,17 +60,17 @@
       ]
     },
     {
-      "id": "self-check",
-      "title": "Self-check",
+      "id": "d-self-check",
+      "title": "D. Self-check",
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li>Why does the server answer <code>401</code>, never <code>403</code>, for a bad token? (Read <a href=\"../sitelogbe-specs-01-api/#2-error-contract\">01-api §2</a>.)</li>\n<li>Where does the database password live, and who can read it?</li>\n<li>A deploy fails halfway, after migrations ran. What runs now: the old code or the new one, and against which schema?</li>\n</ul>\n</dd></dl>",
-          "text": "Why does the server answer 401, never 403, for a bad token? (Read 01-api §2.) Where does the database password live, and who can read it? A deploy fails halfway, after migrations ran. What runs now: the old code or the new one, and against which schema?"
+          "html": "<dl><dd>\n<ul>\n<li>Why does the server answer <code>401</code>, never <code>403</code>, for a bad token? (Read <a href=\"../sitelogbe-specs-01-api/#b-error-contract\">01-api §B</a>.)</li>\n<li>Where does the database password live, and who can read it?</li>\n<li>A deploy fails halfway, after migrations ran. What runs now: the old code or the new one, and against which schema?</li>\n</ul>\n</dd></dl>",
+          "text": "Why does the server answer 401, never 403, for a bad token? (Read 01-api §B.) Where does the database password live, and who can read it? A deploy fails halfway, after migrations ran. What runs now: the old code or the new one, and against which schema?"
         }
       ]
     }
   ],
   "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-06"
+  "lastUpdated": "2026-11-26"
 }
