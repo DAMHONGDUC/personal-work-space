@@ -186,10 +186,16 @@ describe("contactEmail", () => {
 });
 
 describe("formatDate", () => {
-  it("formats an ISO date without shifting across time zones", () => {
+  it("writes an ISO date as dd/mm/yyyy, never shifted across time zones", () => {
     // A UTC-midnight date can slip to the previous day under a negative offset
     // if it is parsed as local time.
-    expect(formatDate("2026-01-01")).toBe("1 January 2026");
-    expect(formatDate("2026-12-31")).toBe("31 December 2026");
+    expect(formatDate("2026-01-01")).toBe("01/01/2026");
+    expect(formatDate("2026-12-31")).toBe("31/12/2026");
+    expect(formatDate("2026-11-10")).toBe("10/11/2026");
+  });
+
+  it("refuses anything but an ISO date", () => {
+    expect(() => formatDate("10/11/2026")).toThrow();
+    expect(() => formatDate("2026-1-1")).toThrow();
   });
 });
