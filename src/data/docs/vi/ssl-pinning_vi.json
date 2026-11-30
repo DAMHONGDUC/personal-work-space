@@ -425,7 +425,7 @@
                     "Một câu lệnh in ra nó: openssl s_client -connect api.example.com:443 | openssl x509 -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | openssl enc -base64",
                     "Hãy chạy nó từ một mạng bạn tin. Pin đọc qua wifi quán có thể chính là key của kẻ tấn công, và bạn sẽ biên dịch key của họ vào app mình.",
                     "Kết quả là pin_A: 44 ký tự base64 kết thúc bằng '=', ví dụ sha256/AAAA1111BBBB2222CCCC3333DDDD4444EEEE5555FF=.",
-                    "Bỏ nó vào đâu thì tuỳ nền tảng: NSPinnedDomains trong Info.plist trên iOS, network_security_config.xml trên Android, hoặc CertificatePinner nếu bạn dùng OkHttp.",
+                    "Bỏ nó vào đâu thì tuỳ nền tảng: identity pinning (NSPinnedDomains trong Info.plist) trên iOS, một <pin-set> trong Network Security Configuration (network_security_config.xml) trên Android, hoặc CertificatePinner nếu bạn dùng OkHttp.",
                     "Pin không phải bí mật — nó là hash của một public key. Công bố ra chẳng mất gì, và đó là lý do web từng gửi pin ngay trong header HPKP."
                   ]
                 },
