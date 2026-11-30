@@ -1,0 +1,2046 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoMo Auth Interview</title>
+<style>
+:root{
+  --bg:#f7f6f3;--card:#ffffff;--text:#1c1b1a;--muted:#6b6862;--line:#e6e3dd;
+  --accent:#a50064;--accent-soft:#fbe9f3;--ok:#1f7a4d;--ok-soft:#e5f4ec;--warn:#9a5b00;--warn-soft:#fdf1dc;
+  --code:#f1efea;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#141312;--card:#1d1c1a;--text:#ecebe8;--muted:#a19d96;--line:#2f2d2a;
+    --accent:#ff5cb4;--accent-soft:#3a1a2c;--ok:#5fd19a;--ok-soft:#173326;--warn:#f0b35a;--warn-soft:#3a2a12;--code:#2a2826;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:32px 16px 64px}
+header h1{font-size:26px;line-height:1.25;margin:0 0 6px}
+header p{margin:0;color:var(--muted)}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chip{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;border-bottom:1px solid var(--line);margin:22px 0 8px}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.progress>i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.ptext{font-size:13px;color:var(--muted);margin:6px 0 10px}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+.filters button,.tools button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:5px 11px;border-radius:999px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+section{margin-top:28px}
+section h2{font-size:18px;margin:0 0 4px;display:flex;gap:8px;align-items:baseline}
+section h2 small{font-size:12px;font-weight:600;color:var(--muted)}
+.lead{color:var(--muted);font-size:13.5px;margin:0 0 10px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;margin:8px 0;overflow:hidden}
+.q.done{opacity:.6}
+.q summary{list-style:none;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;cursor:pointer}
+.q summary::-webkit-details-marker{display:none}
+.q summary .t{flex:1;font-weight:600}
+.q summary .chev{color:var(--muted);transition:transform .2s;margin-top:2px}
+.q[open] summary .chev{transform:rotate(90deg)}
+.q input[type=checkbox]{width:17px;height:17px;margin-top:3px;accent-color:var(--accent);flex:none}
+.tag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:5px;margin-left:6px;vertical-align:1px}
+.tag.hot{background:var(--warn-soft);color:var(--warn)}
+.a{padding:0 14px 14px 41px;border-top:1px dashed var(--line)}
+.a ul{margin:10px 0 0;padding-left:18px}
+.a li{margin:3px 0}
+code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);padding:1px 5px;border-radius:4px}
+.note{margin-top:30px;background:var(--warn-soft);border-radius:10px;padding:12px 14px;font-size:13.5px}
+.note b{color:var(--warn)}
+.hidden{display:none}
+.a h4{margin:16px 0 4px;font-size:14px}
+.diagram{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.diagram svg{display:block;min-width:760px;width:100%;height:auto}
+.diagram text{font-family:inherit;fill:var(--text)}
+.diagram .lane-box{fill:var(--card);stroke:var(--line)}
+.diagram .lane-line{stroke:var(--line);stroke-dasharray:4 4}
+.diagram .msg{stroke:var(--text);stroke-width:1.2;fill:none}
+.diagram .msg.back{stroke:var(--muted);stroke-dasharray:5 4}
+.diagram .lbl{font-size:11.5px}
+.diagram .num{font-weight:700;fill:var(--accent)}
+.diagram .phase{fill:var(--accent-soft)}
+.diagram .phase-t{font-size:12.5px;font-weight:700;fill:var(--accent)}
+.diagram .head{font-size:12.5px;font-weight:700}
+.diagram .arrow{fill:var(--text)}
+.diagram .arrow.back{fill:var(--muted)}
+.diagram .alt{fill:none;stroke:var(--accent);stroke-width:1;opacity:.7}
+.diagram .alt-sep{stroke:var(--accent);stroke-dasharray:5 4;opacity:.7}
+.diagram .alt-t{font-size:12px;font-weight:700;fill:var(--accent)}
+.diagram .alt-k{font-weight:800;text-transform:uppercase;font-size:10.5px}
+.diagram .guard{font-size:11px;font-weight:700}
+.diagram .guard.yes{fill:var(--ok)}
+.diagram .guard.no{fill:var(--warn)}
+.kt{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}
+.kt th,.kt td{border-top:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.kt th{color:var(--muted);font-weight:600}
+.kt td:first-child{white-space:nowrap;color:var(--accent);font-weight:700}
+.a ol{margin:6px 0 0;padding-left:20px}
+ul.pts{margin:2px 0;padding-left:16px}
+ul.pts li{margin:2px 0}
+ul.pts.goal{margin:4px 0 6px}
+ul.pts.lead{font-size:13.5px;color:var(--muted)}
+.say ul.pts{margin-top:4px}
+.a .say{font-style:normal}
+.say-h{font-weight:700;font-size:13px}
+.note ul{margin:6px 0 0;padding-left:18px}
+.trees{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:720px){.trees{grid-template-columns:1fr}}
+.tree-h{font-weight:700;font-size:13.5px;margin:6px 0 4px}
+pre.tree{font:12.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--code);border-radius:8px;padding:10px 12px;margin:4px 0 8px;overflow-x:auto;white-space:pre}
+ol.tree-steps{font-size:13.5px;padding-left:20px;margin:0 0 8px}
+ol.tree-steps>li{margin:6px 0}
+ol.tree-steps ul{margin:2px 0 0;padding-left:16px}
+.lv{display:inline-block;font-size:11px;font-weight:700;background:var(--accent);color:#fff;border-radius:4px;padding:1px 7px;margin-right:8px;vertical-align:1px}
+.a h4{border-top:1px solid var(--line);padding-top:14px}
+.big{font-size:15px;margin:6px 0}
+.phase-card{border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:16px 0}
+.phase-card p{margin:4px 0}
+.phase-h{font-weight:700}
+.design-name{margin-top:14px;font-size:18px;font-weight:800;color:var(--accent)}
+.phase-h small{font-weight:500;color:var(--muted);margin-left:6px}
+.say{background:var(--ok-soft);border-radius:8px;padding:10px 12px;font-style:italic}
+.diagram .ov-box{fill:var(--card);stroke:var(--accent);stroke-width:1.5}
+.diagram .ov-n{font-size:20px;font-weight:800;fill:var(--accent)}
+.diagram .ov-t{font-size:13px;font-weight:700}
+.diagram .ov-s{font-size:11.5px;fill:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Câu hỏi phỏng vấn — Mobile Developer II, Authentication</h1>
+  <p>MoMo · Trung tâm Công nghệ Thông tin · 26-ITC-0647 · Level Middle</p>
+  <div class="meta">
+    <span class="chip">Native modules</span><span class="chip">Code native, không qua framework</span><span class="chip">Bảo mật đăng nhập</span><span class="chip">CV: Normal (no SiteLog)</span>
+  </div>
+</header>
+
+<div class="bar">
+  <div class="progress"><i id="pbar"></i></div>
+  <div class="ptext" id="ptext"></div>
+  <div class="filters" id="filters"></div>
+  <div class="tools">
+    <button id="openAll">Mở tất cả gợi ý</button>
+    <button id="closeAll">Đóng tất cả</button>
+    <button id="hideDone">Ẩn câu đã ôn</button>
+    <button id="reset">Bỏ đánh dấu</button>
+  </div>
+</div>
+
+<main id="list"></main>
+
+<div class="note">
+  <b>Lưu ý:</b>
+  <ul>
+    <li>Đây là câu hỏi dự đoán từ JD, cuộc gọi với HR và CV đã nộp — không phải danh sách thật của MoMo.</li>
+    <li>CV đã nộp không có SiteLog: đừng tự nhắc tới nó.</li>
+    <li>Bị hỏi về iOS: nói thật mức độ của bạn.</li>
+    <li>Level Middle: nói "tôi tự làm trọn tính năng X và hiểu vì sao", không nhận mình thiết kế kiến trúc.</li>
+  </ul>
+</div>
+</div>
+
+<script>
+// ---------- Generic builders: one design answer = big picture → actors → phases → extras ----------
+function seqDiagram(lanes, steps) {
+  const W = 760, ROW = 30;
+  let y = 56, n = 0, body = "", frames = "";
+  const step = ([f, t, label, back]) => {
+    n++;
+    const lines = label.split("|"), extra = (lines.length - 1) * 14;
+    y += extra;
+    const x1 = lanes[f][0], x2 = lanes[t][0], my = y + ROW - 8;
+    const cls = back ? "msg back" : "msg", acls = back ? "arrow back" : "arrow";
+    const text = (x, y0, anchor) => `<text class="lbl" x="${x}" y="${y0}" text-anchor="${anchor}">${lines.map((l, i) => `<tspan x="${x}" dy="${i ? 14 : 0}">${i ? "" : `<tspan class="num">${n}.</tspan> `}${l}</tspan>`).join("")}</text>`;
+    if (f === t) {
+      const left = x1 > 450;
+      body += `<path class="${cls}" d="M${x1} ${my - 8} h22 v12 h-18"/><path class="${acls}" d="M${x1} ${my + 4} l7 -4 v8 z"/>`;
+      body += text(left ? x1 - 8 : x1 + 30, my - extra, left ? "end" : "start");
+    } else {
+      const dir = x2 > x1 ? 1 : -1, tip = x2 - dir;
+      body += `<line class="${cls}" x1="${x1}" y1="${my}" x2="${tip - dir * 6}" y2="${my}"/><path class="${acls}" d="M${tip} ${my} l${-dir * 8} -4 v8 z"/>`;
+      body += lines.length > 1 ? text(Math.min(x1, x2) + 8, my - 6 - extra, "start") : text((x1 + x2) / 2, my - 6, "middle");
+    }
+    y += ROW;
+  };
+  for (const s of steps) {
+    if (!s.alt) { step(s); continue; }
+    const top = y + 6;
+    frames += `<text class="alt-t" x="22" y="${top + 16}"><tspan class="alt-k">alt</tspan> ${s.alt}</text>`;
+    y = top + 22;
+    [[s.yesLabel || "Có", s.yes], [s.noLabel || "Không", s.no]].forEach(([guard, list], i) => {
+      if (i) { frames += `<line class="alt-sep" x1="14" y1="${y + 4}" x2="${W - 14}" y2="${y + 4}"/>`; y += 6; }
+      frames += `<text class="guard${i ? " no" : " yes"}" x="22" y="${y + 14}">[${guard}]</text>`;
+      y += 12;
+      list.forEach(step);
+    });
+    frames += `<rect class="alt" x="14" y="${top}" width="${W - 28}" height="${y + 6 - top}" rx="4"/>`;
+    y += 10;
+  }
+  const H = y + 14;
+  let head = "";
+  for (const [x, name] of Object.values(lanes)) {
+    head += `<line class="lane-line" x1="${x}" y1="42" x2="${x}" y2="${H - 6}"/><rect class="lane-box" x="${x - 58}" y="10" width="116" height="32" rx="6"/><text class="head" x="${x}" y="31" text-anchor="middle">${name}</text>`;
+  }
+  return `<div class="diagram"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sơ đồ tuần tự">${head}${frames}${body}</svg></div>`;
+}
+
+function overviewDiagram(phases, loop) {
+  const GAP = phases.length > 4 ? 20 : 32, BW = phases.length > 5 ? 124 : (760 - GAP * (phases.length - 1)) / phases.length, W = BW * phases.length + GAP * (phases.length - 1), H = 124;
+  let s = "";
+  phases.forEach((p, i) => {
+    const x = i * (BW + GAP);
+    s += `<rect class="ov-box" x="${x + 1}" y="10" width="${BW - 2}" height="88" rx="10"/>`;
+    s += `<text class="ov-n" x="${x + 12}" y="36">${i + 1}</text><text class="ov-t" x="${x + 30}" y="36">${p.short}</text>`;
+    s += `<text class="ov-s" x="${x + 12}" y="62">${p.ov[0]}</text><text class="ov-s" x="${x + 12}" y="78">${p.ov[1]}</text>`;
+    if (i < phases.length - 1) s += `<line class="msg" x1="${x + BW + 3}" y1="54" x2="${x + BW + GAP - 9}" y2="54"/><path class="arrow" d="M${x + BW + GAP - 2} 54 l-8 -4 v8 z"/>`;
+  });
+  if (loop) {
+    const [a, b] = loop, xa = a * (BW + GAP) + BW / 2, xb = b * (BW + GAP) + BW / 2;
+    s += `<path class="msg back" d="M${xb} 98 v6 H${xa} v-2"/><path class="arrow back" d="M${xa} 98 l-4 8 h8 z"/><text class="ov-s" x="${(xa + xb) / 2}" y="${H - 4}" text-anchor="middle">lặp lại mỗi ngày</text>`;
+  }
+  return `<div class="diagram"><svg viewBox="0 0 ${W} ${H + 6}" role="img" aria-label="Các giai đoạn: ${phases.map(p => p.short).join(", ")}">${s}</svg></div>`;
+}
+
+// Long text → bullets: split on "; " and on sentence ends.
+const splitPoints = t => {
+  // Split on "; " and ". " only outside parentheses and HTML tags.
+  const out = []; let cur = "", paren = 0, tag = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i];
+    if (ch === "<") tag = true; else if (ch === ">") tag = false;
+    else if (!tag && ch === "(") paren++; else if (!tag && ch === ")") paren = Math.max(0, paren - 1);
+    if (!tag && paren === 0 && (ch === ";" || ch === ".") && t[i + 1] === " ") {
+      if (ch === ".") cur += ch;
+      out.push(cur.trim()); cur = ""; i++; continue;
+    }
+    cur += ch;
+  }
+  if (cur.trim()) out.push(cur.trim());
+  return out.filter(Boolean);
+};
+const bullets = (t, cls = "") => { const p = splitPoints(t); return p.length > 1 ? `<ul class="pts ${cls}">${p.map(x => `<li>${x}</li>`).join("")}</ul>` : (cls ? `<p class="${cls}">${t}</p>` : t); };
+const knowTable = rows => `<table class="kt"><tr><th>Bước</th><th>Kiến thức</th><th>Chống lại</th></tr>${rows.map(([b, k, c]) => `<tr><td>${b}</td><td>${bullets(k)}</td><td>${bullets(c)}</td></tr>`).join("")}</table>`;
+
+function designHTML(c) {
+  return `
+<div class="design-name">${c.name}</div>${bullets(c.tagline, "lead")}
+<h4><span class="lv">Cấp 1</span>Bức tranh lớn</h4>
+<p class="big">Mục tiêu: <b>${c.goal}</b></p>
+<ul>${c.principles.map(p => `<li>${p}</li>`).join("")}</ul>
+${overviewDiagram(c.phases, c.loop)}
+<h4><span class="lv">Cấp 2</span>Ai tham gia, giữ gì</h4>
+<table class="kt"><tr><th>Thành phần</th><th>Giữ gì</th><th>Làm gì</th></tr>${c.actors.map(([a, h, d]) => `<tr><td>${a}</td><td>${bullets(h)}</td><td>${bullets(d)}</td></tr>`).join("")}</table>
+${c.keyTree || ""}
+<h4><span class="lv">Cấp 3</span>Từng giai đoạn (nét liền: gửi đi, nét đứt: trả về)</h4>
+${c.phases.map((p, i) => `<div class="phase-card"><div class="phase-h">${i + 1}. ${p.title} <small>${p.when}</small></div>${bullets(p.goal, "goal")}${seqDiagram(c.lanes, p.steps)}${knowTable(p.know)}</div>`).join("")}
+<h4><span class="lv">Cấp 4</span>Lớp bảo vệ ngoài luồng</h4>
+<ul>${c.extras.map(e => `<li>${e}</li>`).join("")}</ul>
+${c.after
+  .replace(/<p class="say">"([\s\S]*?)"<\/p>/g, (m, t) => `<div class="say"><div class="say-h">Câu mẫu — nói lần lượt từng ý:</div>${bullets(t)}</div>`)
+  .replace(/<p class="lead">([\s\S]*?)<\/p>/g, (m, t) => bullets(t, "lead"))}`;
+}
+
+// ---------- Key hierarchy: where every key comes from (parent → child) ----------
+const KEY_TREE_BASIC = `
+<h4><span class="lv">Cấp 2b</span>Key tree: key nào sinh ra key nào</h4>
+<p class="lead">Đọc từ trên xuống: mỗi tầng do tầng trên tạo ra hoặc encrypt lại.</p>
+<div class="trees">
+<div class="tree-col">
+<div class="tree-h">iOS — refresh token trong Keychain</div>
+<pre class="tree">Chip Secure Enclave
+└─ 1. UID
+   └─ 2. Passcode-derived key (passcode entangled với UID)
+      └─ 3. Class key (Data Protection class)
+         └─ 4. Per-row key (secret key của keychain item)
+            └─ 5. Refresh token</pre>
+<ol class="tree-steps">
+<li><b>UID</b> (unique ID, AES 256-bit)
+  <ul><li>Ai tạo: Secure Enclave sinh lúc sản xuất, fused vào chip, mỗi máy một key</li><li>Ở đâu: trong chip; không ai đọc ra được, kể cả Apple</li></ul></li>
+<li><b>Passcode-derived key</b>
+  <ul><li>Ai tạo: Secure Enclave entangle passcode với UID + passcode màn hình người dùng đặt</li><li>Hệ quả: phải đúng máy <b>và</b> đúng passcode màn hình</li></ul></li>
+<li><b>Class key</b>
+  <ul><li>Ai tạo: OS, mỗi Data Protection class một key; được passcode-derived key bảo vệ</li>
+  <li><code>kSecAttrAccessibleAfterFirstUnlock</code>: mở sau lần mở khoá đầu tiên kể từ khi bật máy, giữ trong bộ nhớ đến khi tắt máy → màn hình khoá vẫn đọc được</li>
+  <li><code>kSecAttrAccessibleWhenUnlocked</code>: bị xoá khỏi bộ nhớ ngay khi khoá màn hình → lúc đó không đọc được</li></ul></li>
+<li><b>Per-row key</b> (Apple gọi là secret key của keychain item)
+  <ul><li>Ai tạo: OS sinh ngẫu nhiên khi app lưu một keychain item (ví dụ "refresh_token")</li><li>Được class key encrypt lại</li></ul></li>
+<li><b>Refresh token</b>
+  <ul><li>Ai tạo: server cấp, app đưa vào Keychain</li><li>Được per-row key encrypt; nằm trên đĩa ở dạng encrypted</li></ul></li>
+</ol>
+</div>
+<div class="tree-col">
+<div class="tree-h">Android — refresh token encrypt bằng Keystore</div>
+<pre class="tree">KeyMint trong TEE / StrongBox (secure hardware)
+└─ 1. Key nội bộ của KeyMint (không ra khỏi secure hardware)
+   └─ 2. App AES key — lưu trên đĩa dạng key blob
+      └─ 3. Refresh token (ciphertext)</pre>
+<ol class="tree-steps">
+<li><b>Key nội bộ của KeyMint</b>
+  <ul><li>KeyMint (tên cũ: Keymaster) là phần chạy trong TEE / StrongBox, sau Android Keystore system</li><li>Ở đâu: trong secure hardware; không lấy ra được</li></ul></li>
+<li><b>App AES key</b>
+  <ul><li>Ai tạo: app gọi <code>KeyGenerator</code> trên <code>AndroidKeyStore</code>, KeyMint sinh key <b>bên trong secure hardware</b> (hardware-backed key)</li><li>KeyMint encrypt nó thành <b>key blob</b> rồi mới lưu xuống đĩa → chỉ dùng được bên trong secure hardware</li></ul></li>
+<li><b>Refresh token</b>
+  <ul><li>Ai tạo: server cấp</li><li>App nhờ Keystore encrypt bằng AES key</li><li>Ciphertext nằm trong DataStore / SharedPreferences</li></ul></li>
+</ol>
+</div>
+</div>
+<div class="tree-h">Encrypt user / mật khẩu khi gửi lên (giai đoạn 1, bước 2–4)</div>
+<pre class="tree">KMS của server
+└─ 1. Key pair RSA của server
+   ├─ private key — ở lại KMS, chỉ backend dùng
+   └─ public key  — nhúng trong app lúc build, kèm key id
+      └─ 2. One-time AES key — app sinh cho mỗi lần đăng nhập (RAM)
+         └─ 3. Ciphertext { user, password, timestamp, nonce }</pre>
+<ul class="pts">
+<li><b>Khi app đọc token</b>, đi ngược chiều: passcode màn hình → chip tính passcode key → unlock class key → decrypt per-row key → decrypt token</li>
+<li><b>Khoá màn hình không làm mất token</b>: nó chỉ làm class key (tầng 3) tạm thời không dùng được</li>
+<li><b>Private key biometric khác refresh token</b>: là key sinh thẳng trong chip và ở luôn trong đó; nó không phải dữ liệu trên đĩa nên không đi qua tầng 3–4</li>
+</ul>`;
+
+const KEY_TREE_FINANCE = `
+<h4><span class="lv">Cấp 2b</span>Key tree: key nào sinh ra key nào</h4>
+<p class="lead">App tài chính không lưu token xuống đĩa, nên chỉ dùng tầng chip.</p>
+<pre class="tree">Chip (Secure Enclave / TEE / StrongBox)
+└─ 1. Key nội bộ của secure hardware (iOS: UID; Android: KeyMint)
+   ├─ 2a. Device key    — private key sinh trong chip, không cần biometric
+   └─ 2b. Biometric key   — private key sinh trong chip, chỉ sign sau Face ID / vân tay
+
+RAM của app (không phải chip, không phải đĩa)
+├─ 3. Access token + refresh token — mất khi tắt app hoặc app tự khoá
+└─ 5. One-time AES key — sinh cho mỗi request chứa OTP / PIN, xoá ngay sau đó
+
+HSM / KMS của server
+└─ 4. Server encryption key (RSA)
+   ├─ private key — ở lại HSM, chỉ auth service dùng được
+   └─ public key  — nhúng trong app khi build, kèm key id</pre>
+<ol class="tree-steps">
+<li><b>Key nội bộ của secure hardware</b>
+  <ul><li>iOS: UID của Secure Enclave; Android: key của KeyMint trong TEE / StrongBox</li><li>Dùng để encrypt mọi key app tạo ra, để chúng chỉ chạy được trong chip</li></ul></li>
+<li><b>Device key</b> (2a) và <b>biometric key</b> (2b)
+  <ul><li>Ai tạo: app yêu cầu, chip sinh bên trong chip</li><li>Private key ở lại chip; public key gửi lên server (lưu trong DB)</li><li>App chỉ giữ alias (tên key) trong UserDefaults / SharedPreferences</li></ul></li>
+<li><b>Token</b>
+  <ul><li>Ai tạo: server cấp sau khi kiểm signature của key 2a hoặc 2b</li><li>Chỉ nằm trong RAM; không được bất kỳ key nào encrypt vì không bao giờ ghi xuống đĩa</li></ul></li>
+<li><b>Server encryption key</b>
+  <ul><li>Ai tạo: server, trong HSM / KMS</li><li>Private key ở lại HSM; public key được nhúng vào app lúc build, kèm key id để rotate key về sau</li></ul></li>
+<li><b>One-time AES key</b>
+  <ul><li>Ai tạo: app sinh ngẫu nhiên cho mỗi request chứa OTP / PIN</li><li>Encrypt OTP / PIN; bản thân nó được encrypt bằng public key ở bước 4; xoá khỏi RAM ngay sau khi gửi</li></ul></li>
+</ol>`;
+
+// ---------- Authen for finance app (wallet-grade) ----------
+const MOMO = {
+  name:"Authen for finance app",
+  keyTree:KEY_TREE_FINANCE,
+  tagline:"App ví, ngân hàng, chứng khoán — như MoMo. Mỗi lần mở app phải chứng minh lại; không có token nào nằm trên đĩa.",
+  goal:"máy lạ không đăng nhập được, token lộ cũng vô dụng, mất máy thì thu hồi được, và mọi giao dịch được chính chủ sign trên đúng máy đã gắn.",
+  principles:[
+    "<b>Gắn với thiết bị</b>: lần đầu, secure chip sinh một <b>device key</b>; server chỉ tin máy có key đó.",
+    "<b>Không lưu token xuống đĩa</b>: token chỉ trong RAM; mỗi lần mở app phải sign challenge bằng biometric hoặc PIN.",
+    "<b>Hai key, hai việc</b>: device key chứng minh <i>đúng máy</i> (dùng được khi nhập PIN); biometric key chứng minh <i>đúng người</i>.",
+    "<b>Bí mật được encrypt 2 lớp</b>: OTP và PIN được app encrypt bằng public key của server, rồi mới đi qua TLS.",
+    "<b>Client thu thập bằng chứng, server ra quyết định</b>: mọi kiểm tra phía app đều bypass được.",
+  ],
+  loop:[2, 3],
+  lanes:{U:[60,"Người dùng"], A:[210,"App"], K:[365,"Keychain / Keystore"], S:[545,"Auth server"], G:[695,"Play Integrity"]},
+  actors:[
+    ["Người dùng","Số điện thoại, PIN, Face ID / vân tay","Chứng minh \"là tôi\""],
+    ["App","Token trong RAM; alias (tên) của 2 key trong UserDefaults / SharedPreferences; server encryption public key (nhúng trong app, kèm key id) — <b>không giữ private key, không lưu token xuống đĩa</b>","Điều phối luồng, không tự quyết định gì về bảo mật"],
+    ["Keychain / Keystore — ở app này chỉ dùng tầng chip (Secure Enclave / TEE / StrongBox)","Private key của <b>device key</b> và <b>biometric key</b>, nằm trong chip, không bao giờ ra ngoài. Không có token nào (token chỉ ở RAM)","Sinh key, sign attestation, sign challenge"],
+    ["Auth server","HSM / KMS: server encryption private key; DB: hash PIN, public key của từng máy, phiên; Redis / DB: nonce đã dùng, số lần sai","Kiểm mọi bằng chứng, cấp và thu hồi token"],
+    ["Play Integrity","—","Xác nhận app thật, máy không bị sửa"],
+  ],
+  phases:[
+    {title:"Gắn thiết bị", short:"Gắn thiết bị", ov:["Lần đầu trên","máy này"], when:"Lần đầu đăng nhập trên máy này, hoặc đổi máy",
+     goal:"Chứng minh ba điều: đúng người (OTP + PIN), đúng app thật (Play Integrity), đúng máy này (device key có attestation). Xong bước này, tài khoản được gắn với máy.",
+     steps:[
+      ["U","A","Nhập số điện thoại"],
+      ["A","S","Bắt đầu đăng nhập (TLS + pinning)"],
+      ["S","A","nonce + gửi OTP qua SMS",1],
+      ["A","G","Xin integrity token (kèm nonce)"],
+      ["G","A","integrity token (Google signed)",1],
+      ["A","A","SMS Retriever tự đọc OTP"],
+      ["A","K","Tạo device key + nonce"],
+      ["K","K","Sinh key pair, sign attestation|private key ở lại TEE / StrongBox (iOS: Secure Enclave)"],
+      ["K","A","public key + alias + attestation",1],
+      ["A","A","Encrypt số điện thoại + OTP: AES-GCM, one-time key|+ encrypt AES key bằng public key của server"],
+      ["A","S","Ciphertext + integrity + public key + attestation"],
+      ["S","S","Decrypt AES key trong HSM, decrypt|kiểm timestamp + nonce"],
+      {alt:"Server: OTP, integrity và attestation đều hợp lệ?",
+       yes:[
+        ["S","S","Gắn thiết bị: sinh deviceKeyId = UUID v4 ngẫu nhiên|lưu (user, deviceKeyId, public key) → DB server, bảng device_keys"],
+        ["U","A","Đặt PIN 6 số"],
+        ["A","A","Encrypt PIN: AES-GCM, one-time AES key (RAM)|+ encrypt AES key bằng public key của server"],
+        ["A","S","PIN đã encrypt + signature device key (pinning)"],
+        ["S","S","Decrypt AES key trong HSM, decrypt, hash PIN|→ DB server (Argon2 / bcrypt + salt)"],
+        ["S","A","access token + refresh token + deviceKeyId",1],
+        ["A","A","Lưu cả hai token → RAM, không ghi xuống đĩa"],
+        ["A","A","Lưu alias + deviceKeyId → UserDefaults / SharedPreferences"],
+       ],
+       no:[
+        ["S","S","Đếm số lần sai → Redis / DB|quá giới hạn thì khoá tạm"],
+        ["S","A","Từ chối, không cấp token",1],
+        ["A","U","OTP sai: nhập lại · máy không đạt: chặn",1],
+       ]},
+     ],
+     know:[
+      ["2–5","<b>Play Integrity</b>: nonce do server cấp; server gửi token sang Google để decrypt và tự kiểm (app được nhận diện, máy đạt integrity), không tin kết quả phía app","App bị sửa, máy root, emulator, gửi lại request cũ"],
+      ["6","<b>SMS Retriever API</b>: SMS chứa mã hash 11 ký tự của app, không cần quyền <code>READ_SMS</code>","App khác đọc trộm OTP"],
+      ["7–9","<b>Device key</b>: chứng minh đúng máy. Android: <code>KeyPairGenerator</code> trên <code>AndroidKeyStore</code>, EC P-256, StrongBox nếu có, <code>setAttestationChallenge(nonce)</code>. <b>Không</b> đặt <code>setUserAuthenticationRequired</code>: key phải sign được cả khi người dùng chỉ nhập PIN. iOS: Secure Enclave key, kèm <b>App Attest</b> cho app","Software key (emulator, app giả) giả làm hardware key"],
+      ["11, 13","<b>Server kiểm attestation</b>: chuỗi nối lên Google Hardware Attestation Root, nonce khớp, key ở TEE / StrongBox, package + signature app đúng, bootloader khoá. Đạt thì <b>device binding</b>: lưu public key theo user + deviceId","Token bị lộ vẫn không dùng được ở máy khác"],
+      ["14, 16–17","<b>PIN không lưu trên máy</b>: gửi qua kênh đã pin, kèm signature device key; server lưu hash chậm + salt. Lưu PIN 6 số trên máy thì 1 triệu khả năng bị dò hết trong vài giây","Dò PIN offline; lộ database"],
+      ["10–12, 15","<b>Client-side encryption</b> (lớp thứ hai, bên trong TLS) cho mọi bí mật gửi lên — số điện thoại + OTP (bước 10), PIN (bước 15): app sinh one-time AES key, encrypt bằng AES-GCM kèm timestamp, encrypt AES key bằng public key của server (RSA-OAEP). Chỉ auth service (HSM) mở được","TLS kết thúc ở load balancer / proxy rồi PIN đi dạng rõ trong mạng nội bộ, lọt vào log"],
+      ["18–19","<b>Token chỉ trong RAM</b>: vì lần mở app nào cũng phải sign challenge, không cần giữ token qua các lần mở → trên đĩa không có gì để trộm","Đọc token từ file / bản sao lưu"],
+      ["20","<b>Alias</b>: tên key trong Keystore trên máy, app dùng để nhờ chip sign. <b>deviceKeyId</b>: UUID v4 do server sinh cho public key này (bước 13), app gửi kèm signature để server biết lấy public key nào ra kiểm. Cả hai đều không phải bí mật","—"],
+      ["21–23","<b>Nhánh sai dừng ở server</b>: OTP sai cho thử lại có giới hạn rồi khoá tạm; integrity / attestation không đạt thì chặn hẳn; lỗi chung chung","Dò OTP; máy root / app giả lọt vào"],
+     ]},
+    {title:"Bật biometric", short:"Bật biometric", ov:["Biometric key,","xác nhận bằng PIN"], when:"Sau khi gắn thiết bị, hoặc trong Cài đặt",
+     goal:"Thêm một key thứ hai chỉ dùng được sau Face ID / vân tay. Phải nhập PIN để bật, để người cầm máy đang mở khoá không tự thêm được.",
+     steps:[
+      {alt:"Máy có biometric mạnh đã cài?",
+       yes:[["A","U","Hỏi: bật đăng nhập bằng biometric?",1]],
+       no:[["A","A","Ẩn tuỳ chọn, chỉ dùng PIN"]]},
+      {alt:"(nếu hỏi) Người dùng đồng ý?",
+       yes:[
+        ["U","A","Nhập PIN để xác nhận"],
+        ["A","S","Xin nonce (Bearer)"],
+        ["S","A","nonce",1],
+        ["A","K","Tạo biometric key + nonce"],
+        ["K","K","Sinh key pair, sign attestation|private key ở lại chip, chỉ dùng được sau biometric"],
+        ["K","A","public key + alias + attestation",1],
+        ["A","S","PIN đã encrypt + public key + attestation|(sign bằng device key)"],
+       ],
+       no:[["A","A","Chỉ dùng PIN"]]},
+      {alt:"(nếu đã gửi) Server: PIN và attestation hợp lệ?",
+       yes:[
+        ["S","S","Sinh bioKeyId = UUID v4 ngẫu nhiên|lưu (user, bioKeyId, public key) → DB server, bảng device_keys"],
+        ["S","A","OK: đã bật + bioKeyId",1],
+        ["A","A","Lưu alias + bioKeyId + cờ \"đã bật\"|→ UserDefaults / SharedPreferences"],
+       ],
+       no:[
+        ["S","A","Từ chối",1],
+        ["A","K","Xoá biometric key vừa tạo"],
+       ]},
+     ],
+     know:[
+      ["1–2","Chỉ hỏi khi có biometric mạnh: <code>BiometricManager.canAuthenticate(BIOMETRIC_STRONG)</code> / <code>LAContext.canEvaluatePolicy</code>","Người dùng bị kẹt"],
+      ["3, 9","Bật biometric phải nhập PIN; server kiểm PIN","Người cầm máy đang mở khoá thêm vân tay của mình rồi bật"],
+      ["6–8","<b>Biometric key</b>: chứng minh đúng người. Android: <code>setUserAuthenticationRequired(true)</code>, <code>setUserAuthenticationParameters(0, AUTH_BIOMETRIC_STRONG)</code>. Thêm <code>setInvalidatedByBiometricEnrollment(true)</code> và attestation. iOS: Secure Enclave, <code>SecAccessControl</code> <code>.biometryCurrentSet</code>","Sign mà không có mặt người dùng; người khác thêm vân tay"],
+      ["11–13","Server sinh bioKeyId = UUID v4, lưu (user, bioKeyId, public key) vào bảng device_keys; app lưu alias + bioKeyId + cờ","—"],
+      ["14–15","Không đạt thì xoá key vừa tạo, vẫn dùng PIN","Key rác nằm lại trong chip"],
+     ]},
+    {title:"Mở app", short:"Mở app", ov:["Sign challenge:","biometric / PIN"], when:"Mỗi lần mở app, hoặc quay lại sau khi app tự khoá",
+     goal:"Server gửi challenge; chip sign bằng biometric key (sau Face ID) hoặc device key (kèm PIN); server kiểm bằng public key trong DB rồi cấp token vào RAM.",
+     steps:[
+      ["U","A","Mở app"],
+      ["A","S","Xin challenge (pinning)"],
+      ["S","A","challenge: nonce dùng 1 lần, hết hạn 1–2 phút",1],
+      {alt:"Đã bật biometric?",
+       yes:[
+        ["A","K","Sign challenge bằng biometric key"],
+        ["K","U","Prompt Face ID / vân tay (hệ điều hành)"],
+        ["U","K","Xác thực"],
+       ],
+       no:[
+        ["U","A","Nhập PIN"],
+        ["A","K","Sign challenge bằng device key"],
+        ["K","A","signature",1],
+       ]},
+      {alt:"(nhánh biometric) Biometric thành công?",
+       yes:[["K","A","signature",1]],
+       no:[
+        ["K","A","Thất bại / huỷ / key bị vô hiệu",1],
+        ["U","A","Nhập PIN thay thế"],
+        ["A","K","Sign challenge bằng device key"],
+        ["K","A","signature",1],
+       ]},
+      ["A","S","signature + keyId (+ PIN đã encrypt nếu nhánh PIN)"],
+      {alt:"Server: signature (và PIN) hợp lệ?",
+       yes:[
+        ["S","S","Kiểm bằng public key trong DB|đánh dấu nonce đã dùng → Redis / DB"],
+        ["S","A","access token + refresh token",1],
+        ["A","A","Lưu token → RAM"],
+       ],
+       no:[
+        ["S","S","PIN sai: đếm → Redis / DB|5 lần thì khoá tạm"],
+        ["S","A","401",1],
+        ["A","U","Nhập lại PIN · quên PIN → OTP + gắn lại",1],
+       ]},
+     ],
+     know:[
+      ["2–3","<b>Challenge</b>: chuỗi ngẫu nhiên do server sinh, dùng một lần, hết hạn nhanh","Replay signature cũ"],
+      ["4–6, 10","<b>Biometric key ký</b>: <code>BiometricPrompt</code> + <code>CryptoObject(Signature)</code>; iOS tự hiện Face ID khi gọi <code>SecKeyCreateSignature</code>. Không có biometric thì chip không sign","Hook bỏ qua prompt"],
+      ["7–9, 12–14","<b>Nhánh PIN</b>: PIN luôn đi kèm signature device key → PIN bị lộ cũng không dùng được từ máy khác. Thêm vân tay mới → <code>KeyPermanentlyInvalidatedException</code> → nhập PIN, rồi bật lại biometric","PIN lộ; người khác thêm vân tay"],
+      ["15–18","Server kiểm signature bằng public key đã lưu; token chỉ vào RAM","App bị sửa để báo \"đã xác thực\""],
+      ["19–21","PIN sai có giới hạn; quên PIN → OTP + gắn lại thiết bị từ đầu","Dò PIN"],
+     ]},
+    {title:"Gọi API", short:"Gọi API", ov:["Token trong RAM,","tự khoá khi ở nền"], when:"Suốt phiên dùng app",
+     goal:"Mọi request đi qua kênh đã pin; access token hết hạn thì refresh đúng một lần (refresh token cũng ở RAM); app vào nền lâu thì tự khoá.",
+     steps:[
+      ["A","S","API + Bearer access token (TLS + pinning)"],
+      {alt:"Access token còn hạn?",
+       yes:[["S","A","Dữ liệu",1]],
+       no:[
+        ["S","A","401: access token hết hạn",1],
+        ["A","S","Authenticator: refresh 1 lần (Mutex)"],
+       ]},
+      {alt:"(nếu 401) Refresh thành công?",
+       yes:[
+        ["S","A","access mới + refresh mới",1],
+        ["A","A","Lưu token mới → RAM"],
+        ["A","S","Gửi lại request ban đầu"],
+       ],
+       no:[
+        ["S","S","Refresh cũ bị dùng lại → thu hồi mọi phiên (DB)"],
+        ["S","A","401",1],
+        ["A","A","Xoá token khỏi RAM, về màn PIN / biometric"],
+       ]},
+      ["A","A","App ở nền quá N phút → xoá token khỏi RAM, khoá app"],
+     ],
+     know:[
+      ["1","<b>SSL pinning</b> trên mọi request","MITM"],
+      ["3–7","OkHttp <code>Authenticator</code> + <code>Mutex</code>: nhiều request cùng gặp 401 chỉ refresh một lần; kiểm token hiện tại đã đổi chưa rồi mới refresh","Gọi refresh trùng, tự làm mất phiên do rotation"],
+      ["8","<b>Refresh token rotation + reuse detection</b>: token đã dùng mà bị dùng lại → thu hồi cả chuỗi phiên","Kẻ trộm và người dùng thật cùng giữ token"],
+      ["9–10","Hỏng thì về màn PIN / biometric, không phải đăng nhập lại từ đầu — máy vẫn còn gắn","—"],
+      ["11","<b>Tự khoá</b> khi app ở nền lâu (<code>ProcessLifecycleOwner</code> <code>ON_STOP</code>); <code>FLAG_SECURE</code> ẩn nội dung ở màn đa nhiệm","Người khác cầm máy mở lại app đang dở"],
+     ]},
+    {title:"Xác thực giao dịch", short:"Giao dịch", ov:["Ký đúng số tiền,","đúng người nhận"], when:"Chuyển tiền, thanh toán",
+     goal:"Đang đăng nhập chưa đủ để chuyển tiền: người dùng ký một challenge chứa chính số tiền và người nhận; server kiểm rồi mới ghi giao dịch.",
+     steps:[
+      ["U","A","Xác nhận chuyển tiền"],
+      ["A","S","Tạo giao dịch (số tiền, người nhận)"],
+      ["S","A","challenge chứa số tiền + người nhận",1],
+      {alt:"Đã bật biometric?",
+       yes:[
+        ["A","K","Sign bằng biometric key"],
+        ["U","K","Face ID / vân tay"],
+        ["K","A","signature",1],
+       ],
+       no:[
+        ["U","A","Nhập PIN"],
+        ["A","K","Sign bằng device key"],
+        ["K","A","signature",1],
+       ]},
+      ["A","S","signature + keyId (+ PIN đã encrypt)"],
+      {alt:"Server: signature hợp lệ, trong hạn mức?",
+       yes:[
+        ["S","S","Ghi giao dịch → DB (kèm idempotency key)"],
+        ["S","A","Thành công",1],
+       ],
+       no:[
+        ["S","A","Từ chối, hoặc yêu cầu OTP thêm",1],
+        ["A","U","Báo lỗi / hỏi OTP",1],
+       ]},
+     ],
+     know:[
+      ["2–3","Challenge chứa nội dung giao dịch → signature chỉ hợp lệ cho đúng số tiền và người nhận đó","Đổi số tiền / người nhận sau khi người dùng đã xác nhận"],
+      ["4–10","Cùng hai key như lúc mở app; server kiểm bằng public key","Gọi thẳng API chuyển tiền"],
+      ["11","<b>Idempotency key</b>: bấm hai lần hay mạng gửi lại cũng chỉ ghi một giao dịch","Trừ tiền hai lần"],
+      ["13–14","Số tiền lớn / bất thường → hỏi thêm OTP (step-up); vượt hạn mức → từ chối","Tài khoản bị chiếm rút sạch tiền"],
+     ]},
+    {title:"Thu hồi", short:"Thu hồi", ov:["Đăng xuất, gỡ máy,","mất máy"], when:"Đăng xuất, gỡ thiết bị, mất máy",
+     goal:"Phiên và máy phải gỡ được từ cả hai phía: server xoá public key và huỷ phiên; app xoá key trong chip và mọi thứ đã lưu.",
+     steps:[
+      ["U","A","Đăng xuất / gỡ thiết bị"],
+      ["A","S","Huỷ phiên + gỡ thiết bị"],
+      ["S","S","Xoá public key, huỷ refresh token → DB"],
+      ["A","K","Xoá device key + biometric key (theo alias)"],
+      ["A","A","Xoá token khỏi RAM, xoá alias|trong UserDefaults / SharedPreferences"],
+      ["S","S","Mất máy: gỡ từ máy khác / tổng đài → DB"],
+     ],
+     know:[
+      ["2–3","Server xoá public key của máy → key còn trong máy cũng vô dụng","Mất máy, bán máy"],
+      ["4","<code>KeyStore.deleteEntry(alias)</code> / <code>SecItemDelete</code>","Người sau dùng lại key"],
+      ["5","Không còn gì: token vốn chỉ ở RAM, alias bị xoá","—"],
+      ["6","Gỡ từ xa không cần máy cũ","Kẻ trộm giữ máy vẫn đăng nhập được"],
+     ]},
+  ],
+  extras:[
+    "<code>FLAG_SECURE</code> trên màn nhập PIN / OTP / số dư: chặn chụp màn hình, ẩn khỏi màn đa nhiệm.",
+    "Client-side encryption cho mọi request chứa bí mật (OTP, PIN, số thẻ): cùng cách như bước 10 và 15 giai đoạn 1; response nhạy cảm có thể encrypt lại bằng chính AES key đó.",
+    "<code>android:allowBackup=\"false\"</code> / <code>dataExtractionRules</code>: không có gì đi theo bản sao lưu.",
+    "R8 làm rối code; không log token, PIN, OTP; xoá clipboard sau khi dán OTP.",
+    "Đăng nhập qua nhà cung cấp OAuth bên ngoài: Custom Tabs + <b>PKCE</b>, không dùng WebView.",
+    "Bàn phím PIN tự vẽ để chống keylogger của bàn phím bên thứ ba.",
+  ],
+  after:`
+<h4>Kể bằng kinh nghiệm thật: Private Jet → app tài chính</h4>
+<table class="kt">
+<tr><th>Phần</th><th>Đã làm ở Private Jet (React Native)</th><th>Thêm cho app tài chính như MoMo</th></tr>
+<tr><td>Đăng nhập</td><td>Đăng nhập, nhận access + refresh token; SSL pinning</td><td>OTP, Play Integrity, device key có attestation, PIN do server hash</td></tr>
+<tr><td>Lưu trữ</td><td>Refresh token trong Keychain (iOS) / ciphertext bằng Keystore key (Android)</td><td>Không lưu token xuống đĩa; chỉ key trong chip</td></tr>
+<tr><td>Biometric</td><td>Biometric login</td><td>Biometric key riêng, sign challenge; bật phải nhập PIN</td></tr>
+<tr><td>Gọi API</td><td>Gặp 401 thì refresh một lần rồi gửi lại</td><td>Reuse detection; tự khoá khi ở nền</td></tr>
+<tr><td>Tiền</td><td>Stripe PaymentSheet (contributed)</td><td>Sign challenge chứa số tiền + người nhận; hạn mức, step-up OTP</td></tr>
+</table>
+<p class="say">"Ở Private Jet tôi đã làm SSL pinning và biometric login. Với app tài chính như MoMo, tôi sẽ gắn tài khoản với máy bằng một device key có attestation. Token không lưu xuống đĩa, chỉ ở RAM. Mỗi lần mở app phải sign challenge: bằng biometric key, hoặc PIN kèm device key. Mỗi giao dịch sign đúng số tiền và người nhận."</p>
+<h4>Cách trình bày trong 3 phút (từ tổng quát đến chi tiết)</h4>
+<ol>
+<li><b>30 giây — Cấp 1</b>: mục tiêu và 4 nguyên tắc, vẽ 6 ô giai đoạn.</li>
+<li><b>30 giây — Cấp 2</b>: ai giữ gì; nhấn "hai key trong chip, server giữ public key, token chỉ ở RAM".</li>
+<li><b>90 giây — Cấp 3</b>: gắn thiết bị → mở app bằng signature → ký giao dịch; dừng ở chỗ người phỏng vấn hỏi.</li>
+<li><b>30 giây — trade-off</b>: StrongBox không có trên mọi máy (fallback TEE); Play Integrity có quota và độ trễ; mỗi lần mở app phải PIN / biometric — chấp nhận được với app tiền.</li>
+</ol>
+<h4>Câu hỏi đào sâu thường gặp</h4>
+<ul>
+<li>Vì sao cần hai key? → Biometric key không sign được nếu không có biometric; nhánh PIN cần một key vẫn ký được để chứng minh đúng máy.</li>
+<li>Vì sao không lưu PIN trên máy để kiểm offline? → Hash của PIN 6 số bị dò hết trong vài giây.</li>
+<li>Root được máy thì lấy được gì? → Không có token trên đĩa; private key không ra khỏi chip; PIN không có trên máy.</li>
+<li>Người dùng đổi điện thoại? → Gắn thiết bị lại từ đầu (OTP + PIN), server gỡ máy cũ.</li>
+<li>Viết <code>Authenticator</code> tránh refresh trùng thế nào? → <code>Mutex</code>, kiểm token hiện tại đã khác token của request lỗi chưa rồi mới refresh.</li>
+</ul>`,
+};
+
+// ---------- Generic: the one auth flow to adapt to any project ----------
+const GENERIC = {
+  name:"Authen for basic app",
+  keyTree:KEY_TREE_BASIC,
+  tagline:"App đặt chỗ, bất động sản, thương mại điện tử, mạng xã hội… — giữ người dùng đăng nhập, biometric là tuỳ chọn, bước nhạy cảm thì xác thực lại.",
+  goal:"đăng nhập một lần rồi mở app nhanh (biometric nếu người dùng bật), token không nằm ở chỗ đọc được, mọi request đi qua kênh đã pin, và mọi quyết định quan trọng nằm ở server.",
+  principles:[
+    "<b>Mỗi thứ một chỗ</b>: access token chỉ trong RAM; refresh token trong Keychain (iOS) hoặc encrypt bằng Keystore key rồi để ciphertext trong DataStore (Android); private key biometric ở lại trong chip.",
+    "<b>Kênh truyền đã pin</b>: mọi request đi qua TLS + SSL pinning.",
+    "<b>User / mật khẩu encrypt thêm một lớp ở app</b> (tuỳ chọn với app thường): one-time AES key encrypt body, public key của server encrypt AES key; chỉ backend mở được.",
+    "<b>Server quyết định</b>: app chỉ thu thập và gửi; mật khẩu, token, quyền làm thao tác nhạy cảm và tiền do server (và nhà cung cấp thanh toán) xác nhận.",
+    "<b>Bảo vệ theo mức rủi ro</b>: mở app nhẹ nhàng, nhưng bước nhạy cảm (thanh toán, đổi mật khẩu, xem giấy tờ) phải xác thực lại.",
+  ],
+  loop:[2, 3],
+  lanes:{U:[60,"Người dùng"], A:[210,"App"], K:[365,"Keychain / Keystore"], S:[545,"Backend"], P:[695,"Bên thanh toán"]},
+  actors:[
+    ["Người dùng","Thông tin đăng nhập, Face ID / vân tay","Chứng minh \"là tôi\""],
+    ["App (Flutter / React Native / native)","Access token trong RAM; alias (tên) của biometric key và cờ \"đã bật\" trong UserDefaults / SharedPreferences; server encryption public key (nhúng trong app, kèm key id) — <b>không giữ private key</b>","Điều phối luồng; một interceptor gắn token và tự refresh; không giữ bí mật nào trong bản build"],
+    ["Keychain / Keystore (2 tầng: kho trên đĩa + secure hardware)","iOS: <b>Keychain</b> (kho trên đĩa, được encrypt bằng key trong chip) giữ refresh token; <b>Secure Enclave</b> (chip) giữ private key biometric. Android: <b>Keystore</b> (TEE / StrongBox) giữ AES key và private key biometric — <b>Keystore chỉ giữ key</b>, nên refresh token được encrypt bằng AES key rồi ciphertext nằm trong DataStore / SharedPreferences","Encrypt / decrypt token; sinh key; chỉ sign sau khi hệ điều hành xác thực Face ID / vân tay"],
+    ["Backend","KMS: server encryption private key; DB: hash mật khẩu, refresh token, public key của từng máy, đơn hàng; Redis / DB: nonce đã dùng, số lần sai; biến môi trường: secret key thanh toán","Sinh challenge, kiểm signature bằng public key; cấp / xoay / thu hồi token; tính tiền"],
+    ["Bên thanh toán (Stripe, VNPAY…)","Dữ liệu thẻ / tài khoản","Thu tiền, báo kết quả cho backend qua webhook / IPN có signature"],
+  ],
+  phases:[
+    {title:"Đăng nhập", short:"Đăng nhập", ov:["Lấy cặp token","qua kênh đã pin"], when:"Cài app hoặc sau khi đăng xuất",
+     goal:"Xác thực qua kênh đã pin bằng cách của dự án (email + mật khẩu, OTP, SSO), nhận cặp token. Access token ở RAM; refresh token vào Keychain (iOS) hoặc ciphertext trong DataStore với AES key ở Keystore (Android).",
+     steps:[
+      ["U","A","Nhập user + mật khẩu"],
+      ["A","A","Encrypt user + mật khẩu: AES-GCM, one-time AES key (RAM)|+ encrypt AES key bằng public key của server"],
+      ["A","S","POST /login: ciphertext (TLS + SSL pinning)"],
+      ["S","S","Decrypt AES key bằng KMS, decrypt|kiểm timestamp + nonce, so hash mật khẩu trong DB"],
+      {alt:"Thông tin đúng?",
+       yes:[
+        ["S","A","access token (ngắn) + refresh token",1],
+        ["A","A","Lưu access token → RAM (state của app), không ghi đĩa"],
+        ["A","K","Lưu refresh token|→ iOS: Keychain · Android: DataStore, encrypt bằng AES key trong Keystore"],
+       ],
+       no:[
+        ["S","S","Đếm số lần sai → Redis / DB|quá giới hạn thì khoá tạm"],
+        ["S","A","401: thông báo lỗi chung",1],
+       ]},
+     ],
+     know:[
+      ["1","Cách đăng nhập theo dự án: email + mật khẩu, OTP, hoặc SSO / OAuth qua Custom Tabs / <code>ASWebAuthenticationSession</code> + <b>PKCE</b> (không dùng WebView). Dùng Firebase Auth thì SDK tự giữ và refresh ID token","Lộ mật khẩu qua WebView; mất authorization code"],
+      ["2, 4","<b>Client-side encryption</b> (lớp thứ hai, bên trong TLS). App sinh one-time AES key, encrypt body <code>{ user, password, timestamp, nonce }</code> bằng AES-GCM. Public key của server (RSA-OAEP, nhúng trong app) encrypt AES key. Backend mở bằng private key trong KMS, rồi mới so hash. Không phải hash phía client. Với app thường là tuỳ chọn","Mật khẩu lộ ở chỗ TLS kết thúc (proxy, log nội bộ); request cũ bị gửi lại"],
+      ["3","<b>TLS + SSL pinning</b>: TLS encrypt đường truyền; pinning chỉ tin public key của server mình, luôn có pin dự phòng. Native: iOS identity pinning (<code>NSPinnedDomains</code> trong Info.plist) hoặc <code>URLSession</code> delegate kiểm server trust; Android Network Security Configuration (<code>&lt;pin-set&gt;</code>) / OkHttp <code>CertificatePinner</code>. Flutter: Dio <code>validateCertificate</code>. React Native: <code>react-native-ssl-pinning</code> hoặc cấu hình native","MITM qua CA giả; Charles / mitmproxy đọc mật khẩu"],
+      ["5–6","<b>Access token chỉ trong RAM</b> (Redux không persist slice auth; BLoC / ViewModel không ghi xuống đĩa)","Token nằm trong AsyncStorage / SharedPreferences — file thường"],
+      ["7","<b>iOS</b>: Keychain, kiểu <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>. <code>kSecAttrAccessibleAfterFirstUnlock</code>: đọc được từ lần mở khoá đầu sau khi bật máy, kể cả lúc màn hình khoá → push, tác vụ nền vẫn refresh được. <code>…ThisDeviceOnly</code>: không theo bản sao lưu / iCloud sang máy khác. Khoá màn hình <b>không làm mất token</b>, chỉ quy định lúc nào được đọc. <code>kSecAttrAccessibleWhenUnlocked</code> chặt hơn, nhưng chặn cả tác vụ nền. <b>Android</b>: Keystore chỉ giữ AES key; ciphertext token nằm trong DataStore / SharedPreferences. <code>react-native-keychain</code>, <code>flutter_secure_storage</code> đều làm như vậy","Đọc file app trên máy root; lộ qua bản sao lưu"],
+      ["8–9","Mật khẩu chỉ server kiểm (bcrypt / Argon2 + salt); sai quá số lần thì khoá tạm; lỗi chung chung","Dò mật khẩu; dò xem email nào có tài khoản"],
+     ]},
+    {title:"Bật biometric", short:"Bật biometric", ov:["Chip tạo key pair,","kiểm attestation"], when:"Ngay sau lần đăng nhập đầu, hoặc trong Cài đặt",
+     goal:"App nhờ secure hardware (Secure Enclave / TEE / StrongBox) sinh một key pair chỉ dùng được sau Face ID / vân tay, kèm <b>attestation</b> — giấy chứng nhận do chip sign, chứng minh key thật sự nằm trong phần cứng của một máy thật, chạy đúng app. Server kiểm attestation rồi mới giữ public key. Private key ở lại trong chip mãi mãi; app chỉ giữ alias.",
+     steps:[
+      {alt:"Máy có Face ID / vân tay đã cài?",
+       yes:[["A","U","Hỏi: bật đăng nhập bằng biometric?",1]],
+       no:[["A","A","Ẩn tuỳ chọn biometric"]]},
+      {alt:"(nếu hỏi) Người dùng đồng ý?",
+       yes:[
+        ["A","S","Xin challenge đăng ký (Bearer)"],
+        ["S","A","nonce ngẫu nhiên, dùng 1 lần",1],
+        ["A","K","Tạo key pair (cần biometric) + nonce"],
+        ["K","K","Sinh key pair, sign attestation|private key ở lại Secure Enclave (iOS) / TEE–StrongBox (Android)"],
+        ["K","A","public key + alias + chuỗi chứng chỉ attestation",1],
+        ["A","S","public key + attestation"],
+       ],
+       no:[["A","A","Giữ đăng nhập thường, không biometric"]]},
+      {alt:"(nếu đã gửi) Server: attestation hợp lệ?",
+       yes:[
+        ["S","S","Sinh keyId = UUID v4 ngẫu nhiên (SecureRandom)|lưu (user, keyId, public key) → DB server, bảng device_keys"],
+        ["S","A","OK: đã bật + keyId",1],
+        ["A","A","Lưu alias + keyId + cờ \"đã bật\"|→ UserDefaults / SharedPreferences"],
+       ],
+       no:[
+        ["S","A","Từ chối: máy / key không đạt",1],
+        ["A","K","Xoá key pair vừa tạo"],
+        ["A","U","Báo: không bật được",1],
+       ]},
+     ],
+     know:[
+      ["1–2","Chỉ hỏi khi máy có biometric mạnh đã cài: Android <code>BiometricManager.canAuthenticate(BIOMETRIC_STRONG)</code>, iOS <code>LAContext.canEvaluatePolicy</code>","Bật cho máy không có biometric → người dùng bị kẹt"],
+      ["3–4","<b>Nonce cho attestation</b> do server sinh, dùng một lần: attestation phải được tạo ngay lúc này, cho đúng lần đăng ký này","Gửi lại một attestation cũ lấy từ máy thật khác"],
+      ["5–6","<b>Android</b>: <code>KeyPairGenerator</code> trên <code>AndroidKeyStore</code>, EC P-256. Bật <code>setUserAuthenticationRequired(true)</code>, <code>setInvalidatedByBiometricEnrollment(true)</code>, StrongBox nếu có. Thêm <b><code>setAttestationChallenge(nonce)</code></b> để có attestation. <b>iOS</b>: <code>SecKeyCreateRandomKey</code> trong <b>Secure Enclave</b>, <code>SecAccessControl</code> <code>.biometryCurrentSet</code>. <b>React Native / Flutter</b>: phải qua native; <code>react-native-biometrics</code> chưa trả attestation","Key sinh bằng phần mềm (emulator, app giả) giả làm hardware key"],
+      ["7","<b>Key attestation (Android)</b>: <code>keyStore.getCertificateChain(alias)</code> trả chuỗi chứng chỉ do chip sign, nối lên <b>Google Hardware Attestation Root</b>. Chứng chỉ ghi: key nằm ở TEE hay StrongBox, có yêu cầu xác thực người dùng, package name + signature của app, máy có bị mở khoá bootloader không, và nonce. <b>iOS</b>: Secure Enclave key không có attestation riêng — dùng <b>App Attest</b> (<code>DCAppAttestService</code>) để chứng minh app thật trên máy Apple thật","—"],
+      ["8","Public key không phải bí mật; app không giữ private key, chỉ giữ alias","Đọc trộm bí mật từ bộ nhớ app"],
+      ["10–12","<b>Server kiểm attestation</b> (không tin app): chuỗi nối lên đúng Google root và không bị thu hồi; nonce khớp; key ở TEE / StrongBox; có yêu cầu xác thực người dùng; package + signature app đúng; bootloader khoá. Đạt thì mới lưu public key theo user và sinh <b>keyId</b> cho nó","App giả, emulator, máy đã mở bootloader đăng ký software key"],
+      ["13–15","Không đạt: không bật biometric, xoá key vừa tạo; người dùng vẫn đăng nhập bằng mật khẩu được. App ví như MoMo có thể chặn hẳn máy không đạt","Máy không tin cậy vẫn có \"đăng nhập nhanh\""],
+     ]},
+{title:"Mở app bằng biometric", short:"Mở app", ov:["Chip sign challenge","sau Face ID"], when:"Mỗi lần mở app",
+     goal:"Server gửi một challenge ngẫu nhiên; chip chỉ sign nó sau khi người dùng xác thực; server kiểm signature bằng public key đã lưu rồi cấp token. Có signature hợp lệ nghĩa là biometric đã thật sự xảy ra trên đúng máy đó.",
+     steps:[
+      ["U","A","Mở app"],
+      {alt:"Đã bật biometric?",
+       yes:[
+        ["A","S","Xin challenge (pinning)"],
+        ["S","A","challenge: nonce ngẫu nhiên, dùng 1 lần",1],
+        ["A","K","Nhờ chip sign challenge (alias)"],
+        ["K","U","Prompt Face ID / vân tay (hệ điều hành)"],
+        ["U","K","Face ID / vân tay"],
+       ],
+       no:[
+        ["A","K","Đọc refresh token (không prompt)"],
+        ["A","S","POST /refresh (pinning)"],
+       ]},
+      {alt:"(nhánh biometric) Xác thực thành công?",
+       yes:[
+        ["K","A","signature (private key vẫn trong chip)",1],
+        ["A","S","signature + keyId"],
+       ],
+       no:[
+        ["K","A","Thất bại / huỷ / key bị vô hiệu",1],
+        ["A","U","Về màn đăng nhập bằng mật khẩu",1],
+       ]},
+      {alt:"Server: signature / refresh token hợp lệ?",
+       yes:[
+        ["S","S","Kiểm signature bằng public key trong DB|đánh dấu nonce đã dùng → Redis / DB"],
+        ["S","A","access mới + refresh mới",1],
+        ["A","A","Lưu access token mới → RAM"],
+        ["A","K","Ghi đè refresh token|→ Keychain / DataStore (encrypted) (như bước lưu ban đầu)"],
+       ],
+       no:[
+        ["S","A","401: không hợp lệ",1],
+        ["A","U","Về màn đăng nhập",1],
+       ]},
+     ],
+     know:[
+      ["2–3","<b>Challenge</b>: chuỗi ngẫu nhiên do server sinh, dùng một lần, hết hạn sau 1–2 phút","Replay: gửi lại signature cũ đã bắt được"],
+      ["4–6","<b>Ký trong chip</b>: chip chỉ dùng private key sau khi hệ điều hành xác thực biometric (<code>BiometricPrompt</code> + <code>CryptoObject</code> với <code>Signature</code>; iOS tự hiện Face ID khi gọi <code>SecKeyCreateSignature</code>). React Native: <code>createSignature({ payload })</code>","Hook bỏ qua prompt — không có biometric thì chip không sign, không có signature"],
+      ["7–8","Không bật biometric: dùng refresh token như phiên thường","—"],
+      ["11–12","Thêm vân tay / đổi Face ID → key mất hiệu lực (<code>KeyPermanentlyInvalidatedException</code>); thất bại / huỷ → đăng nhập bằng mật khẩu, rồi có thể bật lại (tạo key mới)","Người khác thêm vân tay của họ; người dùng bị kẹt"],
+      ["10, 13","<b>keyId</b>: id do server sinh lúc bật biometric (giai đoạn 2, bước 10–12), app lưu cạnh alias. Sinh bằng UUID v4 ngẫu nhiên (SecureRandom), là khoá chính của dòng (user, keyId, public key) trong bảng device_keys. Cách khác: keyId = SHA-256 của public key (JWK thumbprint, RFC 7638) — cùng public key luôn ra cùng keyId, nên phát hiện được đăng ký trùng. Gửi kèm signature để server biết lấy public key nào trong DB ra kiểm. Khác alias (tên key trong Keystore trên máy) và khác <code>kid</code> (id của server encryption key). Server kiểm signature bằng public key đó và đánh dấu nonce đã dùng. <b>Hơn hẳn \"cất token sau prompt biometric\"</b>: không có bí mật nào trên máy, và server tự biết biometric đã xảy ra","App bị sửa để báo \"đã xác thực\""],
+      ["14–16","<b>Refresh token rotation</b>; token mới lưu đúng chỗ như lúc đăng nhập","Refresh token cũ bị lộ"],
+     ]},
+    {title:"Gọi API", short:"Gọi API", ov:["Interceptor","tự refresh"], when:"Suốt phiên dùng app",
+     goal:"Một interceptor gắn token cho mọi request; gặp 401 thì refresh đúng một lần rồi gửi lại; refresh hỏng thì đăng xuất sạch.",
+     steps:[
+      ["A","S","Request + Bearer access token (pinning)"],
+      {alt:"Access token còn hạn?",
+       yes:[["S","A","Dữ liệu",1]],
+       no:[
+        ["S","A","401: access token hết hạn",1],
+        ["A","S","Interceptor: refresh 1 lần (Mutex)"],
+       ]},
+      {alt:"(nếu 401) Refresh thành công?",
+       yes:[
+        ["S","A","access mới + refresh mới",1],
+        ["A","A","Lưu access → RAM · refresh → Keychain / DataStore"],
+        ["A","S","Gửi lại request ban đầu"],
+       ],
+       no:[["A","A","Đăng xuất: xoá token, reset state và cache"]]},
+     ],
+     know:[
+      ["1","Một chỗ duy nhất gắn token: Dio interceptor, OkHttp <code>Interceptor</code>, RTK Query <code>prepareHeaders</code>, Apollo auth link","Quên gắn token, gắn token cũ"],
+      ["3–7","Refresh một lần cho nhiều request cùng 401: Dio <code>QueuedInterceptor</code>, OkHttp <code>Authenticator</code> + <code>Mutex</code>, RTK Query <code>baseQueryWithReauth</code> + <code>async-mutex</code>, Apollo <code>onError</code> link","Gọi refresh trùng; với rotation, lần thứ hai dùng token đã huỷ → đăng xuất oan"],
+      ["8","Refresh hỏng → đăng xuất sạch","Vòng lặp 401; hiện dữ liệu người dùng trước"],
+     ]},
+    {title:"Xác thực lại ở bước nhạy cảm", short:"Xác thực lại", ov:["Sign challenge","của thao tác"], when:"Thanh toán, đổi mật khẩu, xem giấy tờ",
+     goal:"Đang đăng nhập chưa đủ cho thao tác rủi ro cao: dùng lại key pair biometric để ký một challenge gắn với đúng thao tác đó; server tự kiểm.",
+     steps:[
+      ["U","A","Bấm thao tác nhạy cảm"],
+      ["A","S","Xin challenge cho thao tác"],
+      ["S","A","challenge gắn với thao tác (ví dụ số tiền)",1],
+      {alt:"Đã bật biometric?",
+       yes:[
+        ["A","K","Nhờ chip sign challenge"],
+        ["U","K","Face ID / vân tay"],
+        ["K","A","signature",1],
+        ["A","S","Request + signature"],
+       ],
+       no:[
+        ["U","A","Nhập lại mật khẩu"],
+        ["A","S","Request + mật khẩu"],
+       ]},
+      {alt:"Server: xác thực lại hợp lệ?",
+       yes:[["S","A","Cho phép, thực hiện thao tác",1]],
+       no:[
+        ["S","A","403: từ chối",1],
+        ["A","U","Huỷ thao tác, báo lỗi",1],
+       ]},
+     ],
+     know:[
+      ["2–3","Challenge gắn với nội dung thao tác (loại, số tiền, người nhận) → signature không dùng lại cho thao tác khác được","Đổi số tiền sau khi người dùng đã xác thực"],
+      ["4–7","Cùng key pair đã tạo ở giai đoạn 2; server kiểm bằng public key","Chỉ hiện prompt rồi gửi \"đã xác thực\" — hook là qua"],
+      ["8–9","Không có biometric: hỏi lại mật khẩu (hoặc mã khoá máy); server kiểm","Ai cầm máy đang mở khoá cũng thao tác được"],
+      ["10–12","Server là bên quyết định; từ chối thì không làm gì","Gọi thẳng API để bỏ qua bước xác thực lại"],
+     ]},
+    {title:"Thanh toán (nếu app có)", short:"Thanh toán", ov:["Stripe, VNPAY…","qua webhook"], when:"App booking, thương mại điện tử",
+     goal:"App không chạm số thẻ; số tiền do backend tính; giao dịch chỉ đổi trạng thái khi backend nhận thông báo có signature của bên thanh toán.",
+     steps:[
+      ["A","S","Tạo đơn (Bearer, pinning)"],
+      ["S","P","Tạo giao dịch (secret key, số tiền)"],
+      ["P","S","client_secret / URL thanh toán",1],
+      ["S","A","client_secret / URL",1],
+      ["A","P","SDK thanh toán: nhập thẻ, 3D Secure"],
+      {alt:"Thanh toán thành công?",
+       yes:[["P","S","Webhook / IPN: thành công"]],
+       no:[
+        ["P","A","Thất bại / huỷ",1],
+        ["A","U","Giữ đơn chờ, cho thử lại",1],
+        ["P","S","Webhook / IPN: thất bại"],
+       ]},
+      {alt:"Signature webhook / IPN hợp lệ?",
+       yes:[
+        ["S","S","Cập nhật đơn → DB"],
+        ["S","A","Trạng thái đơn mới",1],
+       ],
+       no:[["S","P","400: bỏ qua, đơn không đổi",1]]},
+     ],
+     know:[
+      ["2","<b>Secret key và số tiền chỉ ở backend</b>, kèm idempotency key; app chỉ có publishable key","Lộ secret key từ bản build; người dùng tự sửa giá; trừ tiền hai lần"],
+      ["5","SDK của bên thanh toán (Stripe PaymentSheet, cổng VNPAY): số thẻ đi thẳng tới họ, app không thấy → phạm vi PCI nhỏ nhất; 3D Secure do SDK lo","Lộ số thẻ"],
+      ["6–9","Thất bại: thử lại trên cùng giao dịch; đơn chờ quá hạn thì tự huỷ","Trừ tiền hai lần; giữ chỗ vô thời hạn"],
+      ["10–12","<b>Không tin kết quả phía app</b>: backend chỉ cập nhật khi signature webhook / IPN hợp lệ","App bị sửa để báo \"đã trả\"; webhook giả"],
+     ]},
+    {title:"Đăng xuất", short:"Đăng xuất", ov:["Huỷ phiên,","xoá key"], when:"Người dùng đăng xuất, đổi mật khẩu, mất máy",
+     goal:"Phiên phải chết ở cả hai phía: server huỷ refresh token và gỡ public key của máy; app xoá token, key pair và mọi dữ liệu trong bộ nhớ.",
+     steps:[
+      ["A","S","POST /logout"],
+      ["S","S","Huỷ refresh token, gỡ public key → DB"],
+      ["A","K","Xoá refresh token (Keychain / DataStore)|và key pair biometric (theo alias)"],
+      ["A","A","Xoá access token khỏi RAM, alias khỏi|UserDefaults / SharedPreferences; reset cache"],
+     ],
+     know:[
+      ["1–2","Server huỷ refresh token và gỡ public key; đổi mật khẩu thì huỷ mọi phiên; mất máy thì gỡ từ máy khác / web","Token hoặc key của máy cũ vẫn dùng được"],
+      ["3","Xoá key theo alias (<code>KeyStore.deleteEntry</code> / <code>SecItemDelete</code>); trên iOS Keychain còn sau khi gỡ app → xoá ở lần mở đầu tiên sau khi cài lại","Người dùng sau tự động đăng nhập"],
+      ["4","Reset state và cache","Hiện lại dữ liệu người dùng trước"],
+     ]},
+  ],
+  extras:[
+    "<b>Không có bí mật nào trong bản build</b>: JS bundle, Dart AOT, APK đều dịch ngược được; secret key chỉ ở backend. Flutter build <code>--obfuscate</code>, Android R8.",
+    "Tắt log mạng và devtools trong bản release; không log token, không gửi token lên Sentry / Crashlytics.",
+    "Chặn cleartext: iOS App Transport Security, Android <code>cleartextTrafficPermitted=\"false\"</code>.",
+    "<code>FLAG_SECURE</code> / ẩn nội dung khi app vào nền ở màn có dữ liệu nhạy cảm.",
+    "Kiểm tra deep link trước khi điều hướng vào màn cần đăng nhập.",
+    "Client-side encryption (bước 2–4 giai đoạn 1) là <b>tuỳ chọn</b> với app thường — TLS + pinning đã đủ; nên bật khi TLS kết thúc ở proxy mà team không muốn mật khẩu đi dạng rõ phía sau. App tài chính thì bắt buộc.",
+  ],
+  after:`
+<h4>Áp khung vào từng dự án trên CV</h4>
+<p class="lead">Khung giữ nguyên; chỉ thay 4 ô: <b>đăng nhập bằng gì, lưu token bằng gì, refresh ở đâu, bước nhạy cảm là gì</b>. Ô nào ghi "xác nhận" thì hãy nhớ lại đúng cách dự án đó làm trước khi kể.</p>
+<table class="kt">
+<tr><th>Dự án</th><th>Thay vào khung</th><th>Trên CV / cần xác nhận</th></tr>
+<tr><td>Private Jet<br>(React Native, booking)</td><td>Biometric: key pair trong chip hoặc refresh token sau biometric (xác nhận cách đã làm) · Pinning · Refresh: RTK Query · Nhạy cảm: thanh toán Stripe (PaymentSheet, webhook)</td><td>✅ Biometric, SSL pinning "implemented"; Stripe "contributed"</td></tr>
+<tr><td>Real Estate<br>(Flutter, 10M+ users)</td><td>Lưu: <code>flutter_secure_storage</code> / <code>biometric_storage</code> · Refresh: Dio <code>QueuedInterceptor</code> · Nhạy cảm: giấy tờ, thông tin cá nhân</td><td>❌ CV không ghi auth — kể phần bạn thật sự làm, không thì nói "auth do team khác làm"</td></tr>
+<tr><td>TGL cross-platform<br>(React Native / Flutter, GraphQL)</td><td>Refresh: Apollo auth link + <code>onError</code> link · Health app: dữ liệu sức khoẻ là bước nhạy cảm</td><td>Xác nhận: các app có đăng nhập không, ai làm phần token</td></tr>
+<tr><td>Warehouse<br>(Kotlin, máy quét kiosk)</td><td>Máy dùng chung → hợp lý: đăng nhập theo ca, không biometric, tự đăng xuất; OkHttp <code>Authenticator</code></td><td>Xác nhận: app đăng nhập thế nào</td></tr>
+<tr><td>Reseller Studio<br>(Flutter, Firebase)</td><td>Nếu dùng Firebase Auth: SDK giữ ID token (sống 1 giờ) và tự refresh; quyền dữ liệu bằng Firestore security rules thay cho backend</td><td>Xác nhận: có dùng Firebase Auth không</td></tr>
+</table>
+
+<h4>Công thức trả lời mọi câu "em set up auth cho dự án X thế nào?"</h4>
+<ol>
+<li><b>Khung (15 giây)</b>: "Luồng auth tôi hay dựng có 7 phần: đăng nhập qua kênh có pinning, bật biometric bằng key pair trong chip có attestation, mở app bằng cách sign challenge, interceptor tự refresh, xác thực lại ở bước nhạy cảm, thanh toán qua SDK + webhook, và đăng xuất sạch."</li>
+<li><b>Đặt vào dự án X (30 giây)</b>: điền 4 ô của dự án đó theo bảng trên.</li>
+<li><b>Phần tôi tự làm (60 giây)</b>: đi sâu đúng phần đó — với Private Jet là biometric và SSL pinning.</li>
+<li><b>Nếu làm lại (15 giây)</b>: cải thiện gì — ví dụ thêm xác thực lại trước thanh toán, device binding / Play Integrity nếu app cần chặt như app ví.</li>
+</ol>
+<p class="say">"Luồng auth tôi hay dựng đi theo một khung: đăng nhập qua kênh có SSL pinning; access token chỉ trong RAM, refresh token trong Keychain (iOS) hoặc encrypt bằng Keystore key (Android); khi bật biometric, secure hardware (Secure Enclave / TEE / StrongBox) sinh một key pair — private key ở lại trong chip, server giữ public key — và mỗi lần mở app, chip sign challenge của server sau Face ID / vân tay; một interceptor tự refresh đúng một lần khi gặp 401; bước nhạy cảm như thanh toán phải xác thực lại; thanh toán đi qua SDK của bên thanh toán và backend chỉ tin webhook. Ở Private Jet, phần biometric và SSL pinning là tôi tự làm."</p>
+
+<h4>Câu hỏi đào sâu thường gặp</h4>
+<ul>
+<li>Vì sao không lưu token trong AsyncStorage / SharedPreferences? → File thường, không encrypt; đọc được trên máy root / jailbreak hoặc trong bản sao lưu.</li>
+<li>Chỉ hiện prompt biometric (<code>local_auth</code>) rồi đọc token có đủ không? → Không: prompt chỉ là UI, hook là qua; phải để chip sign (hoặc decrypt) sau biometric thật.</li>
+<li>Private key nằm ở đâu, app có giữ không? → Sinh và ở lại trong chip (Secure Enclave / TEE / StrongBox), không bao giờ ra ngoài; app chỉ giữ alias để nhờ chip sign.</li>
+<li>Vì sao sign challenge tốt hơn cất refresh token sau biometric? → Không có bí mật nào trên máy để lấy; server tự kiểm được signature, nên biết chắc biometric đã xảy ra trên đúng máy đó.</li>
+<li>Người dùng thêm vân tay mới thì sao? → Key mất hiệu lực; đăng nhập bằng mật khẩu rồi bật lại (tạo key pair mới, đăng ký public key mới).</li>
+<li>Làm sao server biết public key đó thật sự sinh trong chip, không phải do app giả tự sinh? → <b>Key attestation</b>: chip sign một chuỗi chứng chỉ nối lên Google Hardware Attestation Root, ghi key nằm ở TEE / StrongBox, app nào, bootloader có khoá không, kèm nonce của server. iOS dùng App Attest cho app.</li>
+<li>Key attestation khác Play Integrity thế nào? → Attestation chứng minh <b>một key cụ thể</b> nằm trong phần cứng; Play Integrity chứng minh <b>app và máy</b> tại một thời điểm. App ví dùng cả hai.</li>
+<li>Chứng chỉ backend đổi thì app có chết không? → Có, nếu chỉ pin một chứng chỉ; vì vậy pin public key, luôn có pin dự phòng, kèm bắt buộc cập nhật app.</li>
+<li>Kiểm tra pinning hoạt động thế nào? → Chạy app qua Charles / mitmproxy với CA tự cài: request phải thất bại.</li>
+<li>Người dùng không bật biometric thì sao? → Vẫn giữ đăng nhập; bước nhạy cảm thì hỏi lại mật khẩu.</li>
+<li>Khác gì so với luồng của app ví như MoMo? → App ví thêm device binding, Play Integrity, sign challenge mỗi lần mở app, và PIN thay mật khẩu.</li>
+</ul>`,
+};
+
+const AUTH_DESIGN = designHTML(MOMO);
+const GENERIC_DESIGN = designHTML(GENERIC);
+
+const CLIENT_ENC = `
+<h4>Key tree: key nào sinh ra key nào</h4>
+<pre class="tree">HSM / KMS của server
+└─ 1. Cặp server encryption key (RSA-OAEP hoặc ECDH)
+   ├─ private key — ở lại HSM, chỉ auth service dùng được
+   └─ public key  — nhúng trong app lúc build, kèm key id
+      └─ 2. One-time AES key — app sinh cho mỗi request
+         └─ 3. Ciphertext của body (PIN / mật khẩu + timestamp + nonce)</pre>
+<ol class="tree-steps">
+<li><b>Key pair của server</b>
+  <ul><li>Ai tạo: server, trong HSM / KMS</li><li>Private key không rời HSM; public key được nhúng vào app, kèm key id để rotate key về sau</li></ul></li>
+<li><b>One-time AES key</b>
+  <ul><li>Ai tạo: app sinh ngẫu nhiên cho mỗi request (<code>SecureRandom</code> / <code>SecRandomCopyBytes</code>)</li><li>Được encrypt bằng public key của server → chỉ server mở được</li><li>Xoá khỏi RAM ngay sau khi gửi</li></ul></li>
+<li><b>Ciphertext của body</b>
+  <ul><li>Ai tạo: app encrypt bằng AES-GCM (có tag chống sửa)</li><li>Trong body có timestamp + nonce → server từ chối request cũ gửi lại</li></ul></li>
+</ol>
+<h4>Request đi như thế nào</h4>
+<ol>
+<li>App gửi: <code>{ kid, wrappedKey, iv, ciphertext }</code> trong body của POST</li>
+<li>Cả request đi qua <b>TLS + SSL pinning</b> như thường — client-side encryption là lớp <b>thứ hai</b>, không thay TLS</li>
+<li>Load balancer / proxy kết thúc TLS: chỉ thấy ciphertext</li>
+<li>Auth service nhờ HSM decrypt AES key theo <code>kid</code> → decrypt → kiểm timestamp, nonce → hash mật khẩu / PIN</li>
+<li>Response nhạy cảm có thể encrypt lại bằng chính AES key đó</li>
+</ol>
+<h4>Phải nói được khi bị hỏi đào sâu</h4>
+<ul>
+<li><b>Không phải hash phía client</b>: server vẫn nhận mật khẩu gốc sau khi decrypt, rồi tự hash bằng bcrypt / Argon2</li>
+<li><b>Chống được</b>: bí mật lộ ở chỗ TLS kết thúc (proxy, log nội bộ, công cụ giám sát), lộ do pinning bị tắt trên máy debug</li>
+<li><b>Không chống được</b>: máy đã root / bị hook — kẻ tấn công đọc từ ô nhập trước khi encrypt; phải dựa vào Play Integrity</li>
+<li><b>Key wrapping</b>: tên chuẩn của việc encrypt một key bằng key khác (wrap = encrypt key, unwrap = decrypt key); field <code>wrappedKey</code> là AES key đã được encrypt</li>
+<li><b>Vì sao hybrid</b> (AES + RSA): RSA chỉ encrypt được dữ liệu nhỏ và chậm; AES encrypt body, RSA chỉ encrypt AES key</li>
+<li><b>Rotate key</b>: <code>kid</code> cho server biết dùng private key nào; app cũ vẫn chạy trong thời gian chuyển</li>
+<li><b>Thư viện</b>: Android <code>Cipher</code> (<code>AES/GCM/NoPadding</code>, <code>RSA/ECB/OAEPWithSHA-256AndMGF1Padding</code>) hoặc Google Tink; iOS CryptoKit / <code>SecKeyCreateEncryptedData</code>; không tự viết thuật toán</li>
+<li><b>Khi nào dùng</b>: app tài chính, PIN, OTP, số thẻ; app thường thì TLS + pinning là đủ</li>
+</ul>`;
+
+const NATIVE_OVERVIEW = `
+<h4>Cấp 1 — Native module là gì</h4>
+<ul class="pts">
+<li>Code Kotlin / Swift (hoặc C / C++) mà Dart / JS gọi được, để dùng thứ framework không có: API của OS (Keystore, Keychain, BiometricPrompt), phần cứng (camera, BLE, máy quét), SDK native của bên thứ ba, hoặc phần tính toán nặng</li>
+<li>Gồm 3 phần: <b>API phía Dart / JS</b> → <b>cầu nối</b> (chuyển lời gọi và dữ liệu qua ranh giới) → <b>code native</b> trên Android và iOS</li>
+<li>Hai framework khác nhau chủ yếu ở <b>cầu nối</b>: Flutter gửi message bất đồng bộ qua platform channel; React Native New Architecture gọi trực tiếp qua JSI</li>
+</ul>
+<h4>Cấp 2 — Cây các cách nối</h4>
+<pre class="tree">Flutter (Dart)
+├─ Platform channels — message bất đồng bộ, dữ liệu qua StandardMessageCodec
+│  ├─ MethodChannel        — gọi 1 lần, trả 1 kết quả (Future)
+│  ├─ EventChannel         — stream liên tục từ native (cảm biến, BPM, trạng thái BLE)
+│  └─ BasicMessageChannel  — message tự do hai chiều
+├─ Pigeon                  — sinh code platform channel có type từ 1 file Dart
+├─ dart:ffi                — gọi thẳng hàm C (đồng bộ, không qua channel); ffigen / jnigen sinh binding
+└─ Platform views          — nhúng View Android / UIView iOS vào cây widget
+
+React Native (JS)
+├─ Legacy Native Modules (old architecture) — Bridge: serialize JSON, bất đồng bộ, 1 hàng đợi
+├─ Turbo Native Modules (New Architecture)  — JSI: JS giữ tham chiếu C++ tới module
+│  ├─ Codegen sinh interface từ spec TypeScript
+│  ├─ Lazy load: chỉ khởi tạo khi gọi lần đầu
+│  └─ Gọi đồng bộ được (nên tránh với việc nặng)
+├─ Fabric Native Components — UI native (thay ViewManager cũ)
+└─ Expo Modules API         — viết module bằng Swift / Kotlin DSL, Expo lo phần nối</pre>
+<h4>Cấp 3 — Viết một module: các bước</h4>
+<table class="kt"><tr><th>Bước</th><th>Flutter</th><th>React Native (Turbo Native Module)</th></tr>
+<tr><td>1. Khai báo API</td><td>File Pigeon (<code>@HostApi()</code> / <code>@FlutterApi()</code>) hoặc tên channel + tên method viết tay</td><td>Spec TypeScript <code>NativeXxx.ts</code> kế thừa <code>TurboModule</code>, <code>TurboModuleRegistry.getEnforcing</code></td></tr>
+<tr><td>2. Sinh code</td><td>Pigeon sinh Dart + Kotlin + Swift</td><td>Codegen sinh interface Java / ObjC++ (C++) lúc build</td></tr>
+<tr><td>3. Android</td><td>Kotlin: <code>MethodChannel(binaryMessenger, "…").setMethodCallHandler { call, result -> }</code>, hoặc implement interface Pigeon</td><td>Kotlin: class kế thừa spec sinh ra + đăng ký trong <code>BaseReactPackage</code></td></tr>
+<tr><td>4. iOS</td><td>Swift: <code>FlutterMethodChannel(name:binaryMessenger:)</code> + <code>setMethodCallHandler</code></td><td>ObjC++ / Swift: implement protocol sinh ra, <code>getTurboModule:</code></td></tr>
+<tr><td>5. Trả kết quả</td><td><code>result.success(x)</code> / <code>result.error(code, msg, details)</code></td><td><code>Promise</code>: <code>resolve(x)</code> / <code>reject(code, msg)</code></td></tr>
+<tr><td>6. Stream sự kiện</td><td><code>EventChannel</code> + <code>StreamHandler</code> (<code>onListen</code> / <code>onCancel</code>)</td><td>Event emitter trong spec (<code>EventEmitter</code> của Codegen), hoặc <code>RCTEventEmitter</code> / <code>DeviceEventEmitter</code> ở kiến trúc cũ</td></tr>
+<tr><td>7. Đóng gói</td><td>Plugin package; federated plugin tách <code>_android</code> / <code>_ios</code> / <code>_platform_interface</code></td><td>Thư viện với <code>codegenConfig</code> trong <code>package.json</code>; autolinking</td></tr></table>
+<h4>Cấp 4 — Những điểm hay bị hỏi</h4>
+<table class="kt"><tr><th>Chủ đề</th><th>Flutter</th><th>React Native</th></tr>
+<tr><td>Thread</td><td>Handler chạy trên platform main thread → việc nặng chuyển sang background (Android: <code>TaskQueue</code> / coroutine; iOS: <code>makeBackgroundTaskQueue()</code> / GCD), trả <code>result</code> khi xong</td><td>Module mặc định chạy trên native modules thread; việc chạm UI phải về main thread (<code>runOnUiThread</code>, <code>DispatchQueue.main</code>)</td></tr>
+<tr><td>Kiểu dữ liệu</td><td>Codec: null, bool, số, String, List, Map, <code>Uint8List</code>…; type an toàn nhờ Pigeon</td><td>Codegen: <code>string</code>, <code>number</code>, <code>boolean</code>, <code>Object</code>, <code>Array</code>, <code>Promise</code>; sai type báo lúc build</td></tr>
+<tr><td>Dữ liệu lớn</td><td>Truyền byte (<code>Uint8List</code>) hoặc đường dẫn file; dùng FFI nếu cần nhanh</td><td>Truyền đường dẫn file; JSI / C++ nếu cần nhanh — tránh JSON lớn</td></tr>
+<tr><td>Lifecycle</td><td><code>FlutterPlugin</code> (<code>onAttachedToEngine</code> / <code>onDetachedFromEngine</code>), <code>ActivityAware</code> khi cần Activity</td><td><code>ReactContext</code>, <code>LifecycleEventListener</code>; <code>invalidate()</code> khi reload</td></tr>
+<tr><td>Permission / Activity result</td><td><code>ActivityPluginBinding.addRequestPermissionsResultListener</code></td><td><code>PermissionAwareActivity</code>, <code>ActivityEventListener</code></td></tr>
+<tr><td>Test</td><td>Unit test Kotlin / Swift; Dart mock bằng <code>TestDefaultBinaryMessengerBinding</code></td><td>Unit test Kotlin / Swift; JS mock module trong Jest</td></tr></table>
+<h4>Chọn cách nào</h4>
+<ul class="pts">
+<li><b>Gọi API OS một lần</b> (encrypt bằng Keystore, mở BiometricPrompt): Flutter MethodChannel / Pigeon; RN Turbo Native Module trả Promise</li>
+<li><b>Dữ liệu liên tục</b> (BPM, cảm biến, BLE): Flutter EventChannel; RN event emitter — gửi kết quả tổng hợp, không gửi từng frame</li>
+<li><b>Thư viện C / C++ hoặc tính toán nặng, cần đồng bộ</b>: Flutter <code>dart:ffi</code>; RN C++ Turbo Module qua JSI</li>
+<li><b>Màn hình / view native</b>: Flutter platform view; RN Fabric Native Component</li>
+</ul>
+<div class="say"><div class="say-h">Câu mẫu — nói lần lượt từng ý</div><ul class="pts">
+<li>Native module là code Kotlin / Swift mà Dart / JS gọi được, dùng khi cần API OS, phần cứng hoặc SDK native</li>
+<li>Flutter dùng platform channels: MethodChannel cho lời gọi một lần, EventChannel cho stream; tôi dùng Pigeon để có type an toàn, và dart:ffi khi gọi C</li>
+<li>React Native kiến trúc cũ đi qua Bridge, serialize JSON và bất đồng bộ; New Architecture dùng JSI và Turbo Native Modules, Codegen sinh interface từ spec TypeScript, module được lazy load</li>
+<li>Ở cả hai, handler không được chặn main thread: việc nặng chạy background rồi trả về qua result / Promise, lỗi trả bằng mã lỗi rõ ràng</li>
+</ul></div>`;
+
+const HEART_RATE = `
+<h4>Nguyên lý — PPG (photoplethysmography)</h4>
+<ul class="pts">
+<li>Ngón tay che camera sau, bật torch → mỗi nhịp tim lượng máu ở đầu ngón tay đổi → độ sáng kênh <b>đỏ</b> của ảnh dao động theo nhịp tim</li>
+<li>Native module làm 3 việc: đọc frame camera → mỗi frame lấy 1 số (độ sáng đỏ trung bình) → lọc tín hiệu, đếm nhịp, gửi BPM lên JS / Dart</li>
+</ul>
+<h4>Kiến trúc — cha → con</h4>
+<pre class="tree">JS / Dart (UI: start, stop, hiện BPM)
+└─ Bridge: start() / stop() + event stream
+   └─ Native module
+      ├─ Camera: camera sau + torch, khoá exposure / white balance, 30 fps
+      ├─ Frame analyzer (background thread): frame → 1 số + timestamp
+      ├─ Signal processing: bandpass → đếm peak / FFT → BPM
+      └─ Quality check: ngón tay che kín chưa, có rung không</pre>
+<h4>Android — CameraX</h4>
+<ol>
+<li><b>Permission</b>: <code>CAMERA</code> trong manifest + runtime permission</li>
+<li><b>Camera</b>: <code>ProcessCameraProvider</code> + use case <code>ImageAnalysis</code> (<code>STRATEGY_KEEP_ONLY_LATEST</code>, <code>YUV_420_888</code>); <code>cameraControl.enableTorch(true)</code></li>
+<li><b>Khoá camera</b> qua <code>Camera2Interop.Extender</code>: <code>CONTROL_AE_TARGET_FPS_RANGE = [30, 30]</code>, <code>CONTROL_AE_LOCK</code>, <code>CONTROL_AWB_LOCK</code> — để auto-exposure không xoá mất dao động</li>
+<li><b>Analyzer</b> trên background executor:</li>
+</ol>
+<pre class="tree">imageAnalysis.setAnalyzer(executor) { image ->
+    val y = image.planes[0].buffer        // torch bật + ngón tay đỏ → Y ~ kênh đỏ
+    var sum = 0L; var n = 0
+    for (i in 0 until y.remaining() step 16) { sum += (y.get(i).toInt() and 0xFF); n++ }
+    processor.add(sum.toDouble() / n, image.imageInfo.timestamp)  // sensor timestamp, ns
+    image.close()                          // bắt buộc, nếu không sẽ không nhận frame tiếp
+}</pre>
+<h4>iOS — AVFoundation</h4>
+<ol>
+<li><b>Permission</b>: <code>NSCameraUsageDescription</code> + <code>AVCaptureDevice.requestAccess(for: .video)</code></li>
+<li><b>Camera</b>: <code>AVCaptureSession</code> + <code>AVCaptureDeviceInput</code> (camera sau) + <code>AVCaptureVideoDataOutput</code> (<code>kCVPixelFormatType_32BGRA</code>, <code>alwaysDiscardsLateVideoFrames = true</code>)</li>
+<li><b>Trong <code>lockForConfiguration()</code></b>: <code>torchMode = .on</code>; <code>activeVideoMinFrameDuration</code> = <code>activeVideoMaxFrameDuration</code> = 1/30 s; <code>exposureMode = .locked</code>, <code>whiteBalanceMode = .locked</code> sau khi ổn định</li>
+<li><b>Delegate</b> <code>captureOutput(_:didOutput:from:)</code> trên serial queue riêng:</li>
+</ol>
+<pre class="tree">guard let px = CMSampleBufferGetImageBuffer(sb) else { return }
+CVPixelBufferLockBaseAddress(px, .readOnly); defer { CVPixelBufferUnlockBaseAddress(px, .readOnly) }
+let base = CVPixelBufferGetBaseAddress(px)!.assumingMemoryBound(to: UInt8.self)
+let w = CVPixelBufferGetWidth(px), h = CVPixelBufferGetHeight(px), row = CVPixelBufferGetBytesPerRow(px)
+var sum = 0, n = 0
+for y in stride(from: 0, to: h, by: 8) { for x in stride(from: 0, to: w, by: 8) {
+    sum += Int(base[y * row + x * 4 + 2]); n += 1        // BGRA → byte 2 là Red
+} }
+processor.add(Double(sum) / Double(n), CMSampleBufferGetPresentationTimeStamp(sb).seconds)</pre>
+<h4>Xử lý tín hiệu — logic chung cho cả hai platform</h4>
+<ol>
+<li><b>Buffer</b> 10–15 giây gần nhất (giá trị, timestamp) — dùng <b>timestamp của frame</b>, không dùng giờ hệ thống, vì fps dao động</li>
+<li><b>Bỏ trend</b>: trừ moving average (ngón tay ấn mạnh / nhẹ làm sáng tối chậm)</li>
+<li><b>Bandpass 0.7–3.5 Hz</b> (= 42–210 BPM), ví dụ Butterworth bậc 2</li>
+<li><b>Tính BPM</b>: đếm peak → inter-beat interval trung bình → BPM = 60 / IBI; hoặc FFT lấy tần số trội</li>
+<li><b>Ổn định</b>: median của vài cửa sổ gần nhất; chỉ báo BPM khi các giá trị đủ gần nhau</li>
+</ol>
+<h4>Quality check</h4>
+<table class="kt"><tr><th>Kiểm</th><th>Nhận biết</th><th>Xử lý</th></tr>
+<tr><td>Chưa che kín</td><td>Kênh đỏ không áp đảo (R thấp hoặc G, B cao)</td><td>Báo "đặt ngón tay che camera và flash"</td></tr>
+<tr><td>Ấn quá mạnh</td><td>Biên độ dao động gần 0</td><td>Báo "ấn nhẹ hơn"</td></tr>
+<tr><td>Rung tay</td><td>Biến động lớn bất thường</td><td>Reset buffer</td></tr>
+<tr><td>Quá tối / quá sáng</td><td>Trung bình &lt; 30 hoặc &gt; 250</td><td>Kiểm torch / exposure</td></tr></table>
+<h4>Bridge</h4>
+<table class="kt"><tr><th></th><th>React Native</th><th>Flutter</th></tr>
+<tr><td>start / stop</td><td>TurboModule (Codegen spec) hoặc <code>NativeModule</code></td><td><code>MethodChannel</code></td></tr>
+<tr><td>Gửi kết quả</td><td><code>RCTEventEmitter</code> (iOS) / <code>DeviceEventEmitter</code> (Android)</td><td><code>EventChannel</code></td></tr>
+<tr><td>Payload</td><td><code>{ bpm, progress, quality }</code>, 1–4 lần/giây</td><td>Như bên trái</td></tr></table>
+<p class="lead"><b>Không</b> gửi từng frame qua bridge (30 lần/giây) — xử lý hết ở native, chỉ gửi kết quả tổng hợp.</p>
+<h4>Vòng đời và tài nguyên</h4>
+<ul class="pts">
+<li>App vào background → dừng camera, tắt torch (Android: <code>LifecycleOwner</code> của CameraX; iOS: <code>stopRunning()</code>, gọi ngoài main thread)</li>
+<li>Giới hạn thời gian đo (~30 giây): torch làm nóng máy, tốn pin</li>
+<li>Mọi xử lý ở background thread; UI chỉ nhận event</li>
+<li>Ghi rõ trên UI: không phải thiết bị y tế, kết quả chỉ để tham khảo</li>
+</ul>
+<div class="say"><div class="say-h">Câu mẫu — nói lần lượt từng ý</div><ul class="pts">
+<li>Dùng PPG: ngón tay che camera sau, bật torch, khoá exposure và white balance, cố định 30 fps</li>
+<li>Android dùng CameraX <code>ImageAnalysis</code>, iOS dùng <code>AVCaptureVideoDataOutput</code>; mỗi frame lấy độ sáng đỏ trung bình + timestamp của frame</li>
+<li>Bandpass 0.7–3.5 Hz rồi đếm peak ra BPM</li>
+<li>Toàn bộ xử lý ở native trên background thread; bridge chỉ có <code>start</code> / <code>stop</code> và một event stream gửi BPM + chất lượng tín hiệu vài lần mỗi giây</li>
+</ul></div>`;
+
+const PINNING = `
+<h4>Cert chứa gì — pin cái nào</h4>
+<pre class="tree">Certificate X.509 (server gửi về trong TLS handshake)
+├─ Subject, Issuer, Serial number
+├─ Validity: notBefore / notAfter          ← đổi mỗi lần gia hạn
+├─ Extensions (SAN, …)
+├─ SubjectPublicKeyInfo (SPKI)             ← thuật toán + public key của server
+└─ Signature của CA                        ← đổi mỗi lần gia hạn
+
+Certificate pin = SHA-256(toàn bộ certificate, DER)  → đổi mỗi lần gia hạn
+Public key pin  = SHA-256(SPKI) → base64             → giữ nguyên nếu giữ key</pre>
+<h4>Case 1 — Certificate pinning (pin cả cert)</h4>
+<ol>
+<li><b>Lấy pin</b>: file <code>.cer</code> / <code>.der</code> của server, hoặc SHA-256 fingerprint của nó (<code>openssl x509 -outform DER | openssl dgst -sha256</code>)</li>
+<li><b>Trong app</b>: đóng gói file cert (hoặc hash) vào app</li>
+<li><b>Khi kết nối</b>: OS kiểm chain như thường → app so leaf cert nhận được với cert đã đóng gói</li>
+<li><b>Khi server gia hạn cert</b> (Let's Encrypt ~90 ngày, CA trả phí ≤ ~1 năm): serial, ngày, chữ ký đổi → hash đổi → app cũ từ chối kết nối; phải ra bản app mới <b>trước</b> khi server đổi cert</li>
+</ol>
+<h4>Case 2 — Public key pinning (SPKI)</h4>
+<ol>
+<li><b>Lấy pin</b>: <code>openssl x509 -pubkey -noout | openssl pkey -pubin -outform DER | openssl dgst -sha256 -binary | base64</code> → <code>sha256/AAAA…=</code></li>
+<li><b>Trong app</b>: pin này + ít nhất 1 <b>backup pin</b> (key dự phòng tạo sẵn, giữ offline)</li>
+<li><b>Khi kết nối</b>: app lấy SPKI từ cert nhận được → hash → kiểm có nằm trong danh sách pin</li>
+<li><b>Khi server gia hạn cert</b>: giữ key cũ (CSR từ key cũ) → pin không đổi, app không cần cập nhật; đổi key → chuyển sang key dự phòng đã có pin sẵn</li>
+</ol>
+<h4>So sánh</h4>
+<table class="kt"><tr><th></th><th>Certificate pinning</th><th>Public key pinning (SPKI)</th></tr>
+<tr><td>Pin cái gì</td><td>Toàn bộ certificate</td><td>Chỉ public key (SPKI)</td></tr>
+<tr><td>Gia hạn cert</td><td>❌ Pin đổi → ra bản app mới</td><td>✅ Giữ nguyên nếu giữ key</td></tr>
+<tr><td>Backup pin</td><td>Khó: cert tương lai chưa có</td><td>Dễ: tạo sẵn key dự phòng</td></tr>
+<tr><td>Rủi ro brick app</td><td>Cao</td><td>Thấp, nếu có backup pin</td></tr>
+<tr><td>Platform hỗ trợ sẵn</td><td>Không — tự viết code so sánh</td><td>Có — Android, iOS, OkHttp đều là SPKI</td></tr>
+<tr><td>Khuyến nghị</td><td>Ít dùng</td><td><b>Nên dùng</b></td></tr></table>
+<h4>Viết trên từng platform</h4>
+<table class="kt"><tr><th>Platform</th><th>Public key pinning (có sẵn)</th><th>Certificate pinning (tự làm)</th></tr>
+<tr><td>Android</td><td>Network Security Configuration: <code>&lt;pin-set&gt;</code> + <code>&lt;pin digest="SHA-256"&gt;</code> (chỉ nhận SPKI hash)</td><td><code>X509TrustManager</code> tự viết, so với cert trong <code>res/raw</code></td></tr>
+<tr><td>OkHttp</td><td><code>CertificatePinner</code> — tên có "Certificate" nhưng pin SPKI (<code>sha256/…</code>)</td><td>Không hỗ trợ sẵn</td></tr>
+<tr><td>iOS</td><td>Identity pinning: <code>NSPinnedDomains</code> → <code>NSPinnedLeafIdentities</code> / <code>NSPinnedCAIdentities</code> với <code>SPKI-SHA256-BASE64</code></td><td><code>URLSessionDelegate</code>: lấy cert từ <code>SecTrust</code>, so <code>SecCertificateCopyData</code> với <code>.cer</code> trong bundle</td></tr>
+<tr><td>Alamofire</td><td><code>PublicKeysTrustEvaluator</code></td><td><code>PinnedCertificatesTrustEvaluator</code></td></tr>
+<tr><td>Flutter</td><td>Package hash SPKI (vd <code>http_certificate_pinning</code>)</td><td><code>SecurityContext(withTrustedRoots: false)</code> + <code>setTrustedCertificatesBytes</code> — thực chất là chỉ tin CA của mình</td></tr></table>
+<h4>Pin cert nào trong chain</h4>
+<table class="kt"><tr><th>Pin</th><th>Ưu</th><th>Nhược</th></tr>
+<tr><td>Leaf</td><td>Chặt nhất</td><td>Đổi key là phải đổi pin</td></tr>
+<tr><td>Intermediate CA</td><td>Server đổi key thoải mái</td><td>Mọi cert CA đó cấp đều qua</td></tr>
+<tr><td>Root CA</td><td>Ít phải đổi nhất</td><td>Gần như mất tác dụng pinning</td></tr></table>
+<p class="lead">Khuyến nghị: SPKI của leaf + 1 backup key; backend hay xoay key thì pin thêm SPKI của intermediate.</p>
+<div class="say"><div class="say-h">Câu mẫu — nói lần lượt từng ý</div><ul class="pts">
+<li>Có hai kiểu: pin cả certificate thì mỗi lần gia hạn hash đổi, phải ra bản app mới trước, rủi ro brick app</li>
+<li>Tôi pin SPKI — SHA-256 của public key: gia hạn mà giữ key thì pin không đổi</li>
+<li>Luôn có một backup pin cho key dự phòng giữ offline</li>
+<li>Android: <code>&lt;pin-set&gt;</code> trong Network Security Configuration hoặc OkHttp <code>CertificatePinner</code>; iOS: <code>NSPinnedDomains</code> — cả ba đều là SPKI pinning</li>
+</ul></div>`;
+
+const OAUTH = `
+<h4>OAuth 2.0 là gì — một câu</h4>
+<ul class="pts">
+<li><b>OAuth 2.0 (RFC 6749) là chuẩn authorization</b>: cho một app (client) lấy <b>access token</b> để gọi API thay người dùng, mà không cầm mật khẩu của họ</li>
+<li><b>Không phải authentication</b>: muốn biết "ai đăng nhập" thì dùng <b>OpenID Connect</b> — lớp trên OAuth, trả thêm <code>id_token</code> (JWT chứa <code>sub</code>, <code>iss</code>, <code>aud</code>, <code>exp</code>)</li>
+</ul>
+<h4>4 vai trò (roles) — cha → con</h4>
+<pre class="tree">Resource owner (người dùng)
+└─ cho phép Client (app mobile — public client, không giữ được client secret)
+   └─ xin token từ Authorization server (/authorize, /token)
+      └─ token dùng để gọi Resource server (API, kiểm token trước khi trả dữ liệu)</pre>
+<h4>Grant types — mobile dùng cái nào</h4>
+<table class="kt"><tr><th>Grant type</th><th>Dùng khi</th><th>Mobile</th></tr>
+<tr><td>Authorization Code + PKCE</td><td>App có người dùng đăng nhập</td><td>✅ Bắt buộc với native app (RFC 8252)</td></tr>
+<tr><td>Refresh Token</td><td>Lấy access token mới khi hết hạn</td><td>✅ Có rotation</td></tr>
+<tr><td>Client Credentials</td><td>Server gọi server, không có người dùng</td><td>❌ Cần client secret</td></tr>
+<tr><td>Implicit, Resource Owner Password Credentials</td><td>Cũ</td><td>❌ Bị loại trong OAuth 2.0 Security BCP (RFC 9700)</td></tr>
+</table>
+<h4>Flow Authorization Code + PKCE trên mobile</h4>
+<ol>
+<li><b>App sinh</b> <code>code_verifier</code> (chuỗi ngẫu nhiên 43–128 ký tự, giữ trong RAM) → <code>code_challenge = BASE64URL(SHA256(code_verifier))</code>; sinh thêm <code>state</code> ngẫu nhiên</li>
+<li><b>App mở authorization endpoint</b> trong Custom Tabs (Android) / <code>ASWebAuthenticationSession</code> (iOS), kèm <code>response_type=code</code>, <code>client_id</code>, <code>redirect_uri</code>, <code>scope</code>, <code>state</code>, <code>code_challenge</code>, <code>code_challenge_method=S256</code></li>
+<li><b>Người dùng</b> đăng nhập + đồng ý (consent) trên trang của authorization server — app không thấy mật khẩu</li>
+<li><b>Authorization server</b> lưu <code>code_challenge</code>, redirect về <code>redirect_uri</code> (App Links / Universal Links, hoặc custom scheme) với <code>code</code> + <code>state</code></li>
+<li><b>App kiểm</b> <code>state</code> khớp cái đã gửi → chống CSRF</li>
+<li><b>App gọi token endpoint</b> (POST, TLS + pinning): <code>grant_type=authorization_code</code>, <code>code</code>, <code>redirect_uri</code>, <code>client_id</code>, <code>code_verifier</code></li>
+<li><b>Server kiểm</b> <code>SHA256(code_verifier) == code_challenge</code>, <code>code</code> chỉ dùng một lần, còn hạn (~1 phút)</li>
+<li><b>Server trả</b> <code>access_token</code> (ngắn hạn), <code>refresh_token</code>, <code>expires_in</code>, <code>id_token</code> nếu dùng OpenID Connect</li>
+<li><b>App lưu</b>: access token → RAM; refresh token → iOS Keychain / Android ciphertext trong DataStore (AES key trong Android Keystore)</li>
+<li><b>Gọi API</b>: header <code>Authorization: Bearer &lt;access_token&gt;</code>; 401 → <code>grant_type=refresh_token</code> (một lần, có mutex), server xoay refresh token mới</li>
+</ol>
+<h4>Vì sao từng phần tồn tại</h4>
+<table class="kt"><tr><th>Phần</th><th>Chống lại</th></tr>
+<tr><td>PKCE</td><td>App khác đăng ký cùng custom scheme, chặn được <code>code</code> → không có <code>code_verifier</code> thì không đổi được token</td></tr>
+<tr><td><code>state</code></td><td>CSRF: kẻ tấn công nhét <code>code</code> của họ vào app nạn nhân</td></tr>
+<tr><td>Custom Tabs / <code>ASWebAuthenticationSession</code>, không WebView</td><td>WebView cho app đọc được mật khẩu, không có SSO; Google chặn OAuth trong WebView (<code>disallowed_useragent</code>)</td></tr>
+<tr><td>App Links / Universal Links cho <code>redirect_uri</code></td><td>Custom scheme ai cũng đăng ký được; https link được OS xác minh thuộc về app</td></tr>
+<tr><td>Access token ngắn hạn + refresh rotation</td><td>Token lộ chỉ dùng được ít phút; refresh token bị dùng lại → server thu hồi cả chuỗi</td></tr>
+</table>
+<h4>Thư viện</h4>
+<ul class="pts">
+<li>Android: AppAuth-Android; iOS: AppAuth-iOS; React Native: <code>react-native-app-auth</code>; Flutter: <code>flutter_appauth</code> — đều làm sẵn PKCE + <code>state</code> + browser</li>
+</ul>
+<h4>Trong super app như MoMo</h4>
+<ul class="pts">
+<li><b>MoMo là authorization server</b> cho đối tác: "Đăng nhập bằng MoMo" — app / web đối tác nhận token theo <code>scope</code> sau màn consent, không bao giờ thấy mật khẩu hay PIN</li>
+<li><b>Mini app</b>: nhận token có <code>scope</code> hẹp, ngắn hạn qua Auth SDK — không đụng token chính của app</li>
+</ul>
+<div class="say"><div class="say-h">Câu mẫu — nói lần lượt từng ý:</div><ul class="pts">
+<li>OAuth 2.0 là chuẩn authorization: app lấy access token để gọi API thay người dùng mà không cầm mật khẩu; muốn biết ai đăng nhập thì thêm OpenID Connect với <code>id_token</code></li>
+<li>Mobile là public client nên dùng Authorization Code + PKCE: app sinh <code>code_verifier</code>, gửi hash của nó khi mở trang đăng nhập trong Custom Tabs / <code>ASWebAuthenticationSession</code>, rồi đổi <code>code</code> lấy token kèm <code>code_verifier</code></li>
+<li>PKCE làm <code>code</code> bị chặn trở nên vô dụng; <code>state</code> chống CSRF; không dùng WebView vì app đọc được mật khẩu</li>
+<li>Access token để trong RAM, refresh token trong Keychain / Keystore, refresh có rotation và mutex</li>
+</ul></div>`;
+
+const INTEGRITY = `
+<h4>Một câu</h4>
+<ul class="pts">
+<li><b>Play Integrity API</b> (Android) và <b>App Attest</b> (iOS, framework DeviceCheck) giúp <b>server</b> biết request đến từ <b>đúng app thật</b> của mình, chạy trên <b>máy thật</b> — không phải app bị sửa, emulator hay script giả request</li>
+<li><b>Client chỉ thu bằng chứng, server quyết định</b>: app không tự đọc verdict để cho qua, vì code trong app luôn bị hook được</li>
+</ul>
+<h4>Play Integrity API — flow</h4>
+<ol>
+<li><b>Server</b> sinh <code>nonce</code> ngẫu nhiên, dùng một lần (classic request); hoặc <b>app</b> tính <code>requestHash</code> = SHA-256 của nội dung request (standard request)</li>
+<li><b>App</b> gọi Play Integrity API: standard — <code>prepareIntegrityToken()</code> một lần lúc khởi động, rồi <code>request(requestHash)</code>; classic — <code>requestIntegrityToken(nonce)</code></li>
+<li><b>Google Play services</b> đánh giá app + thiết bị + tài khoản → trả <b>integrity token</b> (Google encrypt + sign, app không đọc được)</li>
+<li><b>App</b> gửi token kèm request lên server của mình</li>
+<li><b>Server</b> gọi <code>decodeIntegrityToken</code> của Google Play (bằng service account) → nhận verdict dạng JSON</li>
+<li><b>Server kiểm</b>: <code>nonce</code> / <code>requestHash</code> khớp, <code>timestampMillis</code> còn mới, <code>packageName</code> đúng → rồi đọc verdict để quyết định: cho qua, step-up (OTP), hay chặn</li>
+</ol>
+<h4>Verdict chứa gì</h4>
+<table class="kt"><tr><th>Field</th><th>Giá trị</th><th>Nghĩa</th></tr>
+<tr><td><code>appIntegrity</code></td><td><code>PLAY_RECOGNIZED</code> / <code>UNRECOGNIZED_VERSION</code> / <code>UNEVALUATED</code></td><td>Đúng binary đã phát hành trên Google Play, cùng signing certificate (<code>certificateSha256Digest</code>)</td></tr>
+<tr><td><code>deviceIntegrity</code></td><td><code>MEETS_BASIC_INTEGRITY</code>, <code>MEETS_DEVICE_INTEGRITY</code>, <code>MEETS_STRONG_INTEGRITY</code></td><td>Từ yếu đến mạnh: máy chưa bị can thiệp nặng → máy Android có Play Protect certified → thêm hardware-backed proof of boot integrity</td></tr>
+<tr><td><code>accountDetails</code></td><td><code>LICENSED</code> / <code>UNLICENSED</code></td><td>Người dùng cài app từ Google Play</td></tr>
+<tr><td><code>environmentDetails</code> (tuỳ chọn)</td><td><code>appAccessRiskVerdict</code>, <code>playProtectVerdict</code></td><td>Có app đang chụp / điều khiển màn hình không; Play Protect có bật, có phát hiện malware không</td></tr>
+</table>
+<h4>Standard vs classic request</h4>
+<table class="kt"><tr><th></th><th>Standard</th><th>Classic</th></tr>
+<tr><td>Độ trễ</td><td>Thấp (đã warm-up bằng <code>prepareIntegrityToken</code>)</td><td>Cao hơn, mỗi lần gọi mới</td></tr>
+<tr><td>Chống replay</td><td><code>requestHash</code> gắn với nội dung request + Google tự chống replay</td><td><code>nonce</code> do server sinh và tự kiểm</td></tr>
+<tr><td>Dùng khi</td><td>Mỗi action quan trọng (đăng nhập, chuyển tiền)</td><td>Hiếm, giá trị cao (gắn thiết bị lần đầu)</td></tr>
+</table>
+<h4>App Attest (iOS) — flow</h4>
+<ol>
+<li><b>App</b> kiểm <code>DCAppAttestService.shared.isSupported</code> (simulator không hỗ trợ)</li>
+<li><b>App</b> gọi <code>generateKey()</code> → Secure Enclave sinh key pair, trả về <code>keyId</code>; private key ở lại Secure Enclave</li>
+<li><b>Server</b> gửi <code>challenge</code> ngẫu nhiên, dùng một lần</li>
+<li><b>App</b> tính <code>clientDataHash</code> = SHA-256(challenge) → <code>attestKey(keyId, clientDataHash)</code> → Apple tạo <b>attestation object</b> (CBOR, chain certificate đến Apple App Attestation Root CA)</li>
+<li><b>App</b> gửi attestation object + <code>keyId</code> lên server</li>
+<li><b>Server kiểm</b>: chain đến Apple root; nonce trong extension OID <code>1.2.840.113635.100.8.2</code> = SHA-256(authenticatorData ‖ clientDataHash); <code>rpIdHash</code> = SHA-256(Team ID + bundle ID); counter = 0 → lưu <b>public key + counter</b> theo <code>keyId</code> vào DB</li>
+<li><b>Các request sau</b>: app gọi <code>generateAssertion(keyId, clientDataHash của request)</code> → server kiểm signature bằng public key đã lưu và counter phải tăng → chống replay, chống sửa request</li>
+</ol>
+<h4>So sánh</h4>
+<table class="kt"><tr><th></th><th>Play Integrity API</th><th>App Attest</th></tr>
+<tr><td>Chứng minh</td><td>App thật + thiết bị thật + cài từ Play, tại một thời điểm</td><td>App thật (đúng Team ID + bundle ID) trên thiết bị Apple thật; key trong Secure Enclave</td></tr>
+<tr><td>Phát hiện root / jailbreak</td><td>Có, qua <code>deviceIntegrity</code></td><td>Không trực tiếp — chỉ chứng minh app chưa bị sửa</td></tr>
+<tr><td>Cách dùng lặp lại</td><td>Xin token mới cho mỗi action</td><td>Attest key một lần, sau đó ký assertion cho mỗi request</td></tr>
+<tr><td>Ai giải mã / kiểm</td><td>Server gọi Google Play <code>decodeIntegrityToken</code></td><td>Server tự kiểm certificate chain và signature</td></tr>
+<tr><td>Thay cho</td><td>SafetyNet Attestation API (đã tắt)</td><td>— (DeviceCheck có thêm 2 bit lưu theo thiết bị)</td></tr>
+</table>
+<h4>Khác key attestation thế nào</h4>
+<ul class="pts">
+<li><b>Key attestation</b> (Android): chứng minh <b>một key</b> nằm trong TEE / StrongBox, với các thuộc tính của nó (cần biometric, gắn package)</li>
+<li><b>Play Integrity</b>: chứng minh <b>app và thiết bị</b> tại thời điểm gọi. App tài chính dùng cả hai khi gắn thiết bị</li>
+<li>iOS: Secure Enclave key không có per-key attestation → App Attest đóng vai cả hai phần</li>
+</ul>
+<h4>Trong luồng của app ví</h4>
+<ul class="pts">
+<li><b>Gắn thiết bị</b>: integrity token / attestation kèm OTP + device key — server chỉ gắn khi verdict đạt</li>
+<li><b>Giao dịch lớn</b>: standard request với <code>requestHash</code> của (số tiền, người nhận) → token không dùng lại cho request khác được</li>
+<li><b>Verdict yếu</b> (<code>MEETS_BASIC_INTEGRITY</code> only, emulator): không chặn cứng mọi thứ — hạ hạn mức, step-up OTP, gửi tín hiệu cho team fraud</li>
+</ul>
+<div class="say"><div class="say-h">Câu mẫu — nói lần lượt từng ý:</div><ul class="pts">
+<li>Play Integrity và App Attest để server biết request đến từ đúng app thật trên máy thật; client chỉ gửi bằng chứng, server quyết định</li>
+<li>Android: app xin integrity token kèm nonce hoặc requestHash, server gọi <code>decodeIntegrityToken</code>, kiểm nonce, package, rồi đọc <code>appIntegrity</code>, <code>deviceIntegrity</code>, <code>accountDetails</code></li>
+<li>iOS: Secure Enclave sinh key, Apple attest key đó với challenge của server, server lưu public key; mỗi request sau app ký assertion, server kiểm signature và counter</li>
+<li>Verdict yếu thì không chặn cứng mà step-up hoặc hạ hạn mức</li>
+</ul></div>`;
+
+const MAP_FPS = `
+<h4>Trước khi kể</h4>
+<table class="kt"><tr><th>Lưu ý</th><th>Vì sao</th></tr>
+<tr><td>Không nêu tên app khách hàng, mã ticket, tên branch</td><td>CV chỉ ghi "real estate app for a Saudi government client" — nói "app bất động sản 10M+ users cho khách hàng chính phủ Saudi"</td></tr>
+<tr><td>Không bịa số FPS</td><td>Report không đo FPS; "30–40 → 60" chỉ nói nếu màn này đúng là màn CV nhắc. Con số chắc chắn: <b>~4000 <code>drawPath</code> → 1 draw call</b></td></tr>
+<tr><td>"Tôi" đúng phần mình làm</td><td>Có vòng code review — "sau review tôi sửa thêm…" là điểm cộng</td></tr>
+</table>
+<h4>S — Bối cảnh</h4>
+<ul class="pts">
+<li>Màn chi tiết dự án có <b>bản đồ masterplan</b> dựng trên <code>flutter_map</code>: mỗi lô đất / toà nhà là một <b>polygon</b>, đường nội khu là <b>polyline</b>; tap lô mở popup unit (giá, diện tích, số phòng); có pin vị trí + hướng nhìn theo compass</li>
+<li>Cubit tải 2 file GeoJSON (plots, roads) → parse thành <code>List&lt;PlotFill&gt;</code>; widget ghép unit với lô theo mã (<code>mText</code>) rồi tô màu theo kênh bán</li>
+<li>Dự án lớn có <b>hàng nghìn polygon</b> → kéo map bị giật</li>
+</ul>
+<h4>A — Nguyên nhân → cách sửa</h4>
+<table class="kt"><tr><th>#</th><th>Nguyên nhân</th><th>Sửa</th><th>Kết quả</th></tr>
+<tr><td>1. Vẽ</td><td><code>PolygonLayer</code> flush draw buffer sau mỗi polygon để label đúng thứ tự → <b>~4000 <code>canvas.drawPath</code>/frame</b>; polygon ngoài màn hình vẫn vẽ</td><td><code>drawLabelsLast: true</code> (fill + border gom 1 lần, label vẽ cuối) + <code>polygonCulling: true</code></td><td>~4000 lệnh → <b>1 batched draw</b>, bỏ polygon ngoài viewport</td></tr>
+<tr><td>2. Rebuild</td><td><code>FlutterCompass</code> ~10 lần/giây gọi <code>setState</code> → rebuild cả cây map, lọc lại toàn bộ polygon</td><td>Heading vào <code>ValueNotifier&lt;double?&gt;</code>; pin bọc trong <code>ValueListenableBuilder</code>; <code>RepaintBoundary</code> quanh map</td><td>Chỉ pin vẽ lại; fix luôn bug pin không xoay live</td></tr>
+<tr><td>3. Tính trong <code>build()</code></td><td><code>_processPlots</code> / <code>_processRoads</code> chuyển <code>PlotFill</code> → <code>Polygon</code> mỗi lần build</td><td>Chuyển sang <code>initState</code> / <code>didUpdateWidget</code>; cache theo signature; <code>buildWhen</code> chỉ khi polygons / roads đổi thật</td><td>Dữ liệu không đổi thì không tính lại</td></tr>
+<tr><td>4. Thuật toán</td><td>Ghép unit ↔ lô bằng 2 vòng lặp lồng → <b>O(units × polygons)</b>, hàng triệu phép so sánh mỗi lần build</td><td>Index unit vào <code>Map&lt;String, List&lt;UnitItem&gt;&gt;</code> theo mã lô, mỗi polygon tra O(1)</td><td><b>O(units + polygons)</b></td></tr>
+</table>
+<pre class="tree">// Trước: O(n × m)
+for (final item in displayUnits) {
+  for (final plot in polygons) { if (text == plot.mText) { ... } }
+}
+// Sau: O(n + m) — List vì một toà nhà có nhiều unit cùng buildingNumber
+final unitsByPlotText = &lt;String, List&lt;UnitItem&gt;&gt;{};
+for (final item in displayUnits) {
+  unitsByPlotText.putIfAbsent(text, () =&gt; []).add(item);
+}
+for (final plot in polygons) {
+  final matching = unitsByPlotText[plot.mText];   // O(1)
+}</pre>
+<h4>Giải thích chi tiết — nền: một frame đi qua 2 thread</h4>
+<pre class="tree">Mỗi 16 ms (60 FPS):
+1. UI thread      — chạy build() → tính ra "vẽ cái gì" (layer tree)
+2. Raster thread  — nhận layer tree → ra lệnh cho GPU vẽ thật
+Một trong hai thread vượt 16 ms → frame bị bỏ → người dùng thấy giật</pre>
+<table class="kt"><tr><th>Vấn đề</th><th>Làm chậm thread nào</th></tr>
+<tr><td>1. Vẽ</td><td>Raster thread — quá nhiều lệnh vẽ</td></tr>
+<tr><td>2. Compass</td><td>UI thread — <code>build()</code> chạy quá thường xuyên</td></tr>
+<tr><td>3. Tính trong <code>build()</code></td><td>UI thread — mỗi lần build lại làm việc nặng</td></tr>
+<tr><td>4. Thuật toán</td><td>UI thread — việc nặng đó lại dùng thuật toán chậm</td></tr>
+</table>
+<ul class="pts"><li>2, 3, 4 <b>cộng dồn</b>: compass gọi build 10 lần/giây → mỗi lần build lại chuyển đổi toàn bộ dữ liệu → và ghép dữ liệu bằng 2 vòng lặp lồng</li></ul>
+
+<h4>Vấn đề 1 — Vẽ polygon</h4>
+<p><b>Chúng ta có gì:</b></p>
+<ul class="pts">
+<li>Dự án lớn: ~4000 lô đất, mỗi lô là 1 polygon (fill + viền) và 1 label (tên / số lô) vẽ đè lên</li>
+<li><code>PolygonLayer</code> của <code>flutter_map</code> vẽ chúng trên Canvas, mỗi frame</li>
+</ul>
+<p><b>Before:</b></p>
+<ul class="pts">
+<li>Để label lô A không bị polygon lô B che, thư viện vẽ <b>xen kẽ</b>: polygon A → label A → polygon B → label B → …</li>
+<li>Label A phải chen giữa hình A và hình B → không gom được hình B chung với hình A → flush (gọi <code>drawPath</code> cho phần đã gom) sau mỗi polygon → mỗi lô 1 lệnh → 4000 lô ≈ <b>4000 lệnh <code>canvas.drawPath</code> mỗi frame</b></li>
+<li>Polygon ngoài màn hình cũng được vẽ</li>
+<li>Kết quả: raster thread vượt 16 ms → kéo map bị giật</li>
+<li>Ví dụ: thợ sơn tô 4000 ô, mỗi ô xong lại đổi sang bút viết số rồi đổi lại cọ — phần lớn thời gian mất vào việc đổi dụng cụ</li>
+</ul>
+<p><b>After:</b></p>
+<pre class="tree">EsriWidget(
+  enableDrawLabelsLast: true,   // → PolygonLayer(drawLabelsLast: true)
+  enablePolygonCulling: true,   // → PolygonLayer(polygonCulling: true)
+)</pre>
+<ul class="pts">
+<li><code>drawLabelsLast</code>: tô <b>hết</b> fill + viền của mọi polygon thành 1 path → <b>1 lệnh vẽ</b>; xong mới vẽ toàn bộ label lên trên</li>
+<li><code>polygonCulling</code>: polygon nằm ngoài viewport bị bỏ khỏi lượt vẽ</li>
+<li>Hai cờ là opt-in, mặc định tắt → các màn khác dùng chung <code>EsriWidget</code> không bị ảnh hưởng</li>
+<li>Đánh đổi: label luôn nằm trên mọi polygon — với masterplan không sao</li>
+</ul>
+
+<p><b>Ví dụ với số nhỏ — bản đồ chỉ có 3 lô A, B, C:</b></p>
+<table class="kt"><tr><th>Bước</th><th>Before (vẽ xen kẽ)</th><th>After (<code>drawLabelsLast</code>)</th></tr>
+<tr><td>1</td><td><code>drawPath</code>(hình A) → flush</td><td>Gom hình A + B + C vào <b>1 path</b></td></tr>
+<tr><td>2</td><td>vẽ chữ "A"</td><td><code>drawPath</code>(path chung) — <b>1 lệnh</b></td></tr>
+<tr><td>3</td><td><code>drawPath</code>(hình B) → flush</td><td>vẽ chữ "A", "B", "C"</td></tr>
+<tr><td>4</td><td>vẽ chữ "B"</td><td>—</td></tr>
+<tr><td>5</td><td><code>drawPath</code>(hình C) → flush</td><td>—</td></tr>
+<tr><td>6</td><td>vẽ chữ "C"</td><td>—</td></tr>
+<tr><td>Tổng lệnh vẽ hình</td><td>3 (mỗi lô 1 lần, mỗi lần kèm flush)</td><td>1</td></tr>
+</table>
+<ul class="pts">
+<li>Nhân lên 4000 lô: mỗi lô 1 lệnh <code>drawPath</code> ≈ <b>4000 lệnh</b>; After: fill và viền của mọi lô gom lại, chỉ còn vài lệnh (mỗi màu một path) + phần chữ</li>
+<li>Culling: màn hình đang zoom vào một góc, chỉ thấy 600 / 4000 lô → After chỉ đưa 600 lô vào path; 3400 lô ngoài màn hình không tốn gì</li>
+<li>Giả sử mỗi lệnh vẽ tốn 0.01 ms (số minh hoạ): 4000 lệnh = 40 ms, vượt 16 ms → mỗi frame trễ, map giật; 1 lệnh thì không đáng kể</li>
+</ul>
+<h4>Vấn đề 2 — Compass rebuild cả map</h4>
+<p><b>Chúng ta có gì:</b></p>
+<ul class="pts">
+<li><code>FlutterCompass.events</code>: stream hướng điện thoại, ~10 lần/giây (throttle 100 ms, lệch ≥ 1° mới báo)</li>
+<li>Một cái pin chỉ hướng người dùng trên bản đồ</li>
+<li>Widget map rất lớn: tile, ~4000 polygon, đường, cluster</li>
+</ul>
+<p><b>Before:</b></p>
+<pre class="tree">FlutterCompass.events?.listen((event) {      // không giữ subscription
+  setState(() { compassHeading = event.heading; });
+});</pre>
+<ul class="pts">
+<li><code>setState</code> → Flutter chạy lại <code>build()</code> của <b>cả State chứa map</b> → tile, polygon, đường đều build lại, polygon bị lọc lại — 10 lần mỗi giây, chỉ để xoay 1 cái pin</li>
+<li>Bug kèm theo: pin không xoay theo thời gian thực</li>
+<li>Leak: không ai cancel subscription → mỗi lần mở map thêm 1 listener, có thể gọi <code>setState</code> trên State đã dispose</li>
+<li>Ví dụ: muốn đổi kim đồng hồ treo tường, lại sơn lại cả căn phòng</li>
+</ul>
+<p><b>After:</b></p>
+<pre class="tree">final _heading = ValueNotifier&lt;double?&gt;(null);
+StreamSubscription? _compassSub;
+
+_compassSub = FlutterCompass.events?.listen((event) {
+  if (!mounted) return;
+  _heading.value = event.heading;            // KHÔNG setState
+});
+
+// chỉ pin lắng nghe → chỉ pin build lại
+ValueListenableBuilder&lt;double?&gt;(
+  valueListenable: _heading,
+  builder: (_, h, __) =&gt; UserDirectionPin(heading: h),
+)
+
+@override
+void dispose() { _compassSub?.cancel(); _heading.dispose(); super.dispose(); }</pre>
+<ul class="pts">
+<li><code>RepaintBoundary</code> quanh map: pin vẽ lại không kéo cả map vẽ lại</li>
+<li>Kết quả: compass chỉ làm pin build + vẽ lại; hết leak; pin xoay live</li>
+</ul>
+
+<p><b>Ví dụ: cây widget và 1 giây xoay điện thoại</b></p>
+<pre class="tree">MapScreen (State)              ← Before: setState gọi ở đây
+└─ FlutterMap
+   ├─ TileLayer                (ảnh nền bản đồ)
+   ├─ PolygonLayer             (4000 lô, phải lọc + dựng lại)
+   ├─ PolylineLayer            (đường nội khu)
+   └─ MarkerLayer
+      └─ UserDirectionPin      ← thứ DUY NHẤT cần đổi</pre>
+<table class="kt"><tr><th></th><th>Before (<code>setState</code>)</th><th>After (<code>ValueNotifier</code>)</th></tr>
+<tr><td>1 lần compass báo hướng</td><td><code>MapScreen.build()</code> → build lại TileLayer, PolygonLayer (4000 lô), PolylineLayer, MarkerLayer, Pin</td><td>Chỉ <code>UserDirectionPin</code> build lại</td></tr>
+<tr><td>1 giây (10 lần báo)</td><td>10 × cả cây ở trên = lọc 4000 lô 10 lần</td><td>10 × một cái pin</td></tr>
+<tr><td>Mở map 5 lần trong phiên</td><td>5 listener cùng sống (leak) → 50 lần <code>setState</code> mỗi giây</td><td>Mỗi lần đóng map đều cancel → luôn chỉ 1 listener</td></tr>
+</table>
+<ul class="pts">
+<li>Vì sao pin không xoay live ở Before: rebuild cả cây nặng đến mức frame bị bỏ → hướng mới không kịp hiện</li>
+</ul>
+<h4>Vấn đề 3 — Chuyển đổi dữ liệu trong build()</h4>
+<p><b>Chúng ta có gì:</b></p>
+<ul class="pts">
+<li><code>PlotFill</code>: model của app (hình, màu, mã lô <code>mText</code>, dữ liệu popup)</li>
+<li><code>Polygon</code>: model của <code>flutter_map</code> — thứ thư viện cần để vẽ</li>
+<li><code>build()</code> chạy rất thường xuyên (10 lần/giây do compass, mỗi lần parent rebuild)</li>
+</ul>
+<p><b>Before:</b></p>
+<pre class="tree">Widget build(BuildContext context) {
+  final polygons = _processPlots(widget.plots);   // 4000 PlotFill → 4000 Polygon, MỖI lần build
+  final roads = _processRoads(widget.roads);
+  ...
+}</pre>
+<ul class="pts">
+<li>Dữ liệu không đổi vẫn bị chuyển đổi lại mỗi lần build</li>
+<li><code>PlotFill</code> mutable: vòng lặp ghép sửa thẳng <code>plot.found = true</code>, <code>plot.color = …</code> → không biết dữ liệu đã đổi hay chưa</li>
+<li>Cache cũ chỉ so <code>geometry.length</code> → đổi màu / giá mà hình giữ nguyên thì vẫn trả kết quả cũ: màu cũ, popup giá cũ; parent rebuild thì mất polygon đang chọn</li>
+<li>Ví dụ: mỗi lần có khách hỏi giờ, lại dịch cả cuốn sách sang tiếng Anh</li>
+</ul>
+<p><b>After:</b></p>
+<pre class="tree">@override
+void initState() { super.initState(); _rebuildCache(); }        // lần đầu
+
+@override
+void didUpdateWidget(old) {
+  super.didUpdateWidget(old);
+  if (_plotsSignature(widget.plots) != _cachedHash) _rebuildCache();   // chỉ khi dữ liệu đổi thật
+}
+
+Widget build(BuildContext context) =&gt; ... _cachedPolygons ...   // build chỉ đọc kết quả có sẵn</pre>
+<ul class="pts">
+<li><code>PlotFill</code> immutable: mọi field <code>final</code>, sửa bằng <code>copyWith</code> → so signature mới đáng tin</li>
+<li>Signature gồm mã lô, màu, <code>selectable</code>, số đỉnh, dữ liệu popup → đổi màu / giá thì tính lại; giống hệt thì giữ cache và giữ selection</li>
+<li><code>buildWhen</code> của Cubit: chỉ build khi polygons / roads đổi thật</li>
+</ul>
+
+<p><b>Ví dụ 1 — 1 giây dùng app, dữ liệu KHÔNG đổi:</b></p>
+<table class="kt"><tr><th>Sự kiện trong 1 giây</th><th>Số lần <code>build()</code></th><th>Before: số lần chuyển 4000 lô</th><th>After</th></tr>
+<tr><td>Compass báo hướng</td><td>10</td><td>10 × 4000 = 40.000</td><td>0 (compass không còn gọi build cả map)</td></tr>
+<tr><td>Parent rebuild (ví dụ mở bottom sheet)</td><td>1</td><td>1 × 4000 = 4.000</td><td>0 (signature giống → dùng cache)</td></tr>
+<tr><td>Tổng</td><td>11</td><td><b>44.000 lần chuyển đổi</b> cho dữ liệu y hệt</td><td><b>0</b> — chỉ chuyển 1 lần lúc <code>initState</code></td></tr>
+</table>
+<p><b>Ví dụ 2 — vì sao cache cũ trả giá sai:</b></p>
+<table class="kt"><tr><th></th><th>Lô A lúc đầu</th><th>Lô A sau khi server cập nhật giá</th></tr>
+<tr><td>Hình (số đỉnh)</td><td>5 điểm</td><td>5 điểm</td></tr>
+<tr><td>Giá</td><td>1.200.000</td><td><b>1.300.000</b></td></tr>
+<tr><td>Hash cũ (chỉ <code>geometry.length</code>)</td><td>hash(5)</td><td>hash(5) → <b>giống</b> → dùng cache → popup vẫn 1.200.000 ❌</td></tr>
+<tr><td>Signature mới (mã, màu, hình, giá…)</td><td>hash(A, xanh, 5, 1.200.000)</td><td>hash(A, xanh, 5, 1.300.000) → <b>khác</b> → tính lại → popup 1.300.000 ✅</td></tr>
+</table>
+<p><b>Ví dụ 3 — vì sao mutable làm cache vô dụng:</b></p>
+<pre class="tree">// Mutable: sửa thẳng object đang nằm trong list
+plots[0].color = red;              // list vẫn là list cũ, object vẫn là object cũ
+// so "list cũ" với "list mới" → cùng một object → tưởng KHÔNG đổi → không vẽ lại màu đỏ ❌
+
+// Immutable: tạo object mới
+plots[0] = plots[0].copyWith(color: red);   // object mới, signature mới
+// so → khác → tính lại → vẽ màu đỏ ✅</pre>
+<h4>Vấn đề 4 — Ghép unit với lô</h4>
+<p><b>Chúng ta có gì:</b></p>
+<ul class="pts">
+<li><code>units</code>: giả sử ~4000 căn đang bán (report: vài nghìn), mỗi căn có mã lô / mã toà</li>
+<li><code>plots</code>: ~4000 lô, mỗi lô có <code>mText</code></li>
+<li>Cần biết mỗi lô có những căn nào → tô màu theo kênh bán, lô không có căn thì tô đỏ, popup hiện giá</li>
+</ul>
+<p><b>Before:</b></p>
+<pre class="tree">for (final unit in units) {          // 4000 căn
+  for (final plot in plots) {        // × 4000 lô
+    if (unit.code == plot.mText) { ... }
+  }
+}                                    // = 16.000.000 phép so sánh, MỖI lần build</pre>
+<ul class="pts">
+<li>Ví dụ: phát 4000 lá thư cho 4000 nhà, mỗi lá đều đi gõ cửa từng nhà hỏi "có phải nhà này không"</li>
+</ul>
+<p><b>After:</b></p>
+<pre class="tree">// Bước 1: xếp căn vào "hộc" theo mã lô — duyệt 4000 căn, 1 lần
+final unitsByPlot = &lt;String, List&lt;UnitItem&gt;&gt;{};
+for (final unit in units) {
+  unitsByPlot.putIfAbsent(unit.code, () =&gt; []).add(unit);
+}
+// Bước 2: mỗi lô mở đúng hộc của nó — tra Map O(1)
+for (final plot in plots) {
+  final matching = unitsByPlot[plot.mText];
+}
+// Tổng: 4000 + 4000 = 8.000 bước thay vì 16.000.000</pre>
+<ul class="pts">
+<li>Value là <code>List</code> vì một toà nhà là một lô nhưng chứa nhiều căn</li>
+<li>Ví dụ: xếp thư vào hộc theo số nhà trước, mỗi nhà chỉ việc mở đúng hộc của mình</li>
+</ul>
+<p><b>Ví dụ với số nhỏ — 3 căn, 3 lô:</b></p>
+<pre class="tree">units:  U1 (lô A), U2 (lô A), U3 (lô C)
+plots:  A, B, C</pre>
+<table class="kt"><tr><th></th><th>Before (2 vòng lặp)</th><th>After (Map)</th></tr>
+<tr><td>Cách làm</td><td>U1 so với A, B, C → 3 lần; U2 so với A, B, C → 3 lần; U3 so với A, B, C → 3 lần</td><td>Bước 1: duyệt 3 căn, bỏ vào hộc → <code>{A: [U1, U2], C: [U3]}</code><br>Bước 2: A mở hộc A, B mở hộc B, C mở hộc C → 3 lần tra</td></tr>
+<tr><td>Số bước</td><td>3 × 3 = <b>9</b></td><td>3 + 3 = <b>6</b></td></tr>
+<tr><td>Kết quả</td><td colspan="2">A → [U1, U2] (2 căn, tô màu kênh bán) · B → không có căn (tô đỏ) · C → [U3]</td></tr>
+</table>
+<table class="kt"><tr><th>Số căn × số lô</th><th>Before (n × m)</th><th>After (n + m)</th></tr>
+<tr><td>3 × 3</td><td>9</td><td>6</td></tr>
+<tr><td>100 × 100</td><td>10.000</td><td>200</td></tr>
+<tr><td>4000 × 4000</td><td><b>16.000.000</b></td><td><b>8.000</b></td></tr>
+</table>
+<ul class="pts">
+<li>Số nhỏ thì gần như không khác; dự án càng lớn, khoảng cách càng xa — và Before chạy lại ở <b>mỗi lần build</b> (vấn đề 3)</li>
+</ul>
+<h4>A — Làm cache đúng (điểm cho level Middle)</h4>
+<ol>
+<li><b>Immutable trước, cache sau</b>: <code>PlotFill</code> bị mutate ngay trong vòng lặp (<code>plot.found = true</code>, <code>plot.color = …</code>) → cache không đáng tin. Đổi mọi field thành <code>final</code>, thêm <code>copyWith</code>, thay <code>found</code> bằng <code>matchedTexts: Set&lt;String&gt;</code></li>
+<li><b>Signature đủ field</b>: hash cũ chỉ dựa vào <code>geometry.length</code> → đổi màu / giá mà hình giữ nguyên thì vẫn trả kết quả cũ. Signature mới gồm mã lô, màu, <code>selectable</code>, số đỉnh, và dữ liệu popup</li>
+<li><b><code>didUpdateWidget</code> dùng cùng signature</b>: parent rebuild với list mới nhưng nội dung giống hệt thì không mất polygon đang chọn</li>
+</ol>
+<pre class="tree">int _plotsSignature(List&lt;PlotFill&gt; plots) =&gt; Object.hashAll(plots.map((p) =&gt; Object.hash(
+  p.mText,                                              // identity
+  p.color.toARGB32(), p.selectedColor.toARGB32(), p.selectable,   // màu
+  p.geometry?.length ?? 0,                              // hình
+  p.title, p.price, p.area, p.bedrooms, p.bathrooms, p.buildings, p.floors, // popup
+)));</pre>
+<h4>A — Bug sửa kèm và giới hạn phạm vi</h4>
+<ul class="pts">
+<li><b>Memory leak</b>: <code>FlutterCompass.events?.listen(...)</code> không giữ subscription → mỗi lần mở map thêm 1 listener, có thể ghi vào State đã dispose. Sửa: giữ <code>_compassSubscription</code>, cancel trong <code>dispose()</code>, kiểm <code>mounted</code></li>
+<li><b>Opt-in để không ảnh hưởng màn khác</b>: <code>EsriWidget</code> (~2300 dòng) dùng chung cho nhiều màn (marketplace map, single marker…) → culling và <code>drawLabelsLast</code> thành tham số <code>enablePolygonCulling</code> / <code>enableDrawLabelsLast</code>, mặc định tắt, chỉ màn masterplan bật</li>
+</ul>
+<h4>R — Kết quả</h4>
+<table class="kt"><tr><th>Vấn đề</th><th>Trước</th><th>Sau</th></tr>
+<tr><td>Vẽ polygon</td><td>~4000 <code>drawPath</code>/frame</td><td>1 batched draw + culling</td></tr>
+<tr><td>Compass ~10 Hz</td><td>Rebuild cả map + lọc lại polygon</td><td>Chỉ vẽ lại pin</td></tr>
+<tr><td>Chuyển dữ liệu → polygon</td><td>Mỗi lần <code>build()</code></td><td>Chỉ khi signature đổi</td></tr>
+<tr><td>Ghép unit ↔ lô</td><td>O(n × m)</td><td>O(n + m)</td></tr>
+<tr><td>Compass subscription</td><td>Leak mỗi lần mở map</td><td>Cancel trong <code>dispose()</code></td></tr>
+<tr><td>Đổi màu / giá, parent rebuild</td><td>Màu cũ, popup giá cũ, mất selection</td><td>Đúng dữ liệu mới, giữ selection</td></tr>
+</table>
+<div class="say"><div class="say-h">Câu mẫu 60 giây — nói lần lượt từng ý:</div><ul class="pts">
+<li>Màn chi tiết dự án có bản đồ masterplan trên <code>flutter_map</code>, mỗi lô đất là một polygon; dự án lớn có hàng nghìn polygon nên kéo map bị giật</li>
+<li>Vẽ: <code>PolygonLayer</code> flush sau mỗi polygon nên một frame có khoảng 4000 lệnh <code>drawPath</code> — tôi bật <code>drawLabelsLast</code> để gom thành một draw call và bật culling</li>
+<li>Rebuild: compass gọi <code>setState</code> khoảng 10 lần mỗi giây, rebuild cả map — tôi chuyển sang <code>ValueNotifier</code> để chỉ pin vẽ lại, tiện fix luôn leak subscription</li>
+<li>Tính toán: đưa việc chuyển dữ liệu ra khỏi <code>build()</code> có cache theo signature, và đổi phép ghép unit với lô từ hai vòng lặp O(n×m) sang <code>Map</code> O(n+m)</li>
+<li>Để cache đúng, tôi đổi model sang immutable với <code>copyWith</code>; các tối ưu vẽ là opt-in để không ảnh hưởng các màn khác dùng chung widget map</li>
+</ul></div>
+<h4>Câu hỏi đào sâu</h4>
+<table class="kt"><tr><th>Hỏi</th><th>Trả lời</th></tr>
+<tr><td>Vì sao 4000 draw call lại chậm?</td><td>Mỗi <code>drawPath</code> là một lệnh cho raster thread; 4000 lệnh mỗi frame vượt 16 ms. Gom một path thì vẽ một lần</td></tr>
+<tr><td><code>drawLabelsLast</code> đánh đổi gì?</td><td>Label luôn nằm trên mọi polygon, không xen kẽ theo thứ tự từng polygon — với masterplan chấp nhận được</td></tr>
+<tr><td>Vì sao <code>ValueNotifier</code> thay <code>setState</code>?</td><td><code>setState</code> build lại cả <code>State</code>; <code>ValueListenableBuilder</code> chỉ rebuild subtree của nó. <code>RepaintBoundary</code> tách lớp vẽ của map</td></tr>
+<tr><td>Vì sao phải immutable mới cache được?</td><td>Object bị mutate thì hash / so sánh lúc lưu và lúc đọc không còn khớp nội dung — cache trả kết quả sai mà không ai biết</td></tr>
+<tr><td>Hash có thể trùng?</td><td>Về lý thuyết có; đã giảm bằng nhiều field trong signature. Chắc tuyệt đối thì deep equality (Equatable / <code>listEquals</code>), tốn hơn</td></tr>
+<tr><td>Làm tiếp gì?</td><td>Đưa màn V1 sang V2 để cùng có cache + culling; bỏ <code>dev.log</code> khỏi vòng lặp; parse GeoJSON trong isolate (<code>Isolate.run</code>) nếu file lớn; đo DevTools trước / sau để có số FPS</td></tr>
+<tr><td>Đo thế nào?</td><td>DevTools Performance: raster thread (draw call), UI thread (build); Track widget rebuilds thấy compass rebuild cả map</td></tr>
+</table>`;
+
+const A_LIFECYCLE = `
+<h4>Cơ chế</h4>
+<pre class="tree">onCreate  → tạo view, khởi tạo một lần
+onStart   → màn hình hiện ra (chưa tương tác được)
+onResume  → đang tương tác
+onPause   → mất focus (dialog hệ thống, multi-window)
+onStop    → không còn thấy (về Home, mở app khác)
+onDestroy → bị huỷ (finish, hoặc config change)</pre>
+<h4>Ví dụ: một biến đếm nằm ở đâu thì sống tới đâu</h4>
+<table class="kt"><tr><th>Tình huống</th><th>Field trong Activity</th><th>ViewModel</th><th>SavedStateHandle</th></tr>
+<tr><td>Xoay màn hình</td><td>❌ mất</td><td>✅ còn</td><td>✅ còn</td></tr>
+<tr><td>Bấm Home rồi quay lại</td><td>✅ còn</td><td>✅ còn</td><td>✅ còn</td></tr>
+<tr><td>Process death (app ở nền, máy thiếu RAM)</td><td>❌ mất</td><td>❌ mất</td><td>✅ còn</td></tr>
+<tr><td>Bấm Back thoát màn</td><td>❌ mất</td><td>❌ mất (onCleared)</td><td>❌ mất</td></tr>
+</table>
+<pre class="tree">class CounterViewModel : ViewModel() {
+    private val _count = MutableStateFlow(0)
+    val count: StateFlow&lt;Int&gt; = _count
+    fun inc() { _count.value++ }
+}
+// Xoay màn hình: Activity mới lấy lại đúng ViewModel cũ → count không về 0</pre>
+<h4>Vì sao ViewModel sống qua xoay màn hình</h4>
+<ul class="pts">
+<li>Xoay màn hình là <b>configuration change</b>: Activity cũ bị huỷ, Activity mới được tạo</li>
+<li><code>ViewModelStore</code> được giữ lại qua lần tạo lại đó, nên Activity mới nhận đúng instance cũ; chỉ khi Activity <b>finish thật</b> thì <code>onCleared()</code> mới chạy</li>
+</ul>
+<h4>Bẫy hay gặp</h4>
+<ul class="pts">
+<li>Mở camera / đăng ký sensor ở <code>onCreate</code> mà không đóng → giữ tài nguyên khi app ở nền; nên mở ở <code>onStart</code> / <code>onResume</code>, đóng ở <code>onStop</code> / <code>onPause</code></li>
+<li>Giữ <code>Activity</code> / <code>View</code> trong ViewModel → leak, vì ViewModel sống lâu hơn Activity</li>
+</ul>
+<div class="say"><div class="say-h">Câu mẫu:</div><ul class="pts">
+<li>Xoay màn hình là configuration change: Activity bị huỷ và tạo lại, nhưng ViewModelStore được giữ nên ViewModel còn nguyên; state phải sống qua process death thì để trong SavedStateHandle</li>
+</ul></div>`;
+
+const A_PROCESS_DEATH = `
+<h4>Cơ chế</h4>
+<ol>
+<li>App ở nền, máy thiếu RAM → hệ thống <b>kill cả process</b>: mất RAM, ViewModel, singleton, biến static</li>
+<li>Người dùng quay lại từ Recents → hệ thống tạo lại <b>đúng màn đang mở</b> (back stack vẫn còn) và trả lại <code>Bundle</code> đã lưu</li>
+<li>Thứ còn: <code>savedInstanceState</code>, <code>SavedStateHandle</code>, <code>rememberSaveable</code>, dữ liệu trên đĩa (Room, DataStore). Thứ mất: mọi thứ chỉ nằm trong RAM</li>
+</ol>
+<h4>Ví dụ trong luồng auth: đang nhập OTP thì app bị kill</h4>
+<ol>
+<li>Người dùng nhập số điện thoại → server gửi OTP, trả <code>otpRequestId</code></li>
+<li>Người dùng chuyển sang app tin nhắn xem mã → app ở nền, bị kill</li>
+<li>Quay lại → hệ thống tạo lại màn OTP. Nếu phone + <code>otpRequestId</code> chỉ nằm trong ViewModel → màn trống, nút "Xác nhận" gửi request thiếu dữ liệu</li>
+</ol>
+<pre class="tree">class OtpViewModel(private val state: SavedStateHandle) : ViewModel() {
+    // Lưu thứ cần để tiếp tục, KHÔNG lưu bí mật
+    val phone = state.getStateFlow("phone", "")
+    val otpRequestId = state.getStateFlow&lt;String?&gt;("otpRequestId", null)
+
+    fun onOtpSent(phone: String, requestId: String) {
+        state["phone"] = phone
+        state["otpRequestId"] = requestId
+    }
+}</pre>
+<table class="kt"><tr><th>Dữ liệu</th><th>Lưu qua process death?</th><th>Lý do</th></tr>
+<tr><td>Số điện thoại, <code>otpRequestId</code>, bước hiện tại</td><td>✅ <code>SavedStateHandle</code></td><td>Cần để tiếp tục, không phải bí mật</td></tr>
+<tr><td>PIN, mật khẩu, OTP đang gõ</td><td>❌</td><td><code>Bundle</code> được ghi xuống đĩa, không encrypt → bắt nhập lại</td></tr>
+<tr><td>Access token</td><td>❌ (chỉ RAM)</td><td>App ví: mở lại phải PIN / biometric; app thường: refresh bằng refresh token đã encrypt</td></tr>
+<tr><td>Danh sách lớn</td><td>❌ <code>Bundle</code></td><td>Giới hạn ~1 MB → <code>TransactionTooLargeException</code>; lưu id, tải lại từ DB</td></tr>
+</table>
+<h4>Cách test</h4>
+<ul class="pts">
+<li>Mở màn OTP → bấm Home → chạy lệnh dưới → mở lại app từ Recents</li>
+<li>"Don't keep activities" trong Developer options chỉ huỷ Activity, không kill process — chưa đủ để test</li>
+</ul>
+<pre class="tree">adb shell am kill com.example.app</pre>
+<div class="say"><div class="say-h">Câu mẫu:</div><ul class="pts">
+<li>Process death là khi hệ thống kill app ở nền; quay lại thì màn được tạo lại nhưng ViewModel đã mất</li>
+<li>Ở màn OTP tôi lưu số điện thoại và <code>otpRequestId</code> vào SavedStateHandle để tiếp tục được, nhưng không lưu PIN hay OTP vì Bundle không được encrypt</li>
+<li>Tôi test bằng <code>adb shell am kill</code> khi app đang ở nền</li>
+</ul></div>`;
+
+const A_COROUTINES = `
+<h4>Cơ chế — cha → con</h4>
+<pre class="tree">CoroutineScope (viewModelScope, lifecycleScope)
+└─ Job cha — scope bị huỷ thì huỷ hết con
+   ├─ launch { }  → trả Job, "chạy rồi quên", lỗi ném lên cha
+   └─ async { }   → trả Deferred&lt;T&gt;, lấy kết quả bằng await()</pre>
+<table class="kt"><tr><th>Dispatcher</th><th>Dùng cho</th><th>Ví dụ</th></tr>
+<tr><td><code>Main</code></td><td>Cập nhật UI</td><td>Đổi state, điều hướng</td></tr>
+<tr><td><code>IO</code></td><td>Chờ I/O (mạng, đĩa)</td><td>Room, đọc file, gọi API không qua Retrofit suspend</td></tr>
+<tr><td><code>Default</code></td><td>Tính toán CPU</td><td>Parse JSON lớn, sort, encrypt dữ liệu lớn</td></tr>
+</table>
+<h4>Ví dụ: tải hồ sơ và số dư song song</h4>
+<pre class="tree">fun loadHome() = viewModelScope.launch {
+    val profile = async { repo.profile() }   // chạy song song
+    val balance = async { repo.balance() }
+    _ui.value = HomeUi(profile.await(), balance.await())
+}
+// Rời màn → ViewModel cleared → viewModelScope huỷ → cả 2 request bị huỷ, không leak</pre>
+<h4>Structured concurrency là gì</h4>
+<ul class="pts">
+<li>Mỗi coroutine có cha; cha chỉ xong khi mọi con xong; cha bị huỷ thì con bị huỷ</li>
+<li>Một con lỗi → huỷ cha và các anh em (ví dụ <code>balance()</code> lỗi thì <code>profile()</code> cũng bị huỷ)</li>
+<li>Muốn con lỗi không kéo anh em: <code>supervisorScope</code> / <code>SupervisorJob</code> (<code>viewModelScope</code> đã dùng SupervisorJob ở tầng gốc)</li>
+</ul>
+<h4>Bẫy hay gặp</h4>
+<ul class="pts">
+<li><code>GlobalScope.launch</code>: không ai huỷ → leak, chạy cả khi đã rời màn</li>
+<li>Gọi <code>withContext(Dispatchers.IO)</code> quanh hàm suspend của Retrofit / Room là thừa — chúng đã main-safe</li>
+</ul>
+<div class="say"><div class="say-h">Câu mẫu:</div><ul class="pts">
+<li><code>launch</code> trả Job cho việc không cần kết quả, <code>async</code> trả Deferred để chạy song song rồi <code>await</code></li>
+<li>Tôi luôn launch trong <code>viewModelScope</code> để rời màn là huỷ hết; nhờ structured concurrency, một con lỗi thì huỷ anh em, trừ khi dùng <code>supervisorScope</code></li>
+</ul></div>`;
+
+const A_COROUTINES_ADV = `
+<h4>1. Cancellation là hợp tác (cooperative)</h4>
+<ul class="pts">
+<li>Huỷ chỉ là đặt cờ; coroutine dừng ở điểm suspend tiếp theo (<code>delay</code>, <code>withContext</code>, gọi API suspend)</li>
+<li>Vòng lặp CPU không có điểm suspend thì không tự dừng → gọi <code>ensureActive()</code></li>
+</ul>
+<pre class="tree">withContext(Dispatchers.Default) {
+    for (frame in frames) {
+        ensureActive()          // người dùng rời màn đo nhịp tim → dừng ngay
+        process(frame)
+    }
+}</pre>
+<h4>2. Bẫy: nuốt CancellationException</h4>
+<pre class="tree">// SAI: runCatching bắt cả CancellationException → coroutine đã huỷ vẫn chạy tiếp
+val r = runCatching { api.login(body) }
+
+// ĐÚNG: bắt lỗi nghiệp vụ, ném lại cancellation
+try { api.login(body) }
+catch (e: CancellationException) { throw e }
+catch (e: IOException) { showNetworkError() }</pre>
+<h4>3. Lỗi đi đâu</h4>
+<table class="kt"><tr><th></th><th><code>launch</code></th><th><code>async</code></th></tr>
+<tr><td>Lỗi ném ra lúc nào</td><td>Ngay, lan lên cha</td><td>Giữ lại, ném khi gọi <code>await()</code></td></tr>
+<tr><td>Bắt ở đâu</td><td>try/catch bên trong, hoặc <code>CoroutineExceptionHandler</code> trên coroutine gốc</td><td>try/catch quanh <code>await()</code></td></tr>
+</table>
+<h4>4. Mutex — ví dụ refresh token</h4>
+<ul class="pts">
+<li>5 request cùng nhận 401 → không có khoá thì gọi refresh 5 lần; với rotation, lần 2–5 dùng refresh token đã bị huỷ → đăng xuất oan</li>
+</ul>
+<pre class="tree">private val mutex = Mutex()
+
+suspend fun freshToken(failed: String): String = mutex.withLock {
+    val current = tokenStore.access
+    if (current != failed) return current     // request khác đã refresh xong → dùng luôn
+    val pair = api.refresh(tokenStore.refresh)
+    tokenStore.save(pair)
+    pair.access
+}</pre>
+<ul class="pts">
+<li><code>Mutex</code> treo coroutine (không chặn thread) như <code>synchronized</code>; dùng được với hàm suspend bên trong</li>
+<li>OkHttp <code>Authenticator</code> chạy trên thread của OkHttp (không phải coroutine) → ở đó dùng <code>synchronized</code> với cùng logic "token đã đổi chưa"</li>
+</ul>
+<div class="say"><div class="say-h">Câu mẫu:</div><ul class="pts">
+<li>Cancellation là hợp tác: vòng lặp CPU tôi gọi <code>ensureActive()</code>, và không bao giờ nuốt <code>CancellationException</code> — <code>runCatching</code> là bẫy</li>
+<li>Refresh token tôi bọc trong <code>Mutex</code> và kiểm token hiện tại đã đổi chưa, nên nhiều 401 cùng lúc chỉ gọi refresh một lần</li>
+</ul></div>`;
+
+const A_FLOWS = `
+<h4>Cơ chế</h4>
+<table class="kt"><tr><th></th><th>Cold <code>flow { }</code></th><th><code>StateFlow</code></th><th><code>SharedFlow</code></th></tr>
+<tr><td>Chạy khi nào</td><td>Mỗi collector chạy lại từ đầu</td><td>Luôn có giá trị, chạy độc lập với collector</td><td>Chạy độc lập</td></tr>
+<tr><td>Collector mới nhận</td><td>Toàn bộ từ đầu</td><td>Giá trị mới nhất</td><td>Tuỳ <code>replay</code> (mặc định 0)</td></tr>
+<tr><td>Giá trị trùng</td><td>Phát hết</td><td>Bỏ qua nếu bằng giá trị cũ</td><td>Phát hết</td></tr>
+<tr><td>Dùng cho</td><td>Query DB, gọi API</td><td><b>UI state</b></td><td><b>Event một lần</b></td></tr>
+</table>
+<h4>Ví dụ: màn đăng nhập</h4>
+<pre class="tree">data class LoginUi(val loading: Boolean = false, val error: String? = null)
+sealed interface LoginEvent { data object GoHome : LoginEvent }
+
+class LoginViewModel : ViewModel() {
+    private val _ui = MutableStateFlow(LoginUi())
+    val ui: StateFlow&lt;LoginUi&gt; = _ui                    // state: xoay màn vẫn hiện đúng
+
+    private val _events = Channel&lt;LoginEvent&gt;(Channel.BUFFERED)
+    val events = _events.receiveAsFlow()                // event: chỉ xử lý một lần
+
+    fun login() = viewModelScope.launch {
+        _ui.update { it.copy(loading = true) }
+        val ok = repo.login()
+        _ui.update { it.copy(loading = false, error = if (ok) null else "Sai thông tin") }
+        if (ok) _events.send(LoginEvent.GoHome)
+    }
+}</pre>
+<h4>Bẫy hay gặp</h4>
+<ul class="pts">
+<li>Đặt "điều hướng về Home" trong StateFlow → xoay màn, collector mới nhận lại giá trị → điều hướng lần nữa</li>
+<li>StateFlow bỏ giá trị trùng → báo cùng một lỗi hai lần liên tiếp, lần hai không hiện; cần id / timestamp trong state hoặc dùng event</li>
+<li>SharedFlow <code>replay = 0</code>: event phát lúc chưa có collector (đang xoay màn) bị mất → Channel giữ lại đến khi có người nhận</li>
+<li>Biến cold flow thành StateFlow: <code>stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), initial)</code> — 5 giây giữ lại qua xoay màn, ở nền lâu thì dừng</li>
+</ul>
+<div class="say"><div class="say-h">Câu mẫu:</div><ul class="pts">
+<li>UI state tôi để trong StateFlow vì luôn có giá trị và collector mới nhận ngay giá trị mới nhất; event một lần như điều hướng, toast tôi dùng Channel hoặc SharedFlow để không bị phát lại khi xoay màn</li>
+</ul></div>`;
+
+const A_FLOW_OPS = `
+<h4>Các operator hay dùng — mỗi cái một việc</h4>
+<table class="kt"><tr><th>Operator</th><th>Làm gì</th><th>Ví dụ trong auth</th></tr>
+<tr><td><code>debounce(300)</code></td><td>Chờ người dùng ngừng gõ</td><td>Kiểm số điện thoại đã đăng ký chưa khi đang gõ</td></tr>
+<tr><td><code>distinctUntilChanged()</code></td><td>Bỏ giá trị trùng liền nhau</td><td>Không gọi lại API khi giá trị không đổi</td></tr>
+<tr><td><code>flatMapLatest</code></td><td>Giá trị mới đến → huỷ việc của giá trị cũ</td><td>Gõ tiếp thì huỷ request kiểm số cũ</td></tr>
+<tr><td><code>combine</code></td><td>Gộp nhiều flow thành một</td><td>Nút "Tiếp tục" bật khi số hợp lệ <b>và</b> đã tick điều khoản</td></tr>
+<tr><td><code>catch</code> / <code>retryWhen</code></td><td>Bắt lỗi / thử lại</td><td>Thử lại khi mất mạng, tối đa 3 lần</td></tr>
+<tr><td><code>stateIn</code></td><td>Cold → StateFlow</td><td>Đưa kết quả ra UI</td></tr>
+</table>
+<h4>Ví dụ 1: kiểm số điện thoại khi gõ</h4>
+<pre class="tree">val phoneStatus: StateFlow&lt;PhoneStatus&gt; = phoneInput      // MutableStateFlow&lt;String&gt;
+    .debounce(300)
+    .distinctUntilChanged()
+    .filter { it.length == 10 }
+    .flatMapLatest { phone -&gt; flow { emit(repo.checkPhone(phone)) } }
+    .catch { emit(PhoneStatus.Error) }
+    .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), PhoneStatus.Idle)</pre>
+<h4>Ví dụ 2: bật nút Tiếp tục</h4>
+<pre class="tree">val canContinue = combine(phoneValid, termsAccepted) { valid, terms -&gt; valid &amp;&amp; terms }
+    .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), false)</pre>
+<h4>Ví dụ 3: đếm ngược gửi lại OTP</h4>
+<pre class="tree">fun countdown(seconds: Int) = flow {
+    for (s in seconds downTo 0) { emit(s); delay(1000) }
+}
+// UI: "Gửi lại sau 59s" → 0 thì bật nút "Gửi lại mã"</pre>
+<h4>Bẫy</h4>
+<ul class="pts">
+<li><code>flatMapMerge</code> / <code>flatMapConcat</code> thay vì <code>flatMapLatest</code> → kết quả cũ về sau ghi đè kết quả mới (race)</li>
+<li><code>catch</code> chỉ bắt lỗi ở phía trên nó; đặt sai chỗ thì lỗi vẫn lọt ra</li>
+</ul>
+<div class="say"><div class="say-h">Câu mẫu:</div><ul class="pts">
+<li>Ô số điện thoại tôi dùng <code>debounce</code> + <code>distinctUntilChanged</code> + <code>flatMapLatest</code>: chờ ngừng gõ, bỏ giá trị trùng, gõ tiếp thì huỷ request cũ để kết quả cũ không ghi đè; trạng thái nút thì <code>combine</code> các điều kiện</li>
+</ul></div>`;
+
+const A_MAIN_THREAD = `
+<h4>Cơ chế — cha → con</h4>
+<pre class="tree">Main thread (UI thread)
+└─ Looper — vòng lặp vô tận
+   └─ MessageQueue — hàng đợi việc
+      └─ Handler — gửi việc vào queue (post / sendMessage)
+         └─ Mỗi việc: input, vẽ frame, callback lifecycle</pre>
+<ul class="pts">
+<li>Một frame 60 Hz chỉ có <b>~16 ms</b>; việc nào trên main thread lâu hơn thì rớt frame (giật)</li>
+<li><b>ANR</b> (Application Not Responding): main thread bị chặn quá lâu — không xử lý input trong <b>5 giây</b>, hoặc <code>BroadcastReceiver.onReceive</code> chạy quá lâu</li>
+</ul>
+<h4>Ví dụ trong auth: việc nào phải rời main thread</h4>
+<table class="kt"><tr><th>Việc</th><th>Thread</th><th>Vì sao</th></tr>
+<tr><td>Sinh key pair trong StrongBox, sign / decrypt bằng Keystore</td><td><code>Dispatchers.Default</code> / <code>IO</code></td><td>StrongBox là chip riêng, mỗi thao tác có thể tốn hàng trăm ms</td></tr>
+<tr><td>Đọc DataStore, Room</td><td>Hàm suspend / Flow (đã main-safe)</td><td>I/O đĩa</td></tr>
+<tr><td>Hiện <code>BiometricPrompt</code></td><td><b>Main</b></td><td>Là UI; kết quả trả về callback trên main</td></tr>
+<tr><td>Flutter MethodChannel handler</td><td>Nhận trên main → việc nặng chuyển sang background → trả <code>result</code> trên main</td><td>Handler mặc định chạy trên platform main thread</td></tr>
+</table>
+<pre class="tree">// Native module: sign challenge không chặn UI
+fun sign(challenge: ByteArray, result: MethodChannel.Result) {
+    scope.launch(Dispatchers.Default) {
+        val sig = runCatching { keystoreSigner.sign(challenge) }
+        withContext(Dispatchers.Main) {
+            sig.fold({ result.success(it) }, { result.error("SIGN_FAILED", it.message, null) })
+        }
+    }
+}</pre>
+<h4>Cách phát hiện</h4>
+<ul class="pts">
+<li><code>StrictMode</code> (bản debug): báo khi đọc đĩa / gọi mạng trên main thread</li>
+<li>Android Studio Profiler (CPU trace), Android vitals trên Play Console (tỉ lệ ANR)</li>
+</ul>
+<div class="say"><div class="say-h">Câu mẫu:</div><ul class="pts">
+<li>Main thread chạy một Looper xử lý MessageQueue; mỗi frame chỉ có ~16 ms, chặn 5 giây là ANR</li>
+<li>Thao tác Keystore, nhất là StrongBox, tôi chạy ở background rồi trả kết quả về main; riêng BiometricPrompt phải hiện trên main; bản debug bật StrictMode để bắt I/O trên main thread</li>
+</ul></div>`;
+
+const A_FRAGMENT = `
+<h4>Cơ chế: Fragment có hai lifecycle</h4>
+<pre class="tree">Fragment (sống khi còn trong back stack)
+└─ View của Fragment (onCreateView → onDestroyView)
+   — mở màn khác đè lên: view bị huỷ, Fragment vẫn còn
+   — Back quay lại: onCreateView chạy lại, view mới</pre>
+<h4>Ví dụ: vì sao observer chạy hai lần</h4>
+<pre class="tree">// SAI: gắn với lifecycle của Fragment
+viewModel.state.observe(this) { render(it) }
+// Màn A → mở B (view A huỷ, Fragment A còn) → Back về A → onViewCreated chạy lại
+// → thêm observer thứ 2, observer cũ vẫn sống → render 2 lần, có thể crash vì view cũ
+
+// ĐÚNG: gắn với lifecycle của view
+viewModel.state.observe(viewLifecycleOwner) { render(it) }</pre>
+<h4>Ví dụ: binding leak</h4>
+<pre class="tree">private var _binding: FragmentLoginBinding? = null
+private val binding get() = _binding!!
+
+override fun onCreateView(i: LayoutInflater, c: ViewGroup?, s: Bundle?): View {
+    _binding = FragmentLoginBinding.inflate(i, c, false)
+    return binding.root
+}
+override fun onDestroyView() {
+    super.onDestroyView()
+    _binding = null     // không có dòng này: Fragment trong back stack giữ cả cây view cũ
+}</pre>
+<div class="say"><div class="say-h">Câu mẫu:</div><ul class="pts">
+<li>Fragment sống lâu hơn view của nó khi nằm trong back stack, nên tôi observe bằng <code>viewLifecycleOwner</code> và set binding về null ở <code>onDestroyView</code>; observe bằng <code>this</code> thì quay lại màn sẽ có hai observer</li>
+</ul></div>`;
+
+const A_RECOMP = `
+<h4>Cơ chế</h4>
+<ol>
+<li>Composable đọc một <code>State</code> → Compose ghi nhớ "hàm này đọc state đó"</li>
+<li>State đổi → chỉ những hàm đã đọc nó được chạy lại (recompose)</li>
+<li>Hàm con có tham số không đổi và <b>stable</b> → được bỏ qua (skip)</li>
+</ol>
+<h4>Ví dụ 1: phạm vi recompose</h4>
+<pre class="tree">@Composable
+fun PinScreen(vm: PinViewModel) {
+    val pin by vm.pin.collectAsStateWithLifecycle()
+    Column {
+        Header()                    // không đọc pin → được skip
+        PinDots(count = pin.length) // đọc pin → chạy lại mỗi lần gõ
+        Keypad(onKey = vm::onKey)   // method reference ổn định → được skip
+    }
+}</pre>
+<h4>Ví dụ 2: đọc state muộn để khỏi recompose</h4>
+<pre class="tree">// Chạy lại cả composable mỗi frame khi cuộn
+Box(Modifier.offset(y = scroll.value.dp))
+
+// Chỉ chạy lại bước layout, không recompose
+Box(Modifier.offset { IntOffset(0, scroll.value) })</pre>
+<h4>Bẫy hay gặp</h4>
+<ul class="pts">
+<li>Truyền <code>List&lt;Item&gt;</code> (interface, có thể thay đổi) → không stable → không skip; dùng <code>ImmutableList</code> hoặc <code>@Immutable</code> (Compose compiler từ Kotlin 2.0.20 bật strong skipping mặc định, giảm vấn đề này)</li>
+<li>Tạo object / lambda mới trong body mỗi lần chạy mà không <code>remember</code></li>
+<li>Side effect trực tiếp trong body (gọi API, log) → chạy lại mỗi lần recompose; phải dùng <code>LaunchedEffect</code></li>
+</ul>
+<div class="say"><div class="say-h">Câu mẫu:</div><ul class="pts">
+<li>Compose chỉ chạy lại các hàm đã đọc state vừa đổi, và skip hàm con có tham số stable không đổi</li>
+<li>Khi tối ưu tôi đếm recomposition bằng Layout Inspector, đọc state muộn trong lambda như <code>Modifier.offset { }</code>, và giữ tham số stable</li>
+</ul></div>`;
+
+const ARCH = `
+<h4>Một câu</h4>
+<ul class="pts">
+<li><b>Flutter tự vẽ từng pixel</b> bằng engine của nó (Impeller / Skia) lên một surface; không dùng widget native</li>
+<li><b>React Native dùng view native thật</b> (<code>UIView</code>, <code>android.view.View</code>); JS chỉ mô tả UI, native vẽ</li>
+<li>Vì vậy hai bên khác nhau ở <b>chỗ chạy code</b> (thread) và <b>cách qua ranh giới</b> sang native</li>
+</ul>
+<h4>Flutter — kiến trúc 3 tầng (cha → con)</h4>
+<pre class="tree">Framework (Dart) — code của app
+├─ Material / Cupertino → Widgets → Rendering → Painting, Gestures, Animation
+└─ Dart: services (platform channels), dart:ffi
+   │
+Engine (C++) — đóng gói trong app
+├─ Dart runtime, Impeller / Skia (vẽ), text layout
+└─ Chuyển message của platform channel qua lại
+   │
+Embedder (Kotlin / Java trên Android, Swift / ObjC trên iOS)
+├─ FlutterActivity / FlutterEngine, FlutterViewController
+├─ Surface để vẽ, input, vòng đời, event loop
+└─ Plugin native đăng ký ở đây (MethodChannel handler)</pre>
+<h4>Flutter — các thread (task runners)</h4>
+<table class="kt"><tr><th>Thread</th><th>Chạy gì</th><th>Chặn nó thì</th></tr>
+<tr><td>Platform thread</td><td>Main thread của app: code native, plugin, handler của platform channel</td><td>App native bị ANR; channel không trả lời</td></tr>
+<tr><td>UI thread</td><td>Dart root isolate: <code>build</code>, layout, paint → layer tree</td><td>Rớt frame (jank do UI)</td></tr>
+<tr><td>Raster thread</td><td>Biến layer tree thành lệnh GPU (Impeller / Skia)</td><td>Rớt frame (jank do vẽ — ví dụ 4000 <code>drawPath</code>)</td></tr>
+<tr><td>IO thread</td><td>Decode ảnh, đọc asset</td><td>Ảnh hiện chậm</td></tr>
+<tr><td>Isolate phụ</td><td><code>Isolate.run</code> / <code>compute</code>: tính toán nặng, bộ nhớ riêng</td><td>Không chặn UI</td></tr>
+</table>
+<ul class="pts">
+<li>Từ Flutter 3.29, trên Android và iOS, UI thread và platform thread được gộp: Dart chạy trên main thread của app (cho phép gọi API native đồng bộ qua FFI). Việc nặng vẫn phải đưa sang isolate phụ hoặc thread nền phía native</li>
+</ul>
+<h4>Flutter — giao tiếp với native</h4>
+<table class="kt"><tr><th>Cách</th><th>Chiều</th><th>Cơ chế</th></tr>
+<tr><td><code>MethodChannel</code></td><td>Dart ⇄ native, một lần</td><td>Dart <code>invokeMethod</code> → codec (<code>StandardMessageCodec</code>) mã hoá thành bytes → <code>BinaryMessenger</code> → engine → handler trên platform thread → <code>result.success / error</code> → Future ở Dart hoàn thành. Native cũng gọi ngược Dart bằng <code>invokeMethod</code></td></tr>
+<tr><td><code>EventChannel</code></td><td>Native → Dart, liên tục</td><td><code>StreamHandler.onListen</code> nhận <code>EventSink</code>; native gọi <code>sink.success(x)</code> (phải trên platform thread) → <code>Stream</code> ở Dart</td></tr>
+<tr><td>Pigeon</td><td>Như trên</td><td>Sinh code channel có type từ một file Dart — không gõ tên method bằng chuỗi</td></tr>
+<tr><td><code>dart:ffi</code></td><td>Dart → C, đồng bộ</td><td>Gọi thẳng hàm C trên thread đang chạy, không mã hoá message; ffigen / jnigen sinh binding</td></tr>
+<tr><td>Platform view</td><td>Nhúng view native</td><td><code>AndroidView</code> / <code>UiKitView</code> đặt view native vào cây widget (bản đồ, WebView)</td></tr>
+</table>
+<h4>React Native — kiến trúc (New Architecture, mặc định từ 0.76)</h4>
+<pre class="tree">JS (Hermes) — React, business logic
+│
+JSI (C++) — JS giữ tham chiếu trực tiếp tới object C++
+├─ Turbo Native Modules — module native, spec TypeScript → Codegen, lazy load
+└─ Fabric renderer — shadow tree C++, Yoga tính layout
+   │
+Native (Kotlin / Java, ObjC / Swift)
+├─ Implementation của module (Keystore, camera…)
+└─ View native thật: UIView / android.view.View
+
+Kiến trúc cũ: JS ⇄ Bridge (JSON, bất đồng bộ, gom theo lô) ⇄ Native modules (load hết lúc khởi động)</pre>
+<h4>React Native — các thread</h4>
+<table class="kt"><tr><th>Thread</th><th>Chạy gì</th><th>Chặn nó thì</th></tr>
+<tr><td>JS thread</td><td>Bundle JS, React render / reconcile, xử lý event, gọi module native</td><td>UI không phản hồi bấm, animation JS đứng (dùng Reanimated chạy trên UI thread để tránh)</td></tr>
+<tr><td>Main / UI thread</td><td>View native, gesture, mount thay đổi của Fabric lên view</td><td>App native giật, ANR</td></tr>
+<tr><td>Background (layout)</td><td>Fabric dựng shadow tree, Yoga tính layout (kiến trúc cũ: shadow thread)</td><td>Layout chậm</td></tr>
+<tr><td>Thread của module</td><td>Việc của module native — tự đưa việc nặng sang thread nền (kiến trúc cũ có native modules thread riêng)</td><td>—</td></tr>
+</table>
+<h4>React Native — giao tiếp với native</h4>
+<table class="kt"><tr><th>Chiều</th><th>Kiến trúc cũ</th><th>New Architecture</th></tr>
+<tr><td>JS → native</td><td>Serialize JSON, đẩy vào hàng đợi Bridge, bất đồng bộ</td><td>JSI gọi thẳng hàm C++ của Turbo Module; có type từ Codegen; gọi đồng bộ được (nên tránh với việc nặng)</td></tr>
+<tr><td>Native trả kết quả</td><td><code>Promise</code> (<code>resolve</code> / <code>reject</code>), callback</td><td>Như trên</td></tr>
+<tr><td>Native → JS (stream)</td><td><code>RCTEventEmitter</code> (iOS) / <code>DeviceEventEmitter</code> (Android)</td><td>Event emitter khai báo trong spec Codegen</td></tr>
+<tr><td>UI</td><td>UIManager qua Bridge</td><td>Fabric: React → shadow tree C++ → diff → mount view native trên UI thread</td></tr>
+</table>
+<h4>Ví dụ: một kết quả BPM đi qua những thread nào</h4>
+<table class="kt"><tr><th>Bước</th><th>Flutter</th><th>React Native</th></tr>
+<tr><td>1. Nhận frame</td><td>Camera callback trên thread của camera</td><td>Như bên trái</td></tr>
+<tr><td>2. Xử lý tín hiệu</td><td>Thread nền phía native</td><td>Thread nền phía native</td></tr>
+<tr><td>3. Gửi kết quả</td><td>Post về platform thread → <code>EventSink.success(bpm)</code></td><td>Emit event từ module</td></tr>
+<tr><td>4. Nhận</td><td><code>Stream</code> trên UI isolate → <code>setState</code> / BLoC</td><td>Listener trên JS thread → <code>setState</code></td></tr>
+<tr><td>5. Vẽ</td><td>Raster thread vẽ lại</td><td>Fabric mount lên view native trên UI thread</td></tr>
+</table>
+<h4>So sánh nhanh</h4>
+<table class="kt"><tr><th></th><th>Flutter</th><th>React Native</th></tr>
+<tr><td>Vẽ UI</td><td>Tự vẽ (Impeller / Skia)</td><td>View native thật</td></tr>
+<tr><td>Ngôn ngữ</td><td>Dart, AOT compile</td><td>JS / TS, Hermes bytecode</td></tr>
+<tr><td>Gọi native</td><td>Platform channel (bất đồng bộ, mã hoá message) hoặc FFI (đồng bộ)</td><td>JSI + Turbo Module (đồng bộ được) — bản cũ qua Bridge JSON</td></tr>
+<tr><td>Rủi ro hiệu năng</td><td>Raster thread (vẽ nặng), gửi message lớn qua channel</td><td>JS thread bận, nhiều lần qua lại JS ⇄ native</td></tr>
+</table>
+<div class="say"><div class="say-h">Câu mẫu — nói lần lượt từng ý:</div><ul class="pts">
+<li>Flutter có ba tầng: framework Dart, engine C++ tự vẽ bằng Impeller / Skia, và embedder native; thread chính gồm platform, UI, raster và IO — UI thread chạy build và layout, raster thread biến layer tree thành lệnh GPU</li>
+<li>Flutter nói chuyện với native qua platform channel: message được mã hoá bằng codec, đi qua BinaryMessenger tới handler trên platform thread, trả về Future; stream thì dùng EventChannel, gọi C thì dùng FFI</li>
+<li>React Native New Architecture: JS chạy trên Hermes, gọi native qua JSI tới Turbo Native Module có type từ Codegen; UI do Fabric dựng shadow tree C++ rồi mount view native trên UI thread; bản cũ đi qua Bridge serialize JSON bất đồng bộ</li>
+<li>Ở cả hai, module native nhận lời gọi rồi tự đưa việc nặng sang thread nền và trả kết quả qua result / Promise hoặc event</li>
+</ul></div>`;
+
+const SECTIONS = [
+ {id:"cv", title:"Về CV của bạn", note:"Gần như chắc chắn bị hỏi. Kể ở tầng native, không chỉ \"dùng thư viện X\".", qs:[
+  ["Giới thiệu bản thân và dự án tâm đắc nhất.", ["1 phút: 4.5+ năm, Flutter + React Native + Android native.","Nhấn: app 10M+ users, tối ưu hiệu năng, native module, SSL pinning + biometric."], true],
+  ["Native module đo nhịp tim bằng camera viết thế nào?", ["Camera chạy ở thread nào; xử lý frame (PPG: độ đỏ đầu ngón tay theo thời gian).","Trả kết quả lên JS bằng event hay promise; xin quyền camera; giải phóng camera khi rời màn hình.","Nhớ lại: bạn viết cho Android, iOS hay cả hai."], true, HEART_RATE],
+  ["Biometric login ở Private Jet làm ra sao?", ["Hai cách phổ biến — nói đúng cách đã làm: (1) refresh token nằm sau key cần biometric (iOS Keychain; Android ciphertext với Keystore key), biometric mở ra rồi gửi lên refresh; (2) chip sign challenge của server (xem Authen for basic app).","Thêm vân tay mới → key bị vô hiệu → bắt đăng nhập lại.","Kể thư viện React Native gọi xuống <code>BiometricPrompt</code> / <code>LAContext</code> thế nào."], true],
+  ["SSL pinning: pin cả cert hay pin public key? Chứng chỉ hết hạn thì sao?", ["Hai case: certificate pinning (hash cả cert, đổi mỗi lần gia hạn) và public key pinning (SHA-256 của SPKI, giữ nguyên nếu giữ key) — nên dùng SPKI + backup pin.","Apple gọi là identity pinning (NSPinnedDomains); Android: pin-set trong Network Security Configuration.","Không có pin dự phòng → app chết hàng loạt khi server đổi chứng chỉ.","Pinning chống MITM qua CA giả; không chống được app đã bị hook (Frida)."], true, PINNING],
+  ["Giảm app từ 200MB xuống 90MB thế nào?", ["Phân tích bundle, nén / bỏ asset, tách module, cấu hình build (split, shrink)."]],
+  ["Tăng màn hình từ 30–40 FPS lên 60 FPS thế nào? Cache ở data layer làm sao?", ["Profile bằng DevTools, giảm rebuild, chuyển Stream sang BLoC, cache ở data layer.","Use case thật: bản đồ masterplan (flutter_map, hàng nghìn polygon) — ~4000 drawPath → 1 draw call, compass setState → ValueNotifier, matching O(n×m) → O(n+m), cache theo signature."], true, MAP_FPS],
+  ["Offline-first: xử lý xung đột khi sync thế nào?", ["Dữ liệu local là nguồn chính, hàng đợi thao tác, sync định kỳ.","Chính sách xung đột: server thắng hoặc so timestamp."]],
+ ]},
+ {id:"android", title:"Android nền tảng", note:"Đúng cho cả XML lẫn Compose. HR nhấn mạnh code native — Middle: hiểu sâu cách làm và lý do.", qs:[
+  ["Lifecycle Activity; xoay màn hình thì sao?", ["Activity bị huỷ và tạo lại; ViewModel sống qua thay đổi cấu hình.","<code>onCreate</code> → <code>onStart</code> → <code>onResume</code> → <code>onPause</code> → <code>onStop</code> → <code>onDestroy</code>."], true, A_LIFECYCLE],
+  ["Process death là gì, lưu state thế nào? (ví dụ: đang nhập OTP thì app bị kill)", ["Hệ thống giết process khi app ở nền; ViewModel mất.","Lưu bằng <code>SavedStateHandle</code> trong ViewModel; dữ liệu lớn thì lưu DB."], true, A_PROCESS_DEATH],
+  ["Coroutines: launch vs async, Dispatchers, structured concurrency?", ["<code>launch</code> trả Job, <code>async</code> trả Deferred.","<code>Main</code> / <code>IO</code> / <code>Default</code>; <code>viewModelScope</code> tự huỷ khi ViewModel bị clear.","Coroutine con lỗi thì huỷ cha (trừ <code>SupervisorJob</code>)."], true, A_COROUTINES],
+  ["Coroutines nâng cao: cancellation, lỗi đi đâu, Mutex cho refresh token?", ["Cancellation là hợp tác: ensureActive(); không nuốt CancellationException (runCatching là bẫy).","launch ném lỗi lên cha ngay; async giữ đến await().","Mutex + kiểm token đã đổi chưa → nhiều 401 chỉ refresh một lần."], true, A_COROUTINES_ADV],
+  ["StateFlow vs SharedFlow; cold vs hot flow?", ["StateFlow luôn có giá trị, phát lại giá trị mới nhất; SharedFlow cấu hình replay, hợp cho event (điều hướng, toast).","Flow thường là cold: chỉ chạy khi có người collect."], true, A_FLOWS],
+  ["Flow operators: debounce, flatMapLatest, combine, stateIn — dùng khi nào?", ["debounce + distinctUntilChanged + flatMapLatest cho ô nhập có gọi API.","combine gộp điều kiện bật nút; stateIn(WhileSubscribed(5000)) đưa ra UI."], true, A_FLOW_OPS],
+  ["Memory leak hay gặp và cách phát hiện?", ["Giữ Context của Activity, listener không huỷ, inner class giữ tham chiếu ra ngoài.","Phát hiện bằng LeakCanary, Android Studio Profiler."]],
+  ["Main thread, Looper / Handler, ANR — việc nào phải rời main thread?", ["Looper xử lý MessageQueue; mỗi frame ~16 ms; chặn input 5 giây là ANR.","Keystore / StrongBox chạy background; BiometricPrompt trên main; StrictMode để phát hiện."], true, A_MAIN_THREAD],
+ ]},
+ {id:"xml", title:"Android XML / View", note:"App lớn như MoMo nhiều khả năng còn nhiều màn XML. CV của bạn: Flynk (Java, XML, MVP).", qs:[
+  ["Fragment lifecycle và view lifecycle khác nhau thế nào?", ["Fragment sống lâu hơn view của nó (back stack): view bị huỷ ở <code>onDestroyView</code>, Fragment vẫn còn.","Observe LiveData / Flow bằng <code>viewLifecycleOwner</code>, không phải <code>this</code>."], true, A_FRAGMENT],
+  ["Vì sao leak khi giữ binding trong Fragment?", ["Binding giữ cả view tree sau <code>onDestroyView</code> → set <code>_binding = null</code> ở <code>onDestroyView</code>."], true],
+  ["Collect Flow an toàn trong Activity / Fragment?", ["<code>lifecycleScope.launch { repeatOnLifecycle(STARTED) { flow.collect { … } } }</code>.","Không collect thẳng trong <code>lifecycleScope</code>: vẫn chạy khi app ở nền."], true],
+  ["RecyclerView: ViewHolder, DiffUtil / ListAdapter; vì sao danh sách bị giật?", ["ViewHolder tái sử dụng view; <code>ListAdapter</code> + <code>DiffUtil</code> tính khác biệt ở thread nền, chỉ cập nhật item đổi.","Giật: <code>notifyDataSetChanged</code>, làm việc nặng trong <code>onBindViewHolder</code>, layout lồng sâu, ảnh không resize."], true],
+ ]},
+ {id:"compose", title:"Jetpack Compose", note:"CV của bạn: Warehouse (Kotlin, Compose) và SMS Hook.", qs:[
+  ["Recomposition là gì, khi nào xảy ra?", ["Compose chạy lại hàm composable khi state nó đọc thay đổi; chỉ phần đọc state đó bị chạy lại.","Hàm composable phải không có side effect, chạy được nhiều lần, theo thứ tự bất kỳ."], true, A_RECOMP],
+  ["Stability: vì sao composable recompose dù tham số không đổi?", ["Tham số không ổn định (<code>List</code>, class có <code>var</code>, class từ module khác) → Compose không skip được.","Dùng <code>@Immutable</code> / <code>@Stable</code>, collection bất biến, hoặc bật strong skipping; kiểm tra bằng Layout Inspector (recomposition count)."], true],
+  ["remember vs rememberSaveable?", ["<code>remember</code> giữ qua recomposition; mất khi xoay màn hình / process death.","<code>rememberSaveable</code> lưu vào Bundle → sống qua cả hai. State nghiệp vụ vẫn nên để ở ViewModel."], true],
+  ["Side effects: LaunchedEffect, DisposableEffect, SideEffect, rememberCoroutineScope?", ["<code>LaunchedEffect(key)</code>: chạy coroutine khi vào composition / khi key đổi.","<code>DisposableEffect</code>: đăng ký / huỷ listener. <code>rememberCoroutineScope</code>: launch từ callback (onClick).","<code>SideEffect</code>: đồng bộ state Compose ra object ngoài sau mỗi recomposition thành công."], true],
+  ["Collect Flow trong Compose?", ["<code>collectAsStateWithLifecycle()</code>: dừng collect khi app ở nền; <code>collectAsState()</code> thì không."], true],
+ ]},
+ {id:"auth", title:"Bảo mật đăng nhập", note:"Trọng tâm của team Authentication.", qs:[
+  ["Lưu token ở đâu trên Android?", ["Keystore chỉ giữ key, không giữ dữ liệu: tạo AES key trong Keystore (TEE / StrongBox), encrypt token bằng nó, ciphertext để trong DataStore / SharedPreferences.","Key không bao giờ ra khỏi phần cứng → đọc được file cũng không decrypt được.","Không lưu token thô trong SharedPreferences / AsyncStorage."], true],
+  ["BiometricPrompt có CryptoObject khác gì không có?", ["Không có CryptoObject: chỉ là UI, hook được là qua.","Có CryptoObject + key <code>setUserAuthenticationRequired(true)</code>: key chỉ dùng được sau xác thực thật.","Thêm vân tay mới → <code>KeyPermanentlyInvalidatedException</code>."], true],
+  ["Access token vs refresh token, vì sao cần cả hai?", ["Access token ngắn hạn để gọi API; refresh token dài hạn, xoay vòng mỗi lần dùng, thu hồi được."], true],
+  ["5 request cùng nhận 401 thì xử lý thế nào?", ["Mutex / hàng đợi: chỉ refresh một lần, các request khác chờ rồi gửi lại.","OkHttp: <code>Authenticator</code>; refresh thất bại → đăng xuất."], true],
+  ["OAuth 2.0 là gì? Flow Authorization Code + PKCE trên mobile chạy thế nào?", ["Authorization, không phải authentication (authentication = OpenID Connect, id_token).","Mobile là public client → Authorization Code + PKCE, mở bằng Custom Tabs / ASWebAuthenticationSession.","code_verifier → code_challenge (S256) → code → đổi token kèm code_verifier; state chống CSRF."], true, OAUTH],
+  ["Có cần encrypt thông tin đăng nhập ở phía client không? Làm thế nào?", ["Mặc định không: TLS + SSL pinning đã encrypt cả request; không hash mật khẩu ở client vì hash thành mật khẩu mới.","App tài chính: thêm lớp thứ hai — one-time AES key encrypt body, public key của server encrypt AES key; chỉ auth service (HSM) mở được.","Chống lộ ở chỗ TLS kết thúc (proxy, log nội bộ); không chống được máy đã root."], true, CLIENT_ENC],
+  ["Làm OTP qua SMS thế nào?", ["SMS Retriever API / SMS User Consent — không cần quyền đọc SMS."]],
+  ["Play Integrity API / App Attest là gì, hoạt động thế nào?", ["Chứng minh với server: đúng app thật, máy thật; client thu bằng chứng, server quyết định.","Android: integrity token (nonce / requestHash) → server decodeIntegrityToken → appIntegrity, deviceIntegrity, accountDetails.","iOS: generateKey → attestKey(challenge) → server lưu public key → mỗi request ký assertion."], true, INTEGRITY],
+  ["Người dùng mất điện thoại thì sao?", ["Server thu hồi phiên theo thiết bị, đăng xuất từ xa."]],
+  ["Chống chụp màn hình trang nhập PIN?", ["<code>FLAG_SECURE</code> trên window."]],
+  ["Biết gì về bảo mật trên iOS?", ["Mức khái niệm: Keychain + <code>SecAccessControl</code>, <code>LAContext</code>, Secure Enclave, App Attest."]],
+ ]},
+ {id:"design", title:"Thiết kế luồng đăng nhập", note:"Câu thiết kế tổng hợp: gom mọi kiến thức bảo mật vào một luồng. Middle: vẽ được luồng và giải thích từng bước.", qs:[
+  ["Authen for basic app — em đã set up luồng auth cho dự án nào? Làm như thế nào? (một khung dùng cho mọi dự án)", ["Tóm tắt 15 giây: đăng nhập qua kênh có pinning → bật biometric (chip tạo key pair, server kiểm attestation rồi giữ public key) → mở app bằng signature challenge → interceptor tự refresh → xác thực lại ở bước nhạy cảm → thanh toán qua SDK + webhook → đăng xuất sạch.","Rồi điền 4 ô theo dự án được hỏi: đăng nhập bằng gì, lưu token bằng gì, refresh ở đâu, bước nhạy cảm là gì.","Đi sâu phần bạn tự làm (Private Jet: biometric, SSL pinning); không nhận phần CV không ghi."], true, GENERIC_DESIGN],
+  ["Authen for finance app — set up luồng đăng nhập bảo mật cho app ví điện tử như MoMo.", ["Tóm tắt 30 giây: máy lạ không đăng nhập được, token lộ cũng vô dụng, mất máy thu hồi được, giao dịch sign đúng số tiền.","Hai key trong chip: device key (đúng máy, dùng cả khi nhập PIN) và biometric key (đúng người); token chỉ trong RAM.","Đọc từ Cấp 1 xuống Cấp 4; trả lời phỏng vấn cũng theo thứ tự này."], true, AUTH_DESIGN],
+ ]},
+ {id:"bridge", title:"Native module và cầu nối framework", note:"Ý HR: viết code native, không chỉ code framework.", qs:[
+  ["Overview: native modules trong Flutter và React Native hoạt động thế nào?", ["Native module = code Kotlin / Swift mà Dart / JS gọi được; khác nhau ở cầu nối.","Flutter: platform channels (MethodChannel, EventChannel, BasicMessageChannel), Pigeon, dart:ffi, platform views.","React Native: Legacy Native Modules qua Bridge (JSON, bất đồng bộ) → New Architecture: JSI, Turbo Native Modules + Codegen, Fabric Native Components.","Không chặn main thread; lỗi trả bằng mã lỗi rõ ràng."], true, NATIVE_OVERVIEW],
+  ["Kiến trúc Flutter và React Native: có những thread nào? Framework giao tiếp với native, native module giao tiếp với framework thế nào?", ["Flutter tự vẽ (framework Dart → engine C++ → embedder); thread: platform, UI, raster, IO.","React Native dùng view native: JS (Hermes) → JSI → Turbo Native Modules + Fabric; thread: JS, UI, background.","Flutter: platform channel (codec → BinaryMessenger → handler trên platform thread), EventChannel, FFI. RN: JSI / Codegen, Promise, event emitter."], true, ARCH],
+  ["React Native: bridge cũ vs TurboModules / JSI / Codegen?", ["Bridge cũ: serialize JSON, bất đồng bộ.","JSI: JS gọi thẳng C++; TurboModules lazy-load, có type từ Codegen."], true],
+  ["Flutter: MethodChannel vs EventChannel, Pigeon, FFI?", ["MethodChannel gọi một lần; EventChannel cho luồng dữ liệu.","Pigeon sinh code có type an toàn; FFI gọi thẳng C."], true],
+  ["Khi nào viết native thay vì dùng thư viện có sẵn?", ["Phần cứng riêng (máy quét), hiệu năng, bảo mật, SDK chưa có wrapper hoặc wrapper bỏ dở."]],
+ ]},
+ {id:"algo", title:"Giải thuật", note:"Easy–medium, viết bằng Kotlin, nói được Big-O.", qs:[
+  ["Two sum", ["Hash map, O(n)."]],
+  ["Valid parentheses", ["Stack, O(n)."]],
+  ["Đảo linked list", ["Ba con trỏ prev / cur / next, O(n), O(1) bộ nhớ."]],
+  ["Chuỗi con dài nhất không lặp ký tự", ["Sliding window + map vị trí, O(n)."]],
+  ["Merge intervals", ["Sắp xếp theo start rồi gộp, O(n log n)."]],
+  ["BFS / DFS trên cây và lưới", ["Số đảo, độ sâu cây, đường đi ngắn nhất (BFS)."]],
+  ["Binary search", ["Tìm vị trí chèn, tìm trong mảng xoay."]],
+ ]},
+ {id:"culture", title:"Văn hoá và tình huống", note:"", qs:[
+  ["Vì sao chọn MoMo, vì sao team Authentication?", ["Fintech quy mô lớn; bảo mật là phần bạn đã làm và muốn đi sâu."]],
+  ["Vì sao muốn chuyển việc sau 2 năm ở Oivan?", ["Nói tích cực: muốn làm sản phẩm fintech lớn, đi sâu native và bảo mật."]],
+  ["Bất đồng với đồng nghiệp hoặc BA, xử lý thế nào?", ["Một ví dụ cụ thể: dữ liệu, thống nhất, kết quả."]],
+  ["Từng gây lỗi production chưa?", ["Kể thật: phát hiện, khắc phục, rút kinh nghiệm."]],
+  ["Mức lương mong muốn?", ["Hỏi khung lương trước; đề xuất mức trên của khung Middle."]],
+  ["Bạn dùng AI trong công việc thế nào?", ["CV có Claude Code, Codex, Cursor — kể một ví dụ cụ thể và cách bạn kiểm tra kết quả."]],
+ ]},
+];
+
+const KEY = "momo-auth-interview:done";
+const load = () => { try { return new Set(JSON.parse(localStorage.getItem(KEY) || "[]")); } catch { return new Set(); } };
+const save = s => { try { localStorage.setItem(KEY, JSON.stringify([...s])); } catch {} };
+let done = load(), filter = "all", hideDone = false;
+
+const list = document.getElementById("list");
+SECTIONS.forEach(sec => {
+  const el = document.createElement("section");
+  el.dataset.sec = sec.id;
+  el.innerHTML = `<h2>${sec.title} <small>${sec.qs.length} câu</small></h2>${sec.note ? `<p class="lead">${sec.note}</p>` : ""}`;
+  sec.qs.forEach(([q, hints, hot, extra], i) => {
+    const id = `${sec.id}-${i}`;
+    const d = document.createElement("details");
+    d.className = "q"; d.dataset.id = id;
+    d.innerHTML = `<summary><input type="checkbox" aria-label="Đã ôn"><span class="t">${q}${hot ? '<span class="tag hot">Hay hỏi</span>' : ""}</span><span class="chev">›</span></summary><div class="a"><ul>${hints.map(h => `<li>${h}</li>`).join("")}</ul>${extra || ""}</div>`;
+    const cb = d.querySelector("input");
+    cb.checked = done.has(id);
+    cb.addEventListener("click", e => e.stopPropagation());
+    cb.addEventListener("change", () => { cb.checked ? done.add(id) : done.delete(id); save(done); render(); });
+    el.appendChild(d);
+  });
+  list.appendChild(el);
+});
+
+const filters = document.getElementById("filters");
+[["all","Tất cả"], ...SECTIONS.map(s => [s.id, s.title])].forEach(([id, label]) => {
+  const b = document.createElement("button");
+  b.textContent = label; b.dataset.f = id;
+  b.addEventListener("click", () => { filter = id; render(); });
+  filters.appendChild(b);
+});
+
+function render() {
+  const total = SECTIONS.reduce((n, s) => n + s.qs.length, 0);
+  document.getElementById("pbar").style.width = (done.size / total * 100) + "%";
+  document.getElementById("ptext").textContent = `Đã ôn ${done.size} / ${total} câu`;
+  filters.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.f === filter));
+  document.getElementById("hideDone").textContent = hideDone ? "Hiện câu đã ôn" : "Ẩn câu đã ôn";
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("hidden", filter !== "all" && s.dataset.sec !== filter));
+  document.querySelectorAll(".q").forEach(q => {
+    const isDone = done.has(q.dataset.id);
+    q.classList.toggle("done", isDone);
+    q.classList.toggle("hidden", hideDone && isDone);
+  });
+}
+document.getElementById("openAll").onclick = () => document.querySelectorAll(".q").forEach(q => q.open = true);
+document.getElementById("closeAll").onclick = () => document.querySelectorAll(".q").forEach(q => q.open = false);
+document.getElementById("hideDone").onclick = () => { hideDone = !hideDone; render(); };
+document.getElementById("reset").onclick = () => { done = new Set(); save(done); document.querySelectorAll(".q input").forEach(c => c.checked = false); render(); };
+render();
+</script>
+</body>
+</html>
