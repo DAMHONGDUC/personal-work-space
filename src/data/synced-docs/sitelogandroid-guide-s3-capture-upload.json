@@ -15,7 +15,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 60,
+    "part": 62,
     "name": "SiteLog",
     "panel": "Android",
     "group": "S3-capture-upload",
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> photos are captured with CameraX and hashed offline; small files reach S3 through a WorkManager upload that survives process death.</li>\n<li><strong>Demo — offline:</strong> airplane mode → capture → photo linked to a location, kept after relaunch; the Sync tab shows it waiting.</li>\n<li><strong>Demo — signed in:</strong> network back → the photo uploads (notification shows progress); the server confirms its hash; the capture row reaches the second device.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F05</td><td>Capture</td><td><a href=\"../sitelogandroid-guide-f05-capture/\">F05-capture.md</a></td><td>22</td></tr><tr><td>F06</td><td>Upload (single PUT)</td><td><a href=\"../sitelogandroid-guide-f06-upload/\">F06-upload.md</a></td><td>28</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-36afb7c9367c-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-36afb7c9367c-light.svg\" alt=\"Diagram: CameraX → CaptureRepositoryImpl → filesDir + SHA-256 → UploadStoreImpl (Room) → UploadWorker, WorkManager + OkHttp → POST /uploads · complete → Backend → PUT bytes → S3\" width=\"1214\" height=\"302\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> photos are captured with CameraX and hashed offline; small files reach S3 through a WorkManager upload that survives process death.</li>\n<li><strong>Demo — offline:</strong> airplane mode → capture → photo linked to a location, kept after relaunch; the Sync tab shows it waiting.</li>\n<li><strong>Demo — signed in:</strong> network back → the photo uploads (notification shows progress); the server confirms its hash; the capture row reaches the second device.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F05</td><td>Capture</td><td><a href=\"../sitelogandroid-guide-f05-capture/\">F05-capture.md</a></td><td>22</td></tr><tr><td>F06</td><td>Upload (single PUT)</td><td><a href=\"../sitelogandroid-guide-f06-upload/\">F06-upload.md</a></td><td>28</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-36afb7c9367c-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-36afb7c9367c-light.svg\" alt=\"Diagram: CameraX → CaptureRepositoryImpl → filesDir + SHA-256 → UploadStoreImpl (Room) → UploadWorker, WorkManager + OkHttp → POST /uploads · complete → Backend → PUT bytes → S3\" width=\"1214\" height=\"302\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: photos are captured with CameraX and hashed offline; small files reach S3 through a WorkManager upload that survives process death. Demo — offline: airplane mode → capture → photo linked to a location, kept after relaunch; the Sync tab shows it waiting. Demo — signed in: network back → the photo uploads (notification shows progress); the server confirms its hash; the capture row reaches the second device. F Feature Guide HoursF05 Capture F05-capture.md 22 F06 Upload (single PUT) F06-upload.md 28 Diagram: CameraX → CaptureRepositoryImpl → filesDir + SHA-256 → UploadStoreImpl (Room) → UploadWorker, WorkManager + OkHttp → POST /uploads · complete → Backend → PUT bytes → S3"
         }
       ]
@@ -70,6 +70,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-21",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

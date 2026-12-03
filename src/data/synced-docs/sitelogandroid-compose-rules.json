@@ -15,7 +15,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 51,
+    "part": 53,
     "name": "SiteLog",
     "panel": "Android"
   },
@@ -112,6 +112,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-21",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

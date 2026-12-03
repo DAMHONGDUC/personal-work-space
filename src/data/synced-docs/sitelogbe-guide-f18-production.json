@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 39,
+    "part": 41,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S9-release"
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the App Store build talks to <code>https://api.&#x3C;domain></code>, separate from staging, watched and backed up.</li>\n<li><strong>Demo:</strong> tag <code>v1.0.0</code> → a reviewer approves → production deployed; an alarm email arrives when you stop the API container on staging.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Hours</th><th>Files / place</th></tr></thead><tbody><tr><td><a href=\"#b-tombstone-purge\">1</a></td><td>1</td><td><code>src/workers/purge.ts</code>, <code>src/worker.ts</code>, <code>test/purge.test.ts</code></td></tr><tr><td><a href=\"#c-alarms-and-uptime\">2</a></td><td>1.5</td><td><code>infra/lib/env-stack.ts</code>, <code>infra/lib/uptime-stack.ts</code>, <code>infra/bin/sitelog.ts</code></td></tr><tr><td><a href=\"#d-production-stack\">3</a></td><td>1.5</td><td><code>cdk.json</code>, Firebase <code>sitelog-prod</code>, SSM, DNS</td></tr><tr><td><a href=\"#e-release-workflow\">4</a></td><td>0.5</td><td><code>.github/workflows/deploy.yml</code>, GitHub environment <code>production</code></td></tr><tr><td><a href=\"#f-restore-test\">5</a></td><td>1</td><td>RDS point-in-time restore</td></tr><tr><td><a href=\"#g-before-app-store-review\">6</a></td><td>0.5</td><td>Checklist</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-1571aafee915-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-1571aafee915-light.svg\" alt=\"Diagram: git tag v1.0.0 → image job → environment production:, reviewer approves → SiteLog-Prod EC2 → CloudWatch alarms → email → Route 53 health check, (us-east-1) → worker: daily purge → RDS prod, 14-day backups\" width=\"936\" height=\"272\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the App Store build talks to <code>https://api.&#x3C;domain></code>, separate from staging, watched and backed up.</li>\n<li><strong>Demo:</strong> tag <code>v1.0.0</code> → a reviewer approves → production deployed; an alarm email arrives when you stop the API container on staging.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Hours</th><th>Files / place</th></tr></thead><tbody><tr><td><a href=\"#b-tombstone-purge\">1</a></td><td>1</td><td><code>src/workers/purge.ts</code>, <code>src/worker.ts</code>, <code>test/purge.test.ts</code></td></tr><tr><td><a href=\"#c-alarms-and-uptime\">2</a></td><td>1.5</td><td><code>infra/lib/env-stack.ts</code>, <code>infra/lib/uptime-stack.ts</code>, <code>infra/bin/sitelog.ts</code></td></tr><tr><td><a href=\"#d-production-stack\">3</a></td><td>1.5</td><td><code>cdk.json</code>, Firebase <code>sitelog-prod</code>, SSM, DNS</td></tr><tr><td><a href=\"#e-release-workflow\">4</a></td><td>0.5</td><td><code>.github/workflows/deploy.yml</code>, GitHub environment <code>production</code></td></tr><tr><td><a href=\"#f-restore-test\">5</a></td><td>1</td><td>RDS point-in-time restore</td></tr><tr><td><a href=\"#g-before-app-store-review\">6</a></td><td>0.5</td><td>Checklist</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-1571aafee915-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-1571aafee915-light.svg\" alt=\"Diagram: git tag v1.0.0 → image job → environment production:, reviewer approves → SiteLog-Prod EC2 → CloudWatch alarms → email → Route 53 health check, (us-east-1) → worker: daily purge → RDS prod, 14-day backups\" width=\"936\" height=\"272\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: the App Store build talks to https://api.<domain>, separate from staging, watched and backed up. Demo: tag v1.0.0 → a reviewer approves → production deployed; an alarm email arrives when you stop the API container on staging. Step Hours Files / place1 1 src/workers/purge.ts, src/worker.ts, test/purge.test.ts 2 1.5 infra/lib/env-stack.ts, infra/lib/uptime-stack.ts, infra/bin/sitelog.ts 3 1.5 cdk.json, Firebase sitelog-prod, SSM, DNS 4 0.5 .github/workflows/deploy.yml, GitHub environment production 5 1 RDS point-in-time restore 6 0.5 Checklist Diagram: git tag v1.0.0 → image job → environment production:, reviewer approves → SiteLog-Prod EC2 → CloudWatch alarms → email → Route 53 health check, (us-east-1) → worker: daily purge → RDS prod, 14-day backups"
         }
       ]
@@ -115,6 +115,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

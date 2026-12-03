@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 25,
+    "part": 27,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S4-resumable-upload",
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> big files upload in parts and resume after a kill; staging is ready for the first TestFlight testers.</li>\n<li><strong>Demo:</strong> a 1 GB video from the app, killed at 40 %, relaunched later, finishes against staging.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f07-multipart/\">F07 Multipart</a></td><td>Multipart begin, refresh, complete, abort</td><td>6</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-169fef2c1e18-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-169fef2c1e18-light.svg\" alt=\"Diagram: app → begin ≥ 5 MiB → /uploads → CreateMultipartUpload → S3 → PUT parts → refresh expired → complete ETags\" width=\"946\" height=\"159\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> big files upload in parts and resume after a kill; staging is ready for the first TestFlight testers.</li>\n<li><strong>Demo:</strong> a 1 GB video from the app, killed at 40 %, relaunched later, finishes against staging.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f07-multipart/\">F07 Multipart</a></td><td>Multipart begin, refresh, complete, abort</td><td>6</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-169fef2c1e18-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-169fef2c1e18-light.svg\" alt=\"Diagram: app → begin ≥ 5 MiB → /uploads → CreateMultipartUpload → S3 → PUT parts → refresh expired → complete ETags\" width=\"946\" height=\"159\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: big files upload in parts and resume after a kill; staging is ready for the first TestFlight testers. Demo: a 1 GB video from the app, killed at 40 %, relaunched later, finishes against staging. Guide Builds HoursF07 Multipart Multipart begin, refresh, complete, abort 6 Diagram: app → begin ≥ 5 MiB → /uploads → CreateMultipartUpload → S3 → PUT parts → refresh expired → complete ETags"
         }
       ]
@@ -71,6 +71,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 12,
+    "part": 14,
     "name": "SiteLog",
     "panel": "Backend"
   },
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-0c8614a5a23a-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-0c8614a5a23a-light.svg\" alt=\"Diagram: Your Mac → iOS Simulator, Debug build → npm run dev, :3000 → npm run worker:dev, (F15+) → Docker Postgres, sitelog → iPhone, Debug build → http://&#x26;lt;mac&#x26;gt;.local:3000 → http://localhost:3000 → verify token → Firebase sitelog-dev → PUT / GET presigned → S3 sitelog-dev bucket → PUT / GET presigned\" width=\"1693\" height=\"412\" loading=\"lazy\"></picture></figure>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Piece</th><th>Local</th><th>Why not fake it</th></tr></thead><tbody><tr><td>API, worker, Postgres</td><td>Your Mac</td><td>Fast restart, your logs, your data</td></tr><tr><td>Firebase Auth</td><td>Real <code>sitelog-dev</code> project</td><td>The app's sign-in is real Firebase; the backend checks the same tokens</td></tr><tr><td>S3</td><td>Local RustFS from <code>docker-compose.yml</code> by default (<a href=\"../sitelogbe-guide-local-development/\">local development</a>); or the real dev bucket (<code>SiteLog-Dev</code>)</td><td>Presigned URLs, ETags and multipart behave as on AWS; the real bucket costs cents</td></tr><tr><td>Push (F16)</td><td>Real FCM through <code>sitelog-dev</code></td><td>FCM and APNs only deliver real tokens; an Apple silicon simulator or a real iPhone gets them</td></tr></tbody></table></div>\n</dd></dl>",
+          "html": "<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-0c8614a5a23a-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-0c8614a5a23a-light.svg\" alt=\"Diagram: Your Mac → iOS Simulator, Debug build → npm run dev, :3000 → npm run worker:dev, (F15+) → Docker Postgres, sitelog → iPhone, Debug build → http://&#x26;lt;mac&#x26;gt;.local:3000 → http://localhost:3000 → verify token → Firebase sitelog-dev → PUT / GET presigned → S3 sitelog-dev bucket → PUT / GET presigned\" width=\"1693\" height=\"412\" loading=\"lazy\"></picture></figure>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Piece</th><th>Local</th><th>Why not fake it</th></tr></thead><tbody><tr><td>API, worker, Postgres</td><td>Your Mac</td><td>Fast restart, your logs, your data</td></tr><tr><td>Firebase Auth</td><td>Real <code>sitelog-dev</code> project</td><td>The app's sign-in is real Firebase; the backend checks the same tokens</td></tr><tr><td>S3</td><td>Local RustFS from <code>docker-compose.yml</code> by default (<a href=\"../sitelogbe-guide-local-development/\">local development</a>); or the real dev bucket (<code>SiteLog-Dev</code>)</td><td>Presigned URLs, ETags and multipart behave as on AWS; the real bucket costs cents</td></tr><tr><td>Push (F16)</td><td>Real FCM through <code>sitelog-dev</code></td><td>FCM and APNs only deliver real tokens; an Apple silicon simulator or a real iPhone gets them</td></tr></tbody></table></div>\n</dd></dl>",
           "text": "Piece Local Why not fake itAPI, worker, Postgres Your Mac Fast restart, your logs, your data Firebase Auth Real sitelog-dev project The app's sign-in is real Firebase; the backend checks the same tokens S3 Local RustFS from docker-compose.yml by default (local development); or the real dev bucket (SiteLog-Dev) Presigned URLs, ETags and multipart behave as on AWS; the real bucket costs cents Push (F16) Real FCM through sitelog-dev FCM and APNs only deliver real tokens; an Apple silicon simulator or a real iPhone gets them Diagram: Your Mac → iOS Simulator, Debug build → npm run dev, :3000 → npm run worker:dev, (F15+) → Docker Postgres, sitelog → iPhone, Debug build → http://&#x26;lt;mac&#x26;gt;.local:3000 → http://localhost:3000 → verify token → Firebase sitelog-dev → PUT / GET presigned → S3 sitelog-dev bucket → PUT / GET presigned"
         }
       ]
@@ -114,6 +114,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

@@ -15,7 +15,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 79,
+    "part": 81,
     "name": "SiteLog",
     "panel": "Android",
     "group": "S9-release",
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> every screen goes from the ~30% skeleton to its Figma frame (Material 3 components, SiteLog tokens), on the logic built in S0–S8; the app is released on Google Play.</li>\n<li><strong>Demo — offline:</strong> every screen next to its Figma frame, light and dark, small and large phone, font scale 200%, with Continue offline.</li>\n<li><strong>Demo — signed in:</strong> the same on the production backend; the release is rolled out from internal → production.</li>\n<li>Figma board ids (S1–S11) name design boards, not sprints.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F18</td><td>UI finish and Google Play</td><td><a href=\"../sitelogandroid-guide-f18-ui-finish/\">F18-ui-finish.md</a></td><td>48</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-7e735360311f-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-7e735360311f-light.svg\" alt=\"Diagram: components → screens per Figma board → dark theme, states, imagery → accessibility re-check → Google Play production\" width=\"936\" height=\"88\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> every screen goes from the ~30% skeleton to its Figma frame (Material 3 components, SiteLog tokens), on the logic built in S0–S8; the app is released on Google Play.</li>\n<li><strong>Demo — offline:</strong> every screen next to its Figma frame, light and dark, small and large phone, font scale 200%, with Continue offline.</li>\n<li><strong>Demo — signed in:</strong> the same on the production backend; the release is rolled out from internal → production.</li>\n<li>Figma board ids (S1–S11) name design boards, not sprints.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F18</td><td>UI finish and Google Play</td><td><a href=\"../sitelogandroid-guide-f18-ui-finish/\">F18-ui-finish.md</a></td><td>48</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-7e735360311f-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-7e735360311f-light.svg\" alt=\"Diagram: components → screens per Figma board → dark theme, states, imagery → accessibility re-check → Google Play production\" width=\"936\" height=\"88\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: every screen goes from the ~30% skeleton to its Figma frame (Material 3 components, SiteLog tokens), on the logic built in S0–S8; the app is released on Google Play. Demo — offline: every screen next to its Figma frame, light and dark, small and large phone, font scale 200%, with Continue offline. Demo — signed in: the same on the production backend; the release is rolled out from internal → production. Figma board ids (S1–S11) name design boards, not sprints. F Feature Guide HoursF18 UI finish and Google Play F18-ui-finish.md 48 Diagram: components → screens per Figma board → dark theme, states, imagery → accessibility re-check → Google Play production"
         }
       ]
@@ -70,6 +70,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-21",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

@@ -15,7 +15,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 70,
+    "part": 72,
     "name": "SiteLog",
     "panel": "Android",
     "group": "S6-reports-plans"
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> import PDF or image plans, view them tiled, pin each issue at one 0…1 point.</li>\n<li><strong>Demo — offline:</strong> import a real PDF plan from Files, long-press to pin issues; pins survive relaunch.</li>\n<li><strong>Demo — signed in:</strong> the sheet and its pins appear on the second device; the plan file uploads through F06.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-01-field-work/#f-floor-plans-and-issue-pins\">11</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#c-contract--plan-sheet-dto\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td><code>PlanSheetDTO</code>, plan file key</td></tr><tr><td><a href=\"#d-domain--plan-types-and-pins\">2</a></td><td>Domain</td><td>1h</td><td>not start</td><td><code>PlanSheet</code>, <code>Pin</code>, import / pin / move use cases</td></tr><tr><td><a href=\"#e-fake-data--data-sources-in-memory\">3</a></td><td>Fake data</td><td>1h</td><td>not start</td><td>Real <code>PlanRepositoryImpl</code></td></tr><tr><td><a href=\"#f-view-models--the-plans-screens\">4</a></td><td>View models</td><td>5h</td><td>not start</td><td>List, viewer, pin preview, import</td></tr><tr><td><a href=\"#g-local--import-tiles-pins\">5</a></td><td>Local</td><td>9h</td><td>not start</td><td>SAF import, hashed files, <code>PdfRenderer</code> tiles, pins</td></tr><tr><td><a href=\"#h-backend--shared\">6</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared plan sheets table</td></tr><tr><td><a href=\"#i-sync--plan-sheets-and-plan-files\">7</a></td><td>Sync</td><td>2h</td><td>not start</td><td>Sheets syncable; files through the upload queue</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-012fbfc99a5f-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-012fbfc99a5f-light.svg\" alt=\"Diagram: M3–M5, import → Plan use cases → PlanRepositoryImpl → PlanSheetLocalDataSourceImpl → PlanFileLocalDataSourceImpl, bundled PDF → hashed files → IssueLocalDataSourceImpl (F08), pin columns\" width=\"862\" height=\"312\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> import PDF or image plans, view them tiled, pin each issue at one 0…1 point.</li>\n<li><strong>Demo — offline:</strong> import a real PDF plan from Files, long-press to pin issues; pins survive relaunch.</li>\n<li><strong>Demo — signed in:</strong> the sheet and its pins appear on the second device; the plan file uploads through F06.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-01-field-work/#f-floor-plans-and-issue-pins\">11</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#c-contract--plan-sheet-dto\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td><code>PlanSheetDTO</code>, plan file key</td></tr><tr><td><a href=\"#d-domain--plan-types-and-pins\">2</a></td><td>Domain</td><td>1h</td><td>not start</td><td><code>PlanSheet</code>, <code>Pin</code>, import / pin / move use cases</td></tr><tr><td><a href=\"#e-fake-data--data-sources-in-memory\">3</a></td><td>Fake data</td><td>1h</td><td>not start</td><td>Real <code>PlanRepositoryImpl</code></td></tr><tr><td><a href=\"#f-view-models--the-plans-screens\">4</a></td><td>View models</td><td>5h</td><td>not start</td><td>List, viewer, pin preview, import</td></tr><tr><td><a href=\"#g-local--import-tiles-pins\">5</a></td><td>Local</td><td>9h</td><td>not start</td><td>SAF import, hashed files, <code>PdfRenderer</code> tiles, pins</td></tr><tr><td><a href=\"#h-backend--shared\">6</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared plan sheets table</td></tr><tr><td><a href=\"#i-sync--plan-sheets-and-plan-files\">7</a></td><td>Sync</td><td>2h</td><td>not start</td><td>Sheets syncable; files through the upload queue</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-012fbfc99a5f-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-012fbfc99a5f-light.svg\" alt=\"Diagram: M3–M5, import → Plan use cases → PlanRepositoryImpl → PlanSheetLocalDataSourceImpl → PlanFileLocalDataSourceImpl, bundled PDF → hashed files → IssueLocalDataSourceImpl (F08), pin columns\" width=\"862\" height=\"312\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: import PDF or image plans, view them tiled, pin each issue at one 0…1 point. Demo — offline: import a real PDF plan from Files, long-press to pin issues; pins survive relaunch. Demo — signed in: the sheet and its pins appear on the second device; the plan file uploads through F06. Spec: 11. Step Layer Hours Status What1 Contract 1h not start PlanSheetDTO, plan file key 2 Domain 1h not start PlanSheet, Pin, import / pin / move use cases 3 Fake data 1h not start Real PlanRepositoryImpl 4 View models 5h not start List, viewer, pin preview, import 5 Local 9h not start SAF import, hashed files, PdfRenderer tiles, pins 6 Backend 0h not start Shared plan sheets table 7 Sync 2h not start Sheets syncable; files through the upload queue Diagram: M3–M5, import → Plan use cases → PlanRepositoryImpl → PlanSheetLocalDataSourceImpl → PlanFileLocalDataSourceImpl, bundled PDF → hashed files → IssueLocalDataSourceImpl (F08), pin columns"
         }
       ]
@@ -108,7 +108,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S6-reports-plans/F11-plans.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F11</a>.</li>\n</ul>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><a href=\"../sitelogbe-guide-f11-plans/\">site-log-be F11</a>.</li>\n</ul>\n</dd></dl>",
           "text": "site-log-be F11."
         }
       ]
@@ -147,6 +147,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-21",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

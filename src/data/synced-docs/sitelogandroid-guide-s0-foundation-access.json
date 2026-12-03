@@ -15,7 +15,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 52,
+    "part": 54,
     "name": "SiteLog",
     "panel": "Android",
     "group": "S0-foundation-access",
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the Android app builds, lints and tests in CI; every screen exists as a skeleton; the app opens behind biometrics or a passcode.</li>\n<li><strong>Demo — offline:</strong> first launch → A2 → Continue offline → tabs; lock on → fingerprint/face or passcode; back after <em>Lock after</em> → locked again.</li>\n<li><strong>Demo — signed in:</strong> not yet (auth is S1); the emulator reaches <code>GET /health</code> on staging.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F00</td><td>Foundation: modules, Hilt, CI, design system, skeleton</td><td><a href=\"../sitelogandroid-guide-f00-foundation/\">F00-foundation.md</a></td><td>41</td></tr><tr><td>F01</td><td>Access and app lock</td><td><a href=\"../sitelogandroid-guide-f01-access/\">F01-access.md</a></td><td>17</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-474962b36fb6-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-474962b36fb6-light.svg\" alt=\"Diagram: Android app → RootViewModel → A1 biometrics · A3 passcode → AccessRepositoryImpl → AccessLocalDataSourceImpl, BiometricLocalDataSourceImpl → DataStore · Keystore → GitHub Actions → GET /health → site-log-be staging\" width=\"1560\" height=\"203\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the Android app builds, lints and tests in CI; every screen exists as a skeleton; the app opens behind biometrics or a passcode.</li>\n<li><strong>Demo — offline:</strong> first launch → A2 → Continue offline → tabs; lock on → fingerprint/face or passcode; back after <em>Lock after</em> → locked again.</li>\n<li><strong>Demo — signed in:</strong> not yet (auth is S1); the emulator reaches <code>GET /health</code> on staging.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F00</td><td>Foundation: modules, Hilt, CI, design system, skeleton</td><td><a href=\"../sitelogandroid-guide-f00-foundation/\">F00-foundation.md</a></td><td>41</td></tr><tr><td>F01</td><td>Access and app lock</td><td><a href=\"../sitelogandroid-guide-f01-access/\">F01-access.md</a></td><td>17</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-474962b36fb6-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-474962b36fb6-light.svg\" alt=\"Diagram: Android app → RootViewModel → A1 biometrics · A3 passcode → AccessRepositoryImpl → AccessLocalDataSourceImpl, BiometricLocalDataSourceImpl → DataStore · Keystore → GitHub Actions → GET /health → site-log-be staging\" width=\"1560\" height=\"203\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: the Android app builds, lints and tests in CI; every screen exists as a skeleton; the app opens behind biometrics or a passcode. Demo — offline: first launch → A2 → Continue offline → tabs; lock on → fingerprint/face or passcode; back after Lock after → locked again. Demo — signed in: not yet (auth is S1); the emulator reaches GET /health on staging. F Feature Guide HoursF00 Foundation: modules, Hilt, CI, design system, skeleton F00-foundation.md 41 F01 Access and app lock F01-access.md 17 Diagram: Android app → RootViewModel → A1 biometrics · A3 passcode → AccessRepositoryImpl → AccessLocalDataSourceImpl, BiometricLocalDataSourceImpl → DataStore · Keystore → GitHub Actions → GET /health → site-log-be staging"
         }
       ]
@@ -70,6 +70,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-21",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

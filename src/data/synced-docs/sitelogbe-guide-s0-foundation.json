@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 13,
+    "part": 15,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S0-foundation",
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> a backend that builds, tests and deploys itself before any feature needs it.</li>\n<li><strong>Demo — local:</strong> <code>npm run dev</code> → <code>curl localhost:3000/health</code> → <code>{\"status\":\"ok\"}</code>; <code>npm test</code> green.</li>\n<li><strong>Demo — staging:</strong> Safari on the iPhone → <code>https://api-staging.&#x3C;domain>/health</code> → <code>{\"status\":\"ok\"}</code>; a merge to <code>main</code> redeploys.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f00a-setup/\">F00a Setup</a></td><td>Tools, AWS account + SSO, Firebase project, domain</td><td>2</td></tr><tr><td><a href=\"../sitelogbe-guide-f00b-api-skeleton/\">F00b API skeleton</a></td><td>Fastify, config, Postgres, error contract, migrations, tests, Docker image, CI</td><td>5</td></tr><tr><td><a href=\"../sitelogbe-guide-f00c-aws-staging/\">F00c AWS staging</a></td><td>CDK stacks, EC2 + RDS + S3, Caddy, deploy workflow</td><td>4</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-7a5e259da8e9-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-7a5e259da8e9-light.svg\" alt=\"Diagram: Your Mac → npm run dev → Docker Postgres → cdk deploy → AWS ap-southeast-1 → EC2: caddy + api → RDS → ECR → GitHub Actions, CI · Deploy → image → SSM → iPhone → HTTPS\" width=\"1072\" height=\"509\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> a backend that builds, tests and deploys itself before any feature needs it.</li>\n<li><strong>Demo — local:</strong> <code>npm run dev</code> → <code>curl localhost:3000/health</code> → <code>{\"status\":\"ok\"}</code>; <code>npm test</code> green.</li>\n<li><strong>Demo — staging:</strong> Safari on the iPhone → <code>https://api-staging.&#x3C;domain>/health</code> → <code>{\"status\":\"ok\"}</code>; a merge to <code>main</code> redeploys.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f00a-setup/\">F00a Setup</a></td><td>Tools, AWS account + SSO, Firebase project, domain</td><td>2</td></tr><tr><td><a href=\"../sitelogbe-guide-f00b-api-skeleton/\">F00b API skeleton</a></td><td>Fastify, config, Postgres, error contract, migrations, tests, Docker image, CI</td><td>5</td></tr><tr><td><a href=\"../sitelogbe-guide-f00c-aws-staging/\">F00c AWS staging</a></td><td>CDK stacks, EC2 + RDS + S3, Caddy, deploy workflow</td><td>4</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-7a5e259da8e9-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-7a5e259da8e9-light.svg\" alt=\"Diagram: Your Mac → npm run dev → Docker Postgres → cdk deploy → AWS ap-southeast-1 → EC2: caddy + api → RDS → ECR → GitHub Actions, CI · Deploy → image → SSM → iPhone → HTTPS\" width=\"1072\" height=\"509\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: a backend that builds, tests and deploys itself before any feature needs it. Demo — local: npm run dev → curl localhost:3000/health → {\"status\":\"ok\"}; npm test green. Demo — staging: Safari on the iPhone → https://api-staging.<domain>/health → {\"status\":\"ok\"}; a merge to main redeploys. Guide Builds HoursF00a Setup Tools, AWS account + SSO, Firebase project, domain 2 F00b API skeleton Fastify, config, Postgres, error contract, migrations, tests, Docker image, CI 5 F00c AWS staging CDK stacks, EC2 + RDS + S3, Caddy, deploy workflow 4 Diagram: Your Mac → npm run dev → Docker Postgres → cdk deploy → AWS ap-southeast-1 → EC2: caddy + api → RDS → ECR → GitHub Actions, CI · Deploy → image → SSM → iPhone → HTTPS"
         }
       ]
@@ -71,6 +71,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

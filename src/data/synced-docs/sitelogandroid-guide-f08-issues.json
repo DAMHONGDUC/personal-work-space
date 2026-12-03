@@ -15,7 +15,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 66,
+    "part": 68,
     "name": "SiteLog",
     "panel": "Android",
     "group": "S5-issues-markup"
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> log an issue from the camera, surface it next session, close it by a verification photo as a before/after pair.</li>\n<li><strong>Demo — offline:</strong> issue logged by voice → re-checked next session → closed; the pair shows on the issue.</li>\n<li><strong>Demo — signed in:</strong> the issue and its pair appear on the second device.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-01-field-work/#d-issues-and-before-after-pairing\">03</a>, <a href=\"../sitelogandroid-specs-01-field-work/#iii-dictation-and-voice-notes\">12.3</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#c-contract--issue-dtos\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td><code>IssueDTO</code>, <code>IssueCaptureDTO</code>, <code>PhraseDTO</code></td></tr><tr><td><a href=\"#d-domain--issues-pairing-carry-over\">2</a></td><td>Domain</td><td>3h</td><td>not start</td><td>Entities, pure pairing, close, carry-over</td></tr><tr><td><a href=\"#e-fake-data--data-sources-in-memory\">3</a></td><td>Fake data</td><td>3h</td><td>not start</td><td>Real repositories over in-memory data sources</td></tr><tr><td><a href=\"#f-view-models--wire-the-issues-screens\">4</a></td><td>View models</td><td>7h</td><td>not start</td><td>Sheet, list, detail, verification camera, outcome</td></tr><tr><td><a href=\"#g-local--room-and-dictation\">5</a></td><td>Local</td><td>8h</td><td>not start</td><td>Room, on-device <code>SpeechRecognizer</code></td></tr><tr><td><a href=\"#h-backend--shared\">6</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared issues tables</td></tr><tr><td><a href=\"#i-sync--issues-join-the-engine\">7</a></td><td>Sync</td><td>2h</td><td>not start</td><td>Three tables syncable</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-ac3b8ce60d3e-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-ac3b8ce60d3e-light.svg\" alt=\"Diagram: C2–C6 → Issue use cases → IssueRepositoryImpl · PhraseRepositoryImpl → IssueLocalDataSourceImpl, PhraseLocalDataSourceImpl → DictationLocalDataSourceImpl, scripted → SpeechRecognizer → outbox → F04\" width=\"1064\" height=\"200\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> log an issue from the camera, surface it next session, close it by a verification photo as a before/after pair.</li>\n<li><strong>Demo — offline:</strong> issue logged by voice → re-checked next session → closed; the pair shows on the issue.</li>\n<li><strong>Demo — signed in:</strong> the issue and its pair appear on the second device.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-01-field-work/#d-issues-and-before-after-pairing\">03</a>, <a href=\"../sitelogandroid-specs-01-field-work/#iii-dictation-and-voice-notes\">12.3</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#c-contract--issue-dtos\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td><code>IssueDTO</code>, <code>IssueCaptureDTO</code>, <code>PhraseDTO</code></td></tr><tr><td><a href=\"#d-domain--issues-pairing-carry-over\">2</a></td><td>Domain</td><td>3h</td><td>not start</td><td>Entities, pure pairing, close, carry-over</td></tr><tr><td><a href=\"#e-fake-data--data-sources-in-memory\">3</a></td><td>Fake data</td><td>3h</td><td>not start</td><td>Real repositories over in-memory data sources</td></tr><tr><td><a href=\"#f-view-models--wire-the-issues-screens\">4</a></td><td>View models</td><td>7h</td><td>not start</td><td>Sheet, list, detail, verification camera, outcome</td></tr><tr><td><a href=\"#g-local--room-and-dictation\">5</a></td><td>Local</td><td>8h</td><td>not start</td><td>Room, on-device <code>SpeechRecognizer</code></td></tr><tr><td><a href=\"#h-backend--shared\">6</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared issues tables</td></tr><tr><td><a href=\"#i-sync--issues-join-the-engine\">7</a></td><td>Sync</td><td>2h</td><td>not start</td><td>Three tables syncable</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-ac3b8ce60d3e-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-ac3b8ce60d3e-light.svg\" alt=\"Diagram: C2–C6 → Issue use cases → IssueRepositoryImpl · PhraseRepositoryImpl → IssueLocalDataSourceImpl, PhraseLocalDataSourceImpl → DictationLocalDataSourceImpl, scripted → SpeechRecognizer → outbox → F04\" width=\"1064\" height=\"200\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: log an issue from the camera, surface it next session, close it by a verification photo as a before/after pair. Demo — offline: issue logged by voice → re-checked next session → closed; the pair shows on the issue. Demo — signed in: the issue and its pair appear on the second device. Spec: 03, 12.3. Step Layer Hours Status What1 Contract 1h not start IssueDTO, IssueCaptureDTO, PhraseDTO 2 Domain 3h not start Entities, pure pairing, close, carry-over 3 Fake data 3h not start Real repositories over in-memory data sources 4 View models 7h not start Sheet, list, detail, verification camera, outcome 5 Local 8h not start Room, on-device SpeechRecognizer 6 Backend 0h not start Shared issues tables 7 Sync 2h not start Three tables syncable Diagram: C2–C6 → Issue use cases → IssueRepositoryImpl · PhraseRepositoryImpl → IssueLocalDataSourceImpl, PhraseLocalDataSourceImpl → DictationLocalDataSourceImpl, scripted → SpeechRecognizer → outbox → F04"
         }
       ]
@@ -108,7 +108,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S5-issues-markup/F08-issues.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F08</a>.</li>\n</ul>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><a href=\"../sitelogbe-guide-f08-issues/\">site-log-be F08</a>.</li>\n</ul>\n</dd></dl>",
           "text": "site-log-be F08."
         }
       ]
@@ -147,6 +147,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-21",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

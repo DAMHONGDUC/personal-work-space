@@ -15,7 +15,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 67,
+    "part": 69,
     "name": "SiteLog",
     "panel": "Android",
     "group": "S5-issues-markup"
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> markup is a vector layer over the original photo; a stamped copy carries trusted time. The original is never touched.</li>\n<li><strong>Demo — offline:</strong> mark up a photo; the original hash is unchanged; share a stamped copy with “device time” confidence.</li>\n<li><strong>Demo — signed in:</strong> markup made on an iPhone renders the same on Android (and back); the stamp uses the server clock offset.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-01-field-work/#g-annotation-and-verifiable-stamps\">12</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#c-contract--annotation-dto\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td><code>AnnotationDTO</code></td></tr><tr><td><a href=\"#d-domain--annotation-types\">2</a></td><td>Domain</td><td>1h</td><td>not start</td><td><code>AnnotationShape</code>, <code>NormalizedPoint</code>, <code>TrustedTimestamp</code></td></tr><tr><td><a href=\"#e-fake-data--data-sources-in-memory\">3</a></td><td>Fake data</td><td>1h</td><td>not start</td><td>Real <code>AnnotationRepositoryImpl</code></td></tr><tr><td><a href=\"#f-view-models--markup-and-stamp\">4</a></td><td>View models</td><td>4h</td><td>not start</td><td>Markup editor, stamp preview</td></tr><tr><td><a href=\"#g-local--vector-rendering\">5</a></td><td>Local</td><td>7h</td><td>not start</td><td>Compose canvas layer, stamped derivative</td></tr><tr><td><a href=\"#h-backend--shared\">6</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared annotations table</td></tr><tr><td><a href=\"#i-sync--annotations-and-trusted-time\">7</a></td><td>Sync</td><td>7h</td><td>not start</td><td>Annotations syncable; clock offset</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-cafa5c835942-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-cafa5c835942-light.svg\" alt=\"Diagram: M1 Markup → AnnotationRepositoryImpl → AnnotationLocalDataSourceImpl, memory → Room → ImageRenderLocalDataSourceImpl, pass-through → Canvas render → TrustedTimeRemoteDataSourceImpl, device time → server Date header\" width=\"752\" height=\"312\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> markup is a vector layer over the original photo; a stamped copy carries trusted time. The original is never touched.</li>\n<li><strong>Demo — offline:</strong> mark up a photo; the original hash is unchanged; share a stamped copy with “device time” confidence.</li>\n<li><strong>Demo — signed in:</strong> markup made on an iPhone renders the same on Android (and back); the stamp uses the server clock offset.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-01-field-work/#g-annotation-and-verifiable-stamps\">12</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#c-contract--annotation-dto\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td><code>AnnotationDTO</code></td></tr><tr><td><a href=\"#d-domain--annotation-types\">2</a></td><td>Domain</td><td>1h</td><td>not start</td><td><code>AnnotationShape</code>, <code>NormalizedPoint</code>, <code>TrustedTimestamp</code></td></tr><tr><td><a href=\"#e-fake-data--data-sources-in-memory\">3</a></td><td>Fake data</td><td>1h</td><td>not start</td><td>Real <code>AnnotationRepositoryImpl</code></td></tr><tr><td><a href=\"#f-view-models--markup-and-stamp\">4</a></td><td>View models</td><td>4h</td><td>not start</td><td>Markup editor, stamp preview</td></tr><tr><td><a href=\"#g-local--vector-rendering\">5</a></td><td>Local</td><td>7h</td><td>not start</td><td>Compose canvas layer, stamped derivative</td></tr><tr><td><a href=\"#h-backend--shared\">6</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared annotations table</td></tr><tr><td><a href=\"#i-sync--annotations-and-trusted-time\">7</a></td><td>Sync</td><td>7h</td><td>not start</td><td>Annotations syncable; clock offset</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-cafa5c835942-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-cafa5c835942-light.svg\" alt=\"Diagram: M1 Markup → AnnotationRepositoryImpl → AnnotationLocalDataSourceImpl, memory → Room → ImageRenderLocalDataSourceImpl, pass-through → Canvas render → TrustedTimeRemoteDataSourceImpl, device time → server Date header\" width=\"752\" height=\"312\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: markup is a vector layer over the original photo; a stamped copy carries trusted time. The original is never touched. Demo — offline: mark up a photo; the original hash is unchanged; share a stamped copy with “device time” confidence. Demo — signed in: markup made on an iPhone renders the same on Android (and back); the stamp uses the server clock offset. Spec: 12. Step Layer Hours Status What1 Contract 1h not start AnnotationDTO 2 Domain 1h not start AnnotationShape, NormalizedPoint, TrustedTimestamp 3 Fake data 1h not start Real AnnotationRepositoryImpl 4 View models 4h not start Markup editor, stamp preview 5 Local 7h not start Compose canvas layer, stamped derivative 6 Backend 0h not start Shared annotations table 7 Sync 7h not start Annotations syncable; clock offset Diagram: M1 Markup → AnnotationRepositoryImpl → AnnotationLocalDataSourceImpl, memory → Room → ImageRenderLocalDataSourceImpl, pass-through → Canvas render → TrustedTimeRemoteDataSourceImpl, device time → server Date header"
         }
       ]
@@ -108,7 +108,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S5-issues-markup/F09-annotations.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F09</a>.</li>\n</ul>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><a href=\"../sitelogbe-guide-f09-annotations/\">site-log-be F09</a>.</li>\n</ul>\n</dd></dl>",
           "text": "site-log-be F09."
         }
       ]
@@ -147,6 +147,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-21",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

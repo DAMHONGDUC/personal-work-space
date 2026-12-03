@@ -20,7 +20,7 @@
     {
       "panel": "Overview",
       "icon": "🧭",
-      "description": "What each repo is: the backend, the Android app and the iOS app, side by side."
+      "description": "What each repo is: the backend, the Android app, the iOS app and the docs repo they share."
     },
     {
       "panel": "Backend",
@@ -48,8 +48,8 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<p>What each repo is: the backend, the Android app and the iOS app, side by side.</p>",
-          "text": "What each repo is: the backend, the Android app and the iOS app, side by side."
+          "html": "<p>What each repo is: the backend, the Android app, the iOS app and the docs repo they share.</p>",
+          "text": "What each repo is: the backend, the Android app, the iOS app and the docs repo they share."
         }
       ]
     },
@@ -88,5 +88,5 @@
     }
   ],
   "effectiveDate": "2026-09-09",
-  "lastUpdated": "2026-11-26"
+  "lastUpdated": "2026-12-03"
 }

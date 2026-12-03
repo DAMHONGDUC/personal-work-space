@@ -15,7 +15,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 78,
+    "part": 80,
     "name": "SiteLog",
     "panel": "Android",
     "group": "S8-realtime-push-quality"
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> every screen works with TalkBack, font scale 200% and high-contrast text; every profiling budget is met with a saved trace; internal-testing feedback is closed. Submission is F18.</li>\n<li><strong>Demo — offline:</strong> TalkBack walk unlock → projects → capture → report.</li>\n<li><strong>Demo — signed in:</strong> the same walk with sync running; profiling scenarios on a release build.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-05-platform/#g-performance-profiling\">19</a>, <a href=\"../sitelogandroid-compose-rules/#g-quality\">compose rules §G</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#b-polish--accessibility-pass\">1</a></td><td>Polish</td><td>8h</td><td>not start</td><td>Labels, semantics, focus order, 48 dp targets</td></tr><tr><td><a href=\"#c-release--budgets-baseline-profile-data-safety-feedback\">2</a></td><td>Release</td><td>6h</td><td>not start</td><td>Traces, Baseline Profile, Data safety draft, feedback</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-ecd60d1a2c7b-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-ecd60d1a2c7b-light.svg\" alt=\"Diagram: every screen → TalkBack → font scale 2.0 → high-contrast text → release build → Profiler · Perfetto · Macrobenchmark → saved traces\" width=\"554\" height=\"400\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> every screen works with TalkBack, font scale 200% and high-contrast text; every profiling budget is met with a saved trace; internal-testing feedback is closed. Submission is F18.</li>\n<li><strong>Demo — offline:</strong> TalkBack walk unlock → projects → capture → report.</li>\n<li><strong>Demo — signed in:</strong> the same walk with sync running; profiling scenarios on a release build.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-05-platform/#g-performance-profiling\">19</a>, <a href=\"../sitelogandroid-compose-rules/#g-quality\">compose rules §G</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#b-polish--accessibility-pass\">1</a></td><td>Polish</td><td>8h</td><td>not start</td><td>Labels, semantics, focus order, 48 dp targets</td></tr><tr><td><a href=\"#c-release--budgets-baseline-profile-data-safety-feedback\">2</a></td><td>Release</td><td>6h</td><td>not start</td><td>Traces, Baseline Profile, Data safety draft, feedback</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-ecd60d1a2c7b-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-ecd60d1a2c7b-light.svg\" alt=\"Diagram: every screen → TalkBack → font scale 2.0 → high-contrast text → release build → Profiler · Perfetto · Macrobenchmark → saved traces\" width=\"554\" height=\"400\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: every screen works with TalkBack, font scale 200% and high-contrast text; every profiling budget is met with a saved trace; internal-testing feedback is closed. Submission is F18. Demo — offline: TalkBack walk unlock → projects → capture → report. Demo — signed in: the same walk with sync running; profiling scenarios on a release build. Spec: 19, compose rules §G. Step Layer Hours Status What1 Polish 8h not start Labels, semantics, focus order, 48 dp targets 2 Release 6h not start Traces, Baseline Profile, Data safety draft, feedback Diagram: every screen → TalkBack → font scale 2.0 → high-contrast text → release build → Profiler · Perfetto · Macrobenchmark → saved traces"
         }
       ]
@@ -70,6 +70,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-21",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

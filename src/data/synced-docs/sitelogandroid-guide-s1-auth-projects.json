@@ -15,7 +15,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 55,
+    "part": 57,
     "name": "SiteLog",
     "panel": "Android",
     "group": "S1-auth-projects",
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> real sign-in next to Continue offline; projects, sessions and locations stored in Room with sync-ready fields.</li>\n<li><strong>Demo — offline:</strong> Continue offline → project → 80 generated locations → walkthrough; process death keeps everything.</li>\n<li><strong>Demo — signed in:</strong> Sign in with Google, Apple or email → same flow; the same account works on the iOS app.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F02</td><td>Auth</td><td><a href=\"../sitelogandroid-guide-f02-auth/\">F02-auth.md</a></td><td>18</td></tr><tr><td>F03</td><td>Projects, sessions, locations</td><td><a href=\"../sitelogandroid-guide-f03-projects/\">F03-projects.md</a></td><td>32</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-755269d0ad13-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-755269d0ad13-light.svg\" alt=\"Diagram: Android app → A2 Sign in → AuthRepositoryImpl → AuthRemoteDataSourceImpl → P1–P7 Projects → ProjectRepositoryImpl → ProjectLocalDataSourceImpl → Room → Firebase Auth, Credential Manager · OAuthProvider → Bearer ID token → site-log-be\" width=\"1250\" height=\"295\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> real sign-in next to Continue offline; projects, sessions and locations stored in Room with sync-ready fields.</li>\n<li><strong>Demo — offline:</strong> Continue offline → project → 80 generated locations → walkthrough; process death keeps everything.</li>\n<li><strong>Demo — signed in:</strong> Sign in with Google, Apple or email → same flow; the same account works on the iOS app.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F02</td><td>Auth</td><td><a href=\"../sitelogandroid-guide-f02-auth/\">F02-auth.md</a></td><td>18</td></tr><tr><td>F03</td><td>Projects, sessions, locations</td><td><a href=\"../sitelogandroid-guide-f03-projects/\">F03-projects.md</a></td><td>32</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-755269d0ad13-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-755269d0ad13-light.svg\" alt=\"Diagram: Android app → A2 Sign in → AuthRepositoryImpl → AuthRemoteDataSourceImpl → P1–P7 Projects → ProjectRepositoryImpl → ProjectLocalDataSourceImpl → Room → Firebase Auth, Credential Manager · OAuthProvider → Bearer ID token → site-log-be\" width=\"1250\" height=\"295\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: real sign-in next to Continue offline; projects, sessions and locations stored in Room with sync-ready fields. Demo — offline: Continue offline → project → 80 generated locations → walkthrough; process death keeps everything. Demo — signed in: Sign in with Google, Apple or email → same flow; the same account works on the iOS app. F Feature Guide HoursF02 Auth F02-auth.md 18 F03 Projects, sessions, locations F03-projects.md 32 Diagram: Android app → A2 Sign in → AuthRepositoryImpl → AuthRemoteDataSourceImpl → P1–P7 Projects → ProjectRepositoryImpl → ProjectLocalDataSourceImpl → Room → Firebase Auth, Credential Manager · OAuthProvider → Bearer ID token → site-log-be"
         }
       ]
@@ -70,6 +70,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-21",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

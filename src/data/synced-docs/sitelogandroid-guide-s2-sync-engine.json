@@ -15,7 +15,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 58,
+    "part": 60,
     "name": "SiteLog",
     "panel": "Android",
     "group": "S2-sync-engine",
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> one sync engine that every later feature plugs into; projects, sessions and locations are the first synced tables.</li>\n<li><strong>Demo — offline:</strong> edits made offline queue up in the outbox; the Sync tab says how many are waiting; process death keeps them.</li>\n<li><strong>Demo — signed in:</strong> an Android phone and an iPhone on one account converge; a delete on one stays deleted on the other.</li>\n<li>Lighter sprint on purpose: sync is the riskiest piece.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F04</td><td>Sync engine</td><td><a href=\"../sitelogandroid-guide-f04-sync-engine/\">F04-sync-engine.md</a></td><td>37</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-6d680945e90a-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-6d680945e90a-light.svg\" alt=\"Diagram\" width=\"820\" height=\"467\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> one sync engine that every later feature plugs into; projects, sessions and locations are the first synced tables.</li>\n<li><strong>Demo — offline:</strong> edits made offline queue up in the outbox; the Sync tab says how many are waiting; process death keeps them.</li>\n<li><strong>Demo — signed in:</strong> an Android phone and an iPhone on one account converge; a delete on one stays deleted on the other.</li>\n<li>Lighter sprint on purpose: sync is the riskiest piece.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F04</td><td>Sync engine</td><td><a href=\"../sitelogandroid-guide-f04-sync-engine/\">F04-sync-engine.md</a></td><td>37</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-6d680945e90a-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-6d680945e90a-light.svg\" alt=\"Diagram\" width=\"820\" height=\"467\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: one sync engine that every later feature plugs into; projects, sessions and locations are the first synced tables. Demo — offline: edits made offline queue up in the outbox; the Sync tab says how many are waiting; process death keeps them. Demo — signed in: an Android phone and an iPhone on one account converge; a delete on one stays deleted on the other. Lighter sprint on purpose: sync is the riskiest piece. F Feature Guide HoursF04 Sync engine F04-sync-engine.md 37 Diagram"
         }
       ]
@@ -70,6 +70,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-21",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

@@ -15,7 +15,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 68,
+    "part": 70,
     "name": "SiteLog",
     "panel": "Android",
     "group": "S6-reports-plans",
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the paid deliverable — a signed, branded PDF and a CSV from a real session, backed by a tamper-evident audit log — and issues pinned on real floor plans.</li>\n<li><strong>Demo — offline:</strong> import a PDF plan through the file picker, pin issues; export a signed PDF + CSV and share it to Zalo or Gmail in airplane mode; the audit chain verifies at launch.</li>\n<li><strong>Demo — signed in:</strong> branding and plan sheets reach the second device; a code printed in the PDF resolves at <code>GET /verify/:code</code>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F10</td><td>Reports and audit log</td><td><a href=\"../sitelogandroid-guide-f10-reports/\">F10-reports.md</a></td><td>33</td></tr><tr><td>F11</td><td>Floor plans and pins</td><td><a href=\"../sitelogandroid-guide-f11-plans/\">F11-plans.md</a></td><td>19</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-2bb669262d36-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-2bb669262d36-light.svg\" alt=\"Diagram: session snapshot → LayOutReportUseCase, pure → PdfDocument + CSV → share sheet, FileProvider → every view, export, edit → HMAC chain, Keystore key → PDF plan → PdfRenderer tiles → issue pins 0…1 → code → GET /verify/:code\" width=\"1051\" height=\"312\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the paid deliverable — a signed, branded PDF and a CSV from a real session, backed by a tamper-evident audit log — and issues pinned on real floor plans.</li>\n<li><strong>Demo — offline:</strong> import a PDF plan through the file picker, pin issues; export a signed PDF + CSV and share it to Zalo or Gmail in airplane mode; the audit chain verifies at launch.</li>\n<li><strong>Demo — signed in:</strong> branding and plan sheets reach the second device; a code printed in the PDF resolves at <code>GET /verify/:code</code>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F10</td><td>Reports and audit log</td><td><a href=\"../sitelogandroid-guide-f10-reports/\">F10-reports.md</a></td><td>33</td></tr><tr><td>F11</td><td>Floor plans and pins</td><td><a href=\"../sitelogandroid-guide-f11-plans/\">F11-plans.md</a></td><td>19</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-2bb669262d36-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-2bb669262d36-light.svg\" alt=\"Diagram: session snapshot → LayOutReportUseCase, pure → PdfDocument + CSV → share sheet, FileProvider → every view, export, edit → HMAC chain, Keystore key → PDF plan → PdfRenderer tiles → issue pins 0…1 → code → GET /verify/:code\" width=\"1051\" height=\"312\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: the paid deliverable — a signed, branded PDF and a CSV from a real session, backed by a tamper-evident audit log — and issues pinned on real floor plans. Demo — offline: import a PDF plan through the file picker, pin issues; export a signed PDF + CSV and share it to Zalo or Gmail in airplane mode; the audit chain verifies at launch. Demo — signed in: branding and plan sheets reach the second device; a code printed in the PDF resolves at GET /verify/:code. F Feature Guide HoursF10 Reports and audit log F10-reports.md 33 F11 Floor plans and pins F11-plans.md 19 Diagram: session snapshot → LayOutReportUseCase, pure → PdfDocument + CSV → share sheet, FileProvider → every view, export, edit → HMAC chain, Keystore key → PDF plan → PdfRenderer tiles → issue pins 0…1 → code → GET /verify/:code"
         }
       ]
@@ -70,6 +70,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-21",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

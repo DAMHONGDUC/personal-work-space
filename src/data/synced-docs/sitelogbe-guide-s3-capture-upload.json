@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 22,
+    "part": 24,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S3-capture-upload",
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> capture rows sync; files go to S3 and come back with a verification code.</li>\n<li><strong>Demo:</strong> the app takes a photo on a phone signed in to staging: the row syncs, the file uploads, the code appears; a second device shows the photo through <code>/media/urls</code>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f05-captures/\">F05 Captures</a></td><td><code>0003_captures.sql</code>, registry entry</td><td>2</td></tr><tr><td><a href=\"../sitelogbe-guide-f06-upload/\">F06 Upload</a></td><td><code>0004_uploads.sql</code>, keys, codes, signing, begin / complete / abort, media URLs</td><td>8</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-9783c0d69a11-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-9783c0d69a11-light.svg\" alt=\"Diagram: app → sync captures row → /sync/push → begin · complete → /uploads → PUT bytes → S3 → HeadObject → second device → /media/urls → GET\" width=\"922\" height=\"304\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> capture rows sync; files go to S3 and come back with a verification code.</li>\n<li><strong>Demo:</strong> the app takes a photo on a phone signed in to staging: the row syncs, the file uploads, the code appears; a second device shows the photo through <code>/media/urls</code>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f05-captures/\">F05 Captures</a></td><td><code>0003_captures.sql</code>, registry entry</td><td>2</td></tr><tr><td><a href=\"../sitelogbe-guide-f06-upload/\">F06 Upload</a></td><td><code>0004_uploads.sql</code>, keys, codes, signing, begin / complete / abort, media URLs</td><td>8</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-9783c0d69a11-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-9783c0d69a11-light.svg\" alt=\"Diagram: app → sync captures row → /sync/push → begin · complete → /uploads → PUT bytes → S3 → HeadObject → second device → /media/urls → GET\" width=\"922\" height=\"304\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: capture rows sync; files go to S3 and come back with a verification code. Demo: the app takes a photo on a phone signed in to staging: the row syncs, the file uploads, the code appears; a second device shows the photo through /media/urls. Guide Builds HoursF05 Captures 0003_captures.sql, registry entry 2 F06 Upload 0004_uploads.sql, keys, codes, signing, begin / complete / abort, media URLs 8 Diagram: app → sync captures row → /sync/push → begin · complete → /uploads → PUT bytes → S3 → HeadObject → second device → /media/urls → GET"
         }
       ]
@@ -71,6 +71,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

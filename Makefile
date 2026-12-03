@@ -7,7 +7,7 @@
 help: ## List the targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-20s %s\n", $$1, $$2}'
 
-site-log-docs-sync: ## Re-sync the SiteLog guides from site-log-ios's Markdown, test them, list what changed
+site-log-docs-sync: ## Re-sync the SiteLog guides from site-log-docs and the app READMEs, test them, list what changed
 	npm run docs:sync
 	npx vitest run tests/synced-docs.test.ts
 	@git status --short -- src/data/synced-docs public/synced-docs

@@ -15,7 +15,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 63,
+    "part": 65,
     "name": "SiteLog",
     "panel": "Android",
     "group": "S4-resumable-upload",
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> large files upload in 8 MiB parts and resume part by part after process death, reboot, expired URLs and airplane mode; first Play internal testing build.</li>\n<li><strong>Demo — offline:</strong> 200 files queued in airplane mode; retry budget untouched.</li>\n<li><strong>Demo — signed in:</strong> network back → 200 files / 2 GB finish with a kill and a reboot in the middle; the build installs from the Play Store internal track.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F07</td><td>Resumable upload · internal testing #1</td><td><a href=\"../sitelogandroid-guide-f07-resumable-upload/\">F07-resumable-upload.md</a></td><td>39</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-7124027dc263-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-7124027dc263-light.svg\" alt=\"Diagram: ChunkPlanner, 8 MiB byte ranges → UploadCoordinator → PUT range → S3 → refresh · complete · abort → Backend → app start → Reconciler, WorkManager ↔ store → git tag v* → Play internal testing\" width=\"990\" height=\"360\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> large files upload in 8 MiB parts and resume part by part after process death, reboot, expired URLs and airplane mode; first Play internal testing build.</li>\n<li><strong>Demo — offline:</strong> 200 files queued in airplane mode; retry budget untouched.</li>\n<li><strong>Demo — signed in:</strong> network back → 200 files / 2 GB finish with a kill and a reboot in the middle; the build installs from the Play Store internal track.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F07</td><td>Resumable upload · internal testing #1</td><td><a href=\"../sitelogandroid-guide-f07-resumable-upload/\">F07-resumable-upload.md</a></td><td>39</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-7124027dc263-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-7124027dc263-light.svg\" alt=\"Diagram: ChunkPlanner, 8 MiB byte ranges → UploadCoordinator → PUT range → S3 → refresh · complete · abort → Backend → app start → Reconciler, WorkManager ↔ store → git tag v* → Play internal testing\" width=\"990\" height=\"360\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: large files upload in 8 MiB parts and resume part by part after process death, reboot, expired URLs and airplane mode; first Play internal testing build. Demo — offline: 200 files queued in airplane mode; retry budget untouched. Demo — signed in: network back → 200 files / 2 GB finish with a kill and a reboot in the middle; the build installs from the Play Store internal track. F Feature Guide HoursF07 Resumable upload · internal testing #1 F07-resumable-upload.md 39 Diagram: ChunkPlanner, 8 MiB byte ranges → UploadCoordinator → PUT range → S3 → refresh · complete · abort → Backend → app start → Reconciler, WorkManager ↔ store → git tag v* → Play internal testing"
         }
       ]
@@ -70,6 +70,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-21",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

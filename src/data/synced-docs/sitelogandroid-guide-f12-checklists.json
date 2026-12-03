@@ -15,7 +15,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 72,
+    "part": 74,
     "name": "SiteLog",
     "panel": "Android",
     "group": "S7-checklists-devices-diagnostics"
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> pick a template, answer one tap per item, and every Fail opens one prefilled issue.</li>\n<li><strong>Demo — offline:</strong> “Finishing handover” in a room → “14 of 22” → a Fail creates one issue → done sentence.</li>\n<li><strong>Demo — signed in:</strong> the run and its results appear on the second device.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-01-field-work/#h-checklist-templates\">13</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#c-contract--checklist-dtos\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td>Template, item, run, result DTOs</td></tr><tr><td><a href=\"#d-domain--checklist-types\">2</a></td><td>Domain</td><td>1h</td><td>not start</td><td>Types; <code>AnswerItemUseCase</code> (Fail → issue)</td></tr><tr><td><a href=\"#e-fake-data--data-sources-in-memory\">3</a></td><td>Fake data</td><td>1h</td><td>not start</td><td>Real <code>ChecklistRepositoryImpl</code></td></tr><tr><td><a href=\"#f-view-models--the-checklists-screens\">4</a></td><td>View models</td><td>4h</td><td>not start</td><td>Picker, run, done</td></tr><tr><td><a href=\"#g-local--templates-and-results\">5</a></td><td>Local</td><td>4h</td><td>not start</td><td>Built-ins seeded in Room; results</td></tr><tr><td><a href=\"#h-backend--shared\">6</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared checklist tables</td></tr><tr><td><a href=\"#i-sync--checklists-join-the-engine\">7</a></td><td>Sync</td><td>1h</td><td>not start</td><td>Four tables syncable</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-4608441070e0-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-4608441070e0-light.svg\" alt=\"Diagram: K1 picker → K2 run → K4 done → Fail → AnswerItemUseCase → LogIssueUseCase (F08) → ChecklistRepositoryImpl → Checklist…LocalDataSourceImpl\" width=\"1233\" height=\"202\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> pick a template, answer one tap per item, and every Fail opens one prefilled issue.</li>\n<li><strong>Demo — offline:</strong> “Finishing handover” in a room → “14 of 22” → a Fail creates one issue → done sentence.</li>\n<li><strong>Demo — signed in:</strong> the run and its results appear on the second device.</li>\n<li><strong>Spec:</strong> <a href=\"../sitelogandroid-specs-01-field-work/#h-checklist-templates\">13</a>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Layer</th><th>Hours</th><th>Status</th><th>What</th></tr></thead><tbody><tr><td><a href=\"#c-contract--checklist-dtos\">1</a></td><td>Contract</td><td>1h</td><td>not start</td><td>Template, item, run, result DTOs</td></tr><tr><td><a href=\"#d-domain--checklist-types\">2</a></td><td>Domain</td><td>1h</td><td>not start</td><td>Types; <code>AnswerItemUseCase</code> (Fail → issue)</td></tr><tr><td><a href=\"#e-fake-data--data-sources-in-memory\">3</a></td><td>Fake data</td><td>1h</td><td>not start</td><td>Real <code>ChecklistRepositoryImpl</code></td></tr><tr><td><a href=\"#f-view-models--the-checklists-screens\">4</a></td><td>View models</td><td>4h</td><td>not start</td><td>Picker, run, done</td></tr><tr><td><a href=\"#g-local--templates-and-results\">5</a></td><td>Local</td><td>4h</td><td>not start</td><td>Built-ins seeded in Room; results</td></tr><tr><td><a href=\"#h-backend--shared\">6</a></td><td>Backend</td><td>0h</td><td>not start</td><td>Shared checklist tables</td></tr><tr><td><a href=\"#i-sync--checklists-join-the-engine\">7</a></td><td>Sync</td><td>1h</td><td>not start</td><td>Four tables syncable</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-4608441070e0-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-4608441070e0-light.svg\" alt=\"Diagram: K1 picker → K2 run → K4 done → Fail → AnswerItemUseCase → LogIssueUseCase (F08) → ChecklistRepositoryImpl → Checklist…LocalDataSourceImpl\" width=\"1233\" height=\"202\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: pick a template, answer one tap per item, and every Fail opens one prefilled issue. Demo — offline: “Finishing handover” in a room → “14 of 22” → a Fail creates one issue → done sentence. Demo — signed in: the run and its results appear on the second device. Spec: 13. Step Layer Hours Status What1 Contract 1h not start Template, item, run, result DTOs 2 Domain 1h not start Types; AnswerItemUseCase (Fail → issue) 3 Fake data 1h not start Real ChecklistRepositoryImpl 4 View models 4h not start Picker, run, done 5 Local 4h not start Built-ins seeded in Room; results 6 Backend 0h not start Shared checklist tables 7 Sync 1h not start Four tables syncable Diagram: K1 picker → K2 run → K4 done → Fail → AnswerItemUseCase → LogIssueUseCase (F08) → ChecklistRepositoryImpl → Checklist…LocalDataSourceImpl"
         }
       ]
@@ -108,7 +108,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><a href=\"https://github.com/DAMHONGDUC/site-log-be/blob/main/docs/feature-guide/S7-checklists/F12-checklists.md\" target=\"_blank\" rel=\"noreferrer\">site-log-be F12</a>.</li>\n</ul>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><a href=\"../sitelogbe-guide-f12-checklists/\">site-log-be F12</a>.</li>\n</ul>\n</dd></dl>",
           "text": "site-log-be F12."
         }
       ]
@@ -147,6 +147,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-21",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

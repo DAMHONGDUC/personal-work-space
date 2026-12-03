@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 28,
+    "part": 30,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S5-issues-markup"
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> three tables; a pin is all-or-nothing; the same phrase typed on two devices becomes one row.</li>\n<li><strong>Demo:</strong> push an issue with a due date → pull returns <code>\"dueDate\":\"2026-11-20\"</code> (no time, no zone).</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-new\">New</b></td><td><code>migrations/0005_issues.sql</code></td><td><code>issues</code> (severity, status and pin checks), <code>issue_captures</code>, <code>phrases</code></td></tr><tr><td><b class=\"tag-edit\">Edit</b></td><td><code>src/modules/sync/tables.ts</code></td><td>Three entries; <code>issue_captures</code> and <code>phrases</code> have a natural key</td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>test/issues.test.ts</code></td><td>Date, bad severity, half pin, phrase merge</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-e561be261fae-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-e561be261fae-light.svg\" alt=\"Diagram: resolved by\" width=\"368\" height=\"474\" loading=\"lazy\"></picture></figure>\n<ul>\n<li><code>plan_sheet_id</code> and <code>source_checklist_result_id</code> exist now; their foreign keys arrive with their tables (F11, F12).</li>\n</ul>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> three tables; a pin is all-or-nothing; the same phrase typed on two devices becomes one row.</li>\n<li><strong>Demo:</strong> push an issue with a due date → pull returns <code>\"dueDate\":\"2026-11-20\"</code> (no time, no zone).</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-new\">New</b></td><td><code>migrations/0005_issues.sql</code></td><td><code>issues</code> (severity, status and pin checks), <code>issue_captures</code>, <code>phrases</code></td></tr><tr><td><b class=\"tag-edit\">Edit</b></td><td><code>src/modules/sync/tables.ts</code></td><td>Three entries; <code>issue_captures</code> and <code>phrases</code> have a natural key</td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>test/issues.test.ts</code></td><td>Date, bad severity, half pin, phrase merge</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-e561be261fae-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-e561be261fae-light.svg\" alt=\"Diagram: resolved by\" width=\"368\" height=\"474\" loading=\"lazy\"></picture></figure>\n<ul>\n<li><code>plan_sheet_id</code> and <code>source_checklist_result_id</code> exist now; their foreign keys arrive with their tables (F11, F12).</li>\n</ul>\n</dd></dl>",
           "text": "Goal: three tables; a pin is all-or-nothing; the same phrase typed on two devices becomes one row. Demo: push an issue with a due date → pull returns \"dueDate\":\"2026-11-20\" (no time, no zone). Action File HoldsNew migrations/0005_issues.sql issues (severity, status and pin checks), issue_captures, phrases Edit src/modules/sync/tables.ts Three entries; issue_captures and phrases have a natural key New test/issues.test.ts Date, bad severity, half pin, phrase merge plan_sheet_id and source_checklist_result_id exist now; their foreign keys arrive with their tables (F11, F12). Diagram: resolved by"
         }
       ]
@@ -71,6 +71,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

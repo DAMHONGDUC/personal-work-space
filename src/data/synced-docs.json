@@ -17,7 +17,7 @@
           {
             "panel": "Overview",
             "icon": "🧭",
-            "description": "What each repo is: the backend, the Android app and the iOS app, side by side."
+            "description": "What each repo is: the backend, the Android app, the iOS app and the docs repo they share."
           },
           {
             "panel": "Backend",
@@ -45,10 +45,6 @@
           "tags": [
             "SwiftUI",
             "iOS"
-          ],
-          "host": [
-            "docs/design/html",
-            "docs/design/app-icon"
           ]
         },
         {
@@ -70,6 +66,21 @@
             "Node.js",
             "TypeScript",
             "AWS"
+          ]
+        },
+        {
+          "id": "sitelogdocs",
+          "github": "DAMHONGDUC/site-log-docs",
+          "branch": "main",
+          "localPath": "../../site-log-work-space/site-log-docs",
+          "host": [
+            "docs/design/foundation",
+            "docs/design/ios",
+            "docs/design/android",
+            "docs/design/flows",
+            "docs/design/system-design",
+            "docs/design/shared",
+            "docs/design/app-icon"
           ]
         }
       ],
@@ -106,135 +117,266 @@
           "title": "SiteLog iOS"
         },
         {
-          "repo": "sitelogbe",
-          "icon": "🛠️",
+          "file": "README.md",
+          "repo": "sitelogdocs",
+          "slug": "sitelogdocs-overview",
+          "icon": "📚",
           "tags": [
-            "Step by step"
+            "Overview"
           ],
-          "panel": "Backend",
-          "file": "docs/feature-guide/README.md",
-          "slug": "sitelogbe-guide"
+          "panel": "Overview"
         },
         {
-          "dir": "docs/feature-docs",
-          "repo": "sitelogbe",
-          "slugPrefix": "sitelogbe-specs",
+          "file": "docs/backend/status/backend-roadmap.md",
+          "slug": "sitelogbe-roadmap",
+          "repo": "sitelogdocs",
+          "icon": "🗺️",
+          "tags": [
+            "Node.js",
+            "TypeScript",
+            "AWS",
+            "Roadmap"
+          ],
+          "panel": "Backend",
+          "title": "Roadmap (Backend)"
+        },
+        {
+          "file": "docs/backend/guides/feature-guide/README.md",
+          "slug": "sitelogbe-guide",
+          "repo": "sitelogdocs",
+          "icon": "🛠️",
+          "tags": [
+            "Node.js",
+            "TypeScript",
+            "AWS",
+            "Step by step"
+          ],
+          "panel": "Backend"
+        },
+        {
+          "file": "docs/backend/architecture/00-overview.md",
+          "slug": "sitelogbe-specs-00-overview",
+          "repo": "sitelogdocs",
           "icon": "📐",
           "tags": [
+            "Node.js",
+            "TypeScript",
+            "AWS",
             "Architecture",
             "Specs"
           ],
-          "panel": "Backend"
+          "panel": "Backend",
+          "title": "00 — Backend overview"
         },
         {
-          "file": "docs/feature-guide/local-development.md",
-          "repo": "sitelogbe",
+          "file": "docs/backend/api/01-api.md",
+          "slug": "sitelogbe-specs-01-api",
+          "repo": "sitelogdocs",
+          "icon": "📐",
+          "tags": [
+            "Node.js",
+            "TypeScript",
+            "AWS",
+            "Architecture",
+            "Specs"
+          ],
+          "panel": "Backend",
+          "title": "01 — API"
+        },
+        {
+          "file": "docs/backend/architecture/02-database.md",
+          "slug": "sitelogbe-specs-02-database",
+          "repo": "sitelogdocs",
+          "icon": "📐",
+          "tags": [
+            "Node.js",
+            "TypeScript",
+            "AWS",
+            "Architecture",
+            "Specs"
+          ],
+          "panel": "Backend",
+          "title": "02 — Database"
+        },
+        {
+          "file": "docs/backend/architecture/03-sync-uploads-realtime.md",
+          "slug": "sitelogbe-specs-03-sync-uploads-realtime",
+          "repo": "sitelogdocs",
+          "icon": "📐",
+          "tags": [
+            "Node.js",
+            "TypeScript",
+            "AWS",
+            "Architecture",
+            "Specs"
+          ],
+          "panel": "Backend",
+          "title": "03 — Sync, uploads, realtime"
+        },
+        {
+          "file": "docs/backend/release/04-aws-operations.md",
+          "slug": "sitelogbe-specs-04-aws-operations",
+          "repo": "sitelogdocs",
+          "icon": "📐",
+          "tags": [
+            "Node.js",
+            "TypeScript",
+            "AWS",
+            "Architecture",
+            "Specs"
+          ],
+          "panel": "Backend",
+          "title": "04 — AWS and operations"
+        },
+        {
+          "file": "docs/backend/architecture/05-team-and-roles.md",
+          "slug": "sitelogbe-specs-05-team-and-roles",
+          "repo": "sitelogdocs",
+          "icon": "📐",
+          "tags": [
+            "Node.js",
+            "TypeScript",
+            "AWS",
+            "Architecture",
+            "Specs"
+          ],
+          "panel": "Backend",
+          "title": "05 — Team and roles"
+        },
+        {
+          "file": "docs/backend/guides/local-development.md",
           "slug": "sitelogbe-guide-local-development",
+          "repo": "sitelogdocs",
           "icon": "💻",
           "tags": [
+            "Node.js",
+            "TypeScript",
+            "AWS",
             "Local testing"
           ],
           "panel": "Backend"
         },
         {
-          "file": "docs/feature-guide/local-testing-with-ios.md",
-          "repo": "sitelogbe",
+          "file": "docs/backend/guides/local-testing-with-ios.md",
           "slug": "sitelogbe-guide-local-testing-with-ios",
+          "repo": "sitelogdocs",
           "icon": "🧪",
           "tags": [
+            "Node.js",
+            "TypeScript",
+            "AWS",
             "Local testing"
           ],
           "panel": "Backend"
         },
         {
-          "dir": "docs/feature-guide",
-          "repo": "sitelogbe",
+          "dir": "docs/backend/guides/feature-guide",
           "slugPrefix": "sitelogbe-guide",
-          "panel": "Backend",
-          "groupBy": "folder",
+          "repo": "sitelogdocs",
           "icon": "🛠️",
           "tags": [
+            "Node.js",
+            "TypeScript",
+            "AWS",
             "Step by step"
-          ]
+          ],
+          "panel": "Backend",
+          "groupBy": "folder"
         },
         {
-          "repo": "sitelogandroid",
-          "file": "docs/ROADMAP.md",
+          "file": "docs/android/status/android-roadmap.md",
           "slug": "sitelogandroid-roadmap",
+          "repo": "sitelogdocs",
           "icon": "🗺️",
           "tags": [
+            "Jetpack Compose",
+            "Android",
             "Roadmap"
           ],
           "panel": "Android"
         },
         {
-          "repo": "sitelogandroid",
+          "file": "docs/android/guides/feature-guide/README.md",
+          "slug": "sitelogandroid-guide",
+          "repo": "sitelogdocs",
           "icon": "🛠️",
           "tags": [
+            "Jetpack Compose",
+            "Android",
             "Step by step"
           ],
-          "panel": "Android",
-          "file": "docs/feature-guide/README.md",
-          "slug": "sitelogandroid-guide"
+          "panel": "Android"
         },
         {
-          "repo": "sitelogandroid",
-          "dir": "docs/feature-docs",
+          "dir": "docs/android/plans",
           "slugPrefix": "sitelogandroid-specs",
+          "repo": "sitelogdocs",
           "icon": "📐",
           "tags": [
+            "Jetpack Compose",
+            "Android",
             "Architecture",
             "Specs"
           ],
           "panel": "Android"
         },
         {
-          "repo": "sitelogandroid",
-          "file": "docs/compose-rules.md",
+          "file": "docs/android/rules/compose-rules.md",
           "slug": "sitelogandroid-compose-rules",
+          "repo": "sitelogdocs",
           "icon": "📏",
           "tags": [
+            "Jetpack Compose",
+            "Android",
             "Rules"
           ],
           "panel": "Android"
         },
         {
-          "dir": "docs/feature-guide",
-          "repo": "sitelogandroid",
+          "dir": "docs/android/guides/feature-guide",
           "slugPrefix": "sitelogandroid-guide",
-          "panel": "Android",
-          "groupBy": "folder",
+          "repo": "sitelogdocs",
           "icon": "🛠️",
           "tags": [
+            "Jetpack Compose",
+            "Android",
             "Step by step"
-          ]
+          ],
+          "panel": "Android",
+          "groupBy": "folder"
         },
         {
-          "file": "docs/ROADMAP.md",
-          "repo": "sitelog",
+          "file": "docs/ios/status/ios-roadmap.md",
           "slug": "sitelog-roadmap",
+          "repo": "sitelogdocs",
           "icon": "🗺️",
           "tags": [
+            "SwiftUI",
+            "iOS",
             "Roadmap"
           ],
           "panel": "iOS"
         },
         {
-          "repo": "sitelog",
+          "file": "docs/ios/guides/feature-guide/README.md",
+          "slug": "sitelog-guide",
+          "repo": "sitelogdocs",
           "icon": "🛠️",
           "tags": [
+            "SwiftUI",
+            "iOS",
             "Step by step"
           ],
-          "panel": "iOS",
-          "file": "docs/feature-guide/README.md",
-          "slug": "sitelog-guide"
+          "panel": "iOS"
         },
         {
-          "dir": "docs/feature-docs",
-          "repo": "sitelog",
+          "dir": "docs/ios/plans",
           "slugPrefix": "sitelog-specs",
+          "repo": "sitelogdocs",
           "icon": "📐",
           "tags": [
+            "SwiftUI",
+            "iOS",
             "Architecture",
             "Specs"
           ],
@@ -242,34 +384,40 @@
         },
         {
           "file": "docs/design/00-design-plan.md",
-          "repo": "sitelog",
           "slug": "sitelog-design-plan",
+          "repo": "sitelogdocs",
           "icon": "🎨",
           "tags": [
+            "SwiftUI",
+            "iOS",
             "Design"
           ],
           "panel": "iOS"
         },
         {
-          "file": "docs/swiftui-rules.md",
-          "repo": "sitelog",
+          "file": "docs/ios/rules/swiftui-rules.md",
           "slug": "sitelog-swiftui-rules",
+          "repo": "sitelogdocs",
           "icon": "📏",
           "tags": [
+            "SwiftUI",
+            "iOS",
             "Rules"
           ],
           "panel": "iOS"
         },
         {
-          "dir": "docs/feature-guide",
-          "repo": "sitelog",
+          "dir": "docs/ios/guides/feature-guide",
           "slugPrefix": "sitelog-guide",
-          "panel": "iOS",
-          "groupBy": "folder",
+          "repo": "sitelogdocs",
           "icon": "🛠️",
           "tags": [
+            "SwiftUI",
+            "iOS",
             "Step by step"
-          ]
+          ],
+          "panel": "iOS",
+          "groupBy": "folder"
         }
       ]
     }

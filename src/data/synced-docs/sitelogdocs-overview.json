@@ -1,0 +1,49 @@
+{
+  "title": "SiteLog docs",
+  "tagline": "Every spec, guide, design page and roadmap of SiteLog: backend, iOS and Android. Code repos keep only their README.md and a docs/README.md pointer.",
+  "icon": "📚",
+  "topic": "sitelog",
+  "tags": [
+    "Overview"
+  ],
+  "readingTime": "1 min",
+  "languages": [
+    "en"
+  ],
+  "numbered": false,
+  "series": {
+    "id": "sitelog",
+    "part": 4,
+    "name": "SiteLog",
+    "panel": "Overview"
+  },
+  "intro": [
+    "Every spec, guide, design page and roadmap of SiteLog: backend, iOS and Android. Code repos keep only their README.md and a docs/README.md pointer."
+  ],
+  "sections": [
+    {
+      "id": "repos",
+      "title": "Repos",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Repo</th><th>Holds</th><th>Docs here</th></tr></thead><tbody><tr><td><a href=\"https://github.com/DAMHONGDUC/site-log-be\" target=\"_blank\" rel=\"noreferrer\">site-log-be</a></td><td>API, worker, AWS CDK, <code>docs/openapi.json</code></td><td><a href=\"../sitelogbe-specs-00-overview/\">backend/</a>: <a href=\"../sitelogbe-specs-01-api/\">api</a>, <a href=\"../sitelogbe-specs-00-overview/\">architecture</a>, <a href=\"../sitelogbe-guide/\">guides</a></td></tr><tr><td><a href=\"https://github.com/DAMHONGDUC/site_log_swift_ui\" target=\"_blank\" rel=\"noreferrer\">site-log-ios</a></td><td>iOS app</td><td><a href=\"../sitelog-specs-00-overview/\">ios/</a>: <a href=\"../sitelog-specs-00-overview/\">plans</a>, <a href=\"../sitelog-guide/\">guides</a></td></tr><tr><td><a href=\"https://github.com/DAMHONGDUC/site-log-android\" target=\"_blank\" rel=\"noreferrer\">site-log-android</a></td><td>Android app</td><td><a href=\"../sitelogandroid-specs-00-overview/\">android/</a>: <a href=\"../sitelogandroid-specs-00-overview/\">plans</a>, <a href=\"../sitelogandroid-guide/\">guides</a></td></tr></tbody></table></div>\n<ul>\n<li>Full index: <a href=\"https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/README.md\" target=\"_blank\" rel=\"noreferrer\">docs/README.md</a>.</li>\n<li>One source of truth per fact: the API contract is <a href=\"../sitelogbe-specs-01-api/\">01-api</a> (generated detail: <code>site-log-be/docs/openapi.json</code>); app specs link to it.</li>\n</ul>\n</dd></dl>",
+          "text": "Repo Holds Docs heresite-log-be API, worker, AWS CDK, docs/openapi.json backend/: api, architecture, guides site-log-ios iOS app ios/: plans, guides site-log-android Android app android/: plans, guides Full index: docs/README.md. One source of truth per fact: the API contract is 01-api (generated detail: site-log-be/docs/openapi.json); app specs link to it."
+        }
+      ]
+    },
+    {
+      "id": "working-with-it",
+      "title": "Working with it",
+      "blocks": [
+        {
+          "type": "html",
+          "html": "<dl><dd>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Task</th><th>Command or rule</th></tr></thead><tbody><tr><td>Check out next to the code repos</td><td><code>site-log-work-space/site-log-docs</code>; agent files in the app repos link here as <code>../site-log-docs/…</code></td></tr><tr><td>Preview the design pages</td><td><code>python3 -m http.server 8765 --directory docs/design</code>, then <code>http://localhost:8765/foundation/1-foundations.html</code></td></tr><tr><td>Re-indent after editing a <code>.md</code></td><td><code>python3 tools/indent-md.py README.md docs</code></td></tr><tr><td>Change the API contract</td><td>Edit <a href=\"../sitelogbe-specs-01-api/\">01-api</a> and <a href=\"https://github.com/DAMHONGDUC/site-log-docs/blob/main/docs/backend/api/sync-fixtures.md\" target=\"_blank\" rel=\"noreferrer\">sync fixtures</a> in one commit, with the backend change</td></tr></tbody></table></div>\n</dd></dl>",
+          "text": "Task Command or ruleCheck out next to the code repos site-log-work-space/site-log-docs; agent files in the app repos link here as ../site-log-docs/… Preview the design pages python3 -m http.server 8765 --directory docs/design, then http://localhost:8765/foundation/1-foundations.html Re-indent after editing a .md python3 tools/indent-md.py README.md docs Change the API contract Edit 01-api and sync fixtures in one commit, with the backend change"
+        }
+      ]
+    }
+  ],
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
+}
