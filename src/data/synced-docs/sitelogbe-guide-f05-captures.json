@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 23,
+    "part": 25,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S3-capture-upload"
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> captures sync like every other table, but what proves the evidence (hash, size, time, place, device) can never change.</li>\n<li><strong>Demo:</strong> push a capture, push it again with another <code>sha256</code> and <code>excludedFromReport: true</code> → the hash stays, the flag changes.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-new\">New</b></td><td><code>migrations/0003_captures.sql</code></td><td><code>captures</code>, coordinates pair check, one live row per hash per project</td></tr><tr><td><b class=\"tag-edit\">Edit</b></td><td><code>src/modules/sync/tables.ts</code></td><td><code>captures</code> entry with its frozen columns</td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>test/captures.test.ts</code></td><td>Frozen columns, half coordinates, duplicate file</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-ad07c3057e2a-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-ad07c3057e2a-light.svg\" alt=\"Diagram: frozen → frozen → frozen → set after upload → editable\" width=\"500\" height=\"502\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> captures sync like every other table, but what proves the evidence (hash, size, time, place, device) can never change.</li>\n<li><strong>Demo:</strong> push a capture, push it again with another <code>sha256</code> and <code>excludedFromReport: true</code> → the hash stays, the flag changes.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-new\">New</b></td><td><code>migrations/0003_captures.sql</code></td><td><code>captures</code>, coordinates pair check, one live row per hash per project</td></tr><tr><td><b class=\"tag-edit\">Edit</b></td><td><code>src/modules/sync/tables.ts</code></td><td><code>captures</code> entry with its frozen columns</td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>test/captures.test.ts</code></td><td>Frozen columns, half coordinates, duplicate file</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-ad07c3057e2a-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-ad07c3057e2a-light.svg\" alt=\"Diagram: frozen → frozen → frozen → set after upload → editable\" width=\"500\" height=\"502\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: captures sync like every other table, but what proves the evidence (hash, size, time, place, device) can never change. Demo: push a capture, push it again with another sha256 and excludedFromReport: true → the hash stays, the flag changes. Action File HoldsNew migrations/0003_captures.sql captures, coordinates pair check, one live row per hash per project Edit src/modules/sync/tables.ts captures entry with its frozen columns New test/captures.test.ts Frozen columns, half coordinates, duplicate file Diagram: frozen → frozen → frozen → set after upload → editable"
         }
       ]
@@ -71,6 +71,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

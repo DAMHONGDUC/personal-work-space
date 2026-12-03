@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 33,
+    "part": 35,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S7-checklists",
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> checklists sync; every table of the app is now on the server. F13 DeviceLink and F14 Diagnostics have no backend work.</li>\n<li><strong>Demo:</strong> a checklist run with one failed item that raised an issue, made on the iPhone, appears complete on the iPad.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f12-checklists/\">F12 Checklists</a></td><td><code>0009_checklists.sql</code>, four entries</td><td>2</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-7fb1a9a08014-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-7fb1a9a08014-light.svg\" alt=\"Diagram: templates → items → runs → results → fail raises → issues\" width=\"857\" height=\"152\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> checklists sync; every table of the app is now on the server. F13 DeviceLink and F14 Diagnostics have no backend work.</li>\n<li><strong>Demo:</strong> a checklist run with one failed item that raised an issue, made on the iPhone, appears complete on the iPad.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f12-checklists/\">F12 Checklists</a></td><td><code>0009_checklists.sql</code>, four entries</td><td>2</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-7fb1a9a08014-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-7fb1a9a08014-light.svg\" alt=\"Diagram: templates → items → runs → results → fail raises → issues\" width=\"857\" height=\"152\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: checklists sync; every table of the app is now on the server. F13 DeviceLink and F14 Diagnostics have no backend work. Demo: a checklist run with one failed item that raised an issue, made on the iPhone, appears complete on the iPad. Guide Builds HoursF12 Checklists 0009_checklists.sql, four entries 2 Diagram: templates → items → runs → results → fail raises → issues"
         }
       ]
@@ -71,6 +71,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

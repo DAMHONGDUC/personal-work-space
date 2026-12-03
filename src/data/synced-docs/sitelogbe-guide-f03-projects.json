@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 19,
+    "part": 21,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S1-auth-projects"
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> three tables with the five sync columns, foreign keys that include <code>uid</code>, and their entries in the registry.</li>\n<li><strong>Demo:</strong> <code>npm run migrate</code> → <code>applied: [\"0001_projects.sql\"]</code>; <code>\\d locations</code> in psql shows the keys; <code>DELETE /account</code> now counts rows.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Hours</th><th>Files</th></tr></thead><tbody><tr><td><a href=\"#b-migration\">1</a></td><td>2</td><td><code>migrations/0001_projects.sql</code></td></tr><tr><td><a href=\"#c-registry\">2</a></td><td>0.5</td><td><code>src/modules/sync/tables.ts</code></td></tr><tr><td><a href=\"#d-tests\">Tests</a></td><td>0.5</td><td><code>test/projects.test.ts</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-f4966bc6db8c-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-f4966bc6db8c-light.svg\" alt=\"Diagram\" width=\"372\" height=\"502\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> three tables with the five sync columns, foreign keys that include <code>uid</code>, and their entries in the registry.</li>\n<li><strong>Demo:</strong> <code>npm run migrate</code> → <code>applied: [\"0001_projects.sql\"]</code>; <code>\\d locations</code> in psql shows the keys; <code>DELETE /account</code> now counts rows.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Hours</th><th>Files</th></tr></thead><tbody><tr><td><a href=\"#b-migration\">1</a></td><td>2</td><td><code>migrations/0001_projects.sql</code></td></tr><tr><td><a href=\"#c-registry\">2</a></td><td>0.5</td><td><code>src/modules/sync/tables.ts</code></td></tr><tr><td><a href=\"#d-tests\">Tests</a></td><td>0.5</td><td><code>test/projects.test.ts</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-f4966bc6db8c-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-f4966bc6db8c-light.svg\" alt=\"Diagram\" width=\"372\" height=\"502\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: three tables with the five sync columns, foreign keys that include uid, and their entries in the registry. Demo: npm run migrate → applied: [\"0001_projects.sql\"]; \\d locations in psql shows the keys; DELETE /account now counts rows. Step Hours Files1 2 migrations/0001_projects.sql 2 0.5 src/modules/sync/tables.ts Tests 0.5 test/projects.test.ts Diagram"
         }
       ]
@@ -82,6 +82,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

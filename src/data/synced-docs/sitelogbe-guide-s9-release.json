@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 38,
+    "part": 40,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S9-release",
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> production ready for real users before the App Store build is submitted.</li>\n<li><strong>Demo:</strong> the App Store build signs in, syncs and uploads against <code>https://api.&#x3C;domain></code>; staging and prod data stay apart.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f18-production/\">F18 Production</a></td><td>Purge, alarms, uptime, prod stack, release workflow, restore test</td><td>6</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-c76928d6f8ab-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-c76928d6f8ab-light.svg\" alt=\"Diagram: main → every merge → staging → v* tag → approval → production → alarms · uptime · backups\" width=\"685\" height=\"164\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> production ready for real users before the App Store build is submitted.</li>\n<li><strong>Demo:</strong> the App Store build signs in, syncs and uploads against <code>https://api.&#x3C;domain></code>; staging and prod data stay apart.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f18-production/\">F18 Production</a></td><td>Purge, alarms, uptime, prod stack, release workflow, restore test</td><td>6</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-c76928d6f8ab-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-c76928d6f8ab-light.svg\" alt=\"Diagram: main → every merge → staging → v* tag → approval → production → alarms · uptime · backups\" width=\"685\" height=\"164\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: production ready for real users before the App Store build is submitted. Demo: the App Store build signs in, syncs and uploads against https://api.<domain>; staging and prod data stay apart. Guide Builds HoursF18 Production Purge, alarms, uptime, prod stack, release workflow, restore test 6 Diagram: main → every merge → staging → v* tag → approval → production → alarms · uptime · backups"
         }
       ]
@@ -71,6 +71,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

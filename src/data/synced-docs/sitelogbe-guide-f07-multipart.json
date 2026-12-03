@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 26,
+    "part": 28,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S4-resumable-upload"
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> a 1 GB video survives a kill: parts already sent stay sent, the rest get fresh URLs.</li>\n<li><strong>Demo:</strong> a 20 MB file in 3 parts with curl; <code>complete</code> with the ETags; a refresh returns exactly the parts asked for.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Hours</th><th>Files</th></tr></thead><tbody><tr><td><a href=\"#b-multipart-calls\">1</a></td><td>1.5</td><td><code>src/integrations/storage.ts</code></td></tr><tr><td><a href=\"#c-routes\">2</a></td><td>3</td><td><code>src/modules/uploads/transfer/uploads-routes.ts</code></td></tr><tr><td><a href=\"#d-try-it-with-a-big-file\">3</a></td><td>0.5</td><td>—</td></tr><tr><td><a href=\"#e-tests\">Tests</a></td><td>1</td><td><code>test/multipart.test.ts</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-f73c6bd2e627-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-f73c6bd2e627-light.svg\" alt=\"Diagram: begin, byteSize ≥ 5 MiB → CreateMultipartUpload, → s3_upload_id → presign parts 1…N → app PUTs parts → ETags → 403 expired → /parts/refresh {numbers} → complete {parts}, CompleteMultipartUpload + HeadObject → user cancels → DELETE → AbortMultipartUpload\" width=\"1295\" height=\"273\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> a 1 GB video survives a kill: parts already sent stay sent, the rest get fresh URLs.</li>\n<li><strong>Demo:</strong> a 20 MB file in 3 parts with curl; <code>complete</code> with the ETags; a refresh returns exactly the parts asked for.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Hours</th><th>Files</th></tr></thead><tbody><tr><td><a href=\"#b-multipart-calls\">1</a></td><td>1.5</td><td><code>src/integrations/storage.ts</code></td></tr><tr><td><a href=\"#c-routes\">2</a></td><td>3</td><td><code>src/modules/uploads/transfer/uploads-routes.ts</code></td></tr><tr><td><a href=\"#d-try-it-with-a-big-file\">3</a></td><td>0.5</td><td>—</td></tr><tr><td><a href=\"#e-tests\">Tests</a></td><td>1</td><td><code>test/multipart.test.ts</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-f73c6bd2e627-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-f73c6bd2e627-light.svg\" alt=\"Diagram: begin, byteSize ≥ 5 MiB → CreateMultipartUpload, → s3_upload_id → presign parts 1…N → app PUTs parts → ETags → 403 expired → /parts/refresh {numbers} → complete {parts}, CompleteMultipartUpload + HeadObject → user cancels → DELETE → AbortMultipartUpload\" width=\"1295\" height=\"273\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: a 1 GB video survives a kill: parts already sent stay sent, the rest get fresh URLs. Demo: a 20 MB file in 3 parts with curl; complete with the ETags; a refresh returns exactly the parts asked for. Step Hours Files1 1.5 src/integrations/storage.ts 2 3 src/modules/uploads/transfer/uploads-routes.ts 3 0.5 — Tests 1 test/multipart.test.ts Diagram: begin, byteSize ≥ 5 MiB → CreateMultipartUpload, → s3_upload_id → presign parts 1…N → app PUTs parts → ETags → 403 expired → /parts/refresh {numbers} → complete {parts}, CompleteMultipartUpload + HeadObject → user cancels → DELETE → AbortMultipartUpload"
         }
       ]
@@ -93,6 +93,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

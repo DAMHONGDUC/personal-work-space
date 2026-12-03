@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 29,
+    "part": 31,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S5-issues-markup"
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> one <code>annotations</code> row per capture, its id <strong>is</strong> the capture id; <code>shapes</code> is stored as <code>jsonb</code>, returned as sent.</li>\n<li><strong>Demo:</strong> push a capture and its annotation in one batch; pull returns the same <code>shapes</code> array.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-new\">New</b></td><td><code>migrations/0006_annotations.sql</code></td><td><code>annotations (id = capture id, shapes jsonb)</code></td></tr><tr><td><b class=\"tag-edit\">Edit</b></td><td><code>src/modules/sync/tables.ts</code></td><td><code>annotations</code> entry</td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>test/annotations.test.ts</code></td><td>Round trip, layer without a photo</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-61ac4f2256b5-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-61ac4f2256b5-light.svg\" alt=\"Diagram: same id\" width=\"140\" height=\"287\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> one <code>annotations</code> row per capture, its id <strong>is</strong> the capture id; <code>shapes</code> is stored as <code>jsonb</code>, returned as sent.</li>\n<li><strong>Demo:</strong> push a capture and its annotation in one batch; pull returns the same <code>shapes</code> array.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-new\">New</b></td><td><code>migrations/0006_annotations.sql</code></td><td><code>annotations (id = capture id, shapes jsonb)</code></td></tr><tr><td><b class=\"tag-edit\">Edit</b></td><td><code>src/modules/sync/tables.ts</code></td><td><code>annotations</code> entry</td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>test/annotations.test.ts</code></td><td>Round trip, layer without a photo</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-61ac4f2256b5-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-61ac4f2256b5-light.svg\" alt=\"Diagram: same id\" width=\"140\" height=\"287\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: one annotations row per capture, its id is the capture id; shapes is stored as jsonb, returned as sent. Demo: push a capture and its annotation in one batch; pull returns the same shapes array. Action File HoldsNew migrations/0006_annotations.sql annotations (id = capture id, shapes jsonb) Edit src/modules/sync/tables.ts annotations entry New test/annotations.test.ts Round trip, layer without a photo Diagram: same id"
         }
       ]
@@ -71,6 +71,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

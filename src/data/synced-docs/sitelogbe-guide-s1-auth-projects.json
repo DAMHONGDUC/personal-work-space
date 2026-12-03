@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 17,
+    "part": 19,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S1-auth-projects",
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the backend knows the caller; the project tables exist for F04.</li>\n<li><strong>Demo:</strong> the app signed in against staging: a call without a token gets <code>401</code>; <code>DELETE /account</code> from the app deletes the Firebase user.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f02-auth/\">F02 Auth</a></td><td><code>requireUser</code>, S3 storage, <code>DELETE /account</code>, dev token script</td><td>4</td></tr><tr><td><a href=\"../sitelogbe-guide-f03-projects/\">F03 Projects</a></td><td><code>0001_projects.sql</code>, registry entries</td><td>3</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-fabeb93730d9-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-fabeb93730d9-light.svg\" alt=\"Diagram: iOS app → Bearer ID token → requireUser → Firebase → DELETE /account → S3 uid/… → projects · locations · sessions\" width=\"892\" height=\"284\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the backend knows the caller; the project tables exist for F04.</li>\n<li><strong>Demo:</strong> the app signed in against staging: a call without a token gets <code>401</code>; <code>DELETE /account</code> from the app deletes the Firebase user.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f02-auth/\">F02 Auth</a></td><td><code>requireUser</code>, S3 storage, <code>DELETE /account</code>, dev token script</td><td>4</td></tr><tr><td><a href=\"../sitelogbe-guide-f03-projects/\">F03 Projects</a></td><td><code>0001_projects.sql</code>, registry entries</td><td>3</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-fabeb93730d9-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-fabeb93730d9-light.svg\" alt=\"Diagram: iOS app → Bearer ID token → requireUser → Firebase → DELETE /account → S3 uid/… → projects · locations · sessions\" width=\"892\" height=\"284\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: the backend knows the caller; the project tables exist for F04. Demo: the app signed in against staging: a call without a token gets 401; DELETE /account from the app deletes the Firebase user. Guide Builds HoursF02 Auth requireUser, S3 storage, DELETE /account, dev token script 4 F03 Projects 0001_projects.sql, registry entries 3 Diagram: iOS app → Bearer ID token → requireUser → Firebase → DELETE /account → S3 uid/… → projects · locations · sessions"
         }
       ]
@@ -71,6 +71,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

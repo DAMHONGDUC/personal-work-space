@@ -17,7 +17,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 9,
+    "part": 11,
     "name": "SiteLog",
     "panel": "Backend"
   },
@@ -43,7 +43,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-39c3ddf73b80-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-39c3ddf73b80-light.svg\" alt=\"Diagram: 80, 443 → Elastic IP → VPC (2 zones) → public subnets → EC2 t4g.small, caddy · api · worker → isolated subnets (no internet) → RDS Postgres 16 → 5432, TLS → HTTPS → S3 → HTTPS → ECR · SSM · Secrets Manager · CloudWatch\" width=\"435\" height=\"1254\" loading=\"lazy\"></picture></figure>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Security group</th><th>In</th><th>From</th></tr></thead><tbody><tr><td>Server</td><td>80, 443</td><td>anywhere</td></tr><tr><td>Database</td><td>5432</td><td>the server group only</td></tr></tbody></table></div>\n<ul>\n<li>No SSH port: shell access goes through SSM Session Manager.</li>\n<li>No NAT gateway (~$32/month saved): the server has a public IP; the database needs no internet.</li>\n</ul>\n</dd></dl>",
+          "html": "<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-39c3ddf73b80-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-39c3ddf73b80-light.svg\" alt=\"Diagram: 80, 443 → Elastic IP → VPC (2 zones) → public subnets → EC2 t4g.small, caddy · api · worker → isolated subnets (no internet) → RDS Postgres 16 → 5432, TLS → HTTPS → S3 → HTTPS → ECR · SSM · Secrets Manager · CloudWatch\" width=\"435\" height=\"1254\" loading=\"lazy\"></picture></figure>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Security group</th><th>In</th><th>From</th></tr></thead><tbody><tr><td>Server</td><td>80, 443</td><td>anywhere</td></tr><tr><td>Database</td><td>5432</td><td>the server group only</td></tr></tbody></table></div>\n<ul>\n<li>No SSH port: shell access goes through SSM Session Manager.</li>\n<li>No NAT gateway (~$32/month saved): the server has a public IP; the database needs no internet.</li>\n</ul>\n</dd></dl>",
           "text": "Security group In FromServer 80, 443 anywhere Database 5432 the server group only No SSH port: shell access goes through SSM Session Manager. No NAT gateway (~$32/month saved): the server has a public IP; the database needs no internet. Diagram: 80, 443 → Elastic IP → VPC (2 zones) → public subnets → EC2 t4g.small, caddy · api · worker → isolated subnets (no internet) → RDS Postgres 16 → 5432, TLS → HTTPS → S3 → HTTPS → ECR · SSM · Secrets Manager · CloudWatch"
         }
       ]
@@ -76,7 +76,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-8f234cfa6137-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-8f234cfa6137-light.svg\" alt=\"Diagram\" width=\"1239\" height=\"629\" loading=\"lazy\"></picture></figure>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Trigger</th><th>Target</th></tr></thead><tbody><tr><td>Push to <code>main</code></td><td>staging</td></tr><tr><td>Tag <code>v*</code> (e.g. <code>v1.0.0</code>)</td><td>production, after a reviewer approves the <code>production</code> environment</td></tr></tbody></table></div>\n<ul>\n<li>Rollback: run the <code>Deploy</code> workflow's SSM step with an older commit, or on the server <code>sitelog-deploy &#x3C;older-commit></code>. Migrations are forward only, so a rollback must work with the newer schema (add columns, never rename or drop in the same release).</li>\n</ul>\n</dd></dl>",
+          "html": "<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-8f234cfa6137-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-8f234cfa6137-light.svg\" alt=\"Diagram\" width=\"1239\" height=\"629\" loading=\"lazy\"></picture></figure>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Trigger</th><th>Target</th></tr></thead><tbody><tr><td>Push to <code>main</code></td><td>staging</td></tr><tr><td>Tag <code>v*</code> (e.g. <code>v1.0.0</code>)</td><td>production, after a reviewer approves the <code>production</code> environment</td></tr></tbody></table></div>\n<ul>\n<li>Rollback: run the <code>Deploy</code> workflow's SSM step with an older commit, or on the server <code>sitelog-deploy &#x3C;older-commit></code>. Migrations are forward only, so a rollback must work with the newer schema (add columns, never rename or drop in the same release).</li>\n</ul>\n</dd></dl>",
           "text": "Trigger TargetPush to main staging Tag v* (e.g. v1.0.0) production, after a reviewer approves the production environment Rollback: run the Deploy workflow's SSM step with an older commit, or on the server sitelog-deploy <older-commit>. Migrations are forward only, so a rollback must work with the newer schema (add columns, never rename or drop in the same release). Diagram"
         }
       ]
@@ -115,6 +115,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

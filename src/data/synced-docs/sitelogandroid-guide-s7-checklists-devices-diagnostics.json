@@ -15,7 +15,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 71,
+    "part": 73,
     "name": "SiteLog",
     "panel": "Android",
     "group": "S7-checklists-devices-diagnostics",
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> checklist runs that turn a Fail into an issue; laser readings over Bluetooth, tested with a second Android phone as the meter; integrity checks, cleanup and crash reports; internal testing #2.</li>\n<li><strong>Demo — offline:</strong> “Finishing handover” in a room, a Fail opens one prefilled issue; phone B (mock meter) sends 3.42 m → it shows on phone A's camera; diagnostics say “All 1,284 photos check out”.</li>\n<li><strong>Demo — signed in:</strong> checklist runs reach the second device; a test non-fatal shows in Crashlytics.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F12</td><td>Checklists</td><td><a href=\"../sitelogandroid-guide-f12-checklists/\">F12-checklists.md</a></td><td>12</td></tr><tr><td>F13</td><td>DeviceLink (BLE meters)</td><td><a href=\"../sitelogandroid-guide-f13-devicelink/\">F13-devicelink.md</a></td><td>18</td></tr><tr><td>F14</td><td>Diagnostics · internal testing #2</td><td><a href=\"../sitelogandroid-guide-f14-diagnostics/\">F14-diagnostics.md</a></td><td>17</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-2616c06a65c3-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-2616c06a65c3-light.svg\" alt=\"Diagram: checklist run → Fail → prefilled issue (F08) → phone B, mock meter, debug → BLE notify → phone A, DeviceLinkManager → reading on the camera → diagnostics → integrity · storage · bundle · battery → v* tag → internal testing #2\" width=\"761\" height=\"436\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> checklist runs that turn a Fail into an issue; laser readings over Bluetooth, tested with a second Android phone as the meter; integrity checks, cleanup and crash reports; internal testing #2.</li>\n<li><strong>Demo — offline:</strong> “Finishing handover” in a room, a Fail opens one prefilled issue; phone B (mock meter) sends 3.42 m → it shows on phone A's camera; diagnostics say “All 1,284 photos check out”.</li>\n<li><strong>Demo — signed in:</strong> checklist runs reach the second device; a test non-fatal shows in Crashlytics.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F12</td><td>Checklists</td><td><a href=\"../sitelogandroid-guide-f12-checklists/\">F12-checklists.md</a></td><td>12</td></tr><tr><td>F13</td><td>DeviceLink (BLE meters)</td><td><a href=\"../sitelogandroid-guide-f13-devicelink/\">F13-devicelink.md</a></td><td>18</td></tr><tr><td>F14</td><td>Diagnostics · internal testing #2</td><td><a href=\"../sitelogandroid-guide-f14-diagnostics/\">F14-diagnostics.md</a></td><td>17</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-2616c06a65c3-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-2616c06a65c3-light.svg\" alt=\"Diagram: checklist run → Fail → prefilled issue (F08) → phone B, mock meter, debug → BLE notify → phone A, DeviceLinkManager → reading on the camera → diagnostics → integrity · storage · bundle · battery → v* tag → internal testing #2\" width=\"761\" height=\"436\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: checklist runs that turn a Fail into an issue; laser readings over Bluetooth, tested with a second Android phone as the meter; integrity checks, cleanup and crash reports; internal testing #2. Demo — offline: “Finishing handover” in a room, a Fail opens one prefilled issue; phone B (mock meter) sends 3.42 m → it shows on phone A's camera; diagnostics say “All 1,284 photos check out”. Demo — signed in: checklist runs reach the second device; a test non-fatal shows in Crashlytics. F Feature Guide HoursF12 Checklists F12-checklists.md 12 F13 DeviceLink (BLE meters) F13-devicelink.md 18 F14 Diagnostics · internal testing #2 F14-diagnostics.md 17 Diagram: checklist run → Fail → prefilled issue (F08) → phone B, mock meter, debug → BLE notify → phone A, DeviceLinkManager → reading on the camera → diagnostics → integrity · storage · bundle · battery → v* tag → internal testing #2"
         }
       ]
@@ -70,6 +70,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-21",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

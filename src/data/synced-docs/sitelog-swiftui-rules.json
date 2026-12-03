@@ -15,7 +15,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 93,
+    "part": 95,
     "name": "SiteLog",
     "panel": "iOS"
   },
@@ -123,6 +123,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-10-23",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

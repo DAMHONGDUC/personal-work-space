@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 34,
+    "part": 36,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S7-checklists"
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> four tables; <code>checklist_results</code> keeps one live answer per <code>(run, item)</code>; an issue can point back to the answer that raised it.</li>\n<li><strong>Demo:</strong> two devices answer the same item: the second adopts the first answer; editing the same row later wins by time.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-new\">New</b></td><td><code>migrations/0009_checklists.sql</code></td><td>Four tables; <code>alter table issues add foreign key (uid, source_checklist_result_id)</code></td></tr><tr><td><b class=\"tag-edit\">Edit</b></td><td><code>src/modules/sync/tables.ts</code></td><td>Four entries; results have the natural key <code>run_id + template_item_id</code></td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>test/checklists.test.ts</code></td><td>One answer per item, last write wins on the same row</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-85516e2cd9b7-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-85516e2cd9b7-light.svg\" alt=\"Diagram\" width=\"426\" height=\"661\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> four tables; <code>checklist_results</code> keeps one live answer per <code>(run, item)</code>; an issue can point back to the answer that raised it.</li>\n<li><strong>Demo:</strong> two devices answer the same item: the second adopts the first answer; editing the same row later wins by time.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-new\">New</b></td><td><code>migrations/0009_checklists.sql</code></td><td>Four tables; <code>alter table issues add foreign key (uid, source_checklist_result_id)</code></td></tr><tr><td><b class=\"tag-edit\">Edit</b></td><td><code>src/modules/sync/tables.ts</code></td><td>Four entries; results have the natural key <code>run_id + template_item_id</code></td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>test/checklists.test.ts</code></td><td>One answer per item, last write wins on the same row</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-85516e2cd9b7-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-85516e2cd9b7-light.svg\" alt=\"Diagram\" width=\"426\" height=\"661\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: four tables; checklist_results keeps one live answer per (run, item); an issue can point back to the answer that raised it. Demo: two devices answer the same item: the second adopts the first answer; editing the same row later wins by time. Action File HoldsNew migrations/0009_checklists.sql Four tables; alter table issues add foreign key (uid, source_checklist_result_id) Edit src/modules/sync/tables.ts Four entries; results have the natural key run_id + template_item_id New test/checklists.test.ts One answer per item, last write wins on the same row Diagram"
         }
       ]
@@ -71,6 +71,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

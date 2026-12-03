@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 50,
+    "part": 52,
     "name": "SiteLog",
     "panel": "Android"
   },
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-0f3c1c806560-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-0f3c1c806560-light.svg\" alt=\"Diagram: app start → app lock on? → A1 / A3 unlock → signed in? → A2 sign in → member? → T6 not a member → yes, first launch → N1 → N2 notifications → MainTab → Home stack → Issues stack → Sync stack → You stack → invite link → T5 join\" width=\"2209\" height=\"342\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-0f3c1c806560-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-0f3c1c806560-light.svg\" alt=\"Diagram: app start → app lock on? → A1 / A3 unlock → signed in? → A2 sign in → member? → T6 not a member → yes, first launch → N1 → N2 notifications → MainTab → Home stack → Issues stack → Sync stack → You stack → invite link → T5 join\" width=\"2209\" height=\"342\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Diagram: app start → app lock on? → A1 / A3 unlock → signed in? → A2 sign in → member? → T6 not a member → yes, first launch → N1 → N2 notifications → MainTab → Home stack → Issues stack → Sync stack → You stack → invite link → T5 join"
         }
       ]
@@ -103,6 +103,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-21",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

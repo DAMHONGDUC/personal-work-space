@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 35,
+    "part": 37,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S8-realtime-push",
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the server tells the app what it knows first — completed, verified, failed — over a socket and, when the app is closed, a push. F17 has no backend work.</li>\n<li><strong>Demo:</strong> 50 photos upload; the list turns \"verified\" live; with the app closed, a notification arrives when the last one is verified.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f15-realtime/\">F15 Realtime</a></td><td>Hub, <code>/ws</code>, verify worker, abandoned uploads, worker container</td><td>8</td></tr><tr><td><a href=\"../sitelogbe-guide-f16-push/\">F16 Push</a></td><td><code>devices</code>, FCM sender, push on session verified</td><td>3</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-8a918bcc107a-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-8a918bcc107a-light.svg\" alt=\"Diagram: api: complete → pg_notify → Postgres → worker: verify → pg_notify → LISTEN → hub in api → WSS → app (open) → FCM → app (closed)\" width=\"1021\" height=\"198\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the server tells the app what it knows first — completed, verified, failed — over a socket and, when the app is closed, a push. F17 has no backend work.</li>\n<li><strong>Demo:</strong> 50 photos upload; the list turns \"verified\" live; with the app closed, a notification arrives when the last one is verified.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f15-realtime/\">F15 Realtime</a></td><td>Hub, <code>/ws</code>, verify worker, abandoned uploads, worker container</td><td>8</td></tr><tr><td><a href=\"../sitelogbe-guide-f16-push/\">F16 Push</a></td><td><code>devices</code>, FCM sender, push on session verified</td><td>3</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-8a918bcc107a-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-8a918bcc107a-light.svg\" alt=\"Diagram: api: complete → pg_notify → Postgres → worker: verify → pg_notify → LISTEN → hub in api → WSS → app (open) → FCM → app (closed)\" width=\"1021\" height=\"198\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: the server tells the app what it knows first — completed, verified, failed — over a socket and, when the app is closed, a push. F17 has no backend work. Demo: 50 photos upload; the list turns \"verified\" live; with the app closed, a notification arrives when the last one is verified. Guide Builds HoursF15 Realtime Hub, /ws, verify worker, abandoned uploads, worker container 8 F16 Push devices, FCM sender, push on session verified 3 Diagram: api: complete → pg_notify → Postgres → worker: verify → pg_notify → LISTEN → hub in api → WSS → app (open) → FCM → app (closed)"
         }
       ]
@@ -71,6 +71,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

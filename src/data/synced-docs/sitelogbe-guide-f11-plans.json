@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 32,
+    "part": 34,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S6-reports-plans"
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> <code>plan_sheets</code> table; the foreign key <code>issues.plan_sheet_id</code> finally checked. Plan keys were already accepted by <code>keys.ts</code> since F06.</li>\n<li><strong>Demo:</strong> begin an upload with <code>&#x3C;uid>/&#x3C;project>/plans/&#x3C;sheet>.pdf</code> → <code>200</code>; with another uid → <code>400</code>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-new\">New</b></td><td><code>migrations/0008_plan_sheets.sql</code></td><td><code>plan_sheets</code>; <code>alter table issues add foreign key (uid, plan_sheet_id)</code></td></tr><tr><td><b class=\"tag-edit\">Edit</b></td><td><code>src/modules/sync/tables.ts</code></td><td><code>plan_sheets</code> entry</td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>test/plans.test.ts</code></td><td>Plan keys, pin to a real sheet only</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-b62a60d0d200-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-b62a60d0d200-light.svg\" alt=\"Diagram: pin (x, y in 0…1)\" width=\"141\" height=\"474\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> <code>plan_sheets</code> table; the foreign key <code>issues.plan_sheet_id</code> finally checked. Plan keys were already accepted by <code>keys.ts</code> since F06.</li>\n<li><strong>Demo:</strong> begin an upload with <code>&#x3C;uid>/&#x3C;project>/plans/&#x3C;sheet>.pdf</code> → <code>200</code>; with another uid → <code>400</code>.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Action</th><th>File</th><th>Holds</th></tr></thead><tbody><tr><td><b class=\"tag-new\">New</b></td><td><code>migrations/0008_plan_sheets.sql</code></td><td><code>plan_sheets</code>; <code>alter table issues add foreign key (uid, plan_sheet_id)</code></td></tr><tr><td><b class=\"tag-edit\">Edit</b></td><td><code>src/modules/sync/tables.ts</code></td><td><code>plan_sheets</code> entry</td></tr><tr><td><b class=\"tag-new\">New</b></td><td><code>test/plans.test.ts</code></td><td>Plan keys, pin to a real sheet only</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-b62a60d0d200-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-b62a60d0d200-light.svg\" alt=\"Diagram: pin (x, y in 0…1)\" width=\"141\" height=\"474\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: plan_sheets table; the foreign key issues.plan_sheet_id finally checked. Plan keys were already accepted by keys.ts since F06. Demo: begin an upload with <uid>/<project>/plans/<sheet>.pdf → 200; with another uid → 400. Action File HoldsNew migrations/0008_plan_sheets.sql plan_sheets; alter table issues add foreign key (uid, plan_sheet_id) Edit src/modules/sync/tables.ts plan_sheets entry New test/plans.test.ts Plan keys, pin to a real sheet only Diagram: pin (x, y in 0…1)"
         }
       ]
@@ -71,6 +71,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

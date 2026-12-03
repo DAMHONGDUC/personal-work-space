@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 30,
+    "part": 32,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S6-reports-plans",
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> codes printed in reports can be checked by anyone; plans and branding sync.</li>\n<li><strong>Demo:</strong> export a PDF in the app, read a code under a photo, open <code>https://api-staging.&#x3C;domain>/verify/&#x3C;code></code> in Safari.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f10-reports-verify/\">F10 Reports, verify</a></td><td><code>0007_report_branding.sql</code>, <code>GET /verify/:code</code></td><td>4</td></tr><tr><td><a href=\"../sitelogbe-guide-f11-plans/\">F11 Plans</a></td><td><code>0008_plan_sheets.sql</code>, pin foreign key</td><td>2</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-e440cd922102-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-e440cd922102-light.svg\" alt=\"Diagram: app → sync branding, plan sheets → /sync/push → upload plan PDF → /uploads → PDF reader → public → /verify/:code\" width=\"594\" height=\"240\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> codes printed in reports can be checked by anyone; plans and branding sync.</li>\n<li><strong>Demo:</strong> export a PDF in the app, read a code under a photo, open <code>https://api-staging.&#x3C;domain>/verify/&#x3C;code></code> in Safari.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f10-reports-verify/\">F10 Reports, verify</a></td><td><code>0007_report_branding.sql</code>, <code>GET /verify/:code</code></td><td>4</td></tr><tr><td><a href=\"../sitelogbe-guide-f11-plans/\">F11 Plans</a></td><td><code>0008_plan_sheets.sql</code>, pin foreign key</td><td>2</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-e440cd922102-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-e440cd922102-light.svg\" alt=\"Diagram: app → sync branding, plan sheets → /sync/push → upload plan PDF → /uploads → PDF reader → public → /verify/:code\" width=\"594\" height=\"240\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: codes printed in reports can be checked by anyone; plans and branding sync. Demo: export a PDF in the app, read a code under a photo, open https://api-staging.<domain>/verify/<code> in Safari. Guide Builds HoursF10 Reports, verify 0007_report_branding.sql, GET /verify/:code 4 F11 Plans 0008_plan_sheets.sql, pin foreign key 2 Diagram: app → sync branding, plan sheets → /sync/push → upload plan PDF → /uploads → PDF reader → public → /verify/:code"
         }
       ]
@@ -71,6 +71,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

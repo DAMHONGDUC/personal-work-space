@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 37,
+    "part": 39,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S8-realtime-push"
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the worker sends through FCM with the Firebase service account it already has; tokens FCM rejects are forgotten.</li>\n<li><strong>Demo:</strong> the app registers (iOS Debug or Android); finish a session's uploads; a notification \"Uploads verified\" opens the session.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Hours</th><th>Files</th></tr></thead><tbody><tr><td><a href=\"#b-firebase-setup\">1</a></td><td>0.5</td><td>Firebase console: APNs key for iOS; no new backend secret</td></tr><tr><td><a href=\"#c-devices\">2</a></td><td>1</td><td><code>migrations/0011_devices.sql</code>, <code>src/modules/devices/devices-routes.ts</code>, <code>src/modules/account/account-routes.ts</code>, <code>src/app.ts</code></td></tr><tr><td><a href=\"#d-sending\">3</a></td><td>1</td><td><code>src/integrations/fcm.ts</code>, <code>src/workers/verify.ts</code>, <code>src/worker.ts</code></td></tr><tr><td><a href=\"#e-tests\">Tests</a></td><td>0.5</td><td><code>test/worker.test.ts</code>, <code>test/devices.test.ts</code>, <code>test/push.test.ts</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-df9ab8ee09b2-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-df9ab8ee09b2-light.svg\" alt=\"Diagram: fX3k…:APA91b… → ios\" width=\"1576\" height=\"611\" loading=\"lazy\"></picture></figure>\n<ul>\n<li>No new package: <code>firebase-admin</code> (F02) has <code>firebase-admin/messaging</code>.</li>\n</ul>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the worker sends through FCM with the Firebase service account it already has; tokens FCM rejects are forgotten.</li>\n<li><strong>Demo:</strong> the app registers (iOS Debug or Android); finish a session's uploads; a notification \"Uploads verified\" opens the session.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Step</th><th>Hours</th><th>Files</th></tr></thead><tbody><tr><td><a href=\"#b-firebase-setup\">1</a></td><td>0.5</td><td>Firebase console: APNs key for iOS; no new backend secret</td></tr><tr><td><a href=\"#c-devices\">2</a></td><td>1</td><td><code>migrations/0011_devices.sql</code>, <code>src/modules/devices/devices-routes.ts</code>, <code>src/modules/account/account-routes.ts</code>, <code>src/app.ts</code></td></tr><tr><td><a href=\"#d-sending\">3</a></td><td>1</td><td><code>src/integrations/fcm.ts</code>, <code>src/workers/verify.ts</code>, <code>src/worker.ts</code></td></tr><tr><td><a href=\"#e-tests\">Tests</a></td><td>0.5</td><td><code>test/worker.test.ts</code>, <code>test/devices.test.ts</code>, <code>test/push.test.ts</code></td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-df9ab8ee09b2-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-df9ab8ee09b2-light.svg\" alt=\"Diagram: fX3k…:APA91b… → ios\" width=\"1576\" height=\"611\" loading=\"lazy\"></picture></figure>\n<ul>\n<li>No new package: <code>firebase-admin</code> (F02) has <code>firebase-admin/messaging</code>.</li>\n</ul>\n</dd></dl>",
           "text": "Goal: the worker sends through FCM with the Firebase service account it already has; tokens FCM rejects are forgotten. Demo: the app registers (iOS Debug or Android); finish a session's uploads; a notification \"Uploads verified\" opens the session. Step Hours Files1 0.5 Firebase console: APNs key for iOS; no new backend secret 2 1 migrations/0011_devices.sql, src/modules/devices/devices-routes.ts, src/modules/account/account-routes.ts, src/app.ts 3 1 src/integrations/fcm.ts, src/workers/verify.ts, src/worker.ts Tests 0.5 test/worker.test.ts, test/devices.test.ts, test/push.test.ts No new package: firebase-admin (F02) has firebase-admin/messaging. Diagram: fX3k…:APA91b… → ios"
         }
       ]
@@ -93,6 +93,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

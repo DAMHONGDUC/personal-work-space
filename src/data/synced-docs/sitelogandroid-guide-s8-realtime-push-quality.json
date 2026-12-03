@@ -15,7 +15,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 75,
+    "part": 77,
     "name": "SiteLog",
     "panel": "Android",
     "group": "S8-realtime-push-quality",
@@ -31,7 +31,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the Sync tab shows server-confirmed state as it happens; FCM pushes and <code>sitelog://</code> links open the right screen; every screen passes TalkBack and every profiling budget.</li>\n<li><strong>Demo — offline:</strong> no channel, no push — the app is only slower, never red; TalkBack walk unlock → projects → capture → report.</li>\n<li><strong>Demo — signed in:</strong> an upload turns “verified” live; a push opens its session; a Chrome link opens after a cold start.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F15</td><td>Realtime progress and verification</td><td><a href=\"../sitelogandroid-guide-f15-realtime/\">F15-realtime.md</a></td><td>13</td></tr><tr><td>F16</td><td>Push and deep links</td><td><a href=\"../sitelogandroid-guide-f16-push-deeplinks/\">F16-push-deeplinks.md</a></td><td>11</td></tr><tr><td>F17</td><td>Accessibility and performance</td><td><a href=\"../sitelogandroid-guide-f17-accessibility-performance/\">F17-accessibility-performance.md</a></td><td>14</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogandroid/diagram-97f5c95c1f9a-dark.svg\"><img src=\"../../synced-docs/sitelogandroid/diagram-97f5c95c1f9a-light.svg\" alt=\"Diagram: verify worker → verified / mismatch → WebSocket /ws → Sync tab → FCM data message → SiteLogMessagingService → DeepLinkRouter → target screen → sitelog:// link → TalkBack + profiling → every screen\" width=\"991\" height=\"264\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the Sync tab shows server-confirmed state as it happens; FCM pushes and <code>sitelog://</code> links open the right screen; every screen passes TalkBack and every profiling budget.</li>\n<li><strong>Demo — offline:</strong> no channel, no push — the app is only slower, never red; TalkBack walk unlock → projects → capture → report.</li>\n<li><strong>Demo — signed in:</strong> an upload turns “verified” live; a push opens its session; a Chrome link opens after a cold start.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>F</th><th>Feature</th><th>Guide</th><th>Hours</th></tr></thead><tbody><tr><td>F15</td><td>Realtime progress and verification</td><td><a href=\"../sitelogandroid-guide-f15-realtime/\">F15-realtime.md</a></td><td>13</td></tr><tr><td>F16</td><td>Push and deep links</td><td><a href=\"../sitelogandroid-guide-f16-push-deeplinks/\">F16-push-deeplinks.md</a></td><td>11</td></tr><tr><td>F17</td><td>Accessibility and performance</td><td><a href=\"../sitelogandroid-guide-f17-accessibility-performance/\">F17-accessibility-performance.md</a></td><td>14</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-97f5c95c1f9a-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-97f5c95c1f9a-light.svg\" alt=\"Diagram: verify worker → verified / mismatch → WebSocket /ws → Sync tab → FCM data message → SiteLogMessagingService → DeepLinkRouter → target screen → sitelog:// link → TalkBack + profiling → every screen\" width=\"991\" height=\"264\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: the Sync tab shows server-confirmed state as it happens; FCM pushes and sitelog:// links open the right screen; every screen passes TalkBack and every profiling budget. Demo — offline: no channel, no push — the app is only slower, never red; TalkBack walk unlock → projects → capture → report. Demo — signed in: an upload turns “verified” live; a push opens its session; a Chrome link opens after a cold start. F Feature Guide HoursF15 Realtime progress and verification F15-realtime.md 13 F16 Push and deep links F16-push-deeplinks.md 11 F17 Accessibility and performance F17-accessibility-performance.md 14 Diagram: verify worker → verified / mismatch → WebSocket /ws → Sync tab → FCM data message → SiteLogMessagingService → DeepLinkRouter → target screen → sitelog:// link → TalkBack + profiling → every screen"
         }
       ]
@@ -70,6 +70,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-21",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }

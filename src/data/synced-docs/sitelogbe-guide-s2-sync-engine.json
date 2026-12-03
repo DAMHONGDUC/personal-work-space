@@ -16,7 +16,7 @@
   "numbered": false,
   "series": {
     "id": "sitelog",
-    "part": 20,
+    "part": 22,
     "name": "SiteLog",
     "panel": "Backend",
     "group": "S2-sync-engine",
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "html",
-          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the delta sync every later table joins by adding one registry entry.</li>\n<li><strong>Demo:</strong> two simulators, one account: a project made offline on one appears on the other after sync; a delete stays deleted.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f04-sync/\">F04 Sync</a></td><td><code>sync_state</code>, pull, push, routes</td><td>8</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogbe/diagram-b2c7db2edfd4-dark.svg\"><img src=\"../../synced-docs/sitelogbe/diagram-b2c7db2edfd4-light.svg\" alt=\"Diagram: device A → push batch → /sync/push → lock sync_state, rev + 1 per row → Postgres → device B → pull since → /sync/pull → rev > since\" width=\"908\" height=\"152\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
+          "html": "<dl><dd>\n<ul>\n<li><strong>Goal:</strong> the delta sync every later table joins by adding one registry entry.</li>\n<li><strong>Demo:</strong> two simulators, one account: a project made offline on one appears on the other after sync; a delete stays deleted.</li>\n</ul>\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n<div class=\"md-table\"><table><thead><tr><th>Guide</th><th>Builds</th><th>Hours</th></tr></thead><tbody><tr><td><a href=\"../sitelogbe-guide-f04-sync/\">F04 Sync</a></td><td><code>sync_state</code>, pull, push, routes</td><td>8</td></tr></tbody></table></div>\n<figure class=\"md-diagram\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"../../synced-docs/sitelogdocs/diagram-b2c7db2edfd4-dark.svg\"><img src=\"../../synced-docs/sitelogdocs/diagram-b2c7db2edfd4-light.svg\" alt=\"Diagram: device A → push batch → /sync/push → lock sync_state, rev + 1 per row → Postgres → device B → pull since → /sync/pull → rev > since\" width=\"908\" height=\"152\" loading=\"lazy\"></picture></figure>\n</dd></dl>",
           "text": "Goal: the delta sync every later table joins by adding one registry entry. Demo: two simulators, one account: a project made offline on one appears on the other after sync; a delete stays deleted. Guide Builds HoursF04 Sync sync_state, pull, push, routes 8 Diagram: device A → push batch → /sync/push → lock sync_state, rev + 1 per row → Postgres → device B → pull since → /sync/pull → rev > since"
         }
       ]
@@ -71,6 +71,6 @@
       ]
     }
   ],
-  "effectiveDate": "2026-11-05",
-  "lastUpdated": "2026-11-26"
+  "effectiveDate": "2026-12-02",
+  "lastUpdated": "2026-12-03"
 }
