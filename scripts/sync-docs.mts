@@ -80,8 +80,9 @@ type Part = {
   tags?: string[];
 };
 /**
- * A repo a series reads from. Its `id` starts every slug of its pages, which is
- * how stale pages are found, and names its asset folder in public/.
+ * A repo a series reads from. Its `id` starts the slugs of its pages (or of
+ * pages moved from it to another of the series' repos), which is how stale
+ * pages are found, and names its asset folder in public/.
  */
 type Repo = {
   id: string;
@@ -221,11 +222,14 @@ function pagesOf(series: Series): Page[] {
     })
     .filter((page) => !taken.has(page.absolute) && taken.add(page.absolute));
 
-  // Stale pages are found by this prefix, so every slug has to carry it.
+  // Stale pages are found by these prefixes, so every slug has to carry one.
+  // A page may keep another repo's prefix: docs moved to a shared repo keep
+  // their addresses.
+  const prefixes = series.repos.map((repo) => `${repo.id}-`);
   const seen = new Set<string>();
   for (const page of pages) {
-    if (!page.slug.startsWith(`${page.repo.id}-`)) {
-      throw new Error(`${page.slug} must start with "${page.repo.id}-"`);
+    if (!prefixes.some((prefix) => page.slug.startsWith(prefix))) {
+      throw new Error(`${page.slug} must start with one of ${prefixes.map((prefix) => `"${prefix}"`).join(", ")}`);
     }
     if (seen.has(page.slug)) throw new Error(`${page.slug}: two files give the same slug`);
     seen.add(page.slug);
