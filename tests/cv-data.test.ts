@@ -108,7 +108,7 @@ describe("the CV without SiteLog", () => {
     // SiteLog is the only work behind the Native iOS line, SwiftUI in About me
     // and the Construction domain; a CV without it must not keep any of them.
     // The label names what is cut, and is not printed on the CV.
-    const printed = JSON.stringify({ ...readCv(process.cwd(), "cv_normal_no_sitelog"), label: "" });
+    const printed = JSON.stringify({ ...readCv(process.cwd(), "cv_normal"), label: "" });
 
     expect(printed).not.toMatch(/SiteLog|Swift|Native iOS|Construction/);
   });
