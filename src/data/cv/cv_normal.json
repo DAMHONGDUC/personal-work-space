@@ -1,10 +1,17 @@
 {
   "label": "Normal",
-  "lastUpdated": "2026-10-15",
+  "lastUpdated": "2026-12-10",
   "brief": true,
   "experience": [
     "oivan",
     "tgl-solutions",
     "flynk"
-  ]
+  ],
+  "leaveOut": {
+    "projects": [
+      "BaroEase",
+      "Reseller Studio",
+      "SMS Hook"
+    ]
+  }
 }

@@ -3,7 +3,7 @@ import { WebsiteButton } from "@/components/portfolio/WebsiteButton";
 import type { Experience } from "@/lib/cv/cv-types";
 import { AppTextStyles } from "@/lib/design/app-text-styles";
 
-/** `TGL Solutions` -> `TS`: the mark each job card carries. */
+/** `TGL Solutions JSC` -> `TS`: the mark each job card carries. */
 function initials(company: string): string {
   return company
     .replace(/[^\p{L}\s]/gu, "")

@@ -83,14 +83,30 @@ function linked(label: string, href: string | undefined): string {
     : `\\cvNameHighlight{${tex(label)}}`;
 }
 
+/** The fontawesome5 mark in front of a contact: what it is, at a glance. */
+function contactIcon(contact: Contact): string {
+  switch (contact.kind) {
+    case "email":
+      return "\\faEnvelope";
+    case "phone":
+      return "\\faPhone";
+    case "location":
+      return "\\faMapMarker*";
+    case "link":
+      if (/linkedin\.com/i.test(contact.href ?? contact.value)) return "\\faLinkedin";
+      if (/github\.com/i.test(contact.href ?? contact.value)) return "\\faGithub";
+      return "\\faLink";
+  }
+}
+
 function contactLine(contact: Contact): string {
   const href =
     contact.kind === "email" ? (contact.href ?? `mailto:${contact.value}`) : contact.href;
 
   // A contact with no target is still worth showing, just not as a link.
-  return href
-    ? `\\mbox{${link(href, contact.value)}}`
-    : `\\mbox{${tex(contact.value)}}`;
+  const text = href ? link(href, contact.value) : tex(contact.value);
+
+  return `\\mbox{\\cvIcon{${contactIcon(contact)}}${text}}`;
 }
 
 /** Contacts stack in two equal columns, filling the left one first. */
@@ -141,9 +157,7 @@ ${highlights(cv.aboutMe.map(tex), "    ")}
 }
 
 function renderEducation(entry: Education): string {
-  return `\\begin{twocolentry}{\\cvDate{${tex(entry.period)}}}
-    \\cvRole{${linked(entry.institution, entry.url)}} -- ${tex(entry.location)}
-\\end{twocolentry}
+  return `\\cvEntryHead{\\cvRole{${linked(entry.institution, entry.url)}} -- ${tex(entry.location)}}{\\cvDate{${tex(entry.period)}}}
 \\vspace{1.5mm}
 ${tex(entry.degree)}
 \\vspace{0.05cm}`;
@@ -158,6 +172,20 @@ ${highlights(items, "    ", "\n        \n")}
 \\end{onecolentry}`;
 }
 
+/** About how many characters of body text fit on one line of the PDF. */
+const LINE_CHARS = 100;
+
+/**
+ * The lines a project must find on a page before it starts there: all of
+ * them for a short one (up to 5), else enough for its heading, stack and
+ * first bullet.
+ */
+function groupKeepLines(points: string[]): number {
+  const lines = 1 + points.reduce((sum, point) => sum + Math.ceil(point.length / LINE_CHARS), 0);
+
+  return lines <= 5 ? lines : 4;
+}
+
 /**
  * Project heading — the title, then its team and client — with the stack as
  * its first bullet, followed by the achievements.
@@ -166,9 +194,9 @@ function renderGroup(group: ExperienceGroup): string {
   const points = group.stack ? [group.stack, ...group.bullets] : group.bullets;
   const inner = highlights(points.map(tex), "        ");
 
-  // A heading needs its stack line and first bullet beside it: with less room
-  // than that left on the page, it moves to the next page with them.
-  return `        \\needspace{4\\baselineskip}
+  // A short project moves to the next page whole rather than leave a bullet
+  // behind; a long one needs only its heading, stack and first bullet together.
+  return `        \\needspace{${groupKeepLines(points)}\\baselineskip}
         \\item \\cvRole{${tex(group.title)}} ${tex(`· ${group.meta}`)}
 ${inner}`;
 }
@@ -208,12 +236,12 @@ function renderExperience(entry: Experience, brief: boolean): string {
 
   const gap = gaps(brief);
 
-  // The company line moves to the next page with its first group rather than
-  // sit alone at the foot of one.
-  return `\\needspace{8\\baselineskip}
-\\begin{twocolentry}{\\cvDate{${tex(periodWithDuration(entry.period))}}}
-    \\cvCompany{${linked(entry.company, entry.url)}} -- ${heading}
-\\end{twocolentry}
+  // Two lines: the company with its dates, then the role, arrangement and
+  // place under it, so neither wraps. They move to the next page with the
+  // first group rather than sit alone at the foot of one.
+  return `\\needspace{6\\baselineskip}
+\\cvEntryHead{\\cvCompany{${linked(entry.company, entry.url)}}}{\\cvDate{${tex(periodWithDuration(entry.period))}}}
+\\cvJobRole{${heading}}
 \\vspace{${gap.afterCompany}}
 \\begin{onecolentry}
     \\begin{highlights}

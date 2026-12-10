@@ -1,6 +1,6 @@
 {
   "oivan": {
-    "company": "Oivan",
+    "company": "Oivan Group Oy",
     "url": "https://oivan.com/",
     "role": "Mobile Developer",
     "arrangement": "Hybrid",
@@ -9,45 +9,53 @@
     "groups": [
       {
         "title": "Real Estate Product",
-        "meta": "17 mobile developers (Viet Nam, Egypt, Thailand)",
+        "meta": "17 mobile developers",
         "stack": "Flutter, Modular Feature-Based Clean Architecture, Melos Monorepo, BLoC, Scrum, Kanban",
         "domains": [
           "Real estate"
         ],
         "bullets": [
-          "Built and maintained features of a real estate app with 10M+ users for a Saudi government client; analysed BRDs with BA, backend and QC, agreed API contracts, estimated tasks and demoed each epic to the client.",
-          "Built and maintained the shared design system library; reviewed teammates' pull requests.",
-          "Embedded Unity in Flutter for an in-app metaverse of buildings and events; integrated third-party SDKs, including Adjust deferred deep links.",
-          "Reduced app size from 200MB to 90MB and raised key screens from 30–40 FPS to a steady 60; optimised data-layer caching and migrated state management from Stream to BLoC."
+          "Built and maintained features of a real estate app with 10M+ users for a Saudi government client.",
+          "Analysed BRDs with BA, backend and QC, agreed API contracts, estimated tasks and demoed each epic to the client.",
+          "Built and maintained the shared design system library and reviewed teammates' pull requests.",
+          "Embedded Unity in Flutter for an in-app metaverse of buildings and events.",
+          "Integrated third-party SDKs, including Adjust deferred deep links.",
+          "Reduced app size from 200MB to 90MB and raised key screens from 30–40 FPS to a steady 60.",
+          "Optimised data-layer caching and migrated state management from Stream to BLoC."
         ],
         "briefBullets": [
-          "Built and maintained features of a 10M+ user real estate app for a Saudi government client; analysed BRDs with BA, backend and QC, agreed APIs, estimated tasks, demoed each epic to the client.",
-          "Built and maintained the shared design system library; reviewed teammates' pull requests.",
-          "Embedded Unity in Flutter for an in-app metaverse of buildings and events; integrated third-party SDKs, including Adjust deferred deep links.",
-          "Cut app size from 200MB to 90MB and raised key screens from 30–40 FPS to a steady 60; optimised data-layer caching and migrated state management from Stream to BLoC."
+          "Built and maintained features of a 10M+ user real estate app for a Saudi government client.",
+          "Analysed BRDs with BA, backend and QC, agreed APIs, estimated tasks, demoed epics to the client.",
+          "Built and maintained the shared design system and reviewed teammates' pull requests.",
+          "Embedded Unity in Flutter for an in-app metaverse of buildings and events.",
+          "Integrated SDKs including Adjust deferred deep links.",
+          "Cut app size from 200MB to 90MB and lifted key screens from 30–40 to a steady 60 FPS.",
+          "Optimised data-layer caching and moved state management from Stream to BLoC."
         ]
       },
       {
         "title": "Private Jet App",
-        "meta": "5 mobile developers (Viet Nam, Finland)",
+        "meta": "5 mobile developers",
         "stack": "React Native, Redux Toolkit, RTK Query, Reanimated, Jest, RNTL, Clean Architecture, Scrum",
         "domains": [
           "Aviation"
         ],
         "bullets": [
           "Built a private jet booking app from scratch, with smooth, complex animations and transitions, including an animated dashboard.",
-          "Contributed to researching and setting up Stripe payments for flight bookings; implemented SSL pinning and biometric login.",
+          "Contributed to researching and setting up Stripe payments for flight bookings.",
+          "Implemented SSL pinning and hardware-backed biometric authentication (Face ID, fingerprint) with encrypted local storage (Keychain/Keystore) and OAuth 2.0 / JWT token refresh flows in React Native.",
           "Built and maintained CI/CD pipelines with Fastlane and a self-hosted GitLab Runner on a Mac mini."
         ],
         "briefBullets": [
-          "Built a private jet booking app from scratch, with smooth, complex animations, transitions and an animated dashboard.",
-          "Contributed to Stripe payment research and setup for flights; added SSL pinning and biometric login.",
-          "Built and maintained CI/CD pipelines with Fastlane and a self-hosted GitLab Runner on a Mac mini."
+          "Built a private jet booking app from scratch: smooth, complex animated transitions and dashboard.",
+          "Contributed to Stripe payment research and setup for flights.",
+          "Added SSL pinning and hardware-backed biometric authentication (Face ID, fingerprint) with encrypted Keychain/Keystore storage and OAuth 2.0 / JWT token refresh.",
+          "Built and maintained Fastlane CI/CD on a self-hosted GitLab Runner (Mac mini)."
         ]
       },
       {
         "title": "SiteLog – Site Inspection App",
-        "meta": "4 mobile developers (Viet Nam, Finland)",
+        "meta": "4 mobile developers",
         "stack": "Swift, SwiftUI, Swift Concurrency, SwiftData, Clean Architecture, MVVM, Factory, Swift Testing",
         "domains": [
           "Construction"
@@ -55,14 +63,18 @@
         "bullets": [
           "Built an offline-first iOS app for site supervisors to record site conditions and export a signed PDF inspection report.",
           "Built a background URLSession upload engine with S3 multipart uploads that survives app suspension, termination and network loss across multi-GB sessions.",
-          "Made captures tamper-evident with SHA-256 hashes, a separate vector markup layer, an audit log and Keychain-held keys; added biometric and passcode lock.",
-          "Built PDFKit floor plans with pins, photo markup and stamps, checklists and BLE meter readings; added multi-device sync, realtime WebSocket progress, push and deep links; set up Fastlane and TestFlight CI/CD."
+          "Made captures tamper-evident with SHA-256 hashes, a separate vector markup layer, an audit log and Keychain-held keys, and added biometric and passcode lock.",
+          "Built PDFKit floor plans with pins, photo markup and stamps, checklists and BLE meter readings.",
+          "Added multi-device sync, realtime WebSocket progress, push and deep links.",
+          "Set up Fastlane and TestFlight CI/CD."
         ],
         "briefBullets": [
           "Built an offline-first iOS app: supervisors log site conditions, export a signed PDF inspection report.",
-          "Built a background URLSession upload engine (S3 multipart) that survives suspension, termination and network loss in multi-GB sessions.",
-          "Made captures tamper-evident with SHA-256 hashes, a separate vector markup layer, an audit log and Keychain-held keys; added biometric and passcode lock.",
-          "Built PDFKit floor plans with pins, photo markup, stamps, checklists and BLE meter readings; added multi-device sync, realtime WebSocket progress, push, deep links; Fastlane and TestFlight CI/CD."
+          "Built a background URLSession S3 multipart upload engine surviving suspension, termination and network loss in multi-GB sessions.",
+          "Made captures tamper-evident: SHA-256 hashes, a separate vector markup layer, an audit log, Keychain-held keys, plus biometric and passcode lock.",
+          "Built PDFKit floor plans with pins, photo markup, stamps, checklists, BLE meter readings.",
+          "Added multi-device sync, realtime WebSocket progress, push, deep links.",
+          "Set up Fastlane and TestFlight CI/CD."
         ]
       }
     ]
@@ -76,18 +88,21 @@
     "groups": [
       {
         "title": "Cocototo – virtual pet game",
-        "meta": "2 mobile developers (Viet Nam, Japan)",
+        "meta": "2 mobile developers",
         "stack": "Flutter, Flame, Firebase",
         "domains": [
           "Games"
         ],
         "bullets": [
           "Took the game from an empty repository to release: architecture, Flame game loop, Firebase and UI."
+        ],
+        "briefBullets": [
+          "Took the game from an empty repository to release: architecture, Flame game loop, Firebase, UI."
         ]
       },
       {
         "title": "Pet Management App",
-        "meta": "3 mobile developers (Viet Nam, Japan)",
+        "meta": "3 mobile developers",
         "stack": "Jetpack Compose",
         "domains": [
           "Pet care"
@@ -99,7 +114,7 @@
     ]
   },
   "tgl-solutions": {
-    "company": "TGL Solutions",
+    "company": "TGL Solutions JSC",
     "url": "https://www.tgl-sol.com/",
     "role": "Mobile Developer",
     "arrangement": "Onsite",
@@ -108,25 +123,29 @@
     "groups": [
       {
         "title": "Warehouse App for Handheld Devices",
-        "meta": "4 mobile developers (Viet Nam)",
+        "meta": "4 mobile developers",
         "stack": "Kotlin, Jetpack Compose, MVVM, Clean Architecture",
         "domains": [
           "Logistics"
         ],
         "bullets": [
           "Built a warehouse management app end to end for Unitech HT300/HT330 handheld barcode scanners.",
-          "Integrated the built-in hardware scanner for live barcode capture; synced goods receipt, dispatch and inventory data.",
-          "Built an offline-first data layer with periodic sync so the warehouse floor kept working without a network; agreed barcode formats across teams; set up kiosk mode, auto-launch on boot and a private Google Play release."
+          "Integrated the built-in hardware scanner for live barcode capture and synced goods receipt, dispatch and inventory data.",
+          "Built an offline-first data layer with periodic sync so the warehouse floor kept working without a network.",
+          "Agreed barcode formats across teams.",
+          "Set up kiosk mode, auto-launch on boot and a private Google Play release."
         ],
         "briefBullets": [
           "Built a warehouse management app end to end for Unitech HT300/HT330 barcode scanners.",
-          "Integrated the hardware scanner for live barcode capture; synced goods receipt, dispatch and inventory.",
-          "Built an offline-first data layer with periodic sync so the floor kept working offline; agreed barcode formats across teams; set up kiosk mode, auto-launch on boot and a private Play release."
+          "Integrated the hardware scanner for live barcode capture, synced goods receipt, dispatch and inventory.",
+          "Built an offline-first data layer with periodic sync so the floor worked offline.",
+          "Agreed barcode formats across teams.",
+          "Set up kiosk mode, auto-launch on boot and a private Play release."
         ]
       },
       {
         "title": "Cross-Platform Apps",
-        "meta": "4–6 mobile developers (Viet Nam)",
+        "meta": "4–6 mobile developers",
         "stack": "React Native, Expo, Flutter",
         "domains": [
           "Utilities",
@@ -135,20 +154,20 @@
           "E-learning"
         ],
         "bullets": [
-          "Built new apps and maintained existing ones: booking and health apps in React Native; an appliance and apartment maintenance app in Expo; e-learning, file management and equipment apps in Flutter.",
+          "Built new apps and maintained existing ones in React Native (booking, health), Expo (appliance and apartment maintenance) and Flutter (e-learning, file management, equipment).",
           "Wrote a native module for the health app that measures heart rate with the phone camera.",
-          "Integrated GraphQL APIs with Apollo Client; implemented FCM push notifications, Firebase Crashlytics and Firebase Analytics.",
+          "Integrated GraphQL APIs with Apollo Client and implemented FCM push notifications, Firebase Crashlytics and Firebase Analytics.",
           "Set up and maintained CI/CD pipelines to build and release the apps.",
           "Made the apps responsive on iPad in both portrait and landscape.",
           "Led a 3-person sub-project: planned sprints, estimated tasks and reviewed deliverables."
         ],
         "briefBullets": [
-          "Built new apps and maintained others: React Native booking and health apps; an Expo appliance and apartment maintenance app; Flutter e-learning, file management and equipment apps.",
-          "Wrote a native module for the health app that measures heart rate with the phone camera.",
-          "Integrated GraphQL APIs via Apollo Client; added FCM push, Firebase Crashlytics and Analytics.",
-          "Set up and maintained CI/CD pipelines to build and release the apps.",
+          "Built and maintained apps in React Native (booking, health), Expo (appliance and apartment maintenance) and Flutter (e-learning, file management, equipment).",
+          "Wrote a native module for the health app that measures heart rate via the phone camera.",
+          "Integrated GraphQL APIs via Apollo Client and added FCM push, Firebase Crashlytics and Analytics.",
+          "Set up and maintained CI/CD to build and release the apps.",
           "Made the apps responsive on iPad in portrait and landscape.",
-          "Led a 3-person sub-project: planned sprints, estimated tasks and reviewed deliverables."
+          "Led a 3-person sub-project: sprint planning, task estimates, deliverable reviews."
         ]
       }
     ],
@@ -159,7 +178,7 @@
     }
   },
   "flynk": {
-    "company": "Flynk",
+    "company": "Flynk LLC",
     "url": "https://flynk.com/",
     "role": "Fresher Mobile Developer",
     "arrangement": "Onsite",
@@ -168,16 +187,16 @@
     "groups": [
       {
         "title": "Trading & Finance App",
-        "meta": "3 mobile developers (Viet Nam, Australia)",
+        "meta": "3 mobile developers",
         "stack": "Java, XML layouts, MVP",
         "domains": [
           "Fintech"
         ],
         "bullets": [
-          "Maintained the native Android app and improved its UI; implemented charts for trading and financial data."
+          "Maintained the native Android app, improved its UI and implemented charts for trading and financial data."
         ],
         "briefBullets": [
-          "Maintained the native Android app, improved its UI, built trading and financial data charts."
+          "Maintained the native Android app, improved its UI and built trading and financial data charts."
         ]
       }
     ]

@@ -173,6 +173,22 @@ describe("renderCvLatex", () => {
     );
   });
 
+  it("puts a mark before each contact, picked by what it is", () => {
+    const contacts = [
+      { kind: "email" as const, value: "hi@example.com" },
+      { kind: "phone" as const, value: "+1", href: "tel:+1" },
+      { kind: "location" as const, value: "Ho Chi Minh City" },
+      { kind: "link" as const, value: "linkedin.com/in/x", href: "https://linkedin.com/in/x" },
+      { kind: "link" as const, value: "github.com/x", href: "https://github.com/x" },
+      { kind: "link" as const, value: "x.dev", href: "https://x.dev" },
+    ];
+    const out = renderCvLatex(makeCv({ header: { name: "T", photo: "avt.png", contacts } }), TEMPLATE);
+
+    for (const icon of ["faEnvelope", "faPhone", "faMapMarker*", "faLinkedin", "faGithub", "faLink"]) {
+      expect(out).toContain(`\\cvIcon{\\${icon}}`);
+    }
+  });
+
   it.each([false, true])("heads a project with its team and client, its stack the first bullet (brief: %s)", (brief) => {
     const out = renderCvLatex(makeCv({ brief }), TEMPLATE);
 
@@ -216,6 +232,14 @@ describe("renderCvLatex", () => {
     );
 
     expect(out.match(/\\noindent\\rule/g)).toHaveLength(1);
+  });
+
+  it("heads a job with its company and dates, then its role, arrangement and place on the line under them", () => {
+    const out = renderCvLatex(makeCv(), TEMPLATE);
+
+    expect(out).toContain(
+      "\\cvEntryHead{\\cvCompany{\\cvNameHighlight{Acme}}}{\\cvDate{Jan 2024 -- Mar 2024 (3 months)}}\n\\cvJobRole{Developer -- Onsite -- A City}",
+    );
   });
 
   it("lists the jobs newest first, without numbers", () => {
