@@ -177,13 +177,13 @@ const LINE_CHARS = 100;
 
 /**
  * The lines a project must find on a page before it starts there: all of
- * them for a short one (up to 7), else enough for its heading, stack and
+ * them for a short one (up to 5), else enough for its heading, stack and
  * first bullet.
  */
 function groupKeepLines(points: string[]): number {
   const lines = 1 + points.reduce((sum, point) => sum + Math.ceil(point.length / LINE_CHARS), 0);
 
-  return lines <= 7 ? lines : 4;
+  return lines <= 5 ? lines : 4;
 }
 
 /**
