@@ -43,13 +43,13 @@
         "bullets": [
           "Built a private jet booking app from scratch, with smooth, complex animations and transitions, including an animated dashboard.",
           "Contributed to researching and setting up Stripe payments for flight bookings.",
-          "Implemented SSL pinning and biometric login.",
+          "Implemented SSL pinning and hardware-backed biometric authentication (Face ID, fingerprint) with encrypted local storage (Keychain/Keystore) and OAuth 2.0 / JWT token refresh flows in React Native.",
           "Built and maintained CI/CD pipelines with Fastlane and a self-hosted GitLab Runner on a Mac mini."
         ],
         "briefBullets": [
           "Built a private jet booking app from scratch: smooth, complex animated transitions and dashboard.",
           "Contributed to Stripe payment research and setup for flights.",
-          "Added SSL pinning and biometric login.",
+          "Added SSL pinning and hardware-backed biometric authentication (Face ID, fingerprint) with encrypted Keychain/Keystore storage and OAuth 2.0 / JWT token refresh.",
           "Built and maintained Fastlane CI/CD on a self-hosted GitLab Runner (Mac mini)."
         ]
       },
