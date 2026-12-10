@@ -17,6 +17,11 @@
     "phrases": [
       " and iOS with SwiftUI",
       " and SwiftUI (iOS)"
+    ],
+    "projects": [
+      "BaroEase",
+      "Reseller Studio",
+      "SMS Hook"
     ]
   }
 }

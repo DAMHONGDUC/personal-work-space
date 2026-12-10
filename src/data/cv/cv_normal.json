@@ -6,5 +6,12 @@
     "oivan",
     "tgl-solutions",
     "flynk"
-  ]
+  ],
+  "leaveOut": {
+    "projects": [
+      "BaroEase",
+      "Reseller Studio",
+      "SMS Hook"
+    ]
+  }
 }
