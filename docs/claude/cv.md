@@ -15,8 +15,10 @@
 | `ResourceConstant.CV_DATA_FILE` only picks the landing version and the legacy `/cv.pdf` | A visitor reads the CV without the freelance work first | `cv_normal.json` |
 | Every text field is plain text | The renderer escapes LaTeX and converts typography | `Backend & Integration`, `get_it`, `2019 – 2023` |
 | A CV writes every word out: no `incl.`, `e.g.`, `etc.`, `VN`, `HCM`, `devs`, `yrs`, `mos`, no `React.js/Next.js` for "and"; technical names (API, SDK, CI/CD, BLE) and months (`Oct 2024`) stay as the trade writes them | A short form reads as a note, not a CV; test-enforced on every version, job lengths included (`formatDuration` writes `2 years 1 month`) | `17 mobile developers`, `Ho Chi Minh City, Viet Nam` |
+| No bullet joins points with `;`: a point is its own bullet, or two short points of one theme share a sentence with `and` when the page needs the line; the full and the brief wording alike | Each point reads on its own line, and the CV stays on 2 pages; test-enforced | `Built and maintained the shared design system and reviewed teammates' pull requests.`, never `…design system; reviewed…` |
+| Bullets sit 0.02cm apart (`parsep` in `cv/template/main.tex`); a project of up to 5 lines moves to the next page whole, a longer one keeps its heading, stack and first bullet together (`groupKeepLines`) | One point per bullet makes many short bullets; the CV still fits 2 pages | — |
 | Shared work is `Contributed to …`, never `Helped …` | "Helped" reads as standing beside the work; test-enforced | `Contributed to researching and setting up Stripe payments…` |
-| The word `Freelancer` in an `arrangement` prints bold and blue | Freelance work is found at a glance; `\cvHighlight` in the template | **Freelancer**, part-time, remote (Japan) |
+| The word `Freelancer` in an `arrangement` prints bold, in the accent | Freelance work is found at a glance; `\cvHighlight` in the template | **Freelancer**, part-time, remote (Japan) |
 | Every location ends with `, Viet Nam` | One spelling; test-enforced | A remote client's country goes in `arrangement`: `Freelancer, part-time, remote (Japan)` |
 | A job's `period` is `Mon YYYY – Mon YYYY` or `Mon YYYY – now`, never with its length | The build appends the length, counted to the build month, in [cv-period.mts](../../src/lib/cv/cv-period.mts); test-enforced | `Oct 2024 – now` prints `Oct 2024 – now (2 years 1 month)` |
 | Where the candidate lives and how they work is a `location` contact in `shared/header.json`, never an `aboutMe` sentence | One header line instead of a sentence; it has no link and is left out of the portfolio's profiles | `Ho Chi Minh City · Remote, hybrid, onsite` |
@@ -36,7 +38,7 @@
 
 | Rule | Reason |
 |---|---|
-| Sections run About Me → Education → Skills → Experience → Personal Projects (when a version has any), in `cv/template/main.tex` | The degree first, as Harvard's order has it; the tools before the jobs, so a reader matches the stack to the job post first |
+| Sections run About Me → Education → Experience → Skills → Personal Projects (when a version has any), in `cv/template/main.tex` | The Harvard order: the degree first, the work next, the tools last as a reference |
 | Every CV, full or brief, is at most 2 pages | The limit a reader gives a CV; `MAX_PAGES` in [build-cv-images.mts](../../scripts/build-cv-images.mts) fails CI on a longer PDF (a warning under `npm run dev`) |
 | The site imports every CV statically and the LaTeX generator reads them from disk (`cv-disk.mts`); both go through `mergeCv`, and a test asserts they resolve the same | Page and PDF must not drift |
 | Every version downloads under the same filename (name + build date) | The version is the sender's business |
