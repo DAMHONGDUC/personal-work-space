@@ -65,6 +65,12 @@ describe("the words a CV prints", () => {
     expect(metas.filter((meta) => /client/i.test(meta))).toEqual([]);
   });
 
+  it.each(versions)("puts one point in a bullet, never two joined by a semicolon, in $slug", ({ data }) => {
+    const bullets = data.experience.flatMap((job) => job.groups.flatMap((group) => group.bullets));
+
+    expect(bullets.filter((bullet) => bullet.includes(";"))).toEqual([]);
+  });
+
   it.each(versions)("gives each project's team as a size, never its countries, in $slug", ({ data }) => {
     const metas = data.experience.flatMap((job) => job.groups.map((group) => group.meta));
 
