@@ -52,7 +52,7 @@ export type SharedSkill = Skill & {
  */
 export type ExperienceGroup = {
   title: string;
-  /** The team beside the title, never the client: `17 mobile developers (Viet Nam, Egypt, Thailand)`. */
+  /** The team beside the title, never the client: `17 mobile developers`, no countries. */
   meta: string;
   /**
    * Framework and architecture, the first bullet: `Flutter, Clean Architecture`.

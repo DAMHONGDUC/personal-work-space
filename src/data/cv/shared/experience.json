@@ -9,7 +9,7 @@
     "groups": [
       {
         "title": "Real Estate Product",
-        "meta": "17 mobile developers (Viet Nam, Egypt, Thailand)",
+        "meta": "17 mobile developers",
         "stack": "Flutter, Modular Feature-Based Clean Architecture, Melos Monorepo, BLoC, Scrum, Kanban",
         "domains": [
           "Real estate"
@@ -29,7 +29,7 @@
       },
       {
         "title": "Private Jet App",
-        "meta": "5 mobile developers (Viet Nam, Finland)",
+        "meta": "5 mobile developers",
         "stack": "React Native, Redux Toolkit, RTK Query, Reanimated, Jest, RNTL, Clean Architecture, Scrum",
         "domains": [
           "Aviation"
@@ -47,7 +47,7 @@
       },
       {
         "title": "SiteLog – Site Inspection App",
-        "meta": "4 mobile developers (Viet Nam, Finland)",
+        "meta": "4 mobile developers",
         "stack": "Swift, SwiftUI, Swift Concurrency, SwiftData, Clean Architecture, MVVM, Factory, Swift Testing",
         "domains": [
           "Construction"
@@ -76,7 +76,7 @@
     "groups": [
       {
         "title": "Cocototo – virtual pet game",
-        "meta": "2 mobile developers (Viet Nam, Japan)",
+        "meta": "2 mobile developers",
         "stack": "Flutter, Flame, Firebase",
         "domains": [
           "Games"
@@ -87,7 +87,7 @@
       },
       {
         "title": "Pet Management App",
-        "meta": "3 mobile developers (Viet Nam, Japan)",
+        "meta": "3 mobile developers",
         "stack": "Jetpack Compose",
         "domains": [
           "Pet care"
@@ -108,7 +108,7 @@
     "groups": [
       {
         "title": "Warehouse App for Handheld Devices",
-        "meta": "4 mobile developers (Viet Nam)",
+        "meta": "4 mobile developers",
         "stack": "Kotlin, Jetpack Compose, MVVM, Clean Architecture",
         "domains": [
           "Logistics"
@@ -126,7 +126,7 @@
       },
       {
         "title": "Cross-Platform Apps",
-        "meta": "4–6 mobile developers (Viet Nam)",
+        "meta": "4–6 mobile developers",
         "stack": "React Native, Expo, Flutter",
         "domains": [
           "Utilities",
@@ -168,7 +168,7 @@
     "groups": [
       {
         "title": "Trading & Finance App",
-        "meta": "3 mobile developers (Viet Nam, Australia)",
+        "meta": "3 mobile developers",
         "stack": "Java, XML layouts, MVP",
         "domains": [
           "Fintech"

@@ -64,7 +64,12 @@ describe("the words a CV prints", () => {
 
     expect(metas.filter((meta) => /client/i.test(meta))).toEqual([]);
   });
-});
+
+  it.each(versions)("gives each project's team as a size, never its countries, in $slug", ({ data }) => {
+    const metas = data.experience.flatMap((job) => job.groups.map((group) => group.meta));
+
+    expect(metas.filter((meta) => !/^\d+(–\d+)? mobile developers?$/.test(meta))).toEqual([]);
+  });});
 
 describe("the set of CVs", () => {
   it("offers every file in the data directory", () => {
