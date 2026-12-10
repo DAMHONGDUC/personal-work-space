@@ -157,9 +157,7 @@ ${highlights(cv.aboutMe.map(tex), "    ")}
 }
 
 function renderEducation(entry: Education): string {
-  return `\\begin{twocolentry}{\\cvDate{${tex(entry.period)}}}
-    \\cvRole{${linked(entry.institution, entry.url)}} -- ${tex(entry.location)}
-\\end{twocolentry}
+  return `\\cvEntryHead{\\cvRole{${linked(entry.institution, entry.url)}} -- ${tex(entry.location)}}{\\cvDate{${tex(entry.period)}}}
 \\vspace{1.5mm}
 ${tex(entry.degree)}
 \\vspace{0.05cm}`;
@@ -224,12 +222,12 @@ function renderExperience(entry: Experience, brief: boolean): string {
 
   const gap = gaps(brief);
 
-  // The company line moves to the next page with its first group rather than
-  // sit alone at the foot of one.
-  return `\\needspace{8\\baselineskip}
-\\begin{twocolentry}{\\cvDate{${tex(periodWithDuration(entry.period))}}}
-    \\cvCompany{${linked(entry.company, entry.url)}} -- ${heading}
-\\end{twocolentry}
+  // Two lines: the company with its dates, then the role, arrangement and
+  // place under it, so neither wraps. They move to the next page with the
+  // first group rather than sit alone at the foot of one.
+  return `\\needspace{6\\baselineskip}
+\\cvEntryHead{\\cvCompany{${linked(entry.company, entry.url)}}}{\\cvDate{${tex(periodWithDuration(entry.period))}}}
+\\cvJobRole{${heading}}
 \\vspace{${gap.afterCompany}}
 \\begin{onecolentry}
     \\begin{highlights}

@@ -234,6 +234,14 @@ describe("renderCvLatex", () => {
     expect(out.match(/\\noindent\\rule/g)).toHaveLength(1);
   });
 
+  it("heads a job with its company and dates, then its role, arrangement and place on the line under them", () => {
+    const out = renderCvLatex(makeCv(), TEMPLATE);
+
+    expect(out).toContain(
+      "\\cvEntryHead{\\cvCompany{\\cvNameHighlight{Acme}}}{\\cvDate{Jan 2024 -- Mar 2024 (3 months)}}\n\\cvJobRole{Developer -- Onsite -- A City}",
+    );
+  });
+
   it("lists the jobs newest first, without numbers", () => {
     const job = makeCv().experience[0];
     const out = renderCvLatex(

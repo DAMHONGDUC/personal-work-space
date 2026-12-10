@@ -69,7 +69,8 @@ describe("the words a CV prints", () => {
     const metas = data.experience.flatMap((job) => job.groups.map((group) => group.meta));
 
     expect(metas.filter((meta) => !/^\d+(–\d+)? mobile developers?$/.test(meta))).toEqual([]);
-  });});
+  });
+});
 
 describe("the set of CVs", () => {
   it("offers every file in the data directory", () => {
@@ -330,7 +331,10 @@ describe.each(versions)("the LaTeX generated for $slug", ({ data }) => {
     expect(count(opened)).toEqual(count(closed));
   });
 
-  it("leaves no unescaped ampersand, which would be read as a column break", () => {
-    expect(latex).not.toMatch(/(^|[^\\])&/);
+  it("leaves no unescaped ampersand in the body, which would be read as a column break", () => {
+    // The preamble's own macros (the table in \cvEntryHead) use "&" on purpose.
+    const body = latex.slice(latex.indexOf("\\begin{document}"));
+
+    expect(body).not.toMatch(/(^|[^\\])&/);
   });
 });

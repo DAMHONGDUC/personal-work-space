@@ -27,7 +27,6 @@
 \usepackage{calc}
 \usepackage{etoolbox}
 \usepackage{changepage}
-\usepackage{paracol}
 \usepackage{ifthen}
 \usepackage{needspace}
 \usepackage{iftex}
@@ -54,9 +53,10 @@
 %
 %   25pt  name              the header
 %   13pt  section heading   Experience, Skills, ...
-%   12pt  company           1. Oivan
+%   12pt  company           Oivan Group Oy
 %   11pt  role              Real Estate Product
 %   10pt  body              every bullet and every line of prose
+%    8pt  date              beside a job or a school
 %
 % \bfseries goes before \selectfont so the weight is part of the
 % font actually selected, not applied to an already-chosen one.
@@ -66,8 +66,18 @@
 \newcommand{\cvCompany}[1]{{\bfseries\fontsize{12pt}{14pt}\selectfont #1}}
 \newcommand{\cvRole}[1]{{\bfseries\fontsize{11pt}{13pt}\selectfont #1}}
 \newcommand{\cvDate}[1]{{\footnotesize\bfseries\itshape #1}}
+% Under a company: its role, arrangement and place, at body size, in italics and the accent.
+\newcommand{\cvJobRole}[1]{{\vspace{0.5mm}\itshape\color{cvAccent}#1\par}}
 % The mark in front of a contact.
 \newcommand{\cvIcon}[1]{\makebox[1.3em][l]{\color{cvMuted}\small#1}}
+% A heading with its dates on the right. The dates take their own width and
+% the heading the rest, so it wraps only when it cannot fit beside them.
+\newcommand{\cvEntryHead}[2]{%
+    \par\noindent
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X@{\hspace{0.3cm}}r@{}}%
+        #1 & #2%
+    \end{tabularx}\par
+}
 
 \raggedright
 \AtBeginEnvironment{adjustwidth}{\partopsep0pt}
@@ -75,7 +85,6 @@
 \setcounter{secnumdepth}{0}
 \setlength{\parindent}{0pt}
 \setlength{\topskip}{0pt}
-\setlength{\columnsep}{0.15cm}
 \pagenumbering{gobble}
 
 \titleformat{\section}{\needspace{4\baselineskip}\cvSectionFont}{}{0pt}{}[\vspace{1pt}\titlerule]
@@ -122,17 +131,6 @@
     }
 }{
     \end{adjustwidth}
-}
-
-\newenvironment{twocolentry}[2][]{
-    \onecolentry
-    \def\secondColumn{#2}
-    \setcolumnwidth{\fill, 4.5cm}
-    \begin{paracol}{2}
-}{
-    \switchcolumn \raggedleft \secondColumn
-    \end{paracol}
-    \endonecolentry
 }
 
 \newenvironment{header}{
