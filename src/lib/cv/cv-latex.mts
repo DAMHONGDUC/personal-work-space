@@ -83,14 +83,30 @@ function linked(label: string, href: string | undefined): string {
     : `\\cvNameHighlight{${tex(label)}}`;
 }
 
+/** The fontawesome5 mark in front of a contact: what it is, at a glance. */
+function contactIcon(contact: Contact): string {
+  switch (contact.kind) {
+    case "email":
+      return "\\faEnvelope";
+    case "phone":
+      return "\\faPhone";
+    case "location":
+      return "\\faMapMarker*";
+    case "link":
+      if (/linkedin\.com/i.test(contact.href ?? contact.value)) return "\\faLinkedin";
+      if (/github\.com/i.test(contact.href ?? contact.value)) return "\\faGithub";
+      return "\\faLink";
+  }
+}
+
 function contactLine(contact: Contact): string {
   const href =
     contact.kind === "email" ? (contact.href ?? `mailto:${contact.value}`) : contact.href;
 
   // A contact with no target is still worth showing, just not as a link.
-  return href
-    ? `\\mbox{${link(href, contact.value)}}`
-    : `\\mbox{${tex(contact.value)}}`;
+  const text = href ? link(href, contact.value) : tex(contact.value);
+
+  return `\\mbox{\\cvIcon{${contactIcon(contact)}}${text}}`;
 }
 
 /** Contacts stack in two equal columns, filling the left one first. */
