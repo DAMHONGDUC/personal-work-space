@@ -12,7 +12,9 @@
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage[dvipsnames]{xcolor}
-\definecolor{primaryColor}{RGB}{0, 0, 0}
+% One accent for every name and link, one muted grey for what supports them.
+\definecolor{cvAccent}{RGB}{23, 70, 140}
+\definecolor{cvMuted}{RGB}{95, 99, 104}
 \usepackage{enumitem}
 \usepackage{fontawesome5}
 \usepackage{amsmath}
@@ -21,7 +23,8 @@
     pdfauthor={Dam Hong Duc},
     pdfcreator={LaTeX with RenderCV},
     colorlinks=true,
-    urlcolor=blue
+    urlcolor=cvAccent,
+    linkcolor=cvAccent
 ]{hyperref}
 \usepackage[pscoord]{eso-pic}
 \usepackage{calc}
@@ -164,14 +167,14 @@
 }%
 
 \let\hrefWithoutArrow\href
-% A company or school name, in the same blue as the contacts so it stands out
+% A company or school name, in the accent the contacts take, so it stands out
 % from the role beside it: a link when the data gives a website, else the
 % same colour without one, so every name on the CV reads alike.
 \newcommand{\cvNameLink}[2]{\href{#1}{#2}}
-\newcommand{\cvNameHighlight}[1]{\textcolor{blue}{#1}}
-% The word marking freelance work in a job's heading: bold and blue, so it
-% stands out the way a company name does.
-\newcommand{\cvHighlight}[1]{\textbf{\textcolor{blue}{#1}}}
+\newcommand{\cvNameHighlight}[1]{\textcolor{cvAccent}{#1}}
+% The word marking freelance work in a job's heading: bold and in the accent,
+% so it stands out the way a company name does.
+\newcommand{\cvHighlight}[1]{\textbf{\textcolor{cvAccent}{#1}}}
 
 \usepackage{fontenc}
 \usepackage{hyperref}
