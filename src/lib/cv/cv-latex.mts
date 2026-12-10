@@ -172,6 +172,20 @@ ${highlights(items, "    ", "\n        \n")}
 \\end{onecolentry}`;
 }
 
+/** About how many characters of body text fit on one line of the PDF. */
+const LINE_CHARS = 100;
+
+/**
+ * The lines a project must find on a page before it starts there: all of
+ * them for a short one (up to 7), else enough for its heading, stack and
+ * first bullet.
+ */
+function groupKeepLines(points: string[]): number {
+  const lines = 1 + points.reduce((sum, point) => sum + Math.ceil(point.length / LINE_CHARS), 0);
+
+  return lines <= 7 ? lines : 4;
+}
+
 /**
  * Project heading — the title, then its team and client — with the stack as
  * its first bullet, followed by the achievements.
@@ -180,9 +194,9 @@ function renderGroup(group: ExperienceGroup): string {
   const points = group.stack ? [group.stack, ...group.bullets] : group.bullets;
   const inner = highlights(points.map(tex), "        ");
 
-  // A heading needs its stack line and first bullet beside it: with less room
-  // than that left on the page, it moves to the next page with them.
-  return `        \\needspace{4\\baselineskip}
+  // A short project moves to the next page whole rather than leave a bullet
+  // behind; a long one needs only its heading, stack and first bullet together.
+  return `        \\needspace{${groupKeepLines(points)}\\baselineskip}
         \\item \\cvRole{${tex(group.title)}} ${tex(`· ${group.meta}`)}
 ${inner}`;
 }
